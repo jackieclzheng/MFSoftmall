@@ -1,0 +1,155 @@
+#jms_layout {
+	font-family:arial;
+}
+.jms_layout_col {
+	background:#e9eaed;
+	float:left;
+	padding:15px;
+}
+#modules {
+	margin-right:20px;
+	width:22%;	
+}
+#theme_structure {
+	width:75%;	
+}
+.hookbox {
+	border:2px solid #FFF;
+	padding-bottom:5px;
+	margin-bottom:15px;	
+	padding-top:40px;
+	position:relative;
+	transition: all 0.5s;
+}
+.hookbox.box-hidden	{
+	height:30px;
+	padding-top:25px;
+	overflow:hidden;
+	transition: all 0.5s;
+} 
+.hookbox .title {
+	background:#FFF;
+	text-align:center;
+	line-height:30px;
+	font-size:16px;
+	text-transform:uppercase;
+	color:#000;
+	font-weight:bold;
+	margin-bottom:10px;
+	position:absolute;
+	top:0px;
+	display:block;
+	width:100%;
+}
+.hookbox .mod {
+	border:1px solid #dddee1;
+	background:#FFF;
+	margin:0px 7px 7px 7px;
+	cursor:move;	
+	overflow:hidden;	
+}
+.hookbox .mod .mod-inner {		
+	padding:5px 10px;
+	color:#100102;
+	font-size:11px;	
+	max-width:300px;
+	min-width:200px;	
+}
+
+.hookbox .mod:hover {
+	box-shadow:0px 2px 3px;
+}
+.hookbox .mod img {
+	max-width:15px;
+	margin-right:5px;
+}
+#theme_structure .hookbox .mod {
+	display:inline-block;
+}
+#theme_structure .hookbox {
+	box-shadow:0px 1px 2px
+}	
+#jms-logo {
+	float:left;
+	width:28%;
+}
+#jms-logo img {
+	max-width:100%;
+
+}
+#jms-top {
+	float:right;
+	width:70%;
+}
+#jms-left {
+	float:left;
+	width:23%;
+	margin-right:15px;
+}
+#jms-right {
+	float:right;
+	width:23%;
+}
+#jms-maincontent {
+	width:51%;
+	float:left;
+}
+.placeholder {
+	background:#ffffbb;
+}
+.icon-toggle {
+	float:right;
+	width:32px;
+	margin-top:-2px;
+	margin-right:-2px;
+	line-height:32px;
+	border-left:1px solid #dddee1;
+	cursor:pointer;	
+}
+.mod-config {
+	float:right;
+	display: inline-block;
+    font-family: FontAwesome;
+	font-size:14px;
+}
+.note i {
+	color:#00aff0;
+	margin-right:10px;
+}	
+@media (max-width: 1500px) {
+	#jms-maincontent {
+		width:36%;
+	}
+	#jms-left,#jms-right {
+		width:30%;
+	}
+	.hookbox .mod .mod-inner {			
+		min-width:150px;	
+	}
+}
+@media (max-width: 991px) {	
+	.hookbox .mod .mod-inner {			
+		min-width:120px;	
+	}
+	.hookbox .title {
+		font-size:14px;
+	}
+	#modules .hookbox .title {
+		font-size:12px;
+	}
+}
+@media (max-width: 768px) {	
+	.hookbox .mod .mod-inner {			
+		min-width:100px;	
+	}
+	#modules  {
+		height:auto!important;
+	}	
+	#theme_structure,
+	#modules {
+		width:100%;
+	}
+	.hookbox .mod {
+		display:inline-block;
+	}
+}

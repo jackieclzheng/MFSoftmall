@@ -1,0 +1,88 @@
+/**
+ * @package Jms Drop Megamenu
+ * @version 1.0
+ * @Copyright (C) 2009 - 2013 Joommasters.
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ * @Website: http://www.joommasters.com
+**/
+
+#jms-toolbar {
+	float:right;
+	clear:both;
+	width:100%;
+	text-align:right;
+	padding:0px 0px 20px 0px;
+}
+.jms-tool {
+	border:1px solid #CCC;
+	margin:5px;
+	padding:5px 5px;
+	cursor:pointer;
+}
+table.adminlist {
+    background-color: #F3F3F3;
+    border-spacing: 1px;
+    color: #666666;
+    width: 100%;
+	clear:both;
+}
+tr.row0 {
+	background:#FFF;
+}
+tr.row1 {
+	background:#F0F0EE;
+}
+table.adminlist th {
+    background: none repeat scroll 0 0 #F7F7F7;
+    border-bottom: 1px solid #CCCCCC;
+    border-left: 1px solid #FFFFFF;
+    color: #025A8D;
+	font-size:12px;;
+    text-align: center;
+}
+table.adminlist td,
+table.adminlist th {
+	padding:5px;
+	text-align:center;
+}
+.left {
+	text-align:left!important;
+}
+.text-area-order {
+	text-align:center;
+}
+.order-arrow {
+	float:left;
+	width:33px;
+}
+.jgrid {
+	float:left;
+	width:15px;
+}
+.downarrow {
+	background:url(../img/down.gif) no-repeat top left;
+	float:left;
+	width:9px;
+	height:9px;
+	cursor:pointer;
+	margin:0px 5px;
+}
+.uparrow {
+	background:url(../img/up.gif) no-repeat top left;
+	float:left;
+	width:9px;
+	height:9px;
+	cursor:pointer;
+	margin:0px 5px;
+}
+.saveorder {
+	background:url(../img/save.png) no-repeat top left;
+	float:left;
+	width:16px;
+	height:16px;
+	cursor:pointer;
+	margin:0px 5px;
+}
+a {
+	cursor:pointer;
+}

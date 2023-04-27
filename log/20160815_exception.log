@@ -1,0 +1,2 @@
+*ERROR* 	2016/08/15 - 16:38:03: Link to database cannot be established: Access denied for user 'www_minteche_com'@'localhost' (using password: YES) at line 47 in file classes/db/DbMySQLi.php
+*ERROR* 	2016/08/15 - 16:38:21: Link to database cannot be established: Access denied for user 'www_minteche_com'@'localhost' (using password: YES) at line 47 in file classes/db/DbMySQLi.php
