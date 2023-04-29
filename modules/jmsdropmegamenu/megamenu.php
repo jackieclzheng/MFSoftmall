@@ -30,14 +30,28 @@ class JmsMegamenu {
 				WHERE a.active = 1 AND parent_id = 0 AND (a.id_shop = '.(int)$id_shop.')
 				AND b.id_lang = '.(int)$id_lang.
 				' ORDER BY a.ordering';
-			
+		
+		// echo($sql);
+		// die;
+
 		$rows = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
 		$jmshelper = new JmsHelper();
+
+		// var_dump($rows);
+		// die;
 		$items = $jmshelper->getMenuTree($rows);
+
+		// var_dump($items);
+		// die;
+
 		$pageurl = $this->curPageURL();
 		$request_uri = $_SERVER['REQUEST_URI'];
 		$php_self = $_SERVER['PHP_SELF'];
 		$request_params = Tools::substr($request_uri, Tools::strlen($php_self) - 9, Tools::strlen($request_uri) - Tools::strlen($php_self) + 9);
+		
+		// var_dump($request_params);
+		// die;
+
 		foreach ($items as &$item)
 		{
 			switch ($item['type'])
@@ -99,6 +113,10 @@ class JmsMegamenu {
 					$item['link'] = '';
 					$_arr = explode('-', $item['value']);
 					$item['content'] = Hook::exec($_arr[0], array(), (int)$_arr[1]);
+
+					// var_dump($item['content']);
+					// die;
+
 					break;
 				case 'seperator' :
 					$item['link'] = '#';
@@ -111,6 +129,10 @@ class JmsMegamenu {
 			//if($item['type']!='module' && $item['type']!='html' && $item['type']!='seperator') {
 			//	$item['show_title'] = 1;
 			//} else {
+			
+			// var_dump($this->_items);
+			// die;
+
 			if ((int)$item['show_title'] == 1)
 				$item['show_title'] = 1;
 			else 
@@ -123,6 +145,9 @@ class JmsMegamenu {
 			
 			$this->_items[$item['mitem_id']] = $item;
 		}
+
+		// var_dump($this->_items[36]['content']);
+		// die;
 				
 		foreach ($items as &$item)
 		{
@@ -133,7 +158,10 @@ class JmsMegamenu {
 				$item['mega'] = $item['group'] || $item['dropdown'];
 				$item['title'] = htmlspecialchars($item['name'], ENT_COMPAT, 'UTF-8', false);
 				$this->_items[$item['mitem_id']] = $item;
-		}				
+		}
+		
+		// var_dump($this->_items);
+		// die;
 		
 	}
 
@@ -158,6 +186,10 @@ class JmsMegamenu {
 	public function nav()
 	{
 		$items = $this->_items;
+
+		// var_dump($items);
+		// die;
+
 		foreach ($items as &$item)
 			$this->genItem($item); 
 			
@@ -236,6 +268,9 @@ class JmsMegamenu {
 			}
 			$this->menu .= '</li>';
 		}	
+
+		// echo($this->menu);
+		// die;
 		$this->gens[] = $item['mitem_id'];
 	}
 	public function beginDropdown($cols)
