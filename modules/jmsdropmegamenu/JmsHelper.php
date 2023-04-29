@@ -54,16 +54,26 @@ class JmsHelper
 		$sql .= 'INNER JOIN '._DB_PREFIX_.'jmsdropmegamenu_lang AS b ON a.mitem_id = b.mitem_id ';
 		$sql .= 'WHERE a.active = 1 AND a.parent_id ='.$parent.' AND b.id_lang ='.$id_lang;
 		$sql .= ' ORDER BY ordering';
+		var_dump($sql);
+		// die;
 		$rows = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
+		// var_dump($rows);
+		// die;
 		foreach ($rows as $v)
 		{
 			$v['level'] = $level + 1;
 			$this->treearr[] = $v;
 			$this->delptree($v['mitem_id'], $level + 1, $tree);
 		}
+
+		// var_dump($this->treearr);
+		// die;
 	}
 	public function getMenuTree($menus)
 	{
+		// var_dump($menus);
+		// die;
+
 		$tree = array();
 		foreach ($menus as $v)
 		{
@@ -72,7 +82,15 @@ class JmsHelper
 			$this->treearr[] = $v;
 			$this->delptree($v['mitem_id'], $level, $tree);
 		}
+
+		// var_dump($this->treearr);
+		// die;
+		
 		$tree = array_slice($this->treearr, 0);
+
+		// var_dump($tree);
+		die;
+
 		return $tree;
 	}
 	public function getParentList($current_parent = 0, $mitem_id = 0)
