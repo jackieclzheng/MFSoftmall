@@ -206,7 +206,8 @@ class JmsCustomhtmlTopcontent extends Module
 		$this->smarty->assign(array(			
 			'html_topcontent' => $html
 		));		
-		
+		// echo(__FILE__);
+		// die;
 		return $this->display(__FILE__, 'jmscustomhtmltopcontent.tpl');
 	}
 	public function hookdisplayTopContent() 

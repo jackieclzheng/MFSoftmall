@@ -13,4 +13,4 @@
 </div>  
 <div class="top_content_center col-lg-6 col-md-6 col-sm-12">
 {$html_topcontent|escape:''}
-</div>
+</div>	

@@ -311,6 +311,15 @@ class JmsDeals extends Module
 	{
 		$this->context = Context::getContext();
 		$id_shop = $this->context->shop->id;
+
+		// var_dump('
+		// SELECT hs.`id_deal` as id_deal, hss.`id_product`, hss.`expire_time`, hss.`ordering`, hss.`active`
+		// FROM '._DB_PREFIX_.'jmsdeals hs
+		// LEFT JOIN '._DB_PREFIX_.'jmsdeals_items hss ON (hs.id_deal = hss.id_deal)			
+		// WHERE id_shop = '.(int)$id_shop.		
+		// ($active ? ' AND hss.`active` = 1' : ' ').'
+		// ORDER BY hss.ordering');
+		// die;
 		
 		$deals = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT hs.`id_deal` as id_deal, hss.`id_product`, hss.`expire_time`, hss.`ordering`, hss.`active`
@@ -348,8 +357,11 @@ class JmsDeals extends Module
 		$total_deals = count($deals);
 		for ($i = 0; $i < $total_deals; $i++)
 		{	
-			$sql = 'SELECT p.*, product_shop.*, stock.out_of_stock, IFNULL(stock.quantity, 0) as quantity, MAX(product_attribute_shop.id_product_attribute) id_product_attribute, product_attribute_shop.minimal_quantity AS product_attribute_minimal_quantity, pl.`description`, pl.`description_short`, pl.`available_now`,
-					pl.`available_later`, pl.`link_rewrite`, pl.`meta_description`, pl.`meta_keywords`, pl.`meta_title`, pl.`name`, MAX(image_shop.`id_image`) id_image,
+			$sql = 'SELECT p.*, product_shop.*, stock.out_of_stock, IFNULL(stock.quantity, 0) as quantity, 
+			-- MAX(product_attribute_shop.id_product_attribute) id_product_attribute, 
+			product_attribute_shop.minimal_quantity AS product_attribute_minimal_quantity, pl.`description`, pl.`description_short`, pl.`available_now`,
+					pl.`available_later`, pl.`link_rewrite`, pl.`meta_description`, pl.`meta_keywords`, pl.`meta_title`, pl.`name`, 
+					-- MAX(image_shop.`id_image`) id_image,
 					il.`legend`, m.`name` AS manufacturer_name, 
 					DATEDIFF(product_shop.`date_add`, DATE_SUB(NOW(),
 					INTERVAL '.(Validate::isUnsignedInt(Configuration::get('PS_NB_DAYS_NEW_PRODUCT')) ? Configuration::get('PS_NB_DAYS_NEW_PRODUCT') : 20).'
@@ -371,12 +383,22 @@ class JmsDeals extends Module
 					AND il.`id_lang` = '.(int)$id_lang.')
 				LEFT JOIN `'._DB_PREFIX_.'manufacturer` m
 					ON m.`id_manufacturer` = p.`id_manufacturer`
-				WHERE p.`id_product` = '.$deals[$i]['id_product'].' AND product_shop.`id_shop` = '.(int)$id_shop.'
-					 AND product_shop.`active` = 1'
-					.' GROUP BY product_shop.id_product';
+				WHERE p.`id_product` = '.$deals[$i]['id_product'].' AND product_shop.`id_shop` = '.(int)$id_shop ;
+				// . ' AND product_shop.`active` = 1'
+				// 	.' GROUP BY product_shop.id_product';
+
+			// var_dump($sql);
+			// die;
+
 			$row = Db::getInstance(_PS_USE_SQL_SLAVE_)->getRow($sql);
+
+			// var_dump($row);
+			// die;
 						
 			$products[] = Product::getProductProperties($id_lang, $row);
+
+			// var_dump($products);
+			// die;
 		}				
 		return $products;		 
 	}
@@ -608,7 +630,9 @@ class JmsDeals extends Module
 	public function hookTop()
 	{								
 		$deals = $this->getDeals();
-		$products = $this->getDealToShow();				
+		$products = $this->getDealToShow();
+		// var_dump(Configuration::get('JMS_DEALS_AUTO'));
+		// die;				
 		$root_url = _PS_BASE_URL_.__PS_BASE_URI__;
 		$this->smarty->assign(array(
 			'deals' => $deals,

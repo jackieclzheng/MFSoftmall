@@ -1,4 +1,4 @@
-<?php /* Smarty version Smarty-3.1.19, created on 2023-04-19 01:13:21
+<?php /* Smarty version Smarty-3.1.19, created on 2023-04-30 07:39:59
          compiled from "/Users/jackiezheng/mamppro/themes/jms_auto/modules/jmscustomhtmltopcontent/views/templates/hook/jmscustomhtmltopcontent.tpl" */ ?>
 <?php /*%%SmartyHeaderCode:1610936718643f7871195a72-32477734%%*/if(!defined('SMARTY_DIR')) exit('no direct access allowed');
 $_valid = $_smarty_tpl->decodeProperties(array (
@@ -7,7 +7,7 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     'e43e664aa1497fdc0f9d672a612bd8b03242a86a' => 
     array (
       0 => '/Users/jackiezheng/mamppro/themes/jms_auto/modules/jmscustomhtmltopcontent/views/templates/hook/jmscustomhtmltopcontent.tpl',
-      1 => 1441210628,
+      1 => 1682854768,
       2 => 'file',
     ),
   ),
@@ -15,13 +15,13 @@ $_valid = $_smarty_tpl->decodeProperties(array (
   'function' => 
   array (
   ),
+  'version' => 'Smarty-3.1.19',
+  'unifunc' => 'content_643f78711b1c91_50103188',
   'variables' => 
   array (
     'html_topcontent' => 0,
   ),
   'has_nocache_code' => false,
-  'version' => 'Smarty-3.1.19',
-  'unifunc' => 'content_643f78711b1c91_50103188',
 ),false); /*/%%SmartyHeaderCode%%*/?>
 <?php if ($_valid && !is_callable('content_643f78711b1c91_50103188')) {function content_643f78711b1c91_50103188($_smarty_tpl) {?><?php if (!is_callable('smarty_modifier_escape')) include '/Users/jackiezheng/mamppro/tools/smarty/plugins/modifier.escape.php';
 ?>
@@ -36,4 +36,4 @@ $_valid = $_smarty_tpl->decodeProperties(array (
 <div class="top_content_center col-lg-6 col-md-6 col-sm-12">
 <?php echo smarty_modifier_escape($_smarty_tpl->tpl_vars['html_topcontent']->value, '');?>
 
-</div><?php }} ?>
+</div>	<?php }} ?>

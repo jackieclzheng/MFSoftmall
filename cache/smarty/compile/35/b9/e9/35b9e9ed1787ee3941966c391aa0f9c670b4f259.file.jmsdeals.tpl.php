@@ -1,4 +1,4 @@
-<?php /* Smarty version Smarty-3.1.19, created on 2023-04-19 01:13:21
+<?php /* Smarty version Smarty-3.1.19, created on 2023-05-02 05:06:34
          compiled from "/Users/jackiezheng/mamppro/themes/jms_auto/modules/jmsdeals/jmsdeals.tpl" */ ?>
 <?php /*%%SmartyHeaderCode:70630371643f7871345a20-39484255%%*/if(!defined('SMARTY_DIR')) exit('no direct access allowed');
 $_valid = $_smarty_tpl->decodeProperties(array (
@@ -7,7 +7,7 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     '35b9e9ed1787ee3941966c391aa0f9c670b4f259' => 
     array (
       0 => '/Users/jackiezheng/mamppro/themes/jms_auto/modules/jmsdeals/jmsdeals.tpl',
-      1 => 1441210608,
+      1 => 1683018383,
       2 => 'file',
     ),
   ),
@@ -15,6 +15,8 @@ $_valid = $_smarty_tpl->decodeProperties(array (
   'function' => 
   array (
   ),
+  'version' => 'Smarty-3.1.19',
+  'unifunc' => 'content_643f78715506a7_87608820',
   'variables' => 
   array (
     'products' => 0,
@@ -30,8 +32,6 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     'static_token' => 0,
   ),
   'has_nocache_code' => false,
-  'version' => 'Smarty-3.1.19',
-  'unifunc' => 'content_643f78715506a7_87608820',
 ),false); /*/%%SmartyHeaderCode%%*/?>
 <?php if ($_valid && !is_callable('content_643f78715506a7_87608820')) {function content_643f78715506a7_87608820($_smarty_tpl) {?>
 <?php if (isset($_smarty_tpl->tpl_vars['products']->value)&&$_smarty_tpl->tpl_vars['products']->value) {?>
