@@ -54,7 +54,7 @@ class JmsHelper
 		$sql .= 'INNER JOIN '._DB_PREFIX_.'jmsdropmegamenu_lang AS b ON a.mitem_id = b.mitem_id ';
 		$sql .= 'WHERE a.active = 1 AND a.parent_id ='.$parent.' AND b.id_lang ='.$id_lang;
 		$sql .= ' ORDER BY ordering';
-		var_dump($sql);
+		// var_dump($sql);
 		// die;
 		$rows = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
 		// var_dump($rows);
@@ -89,7 +89,7 @@ class JmsHelper
 		$tree = array_slice($this->treearr, 0);
 
 		// var_dump($tree);
-		die;
+		// die;
 
 		return $tree;
 	}

@@ -550,7 +550,10 @@ abstract class DbCore
 			$sql = $sql->build();
 
 		$sql = rtrim($sql, " \t\n\r\0\x0B;").' LIMIT 1';
+		
 		// echo("DB getRow" . $sql);
+		// die;
+
 		$this->result = false;
 		$this->last_query = $sql;
 		if ($use_cache && $this->is_cache_enabled && ($result = Cache::getInstance()->get(Tools::encryptIV($sql))) !== false)

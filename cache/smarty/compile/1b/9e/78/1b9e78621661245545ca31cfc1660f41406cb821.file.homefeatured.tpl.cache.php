@@ -1,4 +1,4 @@
-<?php /* Smarty version Smarty-3.1.19, created on 2023-04-19 01:13:21
+<?php /* Smarty version Smarty-3.1.19, created on 2023-04-30 05:05:58
          compiled from "/Users/jackiezheng/mamppro/themes/jms_auto/modules/homefeatured/homefeatured.tpl" */ ?>
 <?php /*%%SmartyHeaderCode:893144160643f7871bcae93-66420978%%*/if(!defined('SMARTY_DIR')) exit('no direct access allowed');
 $_valid = $_smarty_tpl->decodeProperties(array (
@@ -7,7 +7,7 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     '1b9e78621661245545ca31cfc1660f41406cb821' => 
     array (
       0 => '/Users/jackiezheng/mamppro/themes/jms_auto/modules/homefeatured/homefeatured.tpl',
-      1 => 1441210690,
+      1 => 1682845506,
       2 => 'file',
     ),
   ),
@@ -15,6 +15,9 @@ $_valid = $_smarty_tpl->decodeProperties(array (
   'function' => 
   array (
   ),
+  'cache_lifetime' => 31536000,
+  'version' => 'Smarty-3.1.19',
+  'unifunc' => 'content_643f78720b4f31_32208039',
   'variables' => 
   array (
     'products' => 0,
@@ -33,8 +36,6 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     'comparator_max_item' => 0,
   ),
   'has_nocache_code' => false,
-  'version' => 'Smarty-3.1.19',
-  'unifunc' => 'content_643f78720b4f31_32208039',
 ),false); /*/%%SmartyHeaderCode%%*/?>
 <?php if ($_valid && !is_callable('content_643f78720b4f31_32208039')) {function content_643f78720b4f31_32208039($_smarty_tpl) {?><?php if (!is_callable('smarty_function_math')) include '/Users/jackiezheng/mamppro/tools/smarty/plugins/function.math.php';
 if (!is_callable('smarty_modifier_escape')) include '/Users/jackiezheng/mamppro/tools/smarty/plugins/modifier.escape.php';

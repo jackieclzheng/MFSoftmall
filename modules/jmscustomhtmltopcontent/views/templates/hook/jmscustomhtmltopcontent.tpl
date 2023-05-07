@@ -6,3 +6,5 @@
  * @Website: http://www.joommasters.com
 *}
 {$html_topcontent|escape:''}
+{* {$html_topcontent} *}
+{* <div>test</div> *}
