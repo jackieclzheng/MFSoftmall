@@ -410,6 +410,11 @@ class LinkCore
 				$uri_path = _THEME_PROD_DIR_.Image::getImgFolderStatic($id_image).$id_image.($type ? '-'.$type : '').$theme.'.jpg';
 		}
 
+		// var_dump($id_image);
+		// $id_image = 71;
+		$uri_path = __PS_BASE_URI__.$id_image.($type ? '-'.$type : '').$theme.'/'.$name.'.jpg';
+		// die;
+
 		return $this->protocol_content.Tools::getMediaServer($uri_path).$uri_path;
 	}
 
