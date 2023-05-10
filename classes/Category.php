@@ -699,13 +699,23 @@ class CategoryCore extends ObjectModel
 					.($id_supplier ? ' AND p.id_supplier = '.(int)$id_supplier : '')
 					.' GROUP BY product_shop.id_product';
 
+		// var_dump($sql);
+		// die;
+
 		if ($random === true)
 			$sql .= ' ORDER BY RAND() LIMIT '.(int)$random_number_products;
 		else
 			$sql .= ' ORDER BY '.(!empty($order_by_prefix) ? $order_by_prefix.'.' : '').'`'.bqSQL($order_by).'` '.pSQL($order_way).'
 			LIMIT '.(((int)$p - 1) * (int)$n).','.(int)$n;
 
+		// var_dump($sql);
+		// die;
+		
 		$result = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
+
+		// var_dump($result);
+		// die;
+
 		if ($order_by == 'orderprice')
 			Tools::orderbyPrice($result, $order_way);
 
@@ -713,6 +723,10 @@ class CategoryCore extends ObjectModel
 			return array();
 
 		/* Modify SQL result */
+
+		// var_dump(Product::getProductsProperties($id_lang, $result));
+		// die;
+
 		return Product::getProductsProperties($id_lang, $result);
 	}
 

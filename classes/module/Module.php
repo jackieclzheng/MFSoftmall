@@ -2162,8 +2162,16 @@ abstract class ModuleCore
 			return false;
 		Tools::enableCache();
 		$new_tpl = $this->getTemplatePath($template);
+
+		// var_dump($this->getCurrentSubTemplate($template, $cacheId, $compileId));
+		// die;
+
 		$is_cached = $this->getCurrentSubTemplate($template, $cacheId, $compileId)->isCached($new_tpl, $cacheId, $compileId);
 		Tools::restoreCacheSettings();
+
+		// var_dump($is_cached);
+		// die;
+
 		return $is_cached;
 	}
 

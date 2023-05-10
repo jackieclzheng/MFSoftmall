@@ -1,4 +1,4 @@
-<?php /* Smarty version Smarty-3.1.19, created on 2023-04-30 05:05:58
+<?php /* Smarty version Smarty-3.1.19, created on 2023-05-10 09:55:07
          compiled from "/Users/jackiezheng/mamppro/themes/jms_auto/modules/homefeatured/homefeatured.tpl" */ ?>
 <?php /*%%SmartyHeaderCode:893144160643f7871bcae93-66420978%%*/if(!defined('SMARTY_DIR')) exit('no direct access allowed');
 $_valid = $_smarty_tpl->decodeProperties(array (
@@ -7,7 +7,7 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     '1b9e78621661245545ca31cfc1660f41406cb821' => 
     array (
       0 => '/Users/jackiezheng/mamppro/themes/jms_auto/modules/homefeatured/homefeatured.tpl',
-      1 => 1682845506,
+      1 => 1683726874,
       2 => 'file',
     ),
   ),
@@ -48,15 +48,19 @@ if (!is_callable('smarty_modifier_escape')) include '/Users/jackiezheng/mamppro/
 </h3>
 	<p class="descripion"><?php echo smartyTranslate(array('s'=>'The most significant produtcs with unique selling points'),$_smarty_tpl);?>
 </p>
+	
 </div>      
 <div class="product-carousel">
-      			<?php $_smarty_tpl->tpl_vars['liHeight'] = new Smarty_variable(250, null, 0);?>
+      			
+				
+				
+				<?php $_smarty_tpl->tpl_vars['liHeight'] = new Smarty_variable(250, null, 0);?>
 				<?php $_smarty_tpl->tpl_vars['nbItemsPerLine'] = new Smarty_variable(4, null, 0);?>
 				<?php $_smarty_tpl->tpl_vars['nbLi'] = new Smarty_variable(count($_smarty_tpl->tpl_vars['products']->value), null, 0);?>
 				<?php echo smarty_function_math(array('equation'=>"nbLi/nbItemsPerLine",'nbLi'=>$_smarty_tpl->tpl_vars['nbLi']->value,'nbItemsPerLine'=>$_smarty_tpl->tpl_vars['nbItemsPerLine']->value,'assign'=>'nbLines'),$_smarty_tpl);?>
 
 				<?php echo smarty_function_math(array('equation'=>"nbLines*liHeight",'nbLines'=>ceil($_smarty_tpl->tpl_vars['nbLines']->value),'liHeight'=>$_smarty_tpl->tpl_vars['liHeight']->value,'assign'=>'ulHeight'),$_smarty_tpl);?>
-
+ 
 				<?php  $_smarty_tpl->tpl_vars['product'] = new Smarty_Variable; $_smarty_tpl->tpl_vars['product']->_loop = false;
  $_from = $_smarty_tpl->tpl_vars['products']->value; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array');}
 foreach ($_from as $_smarty_tpl->tpl_vars['product']->key => $_smarty_tpl->tpl_vars['product']->value) {

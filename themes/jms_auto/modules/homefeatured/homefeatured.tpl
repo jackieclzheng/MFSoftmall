@@ -27,13 +27,17 @@
 <div class="slider-products-title">
 	<h3>{l s='Featured Products' mod='homefeatured'}<span>{l s='' mod='homefeatured'}</h3>
 	<p class="descripion">{l s='The most significant produtcs with unique selling points'}</p>
+	{* <a href="{$products[0].link|escape:'html'}" class="preview-image product_img_link"> *}
 </div>      
 <div class="product-carousel">
-      			{assign var='liHeight' value=250}
+      			
+				{* <h3>{l s='Featured Products12' mod='homefeatured'}<span>{l s='' mod='homefeatured'}</h3> *}
+				{* <div> {var_dump($products);} </div> *}
+				{assign var='liHeight' value=250}
 				{assign var='nbItemsPerLine' value=4}
 				{assign var='nbLi' value=$products|@count}
 				{math equation="nbLi/nbItemsPerLine" nbLi=$nbLi nbItemsPerLine=$nbItemsPerLine assign=nbLines}
-				{math equation="nbLines*liHeight" nbLines=$nbLines|ceil liHeight=$liHeight assign=ulHeight}
+				{math equation="nbLines*liHeight" nbLines=$nbLines|ceil liHeight=$liHeight assign=ulHeight} 
 				{foreach from=$products item=product name=homeFeaturedProducts}
 					<div class="item ajax_block_product animation">
 						<div class="product-preview">

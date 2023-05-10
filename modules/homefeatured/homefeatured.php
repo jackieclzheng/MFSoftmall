@@ -120,15 +120,25 @@ class HomeFeatured extends Module
 
 	public function _cacheProducts()
 	{
+		// var_dump(HomeFeatured::$cache_products);
+		// die;
+		
 		if (!isset(HomeFeatured::$cache_products))
 		{
 			$category = new Category((int)Configuration::get('HOME_FEATURED_CAT'), (int)Context::getContext()->language->id);
 			$nb = (int)Configuration::get('HOME_FEATURED_NBR');
+			
+			// var_dump($category);
+			// die;
+
 			if (Configuration::get('HOME_FEATURED_RANDOMIZE'))
 				HomeFeatured::$cache_products = $category->getProducts((int)Context::getContext()->language->id, 1, ($nb ? $nb : 8), null, null, false, true, true, ($nb ? $nb : 8));
 			else
 				HomeFeatured::$cache_products = $category->getProducts((int)Context::getContext()->language->id, 1, ($nb ? $nb : 8), 'position');
 		}
+
+		// var_dump($category->getProducts((int)Context::getContext()->language->id, 1, ($nb ? $nb : 8), null, null, false, true, true, ($nb ? $nb : 8)));
+		// die;
 
 		if (HomeFeatured::$cache_products === false || empty(HomeFeatured::$cache_products))
 			return false;
@@ -144,9 +154,20 @@ class HomeFeatured extends Module
 
 	public function hookDisplayHome($params)
 	{
+		// var_dump($this->getCacheId());
+		// die;
+		
+		// if ($this->isCached('homefeatured.tpl', $this->getCacheId()))
 		if (!$this->isCached('homefeatured.tpl', $this->getCacheId()))
 		{
+			// var_dump(HomeFeatured::$cache_products);
+		    // die;
+
 			$this->_cacheProducts();
+
+			// var_dump(HomeFeatured::$cache_products);
+		    // die;
+
 			$this->smarty->assign(
 				array(
 					'products' => HomeFeatured::$cache_products,
