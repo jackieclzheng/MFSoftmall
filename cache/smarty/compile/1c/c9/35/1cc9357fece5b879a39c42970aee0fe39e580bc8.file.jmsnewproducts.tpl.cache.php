@@ -1,4 +1,4 @@
-<?php /* Smarty version Smarty-3.1.19, created on 2023-04-19 01:13:20
+<?php /* Smarty version Smarty-3.1.19, created on 2023-05-11 03:58:10
          compiled from "/Users/jackiezheng/mamppro/themes/jms_auto/modules/jmsnewproducts/jmsnewproducts.tpl" */ ?>
 <?php /*%%SmartyHeaderCode:593015744643f7870c04990-56116764%%*/if(!defined('SMARTY_DIR')) exit('no direct access allowed');
 $_valid = $_smarty_tpl->decodeProperties(array (
@@ -7,7 +7,7 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     '1cc9357fece5b879a39c42970aee0fe39e580bc8' => 
     array (
       0 => '/Users/jackiezheng/mamppro/themes/jms_auto/modules/jmsnewproducts/jmsnewproducts.tpl',
-      1 => 1441210592,
+      1 => 1683791365,
       2 => 'file',
     ),
   ),
@@ -15,6 +15,9 @@ $_valid = $_smarty_tpl->decodeProperties(array (
   'function' => 
   array (
   ),
+  'cache_lifetime' => 31536000,
+  'version' => 'Smarty-3.1.19',
+  'unifunc' => 'content_643f7870dee2d1_36377419',
   'variables' => 
   array (
     'new_products' => 0,
@@ -33,8 +36,6 @@ $_valid = $_smarty_tpl->decodeProperties(array (
     'comparator_max_item' => 0,
   ),
   'has_nocache_code' => false,
-  'version' => 'Smarty-3.1.19',
-  'unifunc' => 'content_643f7870dee2d1_36377419',
 ),false); /*/%%SmartyHeaderCode%%*/?>
 <?php if ($_valid && !is_callable('content_643f7870dee2d1_36377419')) {function content_643f7870dee2d1_36377419($_smarty_tpl) {?><?php if (!is_callable('smarty_function_math')) include '/Users/jackiezheng/mamppro/tools/smarty/plugins/function.math.php';
 if (!is_callable('smarty_modifier_escape')) include '/Users/jackiezheng/mamppro/tools/smarty/plugins/modifier.escape.php';
@@ -57,6 +58,11 @@ if (!is_callable('smarty_modifier_escape')) include '/Users/jackiezheng/mamppro/
 		<?php echo smarty_function_math(array('equation'=>"nbLi/nbItemsPerLine",'nbLi'=>$_smarty_tpl->tpl_vars['nbLi']->value,'nbItemsPerLine'=>$_smarty_tpl->tpl_vars['nbItemsPerLine']->value,'assign'=>'nbLines'),$_smarty_tpl);?>
 
 		<?php echo smarty_function_math(array('equation'=>"nbLines*liHeight",'nbLines'=>ceil($_smarty_tpl->tpl_vars['nbLines']->value),'liHeight'=>$_smarty_tpl->tpl_vars['liHeight']->value,'assign'=>'ulHeight'),$_smarty_tpl);?>
+
+
+		
+							
+		
 
 		<?php  $_smarty_tpl->tpl_vars['product'] = new Smarty_Variable; $_smarty_tpl->tpl_vars['product']->_loop = false;
  $_from = $_smarty_tpl->tpl_vars['new_products']->value; if (!is_array($_from) && !is_object($_from)) { settype($_from, 'array');}

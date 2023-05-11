@@ -2150,7 +2150,9 @@ class ProductCore extends ObjectModel
 		$sql->where('product_shop.`active` = 1');
 		if ($front)
 			$sql->where('product_shop.`visibility` IN ("both", "catalog")');
-		$sql->where('product_shop.`date_add` > "'.date('Y-m-d', strtotime('-'.(Configuration::get('PS_NB_DAYS_NEW_PRODUCT') ? (int)Configuration::get('PS_NB_DAYS_NEW_PRODUCT') : 20).' DAY')).'"');
+		// $sql->where('product_shop.`date_add` > "'.date('Y-m-d', strtotime('-'.(Configuration::get('PS_NB_DAYS_NEW_PRODUCT') ? (int)Configuration::get('PS_NB_DAYS_NEW_PRODUCT') : 20).' DAY')).'"');
+
+		$sql->where('product_shop.`date_add` >  " 2015-5-11 " ');
 		if (Group::isFeatureActive())
 		{
 			$sql->join('JOIN '._DB_PREFIX_.'category_product cp ON (cp.id_product = p.id_product)');
@@ -2170,7 +2172,14 @@ class ProductCore extends ObjectModel
 		}
 		$sql->join(Product::sqlStock('p', Combination::isFeatureActive() ? 'product_attribute_shop' : 0));
 
+		// echo($sql);
+		// die;
+
 		$result = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
+
+		// var_dump($result);
+		// die;
+
 
 		if ($order_by == 'price')
 			Tools::orderbyPrice($result, $order_way);
@@ -2182,6 +2191,10 @@ class ProductCore extends ObjectModel
 			$products_ids[] = $row['id_product'];
 		// Thus you can avoid one query per product, because there will be only one query for all the products of the cart
 		Product::cacheFrontFeatures($products_ids, $id_lang);
+
+		// var_dump(Product::getProductsProperties((int)$id_lang, $result));
+		// die;
+
 		return Product::getProductsProperties((int)$id_lang, $result);
 	}
 

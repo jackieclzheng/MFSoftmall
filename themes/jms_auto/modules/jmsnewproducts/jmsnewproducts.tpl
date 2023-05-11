@@ -37,6 +37,14 @@
 		{assign var='nbLi' value=$new_products|@count}
 		{math equation="nbLi/nbItemsPerLine" nbLi=$nbLi nbItemsPerLine=$nbItemsPerLine assign=nbLines}
 		{math equation="nbLines*liHeight" nbLines=$nbLines|ceil liHeight=$liHeight assign=ulHeight}
+
+		{* <a href="{$new_products[0].link|escape:'html'}" class="preview-image product_img_link"> *}
+							{* <img class="img-responsive animate scale" src="{$link->getImageLink($product.link_rewrite, $product.id_image, 'home_default')|escape:'html'}" alt="" />
+							{if $productlist_op.hoverimage}
+							<div class="product-img2" data-id-product="{$product.id_product}"></div>
+							{/if} *}
+		{* </a> *}
+
 		{foreach from=$new_products item=product name=jms_newproducts}
 			<div class="item ajax_block_product animation">
 				<div class="product-preview">

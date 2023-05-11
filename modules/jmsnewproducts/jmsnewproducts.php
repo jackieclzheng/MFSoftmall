@@ -80,6 +80,13 @@ class JmsNewProducts extends Module
 	public function hookFooter() 
 	{		
 		$new_products = Product::getNewProducts((int)$this->context->language->id, 0, (int)Configuration::get('JMS_NEWPRODUCTS_NBR'));			
+		
+		// echo("new products");
+		// echo("</br>");
+		// var_dump($new_products);
+		// die;
+
+		
 		$this->smarty->assign(array(
 				'new_products' => $new_products,
 				'mediumSize' => Image::getSize(ImageType::getFormatedName('medium')),
