@@ -44,6 +44,7 @@
 							<div class="product-img2" data-id-product="{$product.id_product}"></div>
 							{/if} *}
 		{* </a> *}
+		{* {test} *}
 
 		{foreach from=$new_products item=product name=jms_newproducts}
 			<div class="item ajax_block_product animation">

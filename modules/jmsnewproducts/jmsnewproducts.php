@@ -85,7 +85,6 @@ class JmsNewProducts extends Module
 		// echo("</br>");
 		// var_dump($new_products);
 		// die;
-
 		
 		$this->smarty->assign(array(
 				'new_products' => $new_products,
