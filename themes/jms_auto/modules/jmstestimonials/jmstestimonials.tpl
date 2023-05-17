@@ -101,9 +101,9 @@ jQuery(function ($) {
 								{$product.author|escape:'html'}{if $show_office} - {$product.office|escape:'html'} {/if}
 							</div>
 							<div class="testimonials_date" {if $show_date == 0} class="no-date"{/if}>
-								{if $show_date}
+								{* {if $show_date}
 									({$product.posttime|escape:'html'})
-								{/if}
+								{/if} *}
 							</div>
 							<div class="testimonials_comment" >
 								{$product.comment|escape:'html'}

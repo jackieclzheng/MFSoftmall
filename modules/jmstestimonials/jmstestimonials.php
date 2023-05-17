@@ -717,11 +717,21 @@ class JmsTestimonials extends Module
 	
 	public function getlist($active)
 	{
+		$this->context = Context::getContext();		
+		$id_lang = $this->context->language->id;
+		// $sql = 'SELECT * FROM '._DB_PREFIX_.'jmstestimonials pb
+		// LEFT JOIN '._DB_PREFIX_.'jmstestimonials_lang pbl ON (pbl.`id_testimonial`=pb.`id_testimonial`)
+		// WHERE pbl.`comment` !="" AND pb.`active` = "'.$active.'" AND id_lang = ' .  (int)$id_lang . '
+		// LIMIT '.Configuration::get('JMSTESTIMONIALS_ALLITEMS')  ;
+
+		// var_dump($sql);
+		// die;
+
 		return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT * FROM '._DB_PREFIX_.'jmstestimonials pb
 			LEFT JOIN '._DB_PREFIX_.'jmstestimonials_lang pbl ON (pbl.`id_testimonial`=pb.`id_testimonial`)
-			WHERE pbl.`comment` !="" AND pb.`active` = "'.$active.'"
-			LIMIT '.Configuration::get('JMSTESTIMONIALS_ALLITEMS')
+			WHERE pbl.`comment` !="" AND pb.`active` = "'.$active.'" AND id_lang = ' .  (int)$id_lang . '
+			LIMIT '.Configuration::get('JMSTESTIMONIALS_ALLITEMS') 
 		);
 	}
 	
