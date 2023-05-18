@@ -207,7 +207,7 @@ class JmsCustomhtmlTopsl extends Module
 			'html_topsl' => $html
 		));		
 		
-		return $this->display(__FILE__, 'jmscustomhtmltopsl.tpl');
+		// return $this->display(__FILE__, 'jmscustomhtmltopsl.tpl');
 	}
 	public function hookdisplayTopsl() 
 	{	
