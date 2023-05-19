@@ -196,11 +196,14 @@ class JmsCustomhtmlHome extends Module
 	public function hookHome() 
 	{
 		$this->context = Context::getContext();
-		$id_shop = $this->context->shop->id;		
+		$id_shop = $this->context->shop->id;
+		$id_lang = $this->context->language->id;	
 		$sql = 'SELECT hsl.`html`
 			FROM '._DB_PREFIX_.'jmshtml_home hs
 			LEFT JOIN '._DB_PREFIX_.'jmshtml_home_lang hsl ON (hs.html_id = hsl.html_id)
-			WHERE (id_shop = '.(int)$id_shop.')';	
+			WHERE (id_shop = '.(int)$id_shop.') AND id_lang = '. (int)$id_lang;	
+		// var_dump($sql);
+		// die;	
 		$html = Db::getInstance(_PS_USE_SQL_SLAVE_)->getValue($sql);		
 				
 		$this->smarty->assign(array(			
