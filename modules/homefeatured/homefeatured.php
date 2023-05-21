@@ -168,8 +168,20 @@ class HomeFeatured extends Module
 			// var_dump(HomeFeatured::$cache_products);
 		    // die;
 
+			$this->context = Context::getContext();
+			$id_shop = $this->context->shop->id;
+			$id_lang = $this->context->language->id;	
+			$sql = 'SELECT jhfl.`html`
+			FROM '._DB_PREFIX_.'jmshtml_home_featured jhf
+			LEFT JOIN '._DB_PREFIX_.'jmshtml_home_featured_lang jhfl ON (jhf.html_id = jhfl.html_id)
+			WHERE (id_shop = '.(int)$id_shop.') AND id_lang = '. (int)$id_lang;	
+			// var_dump($sql);
+			// die;	
+			$html = Db::getInstance(_PS_USE_SQL_SLAVE_)->getValue($sql);
+
 			$this->smarty->assign(
 				array(
+					'html_featured' => $html, 
 					'products' => HomeFeatured::$cache_products,
 					'add_prod_display' => Configuration::get('PS_ATTRIBUTE_CATEGORY_DISPLAY'),
 					'homeSize' => Image::getSize(ImageType::getFormatedName('home')),

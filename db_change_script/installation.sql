@@ -16523,9 +16523,9 @@ INSERT INTO `ps_jmsadvf_blocks_lang` VALUES
 ('4','1','My account','<div class=\"block-content\">\n<ul><li><a href=\"/index.php?controller=authentication&amp;back=history\">My orders</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=order-slip\">My credit slips</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=addresses\">My addresses</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=identity\">My personal info</a></li>\n</ul></div>'),
 ('4','2','我的账户','<div class=\"block-content\">\n<ul><li><a href=\"/index.php?controller=authentication&amp;back=history\">我的订单</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=order-slip\">我的代金券</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=addresses\">我的地址</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=identity\">我的个人信息</a></li>\n</ul></div>'),
 ('4','3','我的账户','<div class=\"block-content\">\n<ul><li><a href=\"/index.php?controller=authentication&amp;back=history\">我的订单</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=order-slip\">我的代金券</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=addresses\">我的地址</a></li>\n<li><a href=\"/index.php?controller=authentication&amp;back=identity\">我的个人信息</a></li>\n</ul></div>'),
-('5','1','Contact','<ul><li><strong> Minteche Engineering Group Co., Ltd</strong></li>\n<li class=\"marker\">North Fute Road, Shanghai Free Trade Zone, China</li>\n<li class=\"phone_number\">+86 18321116956</li>\n<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>\n</ul>'),
-('5','2','聯絡我們','<ul><li><strong> Minteche Engineering Group Co., Ltd</strong></li>\n<li class=\"marker\">North Fute Road, Shanghai Free Trade Zone, China</li>\n<li class=\"phone_number\">+86 18321116956</li>\n<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>\n</ul>'),
-('5','3','联络我们','<ul><li><strong>上海敏琪工程设备有限公司</strong></li>\n<li class=\"marker\">上海自由贸易试验区富特北路81号2栋楼1层1136部</li>\n<li class=\"phone_number\">+86 18321116956</li>\n<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>\n</ul>'),
+('5','1','Contact','<ul><li><strong> Minteche Engineering Group Co., Ltd</strong></li>\n<li class=\"marker\">North Fute Road, Shanghai Free Trade Zone, China</li>\n<li class=\"phone_number\">+86 183 9297 8637</li>\n<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>\n</ul>'),
+('5','2','聯絡我們','<ul><li><strong> Minteche Engineering Group Co., Ltd</strong></li>\n<li class=\"marker\">North Fute Road, Shanghai Free Trade Zone, China</li>\n<li class=\"phone_number\">+86 183 9297 8637</li>\n<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>\n</ul>'),
+('5','3','联络我们','<ul><li><strong>上海敏琪工程设备有限公司</strong></li>\n<li class=\"marker\">上海自由贸易试验区富特北路81号2栋楼1层1136部</li>\n<li class=\"phone_number\">+86 183 9297 8637</li>\n<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>\n</ul>'),
 ('6','1','Social',''),
 ('6','2','Social',''),
 ('6','3','Social',''),
@@ -17093,9 +17093,9 @@ CREATE TABLE `ps_jmshtml_top_lang` (
 ) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 INSERT INTO `ps_jmshtml_top_lang` VALUES
-('1','1','<div class=\"top_left_custom pull-left\">\n<p class=\"phone_number\"><em></em> <span class=\"phone_center\"> +86 183 2111 6956</span></p>\n</div>'),
-('1','2','<div class=\"top_left_custom pull-left\">\n<p class=\"phone_number\"><em></em> <span class=\"phone_center\"> (+852)655-26255</span></p>\n</div>'),
-('1','3','<div class=\"top_left_custom pull-left\">\n<p class=\"phone_number\"><em></em> <span class=\"phone_center\"> (+852)655-26255</span></p>\n</div>'),
+('1','1','<div class=\"top_left_custom pull-left\">\n<p class=\"phone_number\"><em></em> <span class=\"phone_center\"> +86 183 9297 8637</span></p>\n</div>'),
+('1','2','<div class=\"top_left_custom pull-left\">\n<p class=\"phone_number\"><em></em> <span class=\"phone_center\"> +86 183 9297 8637</span></p>\n</div>'),
+('1','3','<div class=\"top_left_custom pull-left\">\n<p class=\"phone_number\"><em></em> <span class=\"phone_center\"> +86 183 9297 8637</span></p>\n</div>'),
 ('1','4','');
 /* Scheme for table ps_jmshtml_topcontent */
 DROP TABLE IF EXISTS `ps_jmshtml_topcontent`;

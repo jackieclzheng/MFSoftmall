@@ -24,12 +24,13 @@
 *}
 <div class="featured-section row">
 <!-- MODULE Home Featured Products -->
-<div class="slider-products-title">
-	<h3>{l s='Featured Products' mod='homefeatured'}<span>{l s='' mod='homefeatured'}</h3>
-	<p class="descripion">{l s='The most significant produtcs with unique selling points'}</p>
-	{* <a href="{$products[0].link|escape:'html'}" class="preview-image product_img_link"> *}
-</div>      
-<div class="product-carousel">
+	<div class="slider-products-title">
+		 {$html_featured}
+		{* <h3>{l s='Featured Products' mod='homefeatured'}<span>{l s='' mod='homefeatured'}</h3>
+		<p class="descripion">{l s='The most significant produtcs with unique selling points'}</p> *}
+		{* <a href="{$products[0].link|escape:'html'}" class="preview-image product_img_link"> *}
+	</div>      
+	<div class="product-carousel">
       			
 				{* <h3>{l s='Featured Products12' mod='homefeatured'}<span>{l s='' mod='homefeatured'}</h3> *}
 				{* <div> {var_dump($products);} </div> *}
@@ -98,6 +99,6 @@
 						</div>
 					</div>
 				{/foreach}
-</div>
+	</div>
 </div>
 <!-- /MODULE Home Featured Products -->

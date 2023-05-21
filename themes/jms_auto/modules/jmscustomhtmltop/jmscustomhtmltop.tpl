@@ -6,5 +6,5 @@
  * @Website: http://www.joommasters.com
 *}
 <div class="service-boxs">
-{$html_top}
+{* {$html_top} *}
 </div>

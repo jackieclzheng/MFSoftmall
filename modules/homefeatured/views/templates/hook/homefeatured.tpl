@@ -25,7 +25,8 @@
 
 <!-- MODULE Home Featured Products -->
 <div id="featured-products_block_center" class="block products_block clearfix">
-	<h4 class="title_block">{l s='Featured products' mod='homefeatured'}</h4>
+	<h4 {$html_featured}> </h4>
+	{* <h4 class="title_block">{l s='Featured products' mod='homefeatured'}</h4> *}
 	{if isset($products) AND $products}
 		<div class="block_content">
 			{assign var='liHeight' value=250}
