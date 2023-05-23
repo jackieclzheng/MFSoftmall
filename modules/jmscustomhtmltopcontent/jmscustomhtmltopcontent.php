@@ -208,7 +208,7 @@ class JmsCustomhtmlTopcontent extends Module
 		));		
 		// echo(__FILE__);
 		// die;
-		// return $this->display(__FILE__, 'jmscustomhtmltopcontent.tpl');
+		return $this->display(__FILE__, 'jmscustomhtmltopcontent.tpl');
 	}
 	public function hookdisplayTopContent() 
 	{	

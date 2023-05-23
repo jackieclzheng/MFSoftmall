@@ -37,6 +37,9 @@ class IndexControllerCore extends FrontController
 		parent::initContent();
 		$this->addJS(_THEME_JS_DIR_.'index.js');
 
+		// var_dump(Hook::exec('displayHome'));
+		// die;
+
 		$this->context->smarty->assign(array(
 			'HOOK_HOME' => Hook::exec('displayHome'),
 			'HOOK_HOME_TAB' => Hook::exec('displayHomeTab'),
@@ -46,7 +49,7 @@ class IndexControllerCore extends FrontController
 		
 		$this->setTemplate(_PS_THEME_DIR_.'index.tpl');
 
-		// echo("hook home");
+		// echo("index controllder");
 		// die;
 	}
 }

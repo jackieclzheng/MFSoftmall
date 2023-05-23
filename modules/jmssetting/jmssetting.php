@@ -1696,7 +1696,7 @@ class JmsSetting extends Module
 		$this->context->smarty->assign('HOOK_SLIDESHOW', $this->exec('displaySlideshow'));
 		$this->context->smarty->assign('HOOK_TOPNAV', $this->exec('displayTopNav'));		
 		$this->context->smarty->assign('HOOK_BOTCONTENT', $this->exec('displayBotContent'));		
-		$this->context->smarty->assign('HOOK_TOPCONTENT', $this->exec('displayTopContent'));		
+		// $this->context->smarty->assign('HOOK_TOPCONTENT', $this->exec('displayTopContent'));		
 		$this->context->smarty->assign('HOOK_FOOTLEFT', $this->exec('displayFootLeft'));
 		$this->context->smarty->assign('HOOK_FOOTRIGHT', $this->exec('displayFootRight'));			
 		$this->context->smarty->assign('themename', _THEME_NAME_);			

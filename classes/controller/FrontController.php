@@ -650,6 +650,7 @@ class FrontControllerCore extends Controller
 
 			}
 
+			// echo("front controller");
 			// echo($template);
 			// die;
 
@@ -1351,6 +1352,7 @@ class FrontControllerCore extends Controller
 				$template = _PS_THEME_DIR_.$tpl_file;
 		}
 		
+		// echo("front controller");
 		// echo($template);
 		// die;
 		return $template;
