@@ -24,11 +24,13 @@
 *  International Registered Trademark & Property of PrestaShop SA
 *}
 {if !empty($display_header)}
-	{include file='./header.tpl' HOOK_HEADER=$HOOK_HEADER}		
+	{include file='./header.tpl' HOOK_HEADER=$HOOK_HEADER}
+	{* {include file='./header.tpl'}		 *}
 {/if}
 {if !empty($template)}{$template}{/if}
 {if !empty($display_footer)}
-	{include file='./footer.tpl'}	
+	{include file='./footer.tpl'}
+	{* {$HOOK_FOOTER}	 *}
 	
 {/if}
 {if !empty($live_edit)}{$live_edit}{/if}

@@ -357,6 +357,7 @@ class FrontControllerCore extends Controller
 		if (Configuration::get('PS_COMPARATOR_MAX_ITEM') && isset($this->context->cookie->id_compare))
 			$compared_products = CompareProduct::getCompareProducts($this->context->cookie->id_compare);
 
+		// {$content_dir}themes/{$themename}/js/jquery.jcarousel.min.js	
 		// echo("front controller go");
 		// echo("</br>");
 		// echo(_PS_THEME_DIR_);
@@ -364,6 +365,7 @@ class FrontControllerCore extends Controller
 		// echo(_THEME_DIR_);
 		// echo($protocol_content.Tools::getHttpHost().__PS_BASE_URI__);
 		// echo("</br>");
+		// echo(_THEME_NAME_);
 		// echo($protocol_content.Tools::getHttpHost().__PS_BASE_URI__.(!Configuration::get('PS_REWRITING_SETTINGS') ? 'index.php' : ''));
 		// echo("</br>");
 		// die;
@@ -555,6 +557,10 @@ class FrontControllerCore extends Controller
 		));
 
 		$this->display_header = $display;
+
+		// echo("$this->display_header");
+		// die;
+
 		$this->smartyOutputContent(_PS_THEME_DIR_.'header.tpl');
 
 	}
@@ -603,6 +609,9 @@ class FrontControllerCore extends Controller
 			if (Configuration::get('PS_JS_THEME_CACHE') && !$this->useMobileTheme())
 				$this->js_files = Media::cccJs($this->js_files);
 		}
+
+		// echo($this->display_header);
+		// die;
 
 		$this->context->smarty->assign(array(
 			'css_files' => $this->css_files,
