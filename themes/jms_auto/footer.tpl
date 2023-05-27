@@ -30,7 +30,7 @@
 				<!-- right -->
 				<aside class="col-sm-4 col-md-3 col-lg-3 content-aside">
 					<div class="content-aside-inner">
-					{$HOOK_RIGHT_COLUMN}
+					{* {$HOOK_RIGHT_COLUMN} *}
 					</div>
 				</aside>
 				{/if}	
@@ -40,11 +40,11 @@
 		<!-- Footer -->
 		{if $page_name!='index' && isset($HOOK_BOTSL) && $HOOK_BOTSL|trim}	
 		<section class="botsl">
-			{$HOOK_BOTSL}						
+			{* {$HOOK_BOTSL}						 *}
 		</section>
 		{/if}
 		<footer>
-				{$HOOK_FOOTER}													
+				{* {$HOOK_FOOTER}													 *}
 		</footer>				
 	</div>
 	</div></div>

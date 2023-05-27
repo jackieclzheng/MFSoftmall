@@ -1693,7 +1693,9 @@ class JmsSetting extends Module
 		$this->context->smarty->assign('productlist_op', $productlist_op);
 		$this->context->smarty->assign('HOOK_TOPSL', $this->exec('displayTopsl'));
 		$this->context->smarty->assign('HOOK_BOTSL', $this->exec('displayBotsl'));
-		$this->context->smarty->assign('HOOK_SLIDESHOW', $this->exec('displaySlideshow'));
+		// $this->context->smarty->assign('HOOK_SLIDESHOW', $this->exec('displaySlideshow'));
+		// $this->context->smarty->assign('HOOK_GPT_SLIDE', $this->exec('displaySlideshow'));
+		$this->context->smarty->assign('HOOK_GPT_SLIDE', $this->exec('displayGptSliderr'));
 		$this->context->smarty->assign('HOOK_TOPNAV', $this->exec('displayTopNav'));		
 		$this->context->smarty->assign('HOOK_BOTCONTENT', $this->exec('displayBotContent'));		
 		// $this->context->smarty->assign('HOOK_TOPCONTENT', $this->exec('displayTopContent'));		

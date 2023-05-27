@@ -514,7 +514,9 @@ class FrontControllerCore extends Controller
 			// Needed hooks are called in the tpl files.
 			$this->context->smarty->assign(array(
 				'HOOK_HEADER' => Hook::exec('displayHeader'),
-				'HOOK_TOP' => Hook::exec('displayTop'),
+				// 'HOOK_TOP' => Hook::exec('displayTop'),
+				// 'HOOK_GPT_TOP' => Hook::exec('displayTop'),
+				'HOOK_GPT_TOP' => Hook::exec('displayGptTop'),
 				'HOOK_LEFT_COLUMN' => ($this->display_column_left ? Hook::exec('displayLeftColumn') : ''),
 				'HOOK_RIGHT_COLUMN' => ($this->display_column_right ? Hook::exec('displayRightColumn', array('cart' => $this->context->cart)) : ''),
 			));
@@ -545,7 +547,9 @@ class FrontControllerCore extends Controller
 		// Call hook before assign of css_files and js_files in order to include correctly all css and javascript files
         $this->context->smarty->assign(array(
 			'HOOK_HEADER' => $hook_header,
-			'HOOK_TOP' => Hook::exec('displayTop'),
+			// 'HOOK_TOP' => Hook::exec('displayTop'),
+			// 'HOOK_GPT_TOP' => Hook::exec('displayTop'),
+			'HOOK_GPT_TOP' => Hook::exec('displayGptTop'),
 			'HOOK_LEFT_COLUMN' => ($this->display_column_left ? Hook::exec('displayLeftColumn') : ''),
 			'HOOK_RIGHT_COLUMN' => ($this->display_column_right ? Hook::exec('displayRightColumn', array('cart' => $this->context->cart)) : ''),
 			'HOOK_FOOTER' => Hook::exec('displayFooter')

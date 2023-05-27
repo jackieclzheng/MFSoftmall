@@ -24,11 +24,13 @@
 *}
 <section class="topsl">
 <div class="container">
-{if isset($HOOK_HOME) && $HOOK_HOME|trim}	
-	{$HOOK_HOME}
+{* {if isset($HOOK_HOME) && $HOOK_HOME|trim} *}
+{if isset($HOOK_GPT_ORDER) && $HOOK_GPT_ORDER|trim}	
+	{* {$HOOK_HOME} *}
+	{$HOOK_GPT_ORDER}
 {/if}
 </div>
-</section>
+{* </section>
 {if isset($HOOK_TOPCONTENT) && $HOOK_TOPCONTENT|trim}	
 <section class="deal_content">
 	<div class="container">		
@@ -43,5 +45,5 @@
 <section class="botsl">
 	{$HOOK_BOTSL}						
 </section>
-{/if}
+{/if} *}
 

@@ -30,7 +30,5 @@
 {if !empty($template)}{$template}{/if}
 {if !empty($display_footer)}
 	{include file='./footer.tpl'}
-	{* {$HOOK_FOOTER}	 *}
-	
 {/if}
-{if !empty($live_edit)}{$live_edit}{/if}
+{* {if !empty($live_edit)}{$live_edit}{/if} *}

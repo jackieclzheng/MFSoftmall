@@ -95,6 +95,53 @@
 <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
 <![endif]-->
 {$HOOK_HEADER}
+
+<head>
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="keywords" content="OpenAI帐号,ChatGPT帐号在线购买,OpenAI帐号批发,OpenAI定制帐户购买,OpenAI验证码">
+    <meta name="description" content="ChatGPT店铺提供OpenAI ChatGPT帐号，源头一手货源，可定制你的openai账户，openai账户批发价格便宜，账号辅助注册，解决验证码问题。">
+    <link href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/favicon.ico" rel="icon">
+    <link rel="stylesheet" href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/bootstrap.min.css">
+    <link rel="stylesheet" href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/font-awesome.min.css">
+    <link rel="stylesheet" href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/i.css">
+    <link href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/Main.css" rel="stylesheet">
+    <script src="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/hm.js"></script><script src="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/jquery.min.js"></script>
+    <script src="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/acg.js"></script>
+    <title>OpenAI ChatGPT账号批发 - ChatGPT店铺</title>
+    <!--start::HOOK-->
+        <!--end::HOOK-->
+    <script>
+        const cache_status = parseInt("0");
+        const cache_expire = parseInt("60");
+    </script>
+<script type="text/javascript" src="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/layer.js"></script><link rel="stylesheet" href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/layer.css" id="layuicss-layer"><script type="text/javascript" src="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/clipboard.js"></script></head>
+<body style="background: url(&#39;https://i.imgtg.com/2023/03/27/jRr1N.png&#39;) fixed no-repeat;background-size: cover;">
+<div id="app">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light" style="background-color: rgba(255,255,255,0.85) !important;">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="https://buy.bchatgpt.top/">
+                    <img src="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/favicon.ico" height="30px" style="border-radius: 50%;box-shadow: #f0d1d4 1px 1px 1px;">
+                     <span style="position: relative;top: 4px;left: 3px;font-weight: bold;color: #1396558a;">  OpenAI ChatGPT店铺               </span></a>
+
+                              </div>
+            <div class="row">
+                <a class="nav-link" href="https://buy.bchatgpt.top/" style="font-weight: bolder;"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购物</a>
+                <a class="nav-link" href="https://buy.bchatgpt.top/user/index/query" style="font-weight: bolder;"><i class="fa fa-search-plus" aria-hidden="true"></i> 查订单</a>
+                
+                            </div>
+            <!--<div class="navbar-collapse">
+                <ul class="navbar-nav mr-auto"></ul>
+            </div>-->
+        </div>
+    </nav>  
+
+
+
 </head>
 	
 	<body {if isset($page_name)}id="{$page_name|escape:'htmlall':'UTF-8'}"{/if} class="shop-{$cart->id_shop} responsive {if isset($page_name)}{$page_name|escape:'html':'UTF-8'}{/if}{if isset($body_classes) && $body_classes|@count} {implode value=$body_classes separator=' '}{/if}{if $hide_left_column} hide-left-column{/if}{if $hide_right_column} hide-right-column{/if}{if $content_only} content_only{/if} lang_{$lang_iso}">
@@ -106,7 +153,7 @@
 	<nav id="off-canvas-menu">
 		<div id="off-canvas-menu-title">MENU<span id="off-canvas-menu-close" class="fa fa-times-circle"></span></div>
 		{if !empty($HOOK_TOPNAV) }
-			{$HOOK_TOPNAV}								
+			{* {$HOOK_TOPNAV}								 *}
 		{/if}
 	</nav>
 	<div id="outer">
@@ -119,7 +166,7 @@
 		{/if}
 		<div id="page" class="clearfix">
 			<!-- Header -->			
-			<header>
+			{* <header>
 				<section class="topbar">
 					<div class="container">
 						{$HOOK_TOP}
@@ -148,15 +195,15 @@
 						{hook h="displayNav"}
 					</div>					             
 				</div>	
-			</header>		
+			</header>		 *}
 			{if !empty($HOOK_SLIDESHOW) && $page_name=='index'}
 			<section class="slideshow">
-					{$HOOK_SLIDESHOW}									
+					{* {$HOOK_SLIDESHOW}									 *}
 			</section>
 			{/if}			
 			{if $page_name!='index' }
 			<section class="breadcrumbs-section">
-					{include file="$tpl_dir./breadcrumb.tpl"}
+					{* {include file="$tpl_dir./breadcrumb.tpl"} *}
 			</section>
 			{/if}						
 			<!--  Columns -->
@@ -167,7 +214,7 @@
 					<!-- Left -->
 					<aside class="col-sm-4 col-md-4 col-lg-4 content-aside">
 						<div class="content-aside-inner"> 
-							{$HOOK_LEFT_COLUMN}
+							{* {$HOOK_LEFT_COLUMN} *}
 						</div>	
 					</aside>					
 					{/if}
