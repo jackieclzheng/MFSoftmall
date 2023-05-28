@@ -514,7 +514,7 @@ class FrontControllerCore extends Controller
 			// Needed hooks are called in the tpl files.
 			$this->context->smarty->assign(array(
 				'HOOK_HEADER' => Hook::exec('displayHeader'),
-				// 'HOOK_TOP' => Hook::exec('displayTop'),
+				'HOOK_TOP' => Hook::exec('displayTop'),
 				// 'HOOK_GPT_TOP' => Hook::exec('displayTop'),
 				'HOOK_GPT_TOP' => Hook::exec('displayGptTop'),
 				'HOOK_LEFT_COLUMN' => ($this->display_column_left ? Hook::exec('displayLeftColumn') : ''),

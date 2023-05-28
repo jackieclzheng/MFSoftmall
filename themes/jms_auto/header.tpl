@@ -122,8 +122,8 @@
 			<header>
 				<section class="topbar">
 					<div class="container">
-						{* {$HOOK_TOP} *}
-						{$HOOK_GPT_TOP}
+						{$HOOK_TOP}
+						{* {$HOOK_GPT_TOP} *}
 					</div>
 				</section>	
 				<section class="header-bar">
@@ -150,11 +150,11 @@
 					</div>					             
 				</div>	
 			</header>		
-			{* {if !empty($HOOK_SLIDESHOW) && $page_name=='index'} *}
-			{if !empty($HOOK_GPT_SLIDE) && $page_name=='index'}
+			{if !empty($HOOK_SLIDESHOW) && $page_name=='index'}
+			{* {if !empty($HOOK_GPT_SLIDE) && $page_name=='index'} *}
 			<section class="slideshow">
-					{* {$HOOK_SLIDESHOW} *}
-					{$HOOK_GPT_SLIDE}									
+					{$HOOK_SLIDESHOW}
+					{* {$HOOK_GPT_SLIDE}									 *}
 			</section>
 			{/if}			
 			{* {if $page_name!='index' }
