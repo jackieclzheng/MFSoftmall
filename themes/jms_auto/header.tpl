@@ -53,6 +53,7 @@
 		</script>
 <link href='http://fonts.googleapis.com/css?family=Racing+Sans+One' rel='stylesheet' type='text/css'>		
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/bootstrap.min.css" />
+{* <link rel="stylesheet" type="text/css" href="{$content_dir}themes/jms_auto/css/bootstrap.min.css" /> *}
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/font-awesome.css" />	
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/animate.css" />					
 {if isset($css_files)}

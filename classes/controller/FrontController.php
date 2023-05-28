@@ -369,6 +369,7 @@ class FrontControllerCore extends Controller
 		// echo($protocol_content.Tools::getHttpHost().__PS_BASE_URI__.(!Configuration::get('PS_REWRITING_SETTINGS') ? 'index.php' : ''));
 		// echo("</br>");
 		// die;
+		// $this->context->smarty->assign('themename', _THEME_NAME_);
 		$this->context->smarty->assign(array(
 			// Usefull for layout.tpl
 			'mobile_device' => $this->context->getMobileDevice(),

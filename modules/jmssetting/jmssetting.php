@@ -1701,7 +1701,9 @@ class JmsSetting extends Module
 		// $this->context->smarty->assign('HOOK_TOPCONTENT', $this->exec('displayTopContent'));		
 		$this->context->smarty->assign('HOOK_FOOTLEFT', $this->exec('displayFootLeft'));
 		$this->context->smarty->assign('HOOK_FOOTRIGHT', $this->exec('displayFootRight'));			
-		$this->context->smarty->assign('themename', _THEME_NAME_);			
+		$this->context->smarty->assign('themename', _THEME_NAME_);
+		// var_dump(_THEME_NAME_);
+		// die;			
 		$this->context->smarty->assign('themeskins', $this->_themeskins);
 		$this->context->smarty->assign('themepatterns', $this->_themepatterns);
 		if (count($this->_themelayouts)) 
