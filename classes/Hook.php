@@ -359,7 +359,11 @@ class HookCore extends ObjectModel
 						'live_edit' => $row['live_edit'],
 					);
 				}
-			if ($hook_name != 'displayPayment' && $hook_name != 'displayBackOfficeHeader')
+			// var_dump($result);
+			// var_dump($list);
+			// die;
+
+				if ($hook_name != 'displayPayment' && $hook_name != 'displayBackOfficeHeader')
 			{
 				Cache::store($cache_id, $list);
 				// @todo remove this in 1.6, we keep it in 1.5 for retrocompatibility
@@ -386,6 +390,8 @@ class HookCore extends ObjectModel
 					if (!in_array($retro_module_call['id_module'], $inserted_modules))
 						$return[] = $retro_module_call;
 
+			// var_dump($return);
+			// die;			
 			return (count($return) > 0 ? $return : false);
 		}
 		else
@@ -402,6 +408,9 @@ class HookCore extends ObjectModel
 	 */
 	public static function exec($hook_name, $hook_args = array(), $id_module = null, $array_return = false, $check_exceptions = true, $use_push = false, $id_shop = null)
 	{
+		// var_dump($hook_name);
+		// die;
+		
 		if (defined('PS_INSTALLATION_IN_PROGRESS'))
 			return;
 		
@@ -415,8 +424,18 @@ class HookCore extends ObjectModel
 
 		// If no modules associated to hook_name or recompatible hook name, we stop the function
 		
+		// var_dump($module_list);
+		// die;
+		// $hook_name = "displayGptTop";
+		// var_dump($hook_name);
+		// var_dump(Hook::getHookModuleExecList($hook_name));
+		// die;
+
 		if (!$module_list = Hook::getHookModuleExecList($hook_name))
 			return '';
+
+		// var_dump($module_list);
+		// die;	
 
 		// Check if hook exists
 		if (!$id_hook = Hook::getIdByName($hook_name))
@@ -425,8 +444,14 @@ class HookCore extends ObjectModel
 		// Store list of executed hooks on this page
 		Hook::$executed_hooks[$id_hook] = $hook_name;
 
+		// var_dump(Hook::$executed_hooks[$id_hook]);
+		// die;
+
+
 		$live_edit = false;
 		$context = Context::getContext();
+		// var_dump($context);
+
 		if (!isset($hook_args['cookie']) || !$hook_args['cookie'])
 			$hook_args['cookie'] = $context->cookie;
 		if (!isset($hook_args['cart']) || !$hook_args['cart'])
@@ -455,6 +480,9 @@ class HookCore extends ObjectModel
 				$different_shop = true;
 			}
 		}
+
+		// var_dump($module_list["module"]);
+		// die;
 
 		foreach ($module_list as $array)
 		{
@@ -500,6 +528,9 @@ class HookCore extends ObjectModel
 			$hook_callable = is_callable(array($moduleInstance, 'hook'.$hook_name));
 			$hook_retro_callable = is_callable(array($moduleInstance, 'hook'.$retro_hook_name));
 
+			// var_dump($hook_callable);
+			// var_dump($hook_retro_callable);
+
 			if (($hook_callable || $hook_retro_callable) && Module::preCall($moduleInstance->name))
 			{
 				$hook_args['altern'] = ++$altern;
@@ -508,20 +539,33 @@ class HookCore extends ObjectModel
 					Tools::waitUntilFileIsModified($moduleInstance->push_filename, $moduleInstance->push_time_limit);
 
 				// Call hook method
-				if ($hook_callable)
+				if ($hook_callable){
+					// var_dump("display1");
 					$display = $moduleInstance->{'hook'.$hook_name}($hook_args);
-				elseif ($hook_retro_callable)
+				}
+					
+				elseif ($hook_retro_callable){
+					// var_dump("display2");
 					$display = $moduleInstance->{'hook'.$retro_hook_name}($hook_args);
+				}
+					// $display = $moduleInstance->{'hook'.$retro_hook_name}($hook_args);
 				// Live edit
 				if (!$array_return && $array['live_edit'] && Tools::isSubmit('live_edit') && Tools::getValue('ad') && Tools::getValue('liveToken') == Tools::getAdminToken('AdminModulesPositions'.(int)Tab::getIdFromClassName('AdminModulesPositions').(int)Tools::getValue('id_employee')))
 				{
+					// var_dump("display3");
 					$live_edit = true;
 					$output .= self::wrapLiveEdit($display, $moduleInstance, $array['id_hook']);
 				}
-				elseif ($array_return)
+				elseif ($array_return){
+					// var_dump("display4");
 					$output[$moduleInstance->name] = $display;
-				else
+				}
+					// $output[$moduleInstance->name] = $display;
+				else{
+					// var_dump("display5");
 					$output .= $display;
+				}
+					// $output .= $display;
 			}
 		}
 

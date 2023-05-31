@@ -509,10 +509,18 @@ class FrontControllerCore extends Controller
 		$this->process();
 		if (!isset($this->context->cart))
 			$this->context->cart = new Cart();
+		
+		// var_dump(Hook::exec('displayGptTop'));
+		// var_dump("frontcontroller");
+		// die;	
+
 		if (!$this->useMobileTheme())
 		{
 			// These hooks aren't used for the mobile theme.
 			// Needed hooks are called in the tpl files.
+			// var_dump("before displayGptTop");
+			// die;
+
 			$this->context->smarty->assign(array(
 				'HOOK_HEADER' => Hook::exec('displayHeader'),
 				'HOOK_TOP' => Hook::exec('displayTop'),
@@ -521,6 +529,10 @@ class FrontControllerCore extends Controller
 				'HOOK_LEFT_COLUMN' => ($this->display_column_left ? Hook::exec('displayLeftColumn') : ''),
 				'HOOK_RIGHT_COLUMN' => ($this->display_column_right ? Hook::exec('displayRightColumn', array('cart' => $this->context->cart)) : ''),
 			));
+
+			// var_dump("after displayGptTop");
+			// die;
+
 		}
 		else
 			$this->context->smarty->assign('HOOK_MOBILE_HEADER', Hook::exec('displayMobileHeader'));

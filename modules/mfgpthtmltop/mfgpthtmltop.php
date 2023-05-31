@@ -178,6 +178,9 @@ class JmsCustomhtmlTop extends Module
 
 	{
 
+		// var_dump("testing1");
+		// die;
+
 		$html_id = $this->getHtmlID();		
 
 		$html = '';		 
@@ -253,6 +256,9 @@ class JmsCustomhtmlTop extends Module
 	public function initForm()
 
 	{
+
+		var_dummp("initForm");
+		die;
 
 		$default_lang = (int)Configuration::get('PS_LANG_DEFAULT');
 
