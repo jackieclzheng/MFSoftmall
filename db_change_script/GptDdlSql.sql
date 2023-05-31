@@ -50,3 +50,9 @@ INSERT INTO `ps_hook_module` VALUES
 ('801','1','802','1'),
 ('803','1','801','1');
 
+
+INSERT INTO `ps_hook_alias` VALUES
+('811','gpttop','displayGptTop'),
+('812','gptslider','displayGptSlider'),
+('813','gptorder','displayGptOrder');
+

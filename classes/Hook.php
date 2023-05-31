@@ -459,17 +459,26 @@ class HookCore extends ObjectModel
 
 		$retro_hook_name = Hook::getRetroHookName($hook_name);
 
+		// var_dump($retro_hook_name);
+
 		// Look on modules list
 		$altern = 0;
 		$output = '';
 
 		if ($disable_non_native_modules && !isset(Hook::$native_module))
 			Hook::$native_module = Module::getNativeModuleList();
+			// var_dump(Hook::$native_module);
+
+		// var_dump(Module::getNativeModuleList());
+		// var_dump($context->shop->getContextShopID());
 
 		$different_shop = false;
 		if ($id_shop !== null && Validate::isUnsignedId($id_shop) && $id_shop != $context->shop->getContextShopID())
 		{
 			$old_context_shop_id = $context->shop->getContextShopID();
+
+			// var_dump($context->shop->getContextShopID());
+
 			$old_context = $context->shop->getContext();
 			$old_shop = clone $context->shop;
 			$shop = new Shop((int)$id_shop);
@@ -481,30 +490,38 @@ class HookCore extends ObjectModel
 			}
 		}
 
-		// var_dump($module_list["module"]);
+		// var_dump($module_list);
 		// die;
 
 		foreach ($module_list as $array)
 		{
 			// Check errors
 			if ($id_module && $id_module != $array['id_module'])
+				// var_dump("id_module");
 				continue;
 
 			if ((bool)$disable_non_native_modules && Hook::$native_module && count(Hook::$native_module) && !in_array($array['module'], self::$native_module))
+				// var_dump("before exceptions");
 				continue;
 
 			// Check permissions
 			if ($check_exceptions)
 			{
+				// var_dump("checkexception");
 				$exceptions = Module::getExceptionsStatic($array['id_module'], $array['id_hook']);
-
+				// var_dump("exceptions");
 				$controller = Dispatcher::getInstance()->getController();
+				// var_dump("controllers");
 				$controller_obj = Context::getContext()->controller;
+				// var_dump("controller_obj");
 				
 				//check if current controller is a module controller
 				if (isset($controller_obj->module) && Validate::isLoadedObject($controller_obj->module))
+					// var_dump("ifcontroller");
 					$controller = 'module-'.$controller_obj->module->name.'-'.$controller;
 				
+				// var_dump(in_array($controller, $exceptions));	
+
 				if (in_array($controller, $exceptions))
 					continue;
 				
@@ -513,13 +530,20 @@ class HookCore extends ObjectModel
 					'authentication' => 'auth',
 					'productscomparison' => 'compare'
 				);
+
+				// var_dump($matching_name);
+
 				if (isset($matching_name[$controller]) && in_array($matching_name[$controller], $exceptions))
+					// var_dump("matchingcontroller");
 					continue;
 				if (Validate::isLoadedObject($context->employee) && !Module::getPermissionStatic($array['id_module'], 'view', $context->employee))
+					// var_dump("isloadobject");
 					continue;
 			}
 			
+			// var_dump("beforemoduleinstance");
 			if (!($moduleInstance = Module::getInstanceByName($array['module'])))
+				// var_dump("inmoduleinstance");
 				continue;
 
 			if ($use_push && !$moduleInstance->allow_push)

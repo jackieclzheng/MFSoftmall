@@ -511,6 +511,7 @@ class FrontControllerCore extends Controller
 			$this->context->cart = new Cart();
 		
 		// var_dump(Hook::exec('displayGptTop'));
+		// var_dump(Hook::exec('displayTop'));
 		// var_dump("frontcontroller");
 		// die;	
 

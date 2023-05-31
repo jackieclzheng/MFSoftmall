@@ -1018,6 +1018,8 @@ abstract class ModuleCore
 	  */
 	public static function getInstanceByName($module_name)
 	{
+		// var_dump($module_name);
+
 		if (!Validate::isModuleName($module_name))
 		{
 			if (_PS_MODE_DEV_)
@@ -1027,22 +1029,28 @@ abstract class ModuleCore
 
 		if (!isset(self::$_INSTANCE[$module_name]))
 		{
+			
+			// var_dump(Tools::file_exists_no_cache(_PS_MODULE_DIR_.$module_name.'/'.$module_name.'.php'));
 			if (Tools::file_exists_no_cache(_PS_MODULE_DIR_.$module_name.'/'.$module_name.'.php'))
 			{
 				include_once(_PS_MODULE_DIR_.$module_name.'/'.$module_name.'.php');
-
+				// var_dump(Tools::file_exists_no_cache(_PS_OVERRIDE_DIR_.'modules/'.$module_name.'/'.$module_name.'.php'));
 				if (Tools::file_exists_no_cache(_PS_OVERRIDE_DIR_.'modules/'.$module_name.'/'.$module_name.'.php'))
 				{
 					include_once(_PS_OVERRIDE_DIR_.'modules/'.$module_name.'/'.$module_name.'.php');
 					$override = $module_name.'Override';
 
+					// var_dump("testingoveride");
+					// var_dump(class_exists($override, false));
 					if (class_exists($override, false))
 						return self::$_INSTANCE[$module_name] = new $override;
 				}
-
+				// var_dump("testing");
+				// var_dump(class_exists($module_name, false));
 				if (class_exists($module_name, false))
 					return self::$_INSTANCE[$module_name] = new $module_name;
 			}
+			// var_dump("gpttopmoduleinstance");
 			return false;
 		}
 		return self::$_INSTANCE[$module_name];
