@@ -123,8 +123,8 @@
 			<header>
 				<section class="topbar">
 					<div class="container">
-						{$HOOK_TOP}
-						{* {$HOOK_GPT_TOP} *}
+						{* {$HOOK_TOP} *}
+						{$HOOK_GPT_TOP}
 					</div>
 				</section>	
 				<section class="header-bar">

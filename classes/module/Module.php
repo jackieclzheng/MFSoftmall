@@ -1048,6 +1048,10 @@ abstract class ModuleCore
 				// var_dump("testing");
 				// var_dump(class_exists($module_name, false));
 				if (class_exists($module_name, false))
+					// var_dump($module_name);
+					// self::$_INSTANCE[$module_name] = new $module_name;
+					// var_dump(new $module_name);
+					// var_dump(self::$_INSTANCE[$module_name]);
 					return self::$_INSTANCE[$module_name] = new $module_name;
 			}
 			// var_dump("gpttopmoduleinstance");

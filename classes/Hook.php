@@ -409,6 +409,7 @@ class HookCore extends ObjectModel
 	public static function exec($hook_name, $hook_args = array(), $id_module = null, $array_return = false, $check_exceptions = true, $use_push = false, $id_shop = null)
 	{
 		// var_dump($hook_name);
+		// var_dump("begin");
 		// die;
 		
 		if (defined('PS_INSTALLATION_IN_PROGRESS'))
@@ -495,6 +496,7 @@ class HookCore extends ObjectModel
 
 		foreach ($module_list as $array)
 		{
+			// var_dump("begin foreach");
 			// Check errors
 			if ($id_module && $id_module != $array['id_module'])
 				// var_dump("id_module");
@@ -546,17 +548,37 @@ class HookCore extends ObjectModel
 				// var_dump("inmoduleinstance");
 				continue;
 
+			// var_dump("before module instance");	
+			// var_dump($moduleInstance);
+			// var_dump("after module instance");
+
 			if ($use_push && !$moduleInstance->allow_push)
+				// var_dump("use_push");
 				continue;
+			
+			// var_dump("before hook name");	
+			// var_dump($hook_name);
+			// var_dump("after hook name");
+			// var_dunmp($moduleInstance);
+			// var_dump("after module instance");
+			// var_dump(array($moduleInstance, 'hook'.$hook_name));
 			// Check which / if method is callable
 			$hook_callable = is_callable(array($moduleInstance, 'hook'.$hook_name));
+			// var_dump("before hook callable");
+			// var_dump($hook_callable);
 			$hook_retro_callable = is_callable(array($moduleInstance, 'hook'.$retro_hook_name));
-
+			// var_dump("before retro");
+			// var_dump($retro_hook_name);
+			// var_dump($hook_retro_callable);
 			// var_dump($hook_callable);
 			// var_dump($hook_retro_callable);
 
+			// $hook_callable = true;
+
 			if (($hook_callable || $hook_retro_callable) && Module::preCall($moduleInstance->name))
 			{
+				// var_dump("after hook callable");
+
 				$hook_args['altern'] = ++$altern;
 
 				if ($use_push && isset($moduleInstance->push_filename) && file_exists($moduleInstance->push_filename))
@@ -570,6 +592,7 @@ class HookCore extends ObjectModel
 					
 				elseif ($hook_retro_callable){
 					// var_dump("display2");
+					// var_dump($moduleInstance->{'hook'.$retro_hook_name});
 					$display = $moduleInstance->{'hook'.$retro_hook_name}($hook_args);
 				}
 					// $display = $moduleInstance->{'hook'.$retro_hook_name}($hook_args);

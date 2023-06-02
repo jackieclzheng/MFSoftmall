@@ -10,7 +10,7 @@
 *  @Website: http://www.joommasters.com
 */
 
-class JmsHtmlTop extends ObjectModel
+class MfHtmlTop extends ObjectModel
 {	
 	/** @var integer info id*/
 	public $html_id;
@@ -18,7 +18,7 @@ class JmsHtmlTop extends ObjectModel
 	public $id_shop;
 
 	public static $definition = array(
-		'table' => 'jmshtml_top',
+		'table' => 'mfhtml_top',
 		'primary' => 'html_id',
 		'multilang' => true,
 		'fields' => array(

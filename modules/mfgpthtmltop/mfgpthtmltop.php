@@ -26,9 +26,9 @@ if (!defined('_PS_VERSION_'))
 
 	exit;
 
-include_once(_PS_MODULE_DIR_.'jmscustomhtmltop/Jmshtmltop.php');	
+include_once(_PS_MODULE_DIR_.'mfgpthtmltop/Mfhtmltop.php');	
 
-class JmsCustomhtmlTop extends Module
+class MfGpthtmlTop extends Module
 
 {
 
@@ -42,7 +42,7 @@ class JmsCustomhtmlTop extends Module
 
 	{
 
-		$this->name = 'jmscustomhtmltop';
+		$this->name = 'mfgpthtmltop';
 
 		$this->tab = 'front_office_features';
 
@@ -56,7 +56,7 @@ class JmsCustomhtmlTop extends Module
 
 		parent::__construct();
 
-		$this->displayName = $this->l('Jms Custom Html Top.');
+		$this->displayName = $this->l('Mf Gpt Html Top.');
 
 		$this->description = $this->l('Enter html codes and show them in Top position of your theme.');
 
@@ -118,7 +118,7 @@ class JmsCustomhtmlTop extends Module
 
 		$res = (bool)Db::getInstance()->execute('
 
-			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jmshtml_top` (
+			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'mfhtml_top` (
 
 				`html_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
 
@@ -134,7 +134,7 @@ class JmsCustomhtmlTop extends Module
 
 		$res = (bool)Db::getInstance()->execute('
 
-			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jmshtml_top_lang` (
+			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'mfhtml_top_lang` (
 
 				`html_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
 
@@ -166,9 +166,9 @@ class JmsCustomhtmlTop extends Module
 
 	{
 
-		$res = Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jmshtml_top`;');
+		$res = Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'mfhtml_top`;');
 
-		$res &= Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jmshtml_top_lang`;');
+		$res &= Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'mfhtml_top_lang`;');
 
 		return $res;
 
@@ -191,11 +191,11 @@ class JmsCustomhtmlTop extends Module
 
 			if ($html_id) 
 
-				$info = new JmsHtmlTop((int)$html_id);
+				$info = new MfHtmlTop((int)$html_id);
 
 			else 							
 
-				$info = new JmsHtmlTop();
+				$info = new MfHtmlTop();
 
 				
 
@@ -217,7 +217,7 @@ class JmsCustomhtmlTop extends Module
 
 				$info->save();
 
-				$this->_clearCache('jmscustomhtmltop.tpl');
+				$this->_clearCache('mfgpthtmltop.tpl');
 
 			}
 
@@ -235,7 +235,7 @@ class JmsCustomhtmlTop extends Module
 
 			{
 
-				$info = new JmsHtmlTop((int)$html_id);
+				$info = new MfHtmlTop((int)$html_id);
 
 				$helper->fields_value['html'][(int)$lang['id_lang']] = $info->html[(int)$lang['id_lang']];
 
@@ -312,7 +312,7 @@ class JmsCustomhtmlTop extends Module
 
 		$helper->module = $this;
 
-		$helper->name_controller = 'jmscustomhtmltop';
+		$helper->name_controller = 'mfgpthtmltop';
 
 		$helper->identifier = $this->identifier;
 
@@ -380,9 +380,9 @@ class JmsCustomhtmlTop extends Module
 
 		$sql = 'SELECT hs.`html_id` as html_id
 
-			FROM '._DB_PREFIX_.'jmshtml_top hs
+			FROM '._DB_PREFIX_.'mfhtml_top hs
 
-			LEFT JOIN '._DB_PREFIX_.'jmshtml_top_lang hsl ON (hs.html_id = hsl.html_id)
+			LEFT JOIN '._DB_PREFIX_.'mfhtml_top_lang hsl ON (hs.html_id = hsl.html_id)
 
 			WHERE (id_shop = '.(int)$id_shop.')
 
@@ -394,7 +394,7 @@ class JmsCustomhtmlTop extends Module
 
 	}
 
-	public function hookTop() 
+	public function hookGptTop() 
 
 	{
 
@@ -406,9 +406,9 @@ class JmsCustomhtmlTop extends Module
 
 		$sql = 'SELECT hsl.`html`
 
-			FROM '._DB_PREFIX_.'jmshtml_top hs
+			FROM '._DB_PREFIX_.'mfhtml_top hs
 
-			LEFT JOIN '._DB_PREFIX_.'jmshtml_top_lang hsl ON (hs.html_id = hsl.html_id)
+			LEFT JOIN '._DB_PREFIX_.'mfhtml_top_lang hsl ON (hs.html_id = hsl.html_id)
 
 			WHERE (id_shop = '.(int)$id_shop.') AND id_lang = ' . (int)$id_lang;
 			
@@ -427,7 +427,7 @@ class JmsCustomhtmlTop extends Module
 
 		
 
-		return $this->display(__FILE__, 'jmscustomhtmltop.tpl');
+		return $this->display(__FILE__, 'mfgpthtmltop.tpl');
 
 	}	
 
@@ -451,7 +451,7 @@ class JmsCustomhtmlTop extends Module
 
 </div>';
 
-		$info = new JmsHtmlTop();
+		$info = new MfHtmlTop();
 
 		foreach (Language::getLanguages(false) as $lang)
 
