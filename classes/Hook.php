@@ -372,29 +372,39 @@ class HookCore extends ObjectModel
 		}
 		else
 			$list = Cache::retrieve($cache_id);
+		
+		// var_dump("list");	
+		// var_dump($list);
 
 		// If hook_name is given, just get list of modules for this hook
 		if ($hook_name)
 		{
+			// var_dump("hook module1");
 			$retro_hook_name = strtolower(Hook::getRetroHookName($hook_name));
 			$hook_name = strtolower($hook_name);
 
 			$return = array();
 			$inserted_modules = array();
 			if (isset($list[$hook_name]))
+				// var_dump("hook module2");
 				$return = $list[$hook_name];
 			foreach ($return as $module)
 				$inserted_modules[] = $module['id_module'];
 			if (isset($list[$retro_hook_name]))
+				// var_dump("hook module3");
 				foreach ($list[$retro_hook_name] as $retro_module_call)
 					if (!in_array($retro_module_call['id_module'], $inserted_modules))
 						$return[] = $retro_module_call;
 
+			// var_dump("hook module listend 0");
+			// var_dump(count($return) > 0 ? $return : false);
 			// var_dump($return);
 			// die;			
 			return (count($return) > 0 ? $return : false);
 		}
 		else
+			// var_dump("hook module list end");
+			// var_dump($list);
 			return $list;
 	}
 

@@ -10,7 +10,7 @@
 *  @Website: http://www.joommasters.com
 */
 
-class JmsLayer extends ObjectModel
+class MfLayer extends ObjectModel
 {
 	public $title;
 	public $slide_id;

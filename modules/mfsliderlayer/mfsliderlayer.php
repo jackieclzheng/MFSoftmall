@@ -12,16 +12,16 @@
 
 if (!defined('_PS_VERSION_'))
 	exit;
-include_once(_PS_MODULE_DIR_.'jmssliderlayer/JmsSlide.php');
-include_once(_PS_MODULE_DIR_.'jmssliderlayer/JmsLayer.php');
-class JmsSliderlayer extends Module
+include_once(_PS_MODULE_DIR_.'mfsliderlayer/MfSlide.php');
+include_once(_PS_MODULE_DIR_.'mfsliderlayer/MfLayer.php');
+class MfSliderlayer extends Module
 {
 	private $_html = '';
 	private $_postErrors = array();
 
 	public function __construct()
 	{
-		$this->name = 'jmssliderlayer';
+		$this->name = 'mfsliderlayer';
 		$this->tab = 'front_office_features';
 		$this->version = '1.1';		
 		$this->author = 'Joommasters';
@@ -32,7 +32,7 @@ class JmsSliderlayer extends Module
 
 		parent::__construct();
 
-		$this->displayName = $this->l('Jms Slider Layer.');
+		$this->displayName = $this->l('Mf Slider Layer.');
 		$this->description = $this->l('Slider layer for prestashop site.');
 	}
 
@@ -40,31 +40,31 @@ class JmsSliderlayer extends Module
 	{
 		if (parent::install() && $this->registerHook('header') && $this->registerHook('displaySlideshow') && $this->registerHook('actionShopDataDuplication') && $this->installSamples())
 		{			
-			$res = Configuration::updateValue('JMS_SL_CLASSSUFFIX', '');
-			$res = Configuration::updateValue('JMS_SL_DELAY', 9000);
-			$res &= Configuration::updateValue('JMS_SL_STARTHEIGHT', 800);
-			$res &= Configuration::updateValue('JMS_SL_STARTWIDTH', 1170);
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATION', 1);
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONTYPE', 'bullet');
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONARROWS', 'solo');
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONSTYLE', 'round');
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONHALIGN', 'center');
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONVALIGN', 'bottom');
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONHOFFSET', 0);
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONVOFFSET', 20);
-			$res &= Configuration::updateValue('JMS_SL_MODE', 'boxed');
-			$res &= Configuration::updateValue('JMS_SL_SHADOW', 0);
-			$res &= Configuration::updateValue('JMS_SL_SPINNER', 'spinner1');
-			$res &= Configuration::updateValue('JMS_SL_ONHOVERSTOP', 0);
-			$res &= Configuration::updateValue('JMS_SL_HIDETIMERBAR', 1);
-			$res &= Configuration::updateValue('JMS_SL_TIMERBARPOS', 'top');
-			$res &= Configuration::updateValue('JMS_SL_TOUCHENABLED', 1);
-			$res &= Configuration::updateValue('JMS_SL_IMGRESIZE', 0);
-			$res &= Configuration::updateValue('JMS_SL_IMGWIDTH', 1100);
-			$res &= Configuration::updateValue('JMS_SL_IMGHEIGHT', 600);
-			$res &= Configuration::updateValue('JMS_SL_THUMBWIDTH', 120);
-			$res &= Configuration::updateValue('JMS_SL_THUMBHEIGHT', 80);
-			$res &= Configuration::updateValue('JMS_SL_GOOGLEFONT', 'Raleway:100,200,300,700,800,900');			
+			$res = Configuration::updateValue('MF_SL_CLASSSUFFIX', '');
+			$res = Configuration::updateValue('MF_SL_DELAY', 9000);
+			$res &= Configuration::updateValue('MF_SL_STARTHEIGHT', 800);
+			$res &= Configuration::updateValue('MF_SL_STARTWIDTH', 1170);
+			$res &= Configuration::updateValue('MF_SL_NAVIGATION', 1);
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONTYPE', 'bullet');
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONARROWS', 'solo');
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONSTYLE', 'round');
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONHALIGN', 'center');
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONVALIGN', 'bottom');
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONHOFFSET', 0);
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONVOFFSET', 20);
+			$res &= Configuration::updateValue('MF_SL_MODE', 'boxed');
+			$res &= Configuration::updateValue('MF_SL_SHADOW', 0);
+			$res &= Configuration::updateValue('MF_SL_SPINNER', 'spinner1');
+			$res &= Configuration::updateValue('MF_SL_ONHOVERSTOP', 0);
+			$res &= Configuration::updateValue('MF_SL_HIDETIMERBAR', 1);
+			$res &= Configuration::updateValue('MF_SL_TIMERBARPOS', 'top');
+			$res &= Configuration::updateValue('MF_SL_TOUCHENABLED', 1);
+			$res &= Configuration::updateValue('MF_SL_IMGRESIZE', 0);
+			$res &= Configuration::updateValue('MF_SL_IMGWIDTH', 1100);
+			$res &= Configuration::updateValue('MF_SL_IMGHEIGHT', 600);
+			$res &= Configuration::updateValue('MF_SL_THUMBWIDTH', 120);
+			$res &= Configuration::updateValue('MF_SL_THUMBHEIGHT', 80);
+			$res &= Configuration::updateValue('MF_SL_GOOGLEFONT', 'Raleway:100,200,300,700,800,900');			
 			return $res;	
 		}		
 		return false;		
@@ -76,7 +76,7 @@ class JmsSliderlayer extends Module
 		$return = true;
 		if (isset($query) && !empty($query))
 		{
-			if (!(Db::getInstance()->ExecuteS( "SHOW TABLES LIKE '"._DB_PREFIX_."jms_sliderlayer'" )))
+			if (!(Db::getInstance()->ExecuteS( "SHOW TABLES LIKE '"._DB_PREFIX_."mf_sliderlayer'" )))
 			{
 				$query = str_replace( '_DB_PREFIX_', _DB_PREFIX_, $query );
 				$query = str_replace( '_MYSQL_ENGINE_', _MYSQL_ENGINE_, $query );
@@ -104,33 +104,33 @@ class JmsSliderlayer extends Module
 			/* Deletes tables */
 			$res = $this->deleteTables();
 			/* Unsets configuration */			
-			$res &= Configuration::deleteByName('JMS_SL_CLASSSUFFIX');
-			$res &= Configuration::deleteByName('JMS_SL_DELAY');
-			$res &= Configuration::deleteByName('JMS_SL_STARTHEIGHT');
-			$res &= Configuration::deleteByName('JMS_SL_STARTWIDTH');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATION');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATIONTYPE');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATIONARROWS');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATIONSTYLE');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATIONHALIGN');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATIONVALIGN');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATIONHOFFSET');
-			$res &= Configuration::deleteByName('JMS_SL_NAVIGATIONVOFFSET');
-			$res &= Configuration::deleteByName('JMS_SL_MODE');
-			$res &= Configuration::deleteByName('JMS_SL_SHADOW');
-			$res &= Configuration::deleteByName('JMS_SL_SPINNER');
-			$res &= Configuration::deleteByName('JMS_SL_ONHOVERSTOP');
-			$res &= Configuration::deleteByName('JMS_SL_HIDETIMERBAR');
-			$res &= Configuration::deleteByName('JMS_SL_TIMERBARPOS');
-			$res &= Configuration::deleteByName('JMS_SL_TOUCHENABLED');						
-			$res &= Configuration::deleteByName('JMS_SL_BGIMG');
-			$res &= Configuration::deleteByName('JMS_SL_BGCOLOR');
-			$res &= Configuration::deleteByName('JMS_SL_IMGRESIZE');
-			$res &= Configuration::deleteByName('JMS_SL_IMGWIDTH');
-			$res &= Configuration::deleteByName('JMS_SL_IMGHEIGHT');
-			$res &= Configuration::deleteByName('JMS_SL_THUMBWIDTH');			
-			$res &= Configuration::deleteByName('JMS_SL_THUMBHEIGHT');
-			$res &= Configuration::deleteByName('JMS_SL_GOOGLEFONT');
+			$res &= Configuration::deleteByName('MF_SL_CLASSSUFFIX');
+			$res &= Configuration::deleteByName('MF_SL_DELAY');
+			$res &= Configuration::deleteByName('MF_SL_STARTHEIGHT');
+			$res &= Configuration::deleteByName('MF_SL_STARTWIDTH');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATION');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATIONTYPE');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATIONARROWS');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATIONSTYLE');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATIONHALIGN');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATIONVALIGN');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATIONHOFFSET');
+			$res &= Configuration::deleteByName('MF_SL_NAVIGATIONVOFFSET');
+			$res &= Configuration::deleteByName('MF_SL_MODE');
+			$res &= Configuration::deleteByName('MF_SL_SHADOW');
+			$res &= Configuration::deleteByName('MF_SL_SPINNER');
+			$res &= Configuration::deleteByName('MF_SL_ONHOVERSTOP');
+			$res &= Configuration::deleteByName('MF_SL_HIDETIMERBAR');
+			$res &= Configuration::deleteByName('MF_SL_TIMERBARPOS');
+			$res &= Configuration::deleteByName('MF_SL_TOUCHENABLED');						
+			$res &= Configuration::deleteByName('MF_SL_BGIMG');
+			$res &= Configuration::deleteByName('MF_SL_BGCOLOR');
+			$res &= Configuration::deleteByName('MF_SL_IMGRESIZE');
+			$res &= Configuration::deleteByName('MF_SL_IMGWIDTH');
+			$res &= Configuration::deleteByName('MF_SL_IMGHEIGHT');
+			$res &= Configuration::deleteByName('MF_SL_THUMBWIDTH');			
+			$res &= Configuration::deleteByName('MF_SL_THUMBHEIGHT');
+			$res &= Configuration::deleteByName('MF_SL_GOOGLEFONT');
 			return $res;
 		}
 		return false;
@@ -141,9 +141,9 @@ class JmsSliderlayer extends Module
 	 */
 	protected function deleteTables()
 	{	
-		Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jms_sliderlayer`;');
-		Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jms_sliderlayer_slides`;');
-		Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jms_sliderlayer_layers`;');
+		Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'mf_sliderlayer`;');
+		Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'mf_sliderlayer_slides`;');
+		Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'mf_sliderlayer_layers`;');
 		return true;
 	}
 	
@@ -259,31 +259,31 @@ class JmsSliderlayer extends Module
 		/* Processes Slider */
 		if (Tools::isSubmit('submitSlider'))
 		{
-			$res = Configuration::updateValue('JMS_SL_CLASSSUFFIX', Tools::getValue('JMS_SL_CLASSSUFFIX'));
-			$res = Configuration::updateValue('JMS_SL_DELAY', (int)(Tools::getValue('JMS_SL_DELAY')));
-			$res &= Configuration::updateValue('JMS_SL_STARTHEIGHT', (int)(Tools::getValue('JMS_SL_STARTHEIGHT')));
-			$res &= Configuration::updateValue('JMS_SL_STARTWIDTH', (int)(Tools::getValue('JMS_SL_STARTWIDTH')));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATION', (int)(Tools::getValue('JMS_SL_NAVIGATION')));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONTYPE', Tools::getValue('JMS_SL_NAVIGATIONTYPE'));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONARROWS', Tools::getValue('JMS_SL_NAVIGATIONARROWS'));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONSTYLE', Tools::getValue('JMS_SL_NAVIGATIONSTYLE'));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONHALIGN', Tools::getValue('JMS_SL_NAVIGATIONHALIGN'));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONVALIGN', Tools::getValue('JMS_SL_NAVIGATIONVALIGN'));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONHOFFSET', Tools::getValue('JMS_SL_NAVIGATIONHOFFSET'));
-			$res &= Configuration::updateValue('JMS_SL_NAVIGATIONVOFFSET', Tools::getValue('JMS_SL_NAVIGATIONVOFFSET'));
-			$res &= Configuration::updateValue('JMS_SL_MODE', Tools::getValue('JMS_SL_MODE'));
-			$res &= Configuration::updateValue('JMS_SL_SHADOW', (int)(Tools::getValue('JMS_SL_SHADOW')));
-			$res &= Configuration::updateValue('JMS_SL_SPINNER', Tools::getValue('JMS_SL_SPINNER'));
-			$res &= Configuration::updateValue('JMS_SL_ONHOVERSTOP', (int)(Tools::getValue('JMS_SL_ONHOVERSTOP')));
-			$res = Configuration::updateValue('JMS_SL_HIDETIMERBAR', (int)(Tools::getValue('JMS_SL_HIDETIMERBAR')));
-			$res = Configuration::updateValue('JMS_SL_TIMERBARPOS', Tools::getValue('JMS_SL_TIMERBARPOS'));
-			$res &= Configuration::updateValue('JMS_SL_TOUCHENABLED', (int)(Tools::getValue('JMS_SL_TOUCHENABLED')));
-			$res &= Configuration::updateValue('JMS_SL_IMGRESIZE', (int)(Tools::getValue('JMS_SL_IMGRESIZE')));
-			$res &= Configuration::updateValue('JMS_SL_IMGWIDTH', (int)(Tools::getValue('JMS_SL_IMGWIDTH')));
-			$res &= Configuration::updateValue('JMS_SL_IMGHEIGHT', (int)(Tools::getValue('JMS_SL_IMGHEIGHT')));
-			$res &= Configuration::updateValue('JMS_SL_THUMBWIDTH', (int)(Tools::getValue('JMS_SL_THUMBWIDTH')));
-			$res &= Configuration::updateValue('JMS_SL_THUMBHEIGHT', (int)(Tools::getValue('JMS_SL_THUMBHEIGHT')));
-			$res &= Configuration::updateValue('JMS_SL_GOOGLEFONT', Tools::getValue('JMS_SL_GOOGLEFONT'));			
+			$res = Configuration::updateValue('MF_SL_CLASSSUFFIX', Tools::getValue('MF_SL_CLASSSUFFIX'));
+			$res = Configuration::updateValue('MF_SL_DELAY', (int)(Tools::getValue('MF_SL_DELAY')));
+			$res &= Configuration::updateValue('MF_SL_STARTHEIGHT', (int)(Tools::getValue('MF_SL_STARTHEIGHT')));
+			$res &= Configuration::updateValue('MF_SL_STARTWIDTH', (int)(Tools::getValue('MF_SL_STARTWIDTH')));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATION', (int)(Tools::getValue('MF_SL_NAVIGATION')));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONTYPE', Tools::getValue('MF_SL_NAVIGATIONTYPE'));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONARROWS', Tools::getValue('MF_SL_NAVIGATIONARROWS'));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONSTYLE', Tools::getValue('MF_SL_NAVIGATIONSTYLE'));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONHALIGN', Tools::getValue('MF_SL_NAVIGATIONHALIGN'));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONVALIGN', Tools::getValue('MF_SL_NAVIGATIONVALIGN'));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONHOFFSET', Tools::getValue('MF_SL_NAVIGATIONHOFFSET'));
+			$res &= Configuration::updateValue('MF_SL_NAVIGATIONVOFFSET', Tools::getValue('MF_SL_NAVIGATIONVOFFSET'));
+			$res &= Configuration::updateValue('MF_SL_MODE', Tools::getValue('MF_SL_MODE'));
+			$res &= Configuration::updateValue('MF_SL_SHADOW', (int)(Tools::getValue('MF_SL_SHADOW')));
+			$res &= Configuration::updateValue('MF_SL_SPINNER', Tools::getValue('MF_SL_SPINNER'));
+			$res &= Configuration::updateValue('MF_SL_ONHOVERSTOP', (int)(Tools::getValue('MF_SL_ONHOVERSTOP')));
+			$res = Configuration::updateValue('MF_SL_HIDETIMERBAR', (int)(Tools::getValue('MF_SL_HIDETIMERBAR')));
+			$res = Configuration::updateValue('MF_SL_TIMERBARPOS', Tools::getValue('MF_SL_TIMERBARPOS'));
+			$res &= Configuration::updateValue('MF_SL_TOUCHENABLED', (int)(Tools::getValue('MF_SL_TOUCHENABLED')));
+			$res &= Configuration::updateValue('MF_SL_IMGRESIZE', (int)(Tools::getValue('MF_SL_IMGRESIZE')));
+			$res &= Configuration::updateValue('MF_SL_IMGWIDTH', (int)(Tools::getValue('MF_SL_IMGWIDTH')));
+			$res &= Configuration::updateValue('MF_SL_IMGHEIGHT', (int)(Tools::getValue('MF_SL_IMGHEIGHT')));
+			$res &= Configuration::updateValue('MF_SL_THUMBWIDTH', (int)(Tools::getValue('MF_SL_THUMBWIDTH')));
+			$res &= Configuration::updateValue('MF_SL_THUMBHEIGHT', (int)(Tools::getValue('MF_SL_THUMBHEIGHT')));
+			$res &= Configuration::updateValue('MF_SL_GOOGLEFONT', Tools::getValue('MF_SL_GOOGLEFONT'));			
 			$this->clearCache();			
 			if (!$res)
 				$errors[] = $this->displayError($this->l('The configuration could not be updated.'));
@@ -292,7 +292,7 @@ class JmsSliderlayer extends Module
 		} /* Process Slide status */
 		elseif (Tools::isSubmit('changeStatus') && Tools::isSubmit('id_slide'))
 		{
-			$slide = new JmsSlide((int)Tools::getValue('id_slide'));
+			$slide = new MfSlide((int)Tools::getValue('id_slide'));
 			if ($slide->active == 0)
 				$slide->active = 1;
 			else
@@ -303,7 +303,7 @@ class JmsSliderlayer extends Module
 		}  /* Process Layer status */
 		elseif (Tools::isSubmit('changeLayerStatus') && Tools::isSubmit('id_layer'))
 		{				
-			$layer = new JmsLayer((int)Tools::getValue('id_layer'));
+			$layer = new MfLayer((int)Tools::getValue('id_layer'));
 			if ($layer->active == 0)
 				$layer->active = 1;
 			else
@@ -318,7 +318,7 @@ class JmsSliderlayer extends Module
 			/* Sets ID if needed */			
 			if (Tools::getValue('id_slide'))
 			{					
-				$slide = new JmsSlide((int)Tools::getValue('id_slide'));
+				$slide = new MfSlide((int)Tools::getValue('id_slide'));
 				if (!Validate::isLoadedObject($slide))
 				{
 					$this->_html .= $this->displayError($this->l('Invalid id_slide'));
@@ -326,7 +326,7 @@ class JmsSliderlayer extends Module
 				}				
 			}
 			else
-				$slide = new JmsSlide();
+				$slide = new MfSlide();
 			/* Sets ordering */
 			$slide->ordering 		= (int)Tools::getValue('ordering');						
 			$slide->title 			= Tools::getValue('title');
@@ -370,9 +370,9 @@ class JmsSliderlayer extends Module
 						$errors[] = $this->displayError($this->l('An error occurred during the image upload process.'));						
 					
 					$slide->main_img = $new_name.'.'.$type;
-					if (!ImageManager::resize($temp_name, dirname(__FILE__).'/img/resized_'.$new_name.'.'.$type, Configuration::get('JMS_SL_IMGWIDTH'), Configuration::get('JMS_SL_IMGHEIGHT'), $type)) 
+					if (!ImageManager::resize($temp_name, dirname(__FILE__).'/img/resized_'.$new_name.'.'.$type, Configuration::get('MF_SL_IMGWIDTH'), Configuration::get('MF_SL_IMGHEIGHT'), $type)) 
 						$errors[] = $this->displayError($this->l('An error occurred during the image resize process.'));
-					if (!ImageManager::resize($temp_name, dirname(__FILE__).'/img/thumb_'.$new_name.'.'.$type, Configuration::get('JMS_SL_THUMBWIDTH'), Configuration::get('JMS_SL_THUMBHEIGHT'), $type)) 
+					if (!ImageManager::resize($temp_name, dirname(__FILE__).'/img/thumb_'.$new_name.'.'.$type, Configuration::get('MF_SL_THUMBWIDTH'), Configuration::get('MF_SL_THUMBHEIGHT'), $type)) 
 						$errors[] = $this->displayError($this->l('An error occurred during the image resize process.'));					
 					if (isset($temp_name))
 						@unlink($temp_name);
@@ -410,7 +410,7 @@ class JmsSliderlayer extends Module
 			/* Sets ID if needed */			
 			if (Tools::getValue('id_layer'))
 			{					
-				$layer = new JmsLayer((int)Tools::getValue('id_layer'));
+				$layer = new MfLayer((int)Tools::getValue('id_layer'));
 				if (!Validate::isLoadedObject($layer))
 				{
 					$this->_html .= $this->displayError($this->l('Invalid id_layer'));
@@ -418,7 +418,7 @@ class JmsSliderlayer extends Module
 				}				
 			}
 			else
-				$layer = new JmsLayer();
+				$layer = new MfLayer();
 			/* Sets ordering */
 			$layer->slide_id 		= (int)Tools::getValue('slide_id');						
 			$layer->title 			= Tools::getValue('title');
@@ -484,7 +484,7 @@ class JmsSliderlayer extends Module
 			for ($i = 0; $i < $total_layers; $i++) 
 			{
 				$layer_id = $layer_ids[$i];
-				$layer = new JmsLayer((int)$layer_ids[$i]);
+				$layer = new MfLayer((int)$layer_ids[$i]);
 				if (!Validate::isLoadedObject($layer))
 				{
 					$this->_html .= $this->displayError($this->l('Invalid id_layer'));
@@ -527,7 +527,7 @@ class JmsSliderlayer extends Module
 
 		elseif (Tools::isSubmit('delete_id_slide'))
 		{
-			$slide = new JmsSlide((int)Tools::getValue('delete_id_slide'));
+			$slide = new MfSlide((int)Tools::getValue('delete_id_slide'));
 			$res = $slide->delete();
 			$this->clearCache();
 			if (!$res)
@@ -537,7 +537,7 @@ class JmsSliderlayer extends Module
 		}
 		elseif (Tools::isSubmit('delete_id_layer') && Tools::getValue('id_slide')) 
 		{
-			$layer = new JmsLayer((int)Tools::getValue('delete_id_layer'));
+			$layer = new MfLayer((int)Tools::getValue('delete_id_layer'));
 			$res = $layer->delete();
 			$this->clearCache();
 			if (!$res)
@@ -559,14 +559,14 @@ class JmsSliderlayer extends Module
 	}
 	public function clearCache()
 	{
-		$this->_clearCache('jmssliderlayer.tpl');
+		$this->_clearCache('mfsliderlayer.tpl');
 	}
 	public function hookActionShopDataDuplication($params)
 	{
 		Db::getInstance()->execute('
-		INSERT IGNORE INTO '._DB_PREFIX_.'jms_sliderlayer (slide_id, id_shop)
+		INSERT IGNORE INTO '._DB_PREFIX_.'mf_sliderlayer (slide_id, id_shop)
 		SELECT slide_id, '.(int)$params['new_id_shop'].'
-		FROM '._DB_PREFIX_.'jms_sliderlayer
+		FROM '._DB_PREFIX_.'mf_sliderlayer
 		WHERE id_shop = '.(int)$params['old_id_shop']);
 		$this->clearCache();
 	}
@@ -642,8 +642,8 @@ class JmsSliderlayer extends Module
 		return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT hs.`slide_id` as id_slide, hss.`ordering`, hss.`active`, hss.`title`,
 			hss.`link`
-			FROM '._DB_PREFIX_.'jms_sliderlayer hs
-			LEFT JOIN '._DB_PREFIX_.'jms_sliderlayer_slides hss ON (hs.slide_id = hss.slide_id)			
+			FROM '._DB_PREFIX_.'mf_sliderlayer hs
+			LEFT JOIN '._DB_PREFIX_.'mf_sliderlayer_slides hss ON (hs.slide_id = hss.slide_id)			
 			WHERE id_shop = '.(int)$id_shop.
 			($active ? ' AND hss.`active` = 1' : ' ').'
 			ORDER BY hss.ordering'
@@ -656,8 +656,8 @@ class JmsSliderlayer extends Module
 		
 		return Db::getInstance(_PS_USE_SQL_SLAVE_)->getRow('
 			SELECT hs.`slide_id` as id_slide, hss.`title`, hss.`main_img`, hss.`bgfit`, hss.`bgrepeat`, hss.`bgposition`,hss.`bg_type`,hss.`bg_color`
-			FROM '._DB_PREFIX_.'jms_sliderlayer hs
-			LEFT JOIN '._DB_PREFIX_.'jms_sliderlayer_slides hss ON (hs.slide_id = hss.slide_id)			
+			FROM '._DB_PREFIX_.'mf_sliderlayer hs
+			LEFT JOIN '._DB_PREFIX_.'mf_sliderlayer_slides hss ON (hs.slide_id = hss.slide_id)			
 			WHERE id_shop = '.(int)$id_shop.
 			' AND hss.slide_id = '.$id_slide
 		);
@@ -668,7 +668,7 @@ class JmsSliderlayer extends Module
 			
 		return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT hs.*
-			FROM '._DB_PREFIX_.'jms_sliderlayer_layers hs						
+			FROM '._DB_PREFIX_.'mf_sliderlayer_layers hs						
 			WHERE hs.slide_id = '.(int)$id_slide.
 			($active ? ' AND hs.`active` = 1' : ' ').'
 			ORDER BY hs.ordering ASC,hs.layer_id ASC'
@@ -676,7 +676,7 @@ class JmsSliderlayer extends Module
 	}
 	public function getLayerImgs() 
 	{
-		$dir = _PS_MODULE_DIR_.'jmssliderlayer/img/layers/';
+		$dir = _PS_MODULE_DIR_.'mfsliderlayer/img/layers/';
 		//get all image files with a .jpg extension.
 		$files = glob($dir.'*.{jpg,png,gif}', GLOB_BRACE);
 		$images = array();
@@ -690,7 +690,7 @@ class JmsSliderlayer extends Module
 	}
 	public function getThumbImgs() 
 	{
-		$dir = _PS_MODULE_DIR_.'jmssliderlayer/img/thumbs/';
+		$dir = _PS_MODULE_DIR_.'mfsliderlayer/img/thumbs/';
 		//get all image files with a .jpg extension.		
 		$files = glob($dir.'*.{jpg,png,gif}', GLOB_BRACE);
 		$images = array();
@@ -738,7 +738,7 @@ class JmsSliderlayer extends Module
 	public function slideExists($id_slide)
 	{
 		$req = 'SELECT hs.`slide_id` as id_slide
-				FROM `'._DB_PREFIX_.'jms_sliderlayer` hs
+				FROM `'._DB_PREFIX_.'mf_sliderlayer` hs
 				WHERE hs.`slide_id` = '.(int)$id_slide;
 		$row = Db::getInstance(_PS_USE_SQL_SLAVE_)->getRow($req);
 
@@ -748,7 +748,7 @@ class JmsSliderlayer extends Module
 	public function layerExists($id_layer)
 	{
 		$req = 'SELECT hs.`layer_id` as id_layer
-				FROM `'._DB_PREFIX_.'jms_sliderlayer_layers` hs
+				FROM `'._DB_PREFIX_.'mf_sliderlayer_layers` hs
 				WHERE hs.`layer_id` = '.(int)$id_layer;
 		$row = Db::getInstance(_PS_USE_SQL_SLAVE_)->getRow($req);
 
@@ -964,8 +964,8 @@ class JmsSliderlayer extends Module
 			13 => array('id' => 'fadeout','name' => 'fading'),
 			14 => array('id' => 'randomrotateout','name' => 'Fade in, Rotate from a Random position and Degree')
 		);
-		$grid_width = Configuration::get('JMS_SL_STARTWIDTH');
-		$grid_height = Configuration::get('JMS_SL_STARTHEIGHT');		
+		$grid_width = Configuration::get('MF_SL_STARTWIDTH');
+		$grid_height = Configuration::get('MF_SL_STARTHEIGHT');		
 		foreach ($layers as $key => $layer)
 			$layers[$key]['status'] = $this->displayLayerStatus($layer['layer_id'], $layer['active'], $id_slide);
 		$root_url = _PS_BASE_URL_.__PS_BASE_URI__;
@@ -1229,7 +1229,7 @@ class JmsSliderlayer extends Module
 						'type' => 'img',
 						'label' => $this->l('Background Image'),
 						'name' => 'main_img',
-						'link' => $this->context->link->getAdminLink('AdminJms_sliderlayer', true),						 						
+						'link' => $this->context->link->getAdminLink('AdminMf_sliderlayer', true),						 						
 						'pdesc' => $this->l('Select Background Image for slide'),						
 						'form_group_class' => 'bg_img',
 						'tab' => 'images'
@@ -1243,7 +1243,7 @@ class JmsSliderlayer extends Module
 							'id' => 'id',
 							'name' => 'name'                               
 						),
-						'desc' => $this->l('Please upload thumbnail image to modules/jmssliderlayer/img/thumbs/ folder.If use Default it will get thumbnail of background image.'),																
+						'desc' => $this->l('Please upload thumbnail image to modules/mfsliderlayer/img/thumbs/ folder.If use Default it will get thumbnail of background image.'),																
 						'tab' => 'images'
 					),
 					array(
@@ -1395,7 +1395,7 @@ class JmsSliderlayer extends Module
 
 		if (Tools::isSubmit('id_slide') && $this->slideExists((int)Tools::getValue('id_slide')))
 		{
-			$slide = new JmsSlide((int)Tools::getValue('id_slide'));
+			$slide = new MfSlide((int)Tools::getValue('id_slide'));
 			$fields_form['form']['input'][] = array('type' => 'hidden', 'name' => 'id_slide');
 			$fields_form['form']['input'][] = array('type' => 'hidden', 'name' => 'ordering');			
 			if (count($slide->main_img) > 0)
@@ -1950,7 +1950,7 @@ class JmsSliderlayer extends Module
 							'query' => $this->getLayerImgs(),'id' => 'id',
 							'name' => 'id'
 						),
-						'desc' => $this->l('Please upload layers image to modules/jmssliderlayer/img/layers/ folder.'),
+						'desc' => $this->l('Please upload layers image to modules/mfsliderlayer/img/layers/ folder.'),
 						'form_group_class' => 'layer_img',
 						'tab' => 'layer_data'
 					),
@@ -2032,7 +2032,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('The mode of the slider'),
-						'name' => 'JMS_SL_MODE',
+						'name' => 'MF_SL_MODE',
 						'desc' => $this->l('Slider Mode (boxed, fullwidth, fullscreen).'),
 						'options' => array('query' => array(0 => array('id' => 'boxed'),1 => array('id' => 'fullwidth'),2 => array('id' => 'fullscreen')),'id' => 'id','name' => 'id'),
 						'tab' => 'general'
@@ -2040,7 +2040,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Slider Class Suffix'),
-						'name' => 'JMS_SL_CLASSSUFFIX',
+						'name' => 'MF_SL_CLASSSUFFIX',
 						'desc' => $this->l('Class Suffix for slider, this class added to cover div of slider.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'general'							
@@ -2048,7 +2048,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'switch',
 						'label' => $this->l('Touch Enabled'),
-						'name' => 'JMS_SL_TOUCHENABLED',
+						'name' => 'MF_SL_TOUCHENABLED',
 						'desc' => $this->l('Enable Swipe Function on touch devices.'),
 						'values'    => array(
 							array('id'    => 'active_on','value' => 1,'label' => $this->l('Enabled')),
@@ -2059,7 +2059,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Delay'),
-						'name' => 'JMS_SL_DELAY',
+						'name' => 'MF_SL_DELAY',
 						'desc' => $this->l('The time one slide stays on the screen in Milliseconds'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'general'						
@@ -2067,7 +2067,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Grid Height'),
-						'name' => 'JMS_SL_STARTHEIGHT',
+						'name' => 'MF_SL_STARTHEIGHT',
 						'desc' => $this->l('This Height of the Grid where Layers are displayed in Pixel. This Height is the Max Height of the Slider in Fullwidth Layout and in Responsive Layout. In Fullscreen Layout the Grid will be centered Vertically in case the Slider is higher than this value.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'general'							
@@ -2075,7 +2075,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Grid Width'),
-						'name' => 'JMS_SL_STARTWIDTH',
+						'name' => 'MF_SL_STARTWIDTH',
 						'desc' => $this->l('This Width of the Grid where Layers are displayed in Pixel. This Width is the Max Width of the Slider in Responsive Layout. In Fullscreen and in FullWidth Layout the Grid will be centered Horizontally in case the Slider is wider than this value.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'general'							
@@ -2083,7 +2083,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Slider Shadow'),
-						'name' => 'JMS_SL_SHADOW',
+						'name' => 'MF_SL_SHADOW',
 						'desc' => $this->l('The shadow style of the slider box.'),
 						'options' => array('query' => array(0 => array('id' => 0,'name' => 'No Shadow'),1 => array('id' => 1,'name' => 'Shadow 1'),2 => array('id' => 2,'name' => 'Shadow 2'),3 => array('id' => 3,'name' => 'Shadow 3')),'id' => 'id','name' => 'name'),
 						'tab' => 'general'						
@@ -2091,7 +2091,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Spinner'),
-						'name' => 'JMS_SL_SPINNER',
+						'name' => 'MF_SL_SPINNER',
 						'desc' => $this->l('The Layout of Loader. If not defined, it will use the basic spinner.'),
 						'options' => array('query' => array(0 => array('id' => 'spinner1','name' => 'Spinner 1'),1 => array('id' => 'spinner2','name' => 'Spinner 2'),2 => array('id' => 'spinner3','name' => 'Spinner 3'),3 => array('id' => 'spinner4','name' => 'Spinner 4'),4 => array('id' => 'spinner5','name' => 'Spinner 5')),'id' => 'id','name' => 'name'),
 						'tab' => 'general'
@@ -2099,7 +2099,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'switch',
 						'label' => $this->l('On Hover Stop'),
-						'name' => 'JMS_SL_ONHOVERSTOP',
+						'name' => 'MF_SL_ONHOVERSTOP',
 						'desc' => $this->l('Stop the Timer if mouse is hovering the Slider.  Caption/Layer animations are not stopped !! They will just play to the end.'),
 						'values'    => array(
 							array('id'    => 'active_on','value' => 1,'label' => $this->l('Enabled')),
@@ -2110,7 +2110,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'switch',
 						'label' => $this->l('Hide Timer Bar'),
-						'name' => 'JMS_SL_HIDETIMERBAR',
+						'name' => 'MF_SL_HIDETIMERBAR',
 						'desc' => $this->l('Hidden the Timer Bar.'),
 						'values'    => array(
 							array('id'    => 'active_on','value' => 1,'label' => $this->l('Enabled')),
@@ -2121,7 +2121,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Timer Bar Position'),
-						'name' => 'JMS_SL_TIMERBARPOS',
+						'name' => 'MF_SL_TIMERBARPOS',
 						'desc' => $this->l('The Position of timer bar.'),
 						'options' => array('query' => array(0 => array('id' => 'top'),1 => array('id' => 'bottom')),'id' => 'id','name' => 'id'),
 						'tab' => 'general'							
@@ -2129,7 +2129,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Use Google Font'),
-						'name' => 'JMS_SL_GOOGLEFONT',
+						'name' => 'MF_SL_GOOGLEFONT',
 						'desc' => $this->l('Enter google font family it loaded when use slider.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'general'							
@@ -2138,7 +2138,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'switch',
 						'label' => $this->l('Keyboard Navigation'),
-						'name' => 'JMS_SL_NAVIGATION',
+						'name' => 'MF_SL_NAVIGATION',
 						'desc' => $this->l('Allows to use the Left/Right Arrow for Keyboard navigation when Slider is in Focus.'),
 						'values'    => array(
 							array('id'    => 'active_on','value' => 1,'label' => $this->l('Enabled')),
@@ -2149,7 +2149,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Navigation Type'),
-						'name' => 'JMS_SL_NAVIGATIONTYPE',
+						'name' => 'MF_SL_NAVIGATIONTYPE',
 						'desc' => $this->l('Display type of the "bullet/thumbnail" bar (Default:"None").'),
 						'options' => array('query' => array(0 => array('id' => '','name' => 'None'),1 => array('id' => 'bullet','name' => 'Bullet'),2 => array('id' => 'thumb','name' => 'Thumb')),'id' => 'id','name' => 'name'),
 						'tab' => 'navigation'							
@@ -2157,7 +2157,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Navigation Arrows'),
-						'name' => 'JMS_SL_NAVIGATIONARROWS',
+						'name' => 'MF_SL_NAVIGATIONARROWS',
 						'desc' => $this->l('Display position of the Navigation Arrows.'),
 						'options' => array('query' => array(0 => array('id' => 'nexttobullets','name' => 'Next to Bullets'),1 => array('id' => 'solo','name' => 'Independent Position')),'id' => 'id','name' => 'name'),
 						'tab' => 'navigation'							
@@ -2165,7 +2165,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Navigation Style'),
-						'name' => 'JMS_SL_NAVIGATIONSTYLE',
+						'name' => 'MF_SL_NAVIGATIONSTYLE',
 						'desc' => $this->l("The style of Bullets and Arrows if the navigation type is 'Bullet'."),
 						'options' => array('query' => array(0 => array('id' => 'preview1','name' => 'Preview 1'),1 => array('id' => 'preview2','name' => 'Preview 2'),2 => array('id' => 'preview3','name' => 'Preview 3'),3 => array('id' => 'preview4','name' => 'Preview 4'),4 => array('id' => 'round','name' => 'Round'),5 => array('id' => 'square','name' => 'Square'),6 => array('id' => 'round-old','name' => 'Round Old'),7 => array('id' => 'square-old','name' => 'Square Old'),8 => array('id' => 'navbar-old','name' => 'Navbar Old')),'id' => 'id','name' => 'name'),
 						'tab' => 'navigation'							
@@ -2173,7 +2173,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Navigation Horizontal Align'),
-						'name' => 'JMS_SL_NAVIGATIONHALIGN',
+						'name' => 'MF_SL_NAVIGATIONHALIGN',
 						'desc' => $this->l('Horizontal Align of the Navigation bullets / thumbs (depending on which navigation type was selected).'),
 						'options' => array('query' => array(0 => array('id' => 'center','name' => 'Center'),1 => array('id' => 'left','name' => 'Left'),2 => array('id' => 'right','name' => 'Right')),'id' => 'id','name' => 'name'),
 						'tab' => 'navigation'							
@@ -2181,7 +2181,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'select',
 						'label' => $this->l('Navigation Vertical Align'),
-						'name' => 'JMS_SL_NAVIGATIONVALIGN',
+						'name' => 'MF_SL_NAVIGATIONVALIGN',
 						'desc' => $this->l('Vertical Align of the Navigation bullets / thumbs (depending on which navigation type was selected).'),
 						'options' => array('query' => array(0 => array('id' => 'center','name' => 'Center'),1 => array('id' => 'top','name' => 'Top'),2 => array('id' => 'bottom','name' => 'Bottom')),'id' => 'id','name' => 'name'),
 						'tab' => 'navigation'							
@@ -2189,7 +2189,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Navigation Horizontal Offset'),
-						'name' => 'JMS_SL_NAVIGATIONHOFFSET',
+						'name' => 'MF_SL_NAVIGATIONHOFFSET',
 						'desc' => $this->l('The Horizontal Offset position of the navigation depending on the aligned position.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'navigation'							
@@ -2197,7 +2197,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Navigation Vertical Offset'),
-						'name' => 'JMS_SL_NAVIGATIONVOFFSET',
+						'name' => 'MF_SL_NAVIGATIONVOFFSET',
 						'desc' => $this->l('The Vertical Offset position of the navigation depending on the aligned position.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'navigation'							
@@ -2205,7 +2205,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'switch',
 						'label' => $this->l('Image Resize'),
-						'name' => 'JMS_SL_IMGRESIZE',
+						'name' => 'MF_SL_IMGRESIZE',
 						'desc' => $this->l('Image resize setting for background image.'),
 						'values'    => array(
 							array(
@@ -2224,7 +2224,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Image Width'),
-						'name' => 'JMS_SL_IMGWIDTH',
+						'name' => 'MF_SL_IMGWIDTH',
 						'desc' => $this->l('This Width of image in Pixel. This Value use for resize image and Max-Width.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'image'							
@@ -2232,7 +2232,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Image Height'),
-						'name' => 'JMS_SL_IMGHEIGHT',
+						'name' => 'MF_SL_IMGHEIGHT',
 						'desc' => $this->l('This Height of image in Pixel. This Value use for resize image and Max-Height.'),
 						'class' => ' fixed-width-xl',	
 						'tab' => 'image'							
@@ -2240,7 +2240,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Thumbnail Width'),
-						'name' => 'JMS_SL_THUMBWIDTH',
+						'name' => 'MF_SL_THUMBWIDTH',
 						'desc' => $this->l('This Width of thumbnail in Pixel. This Value use for resize image and Max-Width.'),
 						'class' => ' fixed-width-xl',
 						'tab' => 'image'							
@@ -2248,7 +2248,7 @@ class JmsSliderlayer extends Module
 					array(
 						'type' => 'text',
 						'label' => $this->l('Thumbnail Height'),
-						'name' => 'JMS_SL_THUMBHEIGHT',
+						'name' => 'MF_SL_THUMBHEIGHT',
 						'desc' => $this->l('This Height of thumbnail in Pixel. This Value use for resize image and Max-Width.'),
 						'class' => ' fixed-width-xl',	
 						'tab' => 'image'							
@@ -2285,31 +2285,31 @@ class JmsSliderlayer extends Module
 	public function getConfigFieldsValues()
 	{
 		return array(
-			'JMS_SL_CLASSSUFFIX' => Tools::getValue('JMS_SL_CLASSSUFFIX', Configuration::get('JMS_SL_CLASSSUFFIX')),
-			'JMS_SL_DELAY' => Tools::getValue('JMS_SL_DELAY', Configuration::get('JMS_SL_DELAY')),
-			'JMS_SL_STARTHEIGHT' => Tools::getValue('JMS_SL_STARTHEIGHT', Configuration::get('JMS_SL_STARTHEIGHT')),
-			'JMS_SL_STARTWIDTH' => Tools::getValue('JMS_SL_STARTWIDTH', Configuration::get('JMS_SL_STARTWIDTH')),
-			'JMS_SL_NAVIGATION' => Tools::getValue('JMS_SL_NAVIGATION', Configuration::get('JMS_SL_NAVIGATION')),
-			'JMS_SL_NAVIGATIONTYPE' => Tools::getValue('JMS_SL_NAVIGATIONTYPE', Configuration::get('JMS_SL_NAVIGATIONTYPE')),
-			'JMS_SL_NAVIGATIONARROWS' => Tools::getValue('JMS_SL_NAVIGATIONARROWS', Configuration::get('JMS_SL_NAVIGATIONARROWS')),
-			'JMS_SL_NAVIGATIONSTYLE' => Tools::getValue('JMS_SL_NAVIGATIONSTYLE', Configuration::get('JMS_SL_NAVIGATIONSTYLE')),
-			'JMS_SL_NAVIGATIONHALIGN' => Tools::getValue('JMS_SL_NAVIGATIONHALIGN', Configuration::get('JMS_SL_NAVIGATIONHALIGN')),
-			'JMS_SL_NAVIGATIONVALIGN' => Tools::getValue('JMS_SL_NAVIGATIONVALIGN', Configuration::get('JMS_SL_NAVIGATIONVALIGN')),
-			'JMS_SL_NAVIGATIONHOFFSET' => Tools::getValue('JMS_SL_NAVIGATIONHOFFSET', Configuration::get('JMS_SL_NAVIGATIONHOFFSET')),
-			'JMS_SL_NAVIGATIONVOFFSET' => Tools::getValue('JMS_SL_NAVIGATIONVOFFSET', Configuration::get('JMS_SL_NAVIGATIONVOFFSET')),			
-			'JMS_SL_MODE' => Tools::getValue('JMS_SL_MODE', Configuration::get('JMS_SL_MODE')),
-			'JMS_SL_SHADOW' => Tools::getValue('JMS_SL_SHADOW', Configuration::get('JMS_SL_SHADOW')),			
-			'JMS_SL_SPINNER' => Tools::getValue('JMS_SL_SPINNER', Configuration::get('JMS_SL_SPINNER')),
-			'JMS_SL_ONHOVERSTOP' => Tools::getValue('JMS_SL_ONHOVERSTOP', Configuration::get('JMS_SL_ONHOVERSTOP')),
-			'JMS_SL_HIDETIMERBAR' => Tools::getValue('JMS_SL_HIDETIMERBAR', Configuration::get('JMS_SL_HIDETIMERBAR')),
-			'JMS_SL_TIMERBARPOS' => Tools::getValue('JMS_SL_TIMERBARPOS', Configuration::get('JMS_SL_TIMERBARPOS')),
-			'JMS_SL_TOUCHENABLED' => Tools::getValue('JMS_SL_TOUCHENABLED', Configuration::get('JMS_SL_TOUCHENABLED')),
-			'JMS_SL_IMGRESIZE' => Tools::getValue('JMS_SL_IMGRESIZE', Configuration::get('JMS_SL_IMGRESIZE')),
-			'JMS_SL_IMGWIDTH' => Tools::getValue('JMS_SL_IMGWIDTH', Configuration::get('JMS_SL_IMGWIDTH')),
-			'JMS_SL_IMGHEIGHT' => Tools::getValue('JMS_SL_IMGHEIGHT', Configuration::get('JMS_SL_IMGHEIGHT')),
-			'JMS_SL_THUMBWIDTH' => Tools::getValue('JMS_SL_THUMBWIDTH', Configuration::get('JMS_SL_THUMBWIDTH')),
-			'JMS_SL_THUMBHEIGHT' => Tools::getValue('JMS_SL_THUMBHEIGHT', Configuration::get('JMS_SL_THUMBHEIGHT')),
-			'JMS_SL_GOOGLEFONT' => Tools::getValue('JMS_SL_GOOGLEFONT', Configuration::get('JMS_SL_GOOGLEFONT')),
+			'MF_SL_CLASSSUFFIX' => Tools::getValue('MF_SL_CLASSSUFFIX', Configuration::get('MF_SL_CLASSSUFFIX')),
+			'MF_SL_DELAY' => Tools::getValue('MF_SL_DELAY', Configuration::get('MF_SL_DELAY')),
+			'MF_SL_STARTHEIGHT' => Tools::getValue('MF_SL_STARTHEIGHT', Configuration::get('MF_SL_STARTHEIGHT')),
+			'MF_SL_STARTWIDTH' => Tools::getValue('MF_SL_STARTWIDTH', Configuration::get('MF_SL_STARTWIDTH')),
+			'MF_SL_NAVIGATION' => Tools::getValue('MF_SL_NAVIGATION', Configuration::get('MF_SL_NAVIGATION')),
+			'MF_SL_NAVIGATIONTYPE' => Tools::getValue('MF_SL_NAVIGATIONTYPE', Configuration::get('MF_SL_NAVIGATIONTYPE')),
+			'MF_SL_NAVIGATIONARROWS' => Tools::getValue('MF_SL_NAVIGATIONARROWS', Configuration::get('MF_SL_NAVIGATIONARROWS')),
+			'MF_SL_NAVIGATIONSTYLE' => Tools::getValue('MF_SL_NAVIGATIONSTYLE', Configuration::get('MF_SL_NAVIGATIONSTYLE')),
+			'MF_SL_NAVIGATIONHALIGN' => Tools::getValue('MF_SL_NAVIGATIONHALIGN', Configuration::get('MF_SL_NAVIGATIONHALIGN')),
+			'MF_SL_NAVIGATIONVALIGN' => Tools::getValue('MF_SL_NAVIGATIONVALIGN', Configuration::get('MF_SL_NAVIGATIONVALIGN')),
+			'MF_SL_NAVIGATIONHOFFSET' => Tools::getValue('MF_SL_NAVIGATIONHOFFSET', Configuration::get('MF_SL_NAVIGATIONHOFFSET')),
+			'MF_SL_NAVIGATIONVOFFSET' => Tools::getValue('MF_SL_NAVIGATIONVOFFSET', Configuration::get('MF_SL_NAVIGATIONVOFFSET')),			
+			'MF_SL_MODE' => Tools::getValue('MF_SL_MODE', Configuration::get('MF_SL_MODE')),
+			'MF_SL_SHADOW' => Tools::getValue('MF_SL_SHADOW', Configuration::get('MF_SL_SHADOW')),			
+			'MF_SL_SPINNER' => Tools::getValue('MF_SL_SPINNER', Configuration::get('MF_SL_SPINNER')),
+			'MF_SL_ONHOVERSTOP' => Tools::getValue('MF_SL_ONHOVERSTOP', Configuration::get('MF_SL_ONHOVERSTOP')),
+			'MF_SL_HIDETIMERBAR' => Tools::getValue('MF_SL_HIDETIMERBAR', Configuration::get('MF_SL_HIDETIMERBAR')),
+			'MF_SL_TIMERBARPOS' => Tools::getValue('MF_SL_TIMERBARPOS', Configuration::get('MF_SL_TIMERBARPOS')),
+			'MF_SL_TOUCHENABLED' => Tools::getValue('MF_SL_TOUCHENABLED', Configuration::get('MF_SL_TOUCHENABLED')),
+			'MF_SL_IMGRESIZE' => Tools::getValue('MF_SL_IMGRESIZE', Configuration::get('MF_SL_IMGRESIZE')),
+			'MF_SL_IMGWIDTH' => Tools::getValue('MF_SL_IMGWIDTH', Configuration::get('MF_SL_IMGWIDTH')),
+			'MF_SL_IMGHEIGHT' => Tools::getValue('MF_SL_IMGHEIGHT', Configuration::get('MF_SL_IMGHEIGHT')),
+			'MF_SL_THUMBWIDTH' => Tools::getValue('MF_SL_THUMBWIDTH', Configuration::get('MF_SL_THUMBWIDTH')),
+			'MF_SL_THUMBHEIGHT' => Tools::getValue('MF_SL_THUMBHEIGHT', Configuration::get('MF_SL_THUMBHEIGHT')),
+			'MF_SL_GOOGLEFONT' => Tools::getValue('MF_SL_GOOGLEFONT', Configuration::get('MF_SL_GOOGLEFONT')),
 			
 		);
 	}
@@ -2320,13 +2320,13 @@ class JmsSliderlayer extends Module
 
 		if (Tools::isSubmit('id_slide') && $this->slideExists((int)Tools::getValue('id_slide')))
 		{
-			$slide = new JmsSlide((int)Tools::getValue('id_slide'));
+			$slide = new MfSlide((int)Tools::getValue('id_slide'));
 			$fields['id_slide'] = (int)Tools::getValue('id_slide', $slide->id);	
 			$fields['ordering'] = (int)Tools::getValue('ordering', $slide->ordering);			
 		}
 		else 
 		{
-			$slide = new JmsSlide();
+			$slide = new MfSlide();
 			$slide->slotamount = 7;
 			$slide->masterspeed = 300;
 			$slide->bg_color = '#FFFFFF';
@@ -2366,12 +2366,12 @@ class JmsSliderlayer extends Module
 
 		if (Tools::isSubmit('id_layer') && $this->layerExists((int)Tools::getValue('id_layer')))
 		{
-			$layer = new JmsLayer((int)Tools::getValue('id_layer'));
+			$layer = new MfLayer((int)Tools::getValue('id_layer'));
 			$fields['id_layer'] = (int)Tools::getValue('id_layer', $layer->id);			
 		}
 		else 
 		{
-			$layer = new JmsLayer();
+			$layer = new MfLayer();
 			$layer->data_x = 0;
 			$layer->data_y = 0;
 			$layer->speed = 700;
@@ -2426,8 +2426,8 @@ class JmsSliderlayer extends Module
 		$id_shop = $this->context->shop->id;		
 		$slides = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT sls.*
-			FROM '._DB_PREFIX_.'jms_sliderlayer sl
-			LEFT JOIN '._DB_PREFIX_.'jms_sliderlayer_slides sls ON (sl.slide_id = sls.slide_id)			
+			FROM '._DB_PREFIX_.'mf_sliderlayer sl
+			LEFT JOIN '._DB_PREFIX_.'mf_sliderlayer_slides sls ON (sl.slide_id = sls.slide_id)			
 			WHERE id_shop = '.(int)$id_shop.
 			' AND sls.`active` = 1 ORDER BY sls.ordering'
 		);
@@ -2437,7 +2437,7 @@ class JmsSliderlayer extends Module
 		{
 			$slides[$i]['layers'] = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT sll.*
-			FROM '._DB_PREFIX_.'jms_sliderlayer_layers sll						
+			FROM '._DB_PREFIX_.'mf_sliderlayer_layers sll						
 			WHERE slide_id = '.(int)$slide['slide_id'].
 			' AND sll.`active` = 1 ORDER BY sll.ordering ASC, sll.layer_id ASC'
 			);			 
@@ -2466,7 +2466,7 @@ class JmsSliderlayer extends Module
 			'root_url' => $root_url,
 			'config' => $config
 		));		
-		return $this->display(__FILE__, 'jmssliderlayer.tpl');
+		return $this->display(__FILE__, 'mfsliderlayer.tpl');
 	}
 	public function hookDisplayTopColumn() 
 	{	
@@ -2480,7 +2480,7 @@ class JmsSliderlayer extends Module
 	{
 		return $this->hookDisplayHome();
 	}
-	public function hookdisplaySlideshow($params)
+	public function hookdisplayGptSlider($params)
 	{
 		return $this->hookdisplayTop();
 	}

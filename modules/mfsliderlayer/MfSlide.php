@@ -10,7 +10,7 @@
 *  @Website: http://www.joommasters.com
 */
 
-class JmsSlide extends ObjectModel
+class MfSlide extends ObjectModel
 {
 	public $title;
 	public $transition;
