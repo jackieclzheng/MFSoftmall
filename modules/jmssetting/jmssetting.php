@@ -956,14 +956,14 @@ class JmsSetting extends Module
 			// var_dump($id_module && $id_module != $array['id_module']);	
 			// Check errors
 			if ($id_module && $id_module != $array['id_module'])
-				var_dump("begin foreach01");
+				// var_dump("begin foreach01");
 				continue;
 
 			// var_dump("get instance by name");
 			// var_dump(Module::getInstanceByName($array['module']));
 
 			if (!($moduleInstance = Module::getInstanceByName($array['module'])))
-				var_dump("begin foreach02");
+				// var_dump("begin foreach02");
 				continue;
 			
 			// var_dump("begin foreach2");	
@@ -995,7 +995,7 @@ class JmsSetting extends Module
 				$orhook = ($this->jmsHooks[$moduleInstance->id]);				
 				$hook_callable = is_callable(array($moduleInstance, 'hook'.$orhook));				
 				$hook_retro_callable = is_callable(array($moduleInstance, 'hook'.$ohook));
-				var_dump("begin foreach5");
+				// var_dump("begin foreach5");
 								
 			} 
 			else if (in_array($hook_name, array('displayTopRight','displayTopNav','displaySlideshow','displayTopsl','displayTopContent')))
