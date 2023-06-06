@@ -910,8 +910,8 @@ class JmsSetting extends Module
 	public function exec($hook_name, $hook_args = array(), $id_module = null)	
 	{	
 		
-		var_dump("Jms begin");
-		var_dump($hook_name);
+		// var_dump("Jms begin");
+		// var_dump($hook_name);
 		// Check arguments validity
 		if (($id_module && !is_numeric($id_module)) || !Validate::isHookName($hook_name))
 			// var_dump("hook exec01");
@@ -941,22 +941,32 @@ class JmsSetting extends Module
 
 		$retro_hook_name = Hook::getRetroHookName($hook_name);
 
-		var_dump($retro_hook_name);
+		// var_dump($retro_hook_name);
 		// Look on modules list
 		$altern = 0;
-		$output = '';				
+		$output = '';
+
+		// var_dump($module_list);
+
 		foreach ($module_list as $array)
 		{			
-			var_dump("begin foreach");	
+			// var_dump("begin foreach");
+			// var_dump($id_module);
+			// var_dump($array['id_module']);
+			// var_dump($id_module && $id_module != $array['id_module']);	
 			// Check errors
 			if ($id_module && $id_module != $array['id_module'])
 				var_dump("begin foreach01");
 				continue;
+
+			// var_dump("get instance by name");
+			// var_dump(Module::getInstanceByName($array['module']));
+
 			if (!($moduleInstance = Module::getInstanceByName($array['module'])))
 				var_dump("begin foreach02");
 				continue;
 			
-			var_dump("begin foreach2");	
+			// var_dump("begin foreach2");	
 			// Check permissions
 			$exceptions = $moduleInstance->getExceptions($array['id_hook']);
 			if (in_array(Dispatcher::getInstance()->getController(), $exceptions))
@@ -966,21 +976,21 @@ class JmsSetting extends Module
 			
 			// Check which / if method is callable
 			
-			var_dump("begin foreach3");
+			// var_dump("begin foreach3");
 			$hook_callable = is_callable(array($moduleInstance, 'hook'.$hook_name));
 			
-			var_dump("hook callable");
-			var_dump($hook_callable);
+			// var_dump("hook callable");
+			// var_dump($hook_callable);
 
 			$ohook = $orhook = '';
 			$hook_retro_callable = is_callable(array($moduleInstance, 'hook'.$retro_hook_name));
 			
-			var_dump("hook retro callable");
-			var_dump($hook_retro_callable);
+			// var_dump("hook retro callable");
+			// var_dump($hook_retro_callable);
 
 			if (array_key_exists($moduleInstance->id, $this->jmsHooks))
 			{
-				var_dump("begin foreach4");
+				// var_dump("begin foreach4");
 				$ohook = Hook::getRetroHookName($this->jmsHooks[$moduleInstance->id]);				
 				$orhook = ($this->jmsHooks[$moduleInstance->id]);				
 				$hook_callable = is_callable(array($moduleInstance, 'hook'.$orhook));				
@@ -990,33 +1000,33 @@ class JmsSetting extends Module
 			} 
 			else if (in_array($hook_name, array('displayTopRight','displayTopNav','displaySlideshow','displayTopsl','displayTopContent')))
 			{
-				var_dump("begin foreach6");
+				// var_dump("begin foreach6");
 				$jms_old_hook = 'Top';
 				$jms_retro_hook = Hook::getRetroHookName($jms_old_hook);
 				$hook_callable = is_callable(array($moduleInstance, 'hook'.$jms_old_hook));
 				$hook_retro_callable = is_callable(array($moduleInstance, 'hook'.$jms_retro_hook));
-				var_dump("begin foreach7");
+				// var_dump("begin foreach7");
 						
 			} 
 			else if (in_array($hook_name, array('displayBotsl','displayFootLeft','displayFootRight','displayBotContent')))
 			{				
-				var_dump("begin foreach8");
+				// var_dump("begin foreach8");
 				$jms_old_hook = 'Footer';
 				$jms_retro_hook = Hook::getRetroHookName($jms_old_hook);
 				$hook_callable = is_callable(array($moduleInstance, 'hook'.$jms_old_hook));
 				$hook_retro_callable = is_callable(array($moduleInstance, 'hook'.$jms_retro_hook));
-				var_dump("begin foreach9");
+				// var_dump("begin foreach9");
 			}
 				
 			if (($hook_callable || $hook_retro_callable || $jms_retro_hook) && Module::preCall($moduleInstance->name))
 			{
 			
-				var_dump("begin foreach10");
+				// var_dump("begin foreach10");
 				$hook_args['altern'] = ++$altern;
 				if (array_key_exists($moduleInstance->id, $this->jmsHooks)) 
 				{
 					
-					var_dump("begin foreach11");
+					// var_dump("begin foreach11");
 					if ($hook_callable)
 						$display = $moduleInstance->{'hook'.$orhook}($hook_args);
 					else if ($hook_retro_callable)
@@ -1024,7 +1034,7 @@ class JmsSetting extends Module
 				}
 				else 
 				{
-					var_dump("begin foreach12");
+					// var_dump("begin foreach12");
 					// Call hook method
 					if ($hook_callable)
 						$display = $moduleInstance->{'hook'.$jms_old_hook}($hook_args);		
@@ -1035,18 +1045,19 @@ class JmsSetting extends Module
 				// Live edit
 				if ($array['live_edit'] && Tools::isSubmit('live_edit') && Tools::getValue('ad') && Tools::getValue('liveToken') == Tools::getAdminToken('AdminModulesPositions'.(int)Tab::getIdFromClassName('AdminModulesPositions').(int)Tools::getValue('id_employee')))
 				{
-					var_dump("begin foreach13");
+					// var_dump("begin foreach13");
 					$live_edit = true;
 					$output .= self::wrapLiveEdit($display, $moduleInstance, $array['id_hook']);
 				}
 				else
-					var_dump("begin foreach14");
+					// var_dump("begin foreach14");
 					$output .= $display;
 			}
 
 		}
 
-		var_dump("JMS end");
+		// var_dump("JMS end");
+		// var_dump($output);
 		// Return html string
 		return ($live_edit ? '<script type="text/javascript">hooks_list.push(\''.$hook_name.'\'); </script>
 				<div id="'.$hook_name.'" class="dndHook" style="min-height:50px">' : '').$output.($live_edit ? '</div>' : '');
@@ -1723,13 +1734,17 @@ class JmsSetting extends Module
 		$this->context->smarty->assign('productlist_op', $productlist_op);
 		$this->context->smarty->assign('HOOK_TOPSL', $this->exec('displayTopsl'));
 		$this->context->smarty->assign('HOOK_BOTSL', $this->exec('displayBotsl'));
+		
+		// var_dump("JMS Slidershowvardump");
+		// var_dump($this->exec('displaySlideshow'));
+		
 		$this->context->smarty->assign('HOOK_SLIDESHOW', $this->exec('displaySlideshow'));
 		// $this->context->smarty->assign('HOOK_GPT_SLIDE', $this->exec('displaySlideshow'));
 		
 		// var_dump($this->exec('displaySlideshow'));
-		var_dump("JMS displayGptSliderr");
-		var_dump($this->exec('displayGptSlider'));
-		die;
+		// var_dump("JMS displayGptSlider");
+		// var_dump($this->exec('displayGptSlider'));
+		// die;
 		
 		$this->context->smarty->assign('HOOK_GPT_SLIDE', $this->exec('displayGptSlider'));
 		$this->context->smarty->assign('HOOK_TOPNAV', $this->exec('displayTopNav'));		
