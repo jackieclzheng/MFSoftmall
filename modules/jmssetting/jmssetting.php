@@ -960,13 +960,13 @@ class JmsSetting extends Module
 				continue;
 
 			var_dump("get instance by name");
-			// var_dump(Module::getInstanceByName($array['module']));
+			var_dump(Module::getInstanceByName($array['module']));
 
 			if (!($moduleInstance = Module::getInstanceByName($array['module'])))
 				// var_dump("begin foreach02");
 				continue;
 			
-			// var_dump("begin foreach2");	
+			var_dump("begin foreach2");	
 			// Check permissions
 			$exceptions = $moduleInstance->getExceptions($array['id_hook']);
 			if (in_array(Dispatcher::getInstance()->getController(), $exceptions))
@@ -1747,7 +1747,7 @@ class JmsSetting extends Module
 		
 		$this->context->smarty->assign('HOOK_SLIDESHOW', $this->exec('displaySlideshow'));
 
-		die;
+		// die;
 
 		// $this->context->smarty->assign('HOOK_GPT_SLIDE', $this->exec('displaySlideshow'));
 		
@@ -1757,6 +1757,9 @@ class JmsSetting extends Module
 		// die;
 		
 		$this->context->smarty->assign('HOOK_GPT_SLIDE', $this->exec('displayGptSlider'));
+
+		die;
+
 		$this->context->smarty->assign('HOOK_TOPNAV', $this->exec('displayTopNav'));		
 		$this->context->smarty->assign('HOOK_BOTCONTENT', $this->exec('displayBotContent'));		
 		// $this->context->smarty->assign('HOOK_TOPCONTENT', $this->exec('displayTopContent'));		
