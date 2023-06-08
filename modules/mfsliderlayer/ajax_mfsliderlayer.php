@@ -12,7 +12,7 @@
 
 include_once('../../config/config.inc.php');
 include_once('../../init.php');
-include_once('jmssliderlayer.php');
+include_once('mfsliderlayer.php');
 
 $context = Context::getContext();
 $slides = array();
@@ -25,13 +25,13 @@ if (Tools::getValue('action') == 'updateSlidesOrdering' && Tools::getValue('slid
 	foreach ($slides as $position => $id_slide)
 	{		
 		$res = Db::getInstance()->execute('
-			UPDATE `'._DB_PREFIX_.'jms_sliderlayer_slides` SET `ordering` = '.(int)$position.'
+			UPDATE `'._DB_PREFIX_.'mf_sliderlayer_slides` SET `ordering` = '.(int)$position.'
 			WHERE `slide_id` = '.(int)$id_slide
 		);
 
 	}
-	$jms_slider = new JmsSlide();
-	$jms_slider->clearCache();
+	$mf_slider = new MfSlide();
+	$mf_slider->clearCache();
 } 
 else if (Tools::getValue('action') == 'addLayer' && Tools::getValue('slide_id'))
 {
@@ -41,14 +41,14 @@ else if (Tools::getValue('action') == 'addLayer' && Tools::getValue('slide_id'))
 	{
 		$layer_text	= Tools::getValue('layer_text');
 		$res = Db::getInstance()->execute('
-			INSERT INTO `'._DB_PREFIX_.'jms_sliderlayer_layers`(`title`,`slide_id`,`data_type`,`layer_text`,`active`) VALUES(\'new layer\','.$slide_id.',\''.$data_type.'\',\''.$layer_text.'\',1)'
+			INSERT INTO `'._DB_PREFIX_.'mf_sliderlayer_layers`(`title`,`slide_id`,`data_type`,`layer_text`,`active`) VALUES(\'new layer\','.$slide_id.',\''.$data_type.'\',\''.$layer_text.'\',1)'
 		);
 	} 
 	else if ($data_type == 'img') 
 	{
 		$layer_img	= Tools::getValue('layer_img');
 		$res = Db::getInstance()->execute('
-			INSERT INTO `'._DB_PREFIX_.'jms_sliderlayer_layers`(`title`,`slide_id`,`data_type`,`layer_img`,`active`) VALUES(\'new layer\','.$slide_id.',\''.$data_type.'\',\''.$layer_img.'\',1)'
+			INSERT INTO `'._DB_PREFIX_.'mf_sliderlayer_layers`(`title`,`slide_id`,`data_type`,`layer_img`,`active`) VALUES(\'new layer\','.$slide_id.',\''.$data_type.'\',\''.$layer_img.'\',1)'
 		);
 	} 
 	else 
@@ -57,7 +57,7 @@ else if (Tools::getValue('action') == 'addLayer' && Tools::getValue('slide_id'))
 		$video_width = Tools::getValue('video_width');
 		$video_height = Tools::getValue('video_height');		
 		$res = Db::getInstance()->execute('
-			INSERT INTO `'._DB_PREFIX_.'jms_sliderlayer_layers`(`title`,`slide_id`,`data_type`,`layer_video`,`video_width`,`video_height`,`active`) VALUES(\'new layer\','.$slide_id.',\''.$data_type.'\',\''.$layer_video.'\','.$video_width.','.$video_height.',1)'
+			INSERT INTO `'._DB_PREFIX_.'mf_sliderlayer_layers`(`title`,`slide_id`,`data_type`,`layer_video`,`video_width`,`video_height`,`active`) VALUES(\'new layer\','.$slide_id.',\''.$data_type.'\',\''.$layer_video.'\','.$video_width.','.$video_height.',1)'
 		);
 	}
 } 
@@ -67,10 +67,10 @@ else if (Tools::getValue('action') == 'updateLayersOrdering' && Tools::getValue(
 	foreach ($layers as $position => $id_layer)
 	{		
 		$res = Db::getInstance()->execute('
-			UPDATE `'._DB_PREFIX_.'jms_sliderlayer_layers` SET `ordering` = '.(int)$position.'
+			UPDATE `'._DB_PREFIX_.'mf_sliderlayer_layers` SET `ordering` = '.(int)$position.'
 			WHERE `layer_id` = '.(int)$id_layer
 		);
 	}
-	$jms_layer = new JmsLayer();
-	$jms_layer->clearCache();
+	$mf_layer = new MfLayer();
+	$mf_layer->clearCache();
 }

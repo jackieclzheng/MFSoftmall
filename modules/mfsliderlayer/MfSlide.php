@@ -35,7 +35,7 @@ class MfSlide extends ObjectModel
 	public $active;
 
 	public static $definition = array(
-		'table' => 'jms_sliderlayer_slides',
+		'table' => 'mf_sliderlayer_slides',
 		'primary' => 'slide_id',		
 		'fields' => array(			
 			'active' =>			array('type' => self::TYPE_BOOL, 'validate' => 'isBool', 'required' => true),
@@ -75,7 +75,7 @@ class MfSlide extends ObjectModel
 		
 		$res = parent::add($autodate, $null_values);
 		$res &= Db::getInstance()->execute('
-			INSERT INTO `'._DB_PREFIX_.'jms_sliderlayer` (`slide_id`,`id_shop` )
+			INSERT INTO `'._DB_PREFIX_.'mf_sliderlayer` (`slide_id`,`id_shop` )
 			VALUES('.(int)$this->id.','.(int)$id_shop.')'
 		);
 		
@@ -89,7 +89,7 @@ class MfSlide extends ObjectModel
 		$res &= $this->reOrderPositions();
 
 		$res &= Db::getInstance()->execute('
-			DELETE FROM `'._DB_PREFIX_.'jms_sliderlayer`
+			DELETE FROM `'._DB_PREFIX_.'mf_sliderlayer`
 			WHERE `slide_id` = '.(int)$this->id
 		);		
 		
@@ -105,7 +105,7 @@ class MfSlide extends ObjectModel
 
 		$max = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT MAX(hss.`ordering`) as ordering
-			FROM `'._DB_PREFIX_.'jms_sliderlayer_slides` hss, `'._DB_PREFIX_.'jms_sliderlayer` hs
+			FROM `'._DB_PREFIX_.'mf_sliderlayer_slides` hss, `'._DB_PREFIX_.'mf_sliderlayer` hs
 			WHERE hss.`slide_id` = hs.`slide_id` AND hs.`id_shop` = '.(int)$id_shop
 		);
 
@@ -114,14 +114,14 @@ class MfSlide extends ObjectModel
 
 		$rows = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 			SELECT hss.`ordering` as ordering, hss.`slide_id` as slide_id
-			FROM `'._DB_PREFIX_.'jms_sliderlayer_slides` hss
-			LEFT JOIN `'._DB_PREFIX_.'jms_sliderlayer` hs ON (hss.`slide_id` = hs.`slide_id`)
+			FROM `'._DB_PREFIX_.'mf_sliderlayer_slides` hss
+			LEFT JOIN `'._DB_PREFIX_.'mf_sliderlayer` hs ON (hss.`slide_id` = hs.`slide_id`)
 			WHERE hs.`id_shop` = '.(int)$id_shop.' AND hss.`ordering` > '.(int)$this->ordering
 		);
 
 		foreach ($rows as $row)
 		{
-			$current_slide = new JmsSlide($row['slide_id']);
+			$current_slide = new MfSlide($row['slide_id']);
 			--$current_slide->ordering;
 			$current_slide->update();
 			unset($current_slide);

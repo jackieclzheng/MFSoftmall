@@ -1777,6 +1777,7 @@ class ToolsCore
 	public static function file_exists_no_cache($filename)
 	{
 		clearstatcache();
+		// var_dump($filename);
 		return file_exists($filename);
 	}
 

@@ -47,7 +47,7 @@ class MfLayer extends ObjectModel
 	public $active;
 
 	public static $definition = array(
-		'table' => 'jms_sliderlayer_layers',
+		'table' => 'mf_sliderlayer_layers',
 		'primary' => 'layer_id',			
 		'fields' => array(			
 			'active' =>			array('type' => self::TYPE_BOOL, 'validate' => 'isBool', 'required' => true),
@@ -106,7 +106,7 @@ class MfLayer extends ObjectModel
 		$res = true;
 		
 		$res &= Db::getInstance()->execute('
-			DELETE FROM `'._DB_PREFIX_.'jms_sliderlayer_layers`
+			DELETE FROM `'._DB_PREFIX_.'mf_sliderlayer_layers`
 			WHERE `layer_id` = '.(int)$this->id
 		);
 		$res &= parent::delete();

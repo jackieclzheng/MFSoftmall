@@ -1,8 +1,8 @@
 
 INSERT INTO `ps_module` VALUES
 ('801','mfgpthtmltop','1','1.8.1'),
-('802','chatGptSlider','1','1.8.1'),
-('803','chatGptOrder','1','1.8.1');
+('802','mfsliderlayer','1','1.8.1'),
+('803','mfgptorderhtmlhome','1','1.8.1');
 
 
 INSERT INTO `ps_module_access` VALUES
@@ -66,3 +66,7 @@ INSERT INTO `ps_hook_alias` VALUES
 ('812','gptslider','displayGptSlider'),
 ('813','gptorder','displayGptOrder');
 
+
+INSERT INTO `ps_jms_hook_module` 
+(`module_id`, `id_shop`, `current_hook`, `old_hook`) 
+VALUES (802, 1, 'displayGptSlider', 'displayTop');
