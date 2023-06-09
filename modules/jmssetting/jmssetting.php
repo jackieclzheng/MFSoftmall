@@ -1063,7 +1063,7 @@ class JmsSetting extends Module
 		}
 
 		// var_dump("JMS end");
-		var_dump($output);
+		// var_dump($output);
 		// Return html string
 		return ($live_edit ? '<script type="text/javascript">hooks_list.push(\''.$hook_name.'\'); </script>
 				<div id="'.$hook_name.'" class="dndHook" style="min-height:50px">' : '').$output.($live_edit ? '</div>' : '');
@@ -1760,7 +1760,7 @@ class JmsSetting extends Module
 		
 		$this->context->smarty->assign('HOOK_GPT_SLIDE', $this->exec('displayGptSlider'));
 
-		die;
+		// die;
 
 		$this->context->smarty->assign('HOOK_TOPNAV', $this->exec('displayTopNav'));		
 		$this->context->smarty->assign('HOOK_BOTCONTENT', $this->exec('displayBotContent'));		

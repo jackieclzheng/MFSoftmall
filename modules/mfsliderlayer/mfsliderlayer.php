@@ -762,6 +762,8 @@ class MfSliderlayer extends Module
 		foreach ($slides as $key => $slide)
 			$slides[$key]['status'] = $this->displayStatus($slide['id_slide'], $slide['active']);
 
+		// var_dump($slides);
+		// die;	
 		$this->context->smarty->assign(
 			array(
 				'link' => $this->context->link,
@@ -2461,6 +2463,10 @@ class MfSliderlayer extends Module
 		$slides = $this->getSlideLayers();
 		$config = $this->getConfigFieldsValues();	
 		$root_url = _PS_BASE_URL_.__PS_BASE_URI__;
+
+		// var_dump($slides);
+		// die;
+
 		$this->smarty->assign(array(
 			'slides' => $slides,
 			'root_url' => $root_url,
