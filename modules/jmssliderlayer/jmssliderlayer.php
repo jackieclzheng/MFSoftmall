@@ -2459,7 +2459,15 @@ class JmsSliderlayer extends Module
 		if (!isset($this->context->controller->php_self) || $this->context->controller->php_self != 'index')
 			return;		
 		$slides = $this->getSlideLayers();
+
+		// var_dump($slides);
+		// die;
+
 		$config = $this->getConfigFieldsValues();	
+
+		// var_dump($config);
+		// die;
+
 		$root_url = _PS_BASE_URL_.__PS_BASE_URI__;
 		$this->smarty->assign(array(
 			'slides' => $slides,

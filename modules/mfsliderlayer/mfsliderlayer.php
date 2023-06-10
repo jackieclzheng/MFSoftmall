@@ -2464,6 +2464,9 @@ class MfSliderlayer extends Module
 		$config = $this->getConfigFieldsValues();	
 		$root_url = _PS_BASE_URL_.__PS_BASE_URI__;
 
+		// var_dump($config);
+		// die;
+
 		// var_dump($slides);
 		// die;
 
