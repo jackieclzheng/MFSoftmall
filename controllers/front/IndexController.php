@@ -40,6 +40,10 @@ class IndexControllerCore extends FrontController
 		// var_dump(Hook::exec('displayHome'));
 		// die;
 
+		// var_dump("indexcontroller");
+		// var_dump(Hook::exec('displayGptOrder'));
+		// die;
+
 		$this->context->smarty->assign(array(
 			'HOOK_HOME' => Hook::exec('displayHome'),
 			// 'HOOK_GPT_ORDER' => Hook::exec('displayHome'),
