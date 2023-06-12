@@ -418,8 +418,8 @@ class HookCore extends ObjectModel
 	 */
 	public static function exec($hook_name, $hook_args = array(), $id_module = null, $array_return = false, $check_exceptions = true, $use_push = false, $id_shop = null)
 	{
-		// var_dump($hook_name);
-		// var_dump("begin");
+		var_dump($hook_name);
+		var_dump("begin");
 		// die;
 		
 		if (defined('PS_INSTALLATION_IN_PROGRESS'))
@@ -470,7 +470,8 @@ class HookCore extends ObjectModel
 
 		$retro_hook_name = Hook::getRetroHookName($hook_name);
 
-		// var_dump($retro_hook_name);
+		var_dump("retro_hook_name");
+		var_dump($retro_hook_name);
 
 		// Look on modules list
 		$altern = 0;
@@ -506,7 +507,7 @@ class HookCore extends ObjectModel
 
 		foreach ($module_list as $array)
 		{
-			// var_dump("begin foreach");
+			var_dump("begin foreach");
 			// Check errors
 			if ($id_module && $id_module != $array['id_module'])
 				// var_dump("id_module");
@@ -553,20 +554,20 @@ class HookCore extends ObjectModel
 					continue;
 			}
 			
-			// var_dump("beforemoduleinstance");
+			var_dump("beforemoduleinstance");
 			if (!($moduleInstance = Module::getInstanceByName($array['module'])))
 				// var_dump("inmoduleinstance");
 				continue;
 
-			// var_dump("before module instance");	
+			var_dump("before module instance");	
 			// var_dump($moduleInstance);
-			// var_dump("after module instance");
+			var_dump("after module instance");
 
 			if ($use_push && !$moduleInstance->allow_push)
 				// var_dump("use_push");
 				continue;
 			
-			// var_dump("before hook name");	
+			var_dump("before hook name");	
 			// var_dump($hook_name);
 			// var_dump("after hook name");
 			// var_dunmp($moduleInstance);
@@ -574,12 +575,12 @@ class HookCore extends ObjectModel
 			// var_dump(array($moduleInstance, 'hook'.$hook_name));
 			// Check which / if method is callable
 			$hook_callable = is_callable(array($moduleInstance, 'hook'.$hook_name));
-			// var_dump("before hook callable");
-			// var_dump($hook_callable);
+			var_dump("before hook callable");
+			var_dump($hook_callable);
 			$hook_retro_callable = is_callable(array($moduleInstance, 'hook'.$retro_hook_name));
-			// var_dump("before retro");
-			// var_dump($retro_hook_name);
-			// var_dump($hook_retro_callable);
+			var_dump("before retro");
+			var_dump($retro_hook_name);
+			var_dump($hook_retro_callable);
 			// var_dump($hook_callable);
 			// var_dump($hook_retro_callable);
 
@@ -587,7 +588,7 @@ class HookCore extends ObjectModel
 
 			if (($hook_callable || $hook_retro_callable) && Module::preCall($moduleInstance->name))
 			{
-				// var_dump("after hook callable");
+				var_dump("after hook callable");
 
 				$hook_args['altern'] = ++$altern;
 
@@ -596,30 +597,32 @@ class HookCore extends ObjectModel
 
 				// Call hook method
 				if ($hook_callable){
-					// var_dump("display1");
+					var_dump("display1");
 					$display = $moduleInstance->{'hook'.$hook_name}($hook_args);
 				}
 					
 				elseif ($hook_retro_callable){
-					// var_dump("display2");
+					var_dump("display2");
 					// var_dump($moduleInstance->{'hook'.$retro_hook_name});
 					$display = $moduleInstance->{'hook'.$retro_hook_name}($hook_args);
+					var_dump("display2-1");
+					var_dump($display);
 				}
 					// $display = $moduleInstance->{'hook'.$retro_hook_name}($hook_args);
 				// Live edit
 				if (!$array_return && $array['live_edit'] && Tools::isSubmit('live_edit') && Tools::getValue('ad') && Tools::getValue('liveToken') == Tools::getAdminToken('AdminModulesPositions'.(int)Tab::getIdFromClassName('AdminModulesPositions').(int)Tools::getValue('id_employee')))
 				{
-					// var_dump("display3");
+					var_dump("display3");
 					$live_edit = true;
 					$output .= self::wrapLiveEdit($display, $moduleInstance, $array['id_hook']);
 				}
 				elseif ($array_return){
-					// var_dump("display4");
+					var_dump("display4");
 					$output[$moduleInstance->name] = $display;
 				}
 					// $output[$moduleInstance->name] = $display;
 				else{
-					// var_dump("display5");
+					var_dump("display5");
 					$output .= $display;
 				}
 					// $output .= $display;
@@ -633,16 +636,16 @@ class HookCore extends ObjectModel
 		}
 
 		if ($array_return){
-			// echo("hook home");
-			// echo("</br>");
-			// echo($output);
+			echo("hook home array return");
+			echo("</br>");
+			echo($output);
 			// die;
 			return $output;
 		}
 		else{
-			// echo($hook_name);
+			var_dump("output else");
 			// echo("</br>");
-			// echo($output);
+			var_dump($output);
 			// echo($live_edit ? '<script type="text/javascript">hooks_list.push(\''.$hook_name.'\');</script>
 			// <div id="'.$hook_name.'" class="dndHook" style="min-height:50px">' : '').$output.($live_edit ? '</div>' : '');
 			// die;

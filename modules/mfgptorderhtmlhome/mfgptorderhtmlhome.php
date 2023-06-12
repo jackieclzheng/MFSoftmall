@@ -12,22 +12,22 @@
 
 if (!defined('_PS_VERSION_'))
 	exit;
-include_once(_PS_MODULE_DIR_.'jmscustomhtmlhome/Jmshtmlhome.php');	
-class JmsCustomhtmlHome extends Module
+include_once(_PS_MODULE_DIR_.'mfgptorderhtmlhome/Mfhtmlhome.php');	
+class MfGptorderhtmlHome extends Module
 {
 	private $_html = '';
 	private $_postErrors = array();
 
 	public function __construct()
 	{
-		$this->name = 'jmscustomhtmlhome';
+		$this->name = 'mfcustomhtmlhome';
 		$this->tab = 'front_office_features';
 		$this->version = '1.1';
 		$this->author = 'Joommasters';
 		$this->bootstrap = true;
 		$this->need_instance = 0;
 		parent::__construct();
-		$this->displayName = $this->l('Jms Custom Html Home.');
+		$this->displayName = $this->l('Mf Custom Html Home.');
 		$this->description = $this->l('Enter html codes and show them in Home position of your theme.');
 		$this->ps_versions_compliancy = array('min' => '1.6', 'max' => _PS_VERSION_);
 	}
@@ -58,7 +58,7 @@ class JmsCustomhtmlHome extends Module
 	{
 		/* Slides */
 		$res = (bool)Db::getInstance()->execute('
-			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jmshtml_home` (
+			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'mfhtml_home` (
 				`html_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
 				`id_shop` int(10) unsigned NOT NULL,				
 				PRIMARY KEY (`html_id`, `id_shop`)
@@ -66,7 +66,7 @@ class JmsCustomhtmlHome extends Module
 		');
 		
 		$res = (bool)Db::getInstance()->execute('
-			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'jmshtml_home_lang` (
+			CREATE TABLE IF NOT EXISTS `'._DB_PREFIX_.'mfhtml_home_lang` (
 				`html_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
 				`id_lang` int(10) unsigned NOT NULL,				
 			  	`html` text NOT NULL,
@@ -82,8 +82,8 @@ class JmsCustomhtmlHome extends Module
 	 */
 	protected function deleteTables()
 	{
-		$res = Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jmshtml_home`;');
-		$res &= Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'jmshtml_home_lang`;');
+		$res = Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'mfhtml_home`;');
+		$res &= Db::getInstance()->execute('DROP TABLE IF EXISTS `'._DB_PREFIX_.'mfhtml_home_lang`;');
 		return $res;
 	}
 	public function getContent()
@@ -93,9 +93,9 @@ class JmsCustomhtmlHome extends Module
 		if (Tools::isSubmit('savehtmlhome'))
 		{	
 			if ($html_id) 
-				$info = new JmsHtmlHome((int)$html_id);
+				$info = new MfHtmlHome((int)$html_id);
 			else 							
-				$info = new JmsHtmlHome();
+				$info = new MfHtmlHome();
 				
 			$info->id_shop = $this->context->shop->id;
 			
@@ -106,7 +106,7 @@ class JmsCustomhtmlHome extends Module
 			if ($info->validateFields(false))
 			{
 				$info->save();
-				$this->_clearCache('jmscustomhtmlhome.tpl');
+				$this->_clearCache('mfcustomhtmlhome.tpl');
 			}
 			else
 				$html .= '<div class="conf error">'.$this->l('An error occurred while attempting to save.').'</div>';			
@@ -115,7 +115,7 @@ class JmsCustomhtmlHome extends Module
 		foreach (Language::getLanguages(false) as $lang)
 			if ($html_id)
 			{
-				$info = new JmsHtmlHome((int)$html_id);
+				$info = new MfHtmlHome((int)$html_id);
 				$helper->fields_value['html'][(int)$lang['id_lang']] = $info->html[(int)$lang['id_lang']];
 			}
 			else
@@ -152,7 +152,7 @@ class JmsCustomhtmlHome extends Module
 
 		$helper = new HelperForm();
 		$helper->module = $this;
-		$helper->name_controller = 'jmscustomhtmlhome';
+		$helper->name_controller = 'mfcustomhtmlhome';
 		$helper->identifier = $this->identifier;
 		$helper->token = Tools::getAdminTokenLite('AdminModules');
 		foreach (Language::getLanguages(false) as $lang)
@@ -186,31 +186,36 @@ class JmsCustomhtmlHome extends Module
 		$id_lang = $this->context->language->id;
 		
 		$sql = 'SELECT hs.`html_id` as html_id
-			FROM '._DB_PREFIX_.'jmshtml_home hs
-			LEFT JOIN '._DB_PREFIX_.'jmshtml_home_lang hsl ON (hs.html_id = hsl.html_id)
+			FROM '._DB_PREFIX_.'mfhtml_home hs
+			LEFT JOIN '._DB_PREFIX_.'mfhtml_home_lang hsl ON (hs.html_id = hsl.html_id)
 			WHERE (id_shop = '.(int)$id_shop.')
 			AND hsl.id_lang = '.(int)$id_lang;
 		
 		return Db::getInstance(_PS_USE_SQL_SLAVE_)->getValue($sql);
 	}
-	public function hookHome() 
+	public function hookGptOrder() 
 	{
 		$this->context = Context::getContext();
 		$id_shop = $this->context->shop->id;
 		$id_lang = $this->context->language->id;	
 		$sql = 'SELECT hsl.`html`
-			FROM '._DB_PREFIX_.'jmshtml_home hs
-			LEFT JOIN '._DB_PREFIX_.'jmshtml_home_lang hsl ON (hs.html_id = hsl.html_id)
+			FROM '._DB_PREFIX_.'mfhtml_home hs
+			LEFT JOIN '._DB_PREFIX_.'mfhtml_home_lang hsl ON (hs.html_id = hsl.html_id)
 			WHERE (id_shop = '.(int)$id_shop.') AND id_lang = '. (int)$id_lang;	
-		// var_dump($sql);
+		var_dump("order module sql");
+		var_dump($sql);
 		// die;	
 		$html = Db::getInstance(_PS_USE_SQL_SLAVE_)->getValue($sql);		
-				
+		
+		var_dump($html);
+
 		$this->smarty->assign(array(			
 			'html_home' => $html
-		));		
+		));
 		
-		return $this->display(__FILE__, 'jmscustomhtmlhome.tpl');
+		var_dump("order module before return");
+		
+		return $this->display(__FILE__, 'mfgptorderhtmlhome.tpl');
 	}	
 	
 	public function installFixtures()
@@ -270,7 +275,7 @@ class JmsCustomhtmlHome extends Module
 </div>
 </div>
 </div>';
-		$info = new JmsHtmlHome();
+		$info = new MfHtmlHome();
 		foreach (Language::getLanguages(false) as $lang)
 			$info->html[$lang['id_lang']] = $html_demo;
 		$info->id_shop = $this->context->shop->id;
