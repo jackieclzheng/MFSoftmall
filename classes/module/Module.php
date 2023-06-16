@@ -2058,6 +2058,10 @@ abstract class ModuleCore
 	*/
 	protected static function _isTemplateOverloadedStatic($module_name, $template)
 	{
+		// var_dump("module template 1");
+		// var_dump($module_name);
+		// var_dump($template);
+
 		if (Tools::file_exists_cache(_PS_THEME_DIR_.'modules/'.$module_name.'/'.$template))
 			return _PS_THEME_DIR_.'modules/'.$module_name.'/'.$template;
 		elseif (Tools::file_exists_cache(_PS_THEME_DIR_.'modules/'.$module_name.'/views/templates/hook/'.$template))
@@ -2075,6 +2079,8 @@ abstract class ModuleCore
 
 	protected function _isTemplateOverloaded($template)
 	{
+		// var_dump("_isTemplateOverloaded");
+		// var_dump($this->name);
 		return Module::_isTemplateOverloadedStatic($this->name, $template);
 	}
 
@@ -2098,12 +2104,26 @@ abstract class ModuleCore
 
 	public function display($file, $template, $cacheId = null, $compileId = null)
 	{
+		// var_dump("module display");
+
+		// var_dump("module if");
+
+		// var_dump(basename($file, '.php'));
+
+		// var_dump($template);
+
+		// var_dump($overloaded = Module::_isTemplateOverloadedStatic(basename($file, '.php'), $template));
+
 		if (($overloaded = Module::_isTemplateOverloadedStatic(basename($file, '.php'), $template)) === null)
 			return Tools::displayError('No template found for module').' '.basename($file, '.php');
 		else
 		{
+			// var_dump("module else");
+
 			if (Tools::getIsset('live_edit') || Tools::getIsset('live_configurator_token'))
 				$cacheId = null;
+
+			// var_dump("module else1");
 
 			$this->smarty->assign(array(
 				'module_dir' =>	__PS_BASE_URI__.'modules/'.basename($file, '.php').'/',
@@ -2111,31 +2131,58 @@ abstract class ModuleCore
 				'allow_push' => $this->allow_push
 			));
 
+			// var_dump("module else2");
+
 			if ($cacheId !== null)
 				Tools::enableCache();
 
+			// var_dump("module else3");
+			
+			// var_dump($this->getCurrentSubTemplate($template, $cacheId, $compileId)->fetch());
+
 			$result = $this->getCurrentSubTemplate($template, $cacheId, $compileId)->fetch();
+
+			// var_dump("module else4");
 
 			if ($cacheId !== null)
 				Tools::restoreCacheSettings();
 
+			// var_dump("module else5");	
+
 			$this->resetCurrentSubTemplate($template, $cacheId, $compileId);
 
+			// var_dump("module result");
+			// var_dump($results);
 			return $result;
 		}
 	}
 
 	protected function getCurrentSubTemplate($template, $cache_id = null, $compile_id = null)
 	{
+		
+		// var_dump("getCurrentSubTemplate begin");
+
 		if (!isset($this->current_subtemplate[$template.'_'.$cache_id.'_'.$compile_id]))
 		{
+			
+			// var_dump("getCurrentSubTemplate1");
+			// var_dump($modelname);
+
 			$this->current_subtemplate[$template.'_'.$cache_id.'_'.$compile_id] = $this->context->smarty->createTemplate(
 				$this->getTemplatePath($template),
 				$cache_id,
 				$compile_id,
 				$this->smarty
 			);
+
+			// var_dump("getCurrentSubTemplate2");
+
 		}
+
+		// var_dump("getCurrentSubTemplate end");
+
+		// var_dump($this->current_subtemplate[$template.'_'.$cache_id.'_'.$compile_id]);
+
 		return $this->current_subtemplate[$template.'_'.$cache_id.'_'.$compile_id];
 	}
 

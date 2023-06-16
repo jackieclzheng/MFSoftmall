@@ -20,7 +20,7 @@ class MfGptorderhtmlHome extends Module
 
 	public function __construct()
 	{
-		$this->name = 'mfcustomhtmlhome';
+		$this->name = 'mfgptorderhtmlhome';
 		$this->tab = 'front_office_features';
 		$this->version = '1.1';
 		$this->author = 'Joommasters';
@@ -202,18 +202,21 @@ class MfGptorderhtmlHome extends Module
 			FROM '._DB_PREFIX_.'mfhtml_home hs
 			LEFT JOIN '._DB_PREFIX_.'mfhtml_home_lang hsl ON (hs.html_id = hsl.html_id)
 			WHERE (id_shop = '.(int)$id_shop.') AND id_lang = '. (int)$id_lang;	
-		var_dump("order module sql");
-		var_dump($sql);
+		// var_dump("order module sql");
+		// var_dump($sql);
 		// die;	
 		$html = Db::getInstance(_PS_USE_SQL_SLAVE_)->getValue($sql);		
 		
-		var_dump($html);
+		// var_dump($html);
 
 		$this->smarty->assign(array(			
 			'html_home' => $html
 		));
 		
-		var_dump("order module before return");
+		// var_dump("order module before return");
+
+		// var_dump(__FILE__);
+		// var_dump($this->display(__FILE__, 'mfgptorderhtmlhome.tpl'));
 		
 		return $this->display(__FILE__, 'mfgptorderhtmlhome.tpl');
 	}	

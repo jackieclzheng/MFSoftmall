@@ -6,5 +6,6 @@
  * @Website: http://www.joommasters.com
 *}
 <div class="home-banner">
+Testing
 {$html_home}
 </div>
