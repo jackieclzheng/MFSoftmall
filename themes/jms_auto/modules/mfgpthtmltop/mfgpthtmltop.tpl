@@ -11,7 +11,7 @@
         <div class="container">
             <div class="navbar-brand">
                 <a href="https://buy.bchatgpt.top/">
-                    <img src="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/favicon.ico" height="30px" style="border-radius: 50%;box-shadow: #f0d1d4 1px 1px 1px;">
+                    <img src="{$content_dir}themes/{$themename}/img/favicon.ico" height="30px" style="border-radius: 50%;box-shadow: #f0d1d4 1px 1px 1px;">
                      <span style="position: relative;top: 4px;left: 3px;font-weight: bold;color: #1396558a;">  OpenAI ChatGPT店铺               </span></a>
             </div>
             <div class="row">

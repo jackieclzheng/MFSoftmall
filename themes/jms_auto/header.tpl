@@ -65,8 +65,16 @@
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/owl.carousel.css" />
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/owl.theme.css" />
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/kefu.css" />
-
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/theme-responsive.css" />
+
+{* ChatGPT page section*}
+{* <link rel="icon" href="{$content_dir}themes/{$themename}/css/favicon.ico"> *}
+{* <link rel="stylesheet" href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/bootstrap.min.css"> *}
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/font-awesome.min.css">
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/i.css">
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/Main.css">
+
+
 {if $layout=='layout2'}
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/theme-layout2.css" />
 {/if}
