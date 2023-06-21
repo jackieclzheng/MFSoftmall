@@ -135,7 +135,7 @@
 						{$HOOK_GPT_TOP}
 					</div>
 				</section>	
-				<section class="header-bar">
+				{* <section class="header-bar">
 					<div class="container">
 						<div class="header-logo pull-left">
 							<div class="navbar-logo">
@@ -144,15 +144,15 @@
 						</div>
 						<div class="topnav slidedown pull-left">
 							<a id="off-canvas-menu-toggle" href="#"><span class="fa fa-bars"></span></a>
-							{* {if !empty($HOOK_TOPNAV) }							
+							{if !empty($HOOK_TOPNAV) }							
 								{$HOOK_TOPNAV}							
-							{/if} *}
+							{/if}
 						</div>
 						<div class="pull-right">
 							{hook h="displayTopColumn"}
 						</div>
 					</div>
-				</section>		
+				</section>		 *}
 				<div class="top-right pull-right">
 					<div class="items">					
 						{hook h="displayNav"}

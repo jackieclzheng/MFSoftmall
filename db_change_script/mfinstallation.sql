@@ -8882,7 +8882,7 @@ INSERT INTO `ps_configuration` VALUES
 ('233',NULL,NULL,'PS_BASE_DISTANCE_UNIT','m','0000-00-00 00:00:00','2015-05-25 10:09:20'),
 ('234',NULL,NULL,'PS_SHOP_DOMAIN','a.minteche.com','0000-00-00 00:00:00','2015-05-01 03:55:38'),
 ('235',NULL,NULL,'PS_SHOP_DOMAIN_SSL','a.minteche.com','0000-00-00 00:00:00','2015-05-01 03:55:38'),
-('236',NULL,NULL,'PS_SHOP_NAME','MINTECHE','0000-00-00 00:00:00','2015-06-02 02:02:34'),
+('236',NULL,NULL,'PS_SHOP_NAME','MFMooc','0000-00-00 00:00:00','2015-06-02 02:02:34'),
 ('237',NULL,NULL,'PS_SHOP_EMAIL','srcmall@yahoo.com','0000-00-00 00:00:00','2015-05-01 03:55:49'),
 ('238',NULL,NULL,'PS_MAIL_METHOD','1','0000-00-00 00:00:00','0000-00-00 00:00:00'),
 ('239',NULL,NULL,'PS_SHOP_ACTIVITY','17','0000-00-00 00:00:00','2015-07-28 06:09:07'),
@@ -16561,12 +16561,12 @@ INSERT INTO `ps_jms_sliderlayer_layers` VALUES
 ('92','Setting Page','6','','','-84','117','1000','0','easeOutBack','0','0','','lfl','stl','','','','','','0','0','','img','setting2.png','0','0','','0','0','0','0','','0','1'),
 ('94','Easy to use ','6','large_text','','79','43','1200','0','easeOutBack','0','0','','lft','stt','','','','','','0','0','','text','','0','0','','0','0','0','0','Easy to use ','0','1'),
 ('95','new layer','6','medium_text','','76','90','1200','0','easeOutBack','0','0','','lfl','stl','','','','','','0','0','','text','','0','0','','0','0','0','0','Take full control quickly and easily','0','1'),
-('96','new layer','2','racing_72','','167','227','1000','3000','easeOutBack','0','7000','','sfl','str','','','','','','0','0','','text','','0','0','','0','0','0','0','Minteche Crushers ','0','1'),
-('98','new layer','2','big_button','','167','462','1000','2000','easeOutBack','0','9000','','randomrotate','randomrotateout','','','','','','0','0','','text','','0','0','','0','0','0','0','<a href=\"/3-jaw-crusher\">Details</a>','0','1'),
-('99','new layer','2','arial_30','','167','358','1000','3000','easeOutBack','0','7000','','sfl','str','','','','','','0','0','','text','','0','0','','0','0','0','0','Super Quality with Best Price and Latest in 2015 ','0','1'),
-('100','new layer','3','racing_72','','117','206','1000','3000','easeOutBack','0','7000','','sfl','stl','','','','','','0','0','','text','','0','0','','0','0','0','0','Minteche Service','0','1'),
-('101','new layer','3','arial_30','','114','336','1000','3000','easeOutBack','0','7000','','sfr','str','','','','','','0','0','','text','','0','0','','0','0','0','0','Find Perfect Solution for Mining Equipments  ','0','1'),
-('102','new layer','3','big_button','','119','445','1000','3000','easeOutBack','0','7000','','lfb','ltb','','','','','','0','0','','text','','0','0','','0','0','0','0','<a href=\"/home/8-aaaaaaaaaa.html\">Details</a>','0','1'),
+('96','new layer','2','racing_72','','167','227','1000','3000','easeOutBack','0','7000','','sfl','str','','','','','','0','0','','text','','0','0','','0','0','0','0','OpenAI ','0','1'),
+('98','new layer','2','big_button','','167','462','1000','2000','easeOutBack','0','9000','','randomrotate','randomrotateout','','','','','','0','0','','text','','0','0','','0','0','0','0','Go! ','0','1'),
+('99','new layer','2','arial_30','','167','358','1000','3000','easeOutBack','0','7000','','sfl','str','','','','','','0','0','','text','','0','0','','0','0','0','0','Generative Pre-trained Transformer ','0','1'),
+('100','new layer','3','racing_72','','117','206','1000','3000','easeOutBack','0','7000','','sfl','stl','','','','','','0','0','','text','','0','0','','0','0','0','0','ChatGPT ','0','1'),
+('101','new layer','3','arial_30','','114','336','1000','3000','easeOutBack','0','7000','','sfr','str','','','','','','0','0','','text','','0','0','','0','0','0','0','Generative Pre-trained Transformer ','0','1'),
+('102','new layer','3','big_button','','119','445','1000','3000','easeOutBack','0','7000','','lfb','ltb','','','','','','0','0','','text','','0','0','','0','0','0','0','GO! ','0','1'),
 ('103','new layer','4','racing_72','','60','334','1000','3000','easeOutBack','0','7000','','randomrotate','randomrotateout','','','','','','0','0','','text','','0','0','','0','0','0','0','ASTON MARTIN <br />\r\nVANQUISH','0','1'),
 ('104','new layer','4','arial_30','','59','586','1000','3000','easeOutBack','0','7000','','randomrotate','randomrotateout','','','','','','0','0','','text','','0','0','','0','0','0','0','The Ultimate Grand Tourer, Luxury Redefined','0','1'),
 ('105','new layer','4','big_button','','60','701','1000','3000','easeOutBack','0','7000','','fade','fadeout','','','','','','0','0','','text','','0','0','','0','0','0','0','<a href=\"#\">Details</a>','0','1');
@@ -16599,8 +16599,8 @@ CREATE TABLE `ps_jms_sliderlayer_slides` (
 ) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 
 INSERT INTO `ps_jms_sliderlayer_slides` VALUES
-('2','Slide 1','fade','7','500','7000','#','_blank','1','7524b34ad54fe5f450c539de4196fcb1.jpg','#ffffff','','0','0','','1','cover','','center top','','0','1'),
-('3','Slide 2','fade','7','500','7000','#','_blank','1','b661bbcb0853cf0885ef856dd824faad.jpg','#FFFFFF','','0','12000','','1','cover','','center top','','1','1'),
+('2','Slide 1','fade','7','500','7000','#','_blank','1','gptSlide1.jpg','#ffffff','','0','0','','1','cover','','center top','','0','1'),
+('3','Slide 2','fade','7','500','7000','#','_blank','1','gptSlide2.jpg','#FFFFFF','','0','12000','','1','cover','','center top','','1','1'),
 ('4','Slide 3','fade','7','500','7000','#','_blank','1','512461de15dd44a6d65ab990ead16098.jpg','#FFFFFF','','0','0','','1','cover','','center top','','2','0');
 /* Scheme for table ps_jmsadvf_blocks */
 DROP TABLE IF EXISTS `ps_jmsadvf_blocks`;

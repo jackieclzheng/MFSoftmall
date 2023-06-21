@@ -2434,6 +2434,9 @@ class MfSliderlayer extends Module
 			' AND sls.`active` = 1 ORDER BY sls.ordering'
 		);
 		$i = 0;
+
+		// var_dump($slides);
+		// die;
 		
 		foreach ($slides as $slide) 
 		{
@@ -2444,7 +2447,11 @@ class MfSliderlayer extends Module
 			' AND sll.`active` = 1 ORDER BY sll.ordering ASC, sll.layer_id ASC'
 			);			 
 			$i++;
-		}		
+		}
+		
+		// var_dump($slides);
+		// die;
+
 		return $slides;
 	}
 	public function hookHeader()	
