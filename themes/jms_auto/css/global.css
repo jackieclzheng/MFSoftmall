@@ -57,7 +57,7 @@ th,
 td {
   line-height: 20px;
   text-align: left;
-  vertical-align: top;
+  /* vertical-align: top; */
 }
 th {
   font-weight: 500;

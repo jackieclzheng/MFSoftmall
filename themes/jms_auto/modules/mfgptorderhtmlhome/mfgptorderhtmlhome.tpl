@@ -6,5 +6,43 @@
  * @Website: http://www.joommasters.com
 *}
 <div class="home-banner">
-{$html_home}
+{* {$html_home} *}
+    <div class="card">
+        <div class="card-header">
+            <p class="card-title"> OpenAI ChatGPT成品账号自动发货</p>
+        </div>
+        <div class="card-block">
+            <table class="layui-table">
+                <tbody class="category-2">
+                <tr class="head">
+                    <th><i class="fa fa-ioxhost" aria-hidden="true"></i> 商品名称</th>
+                    <th><i class="fa fa-buysellads" aria-hidden="true"></i> 单价</th>
+                    <th><i class="fa fa-bolt" aria-hidden="true"></i> 库存</th>
+                    <th></th>
+                </tr>
+
+                <tr class="itemgpt">
+                    <td> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额</td>
+                    <td>￥39.9</td>
+                    <td>充足</td>
+                    <td><a data-id="12" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                </tr><tr class="itemgpt">
+                    <td> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
+                    <td>￥35.9</td>
+                    <td>充足</td>
+                    <td><a data-id="11" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                </tr><tr class="itemgpt">
+                    <td> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
+                    <td>￥24.9</td>
+                    <td>充足</td>
+                    <td><a data-id="14" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                </tr><tr class="itemgpt">
+                    <td> ChatGPT个人独享[自动发货] - 5刀余额  - 无质保 - 适合老手拍 - 无售后</td>
+                    <td>￥19.9</td>
+                    <td>充足</td>
+                    <td><a data-id="7" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                </tr></tbody>
+            </table>
+        </div>
+    </div>
 </div>

@@ -67,12 +67,14 @@
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/kefu.css" />
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/theme-responsive.css" />
 
-{* ChatGPT page section*}
+{* ChatGPT page section css*}
 {* <link rel="icon" href="{$content_dir}themes/{$themename}/css/favicon.ico"> *}
 {* <link rel="stylesheet" href="./OpenAI ChatGPT账号批发 - ChatGPT店铺_files/bootstrap.min.css"> *}
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/bootstrap.min.css" />
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/font-awesome.min.css">
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/i.css">
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/Main.css">
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/layergpt.css">
 
 
 {if $layout=='layout2'}
@@ -94,6 +96,15 @@
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/jquery.cookie.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/jquery.viewportchecker.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/kefu.js"></script>
+
+{* ChatGPT page section js*}
+<script type="text/javascript" src="{$content_dir}themes/{$themename}/js/hm.js"></script>
+{* <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/jquery.min.js"></script> *}
+<script type="text/javascript" src="{$content_dir}themes/{$themename}/js/acg.js"></script>
+<script type="text/javascript" src="{$content_dir}themes/{$themename}/js/layergpt.js"></script>
+<script type="text/javascript" src="{$content_dir}themes/{$themename}/js/clipboard.js"></script>
+
+
 {if $tools && !$content_only}
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/jmstools/jmstools.js"></script>
 {/if}

@@ -418,11 +418,11 @@
 .category-list table .head {
 }
 
-.category-list table .item {
+.category-list table .itemgpt {
     border-bottom: 1px solid #efefef;
 }
 
-.category-list table .item:nth-last-child(1) {
+.category-list table .itemgpt:nth-last-child(1) {
     border-bottom: none;
 }
 
@@ -433,7 +433,7 @@
     font-size: 14px;
 }
 
-.category-list table .item td {
+.category-list table .itemgpt td {
     padding: 10px 0;
     font-size: 14px;
     font-weight: bolder;
@@ -449,21 +449,21 @@
     border-top-right-radius: 10px;
 }
 
-.category-list table .item td:nth-child(1) {
+.category-list table .itemgpt td:nth-child(1) {
     font-weight: bolder;
 }
 
-.category-list table .item td:nth-child(2) {
+.category-list table .itemgpt td:nth-child(2) {
     color: #fe00dc;
     padding-right: 2px;
 }
 
-.category-list table .item td:nth-child(3) {
+.category-list table .itemgpt td:nth-child(3) {
     color: #2ec25d;
     padding-right: 5px;
 }
 
-.category-list table .item td:nth-child(4) a {
+.category-list table .itemgpt td:nth-child(4) a {
     border-radius: 10px;
     border: 1px solid transparent;
     display: inline-block;
