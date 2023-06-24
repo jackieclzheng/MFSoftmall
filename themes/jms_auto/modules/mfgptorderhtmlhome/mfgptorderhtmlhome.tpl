@@ -13,7 +13,7 @@
         </div>
         <div class="card-block">
             <table class="layui-table">
-                <tbody class="category-2">
+                <tbody class="category-list" style="font-weight: 300">
                 <tr class="head">
                     <th><i class="fa fa-ioxhost" aria-hidden="true"></i> 商品名称</th>
                     <th><i class="fa fa-buysellads" aria-hidden="true"></i> 单价</th>
