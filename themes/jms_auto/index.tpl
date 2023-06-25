@@ -22,7 +22,7 @@
 *  @license    http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
 *  International Registered Trademark & Property of PrestaShop SA
 *}
-<section class="topsl">
+<section class="topsl" style="background: url('https://i.imgtg.com/2023/03/27/jRr1N.png') fixed no-repeat;background-size: cover;">
 <div class="container">
 {* {if isset($HOOK_HOME) && $HOOK_HOME|trim} *}
 {if isset($HOOK_GPT_ORDER) && $HOOK_GPT_ORDER|trim}	
