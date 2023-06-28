@@ -420,10 +420,12 @@
 
 .category-list table .itemgpt {
     border-bottom: 1px solid #efefef;
+    -webkit-font-smoothing: auto;
 }
 
 .category-list table .itemgpt:nth-last-child(1) {
     border-bottom: none;
+    -webkit-font-smoothing: auto;
 }
 
 
@@ -431,36 +433,44 @@
     padding: 10px 0;
     font-weight: bold !important;
     font-size: 14px;
+    -webkit-font-smoothing: auto;
+
 }
 
 .category-list table .itemgpt td {
     padding: 10px 0;
     font-size: 14px;
     font-weight: bolder;
+    -webkit-font-smoothing: auto;
 }
 
 .category-list table .head th:nth-child(1) {
     border-bottom-left-radius: 10px;
     border-top-left-radius: 10px;
+    -webkit-font-smoothing: auto;
 }
 
 .category-list table .head th:nth-child(4) {
     border-bottom-right-radius: 10px;
     border-top-right-radius: 10px;
+    -webkit-font-smoothing: auto;
 }
 
 .category-list table .itemgpt td:nth-child(1) {
     font-weight: bolder;
+    -webkit-font-smoothing: auto;
 }
 
 .category-list table .itemgpt td:nth-child(2) {
     color: #fe00dc;
     padding-right: 2px;
+    -webkit-font-smoothing: auto;
 }
 
 .category-list table .itemgpt td:nth-child(3) {
     color: #2ec25d;
     padding-right: 5px;
+    -webkit-font-smoothing: auto;
 }
 
 .category-list table .itemgpt td:nth-child(4) a {
@@ -478,8 +488,10 @@
     -webkit-box-shadow: 0 1px 4px 0 #ff99e899;
     box-shadow: 0 1px 4px 0 #ff99e899;
     color: grey;
+    -webkit-font-smoothing: auto;
 }
 
 p {
     font-size: 14px;
 }
+
