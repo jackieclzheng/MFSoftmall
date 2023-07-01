@@ -8,7 +8,7 @@
 <div class="home-banner" style="-webkit-font-smoothing: auto; ">
 {* {$html_home} *}
     <div class="card">
-        <div class="card-header">
+        <div class="card-header" style="text-align: left;font-weight: 300;height: 45px;width: 522px;padding-left: 24px;border-bottom: 30;padding-bottom: 0px;border-bottom-width: 0px; padding-right: 24px;">
             <p class="card-title"> OpenAI ChatGPT成品账号自动发货</p>
         </div>
         <div class="card-block">
