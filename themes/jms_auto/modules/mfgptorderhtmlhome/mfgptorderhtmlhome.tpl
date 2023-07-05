@@ -8,12 +8,12 @@
 <div class="home-banner" style="-webkit-font-smoothing: auto; ">
 {* {$html_home} *}
     <div class="card">
-        <div class="card-header" style="text-align: left;font-weight: 300;height: 45px;width: 522px;padding-left: 24px;border-bottom: 30;padding-bottom: 0px;border-bottom-width: 0px; padding-right: 24px;">
+        <div class="card-header" style="font-size:16px; text-align: left;font-weight: 300;height: 45px;width: 522px;padding-left: 24px;border-bottom: 30;padding-bottom: 0px;border-bottom-width: 0px; padding-right: 24px;">
             <p class="card-title"> OpenAI ChatGPT成品账号自动发货</p>
         </div>
         <div class="card-block">
             <table class="layui-table">
-                <tbody class="category-list" style="font-weight: 300">
+                <tbody class="category-list">
                 <tr class="head">
                     <th style="font-weight: 700; font-size:14px; width:762; line-height: 24px"><i class="fa fa-ioxhost" aria-hidden="true"></i> 商品名称</th>
                     <th style="width:80; font-size:14px; text-align:center"><i class="fa fa-buysellads" aria-hidden="true"></i> 单价</th>
@@ -22,27 +22,68 @@
                 </tr>
 
                 <tr class="itemgpt">
-                    <td style="padding: 1px; height: 74px; width: 762px; line-height: 24px; font-weight:400; font-size: 14px;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额</td>
+                    <td style="padding: 1px; height: 74px; width: 50%; line-height: 24px; font-weight:400; font-size: 14px;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥39.9</td>
-                    <td style="width:80; text-align:center">充足</td>
+                    <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
                     <td style=" width:60; text-align: center;"><a data-id="12" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr><tr class="itemgpt">
-                    <td style="padding: 1px; height: 74px; width: 762px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
+                    <td style="padding: 1px; height: 74px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥35.9</td>
-                    <td style="width:80; text-align:center">充足</td>
+                    <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
                     <td style=" width:60; text-align: center;"><a data-id="11" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr><tr class="itemgpt">
-                    <td style="padding: 1px; height: 74px; width: 762px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
+                    <td style="padding: 1px; height: 74px;line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥24.9</td>
-                    <td style="width:80; text-align:center">充足</td>
+                    <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
                     <td style=" width:60; text-align: center;"><a data-id="14" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr><tr class="itemgpt">
-                    <td style="padding: 1px; height: 74px; width: 762px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 5刀余额  - 无质保 - 适合老手拍 - 无售后</td>
+                    <td style="padding: 1px; height: 74px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 5刀余额  - 无质保 - 适合老手拍 - 无售后</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥19.9</td>
-                    <td style="width:80; text-align:center">充足</td>
+                    <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
                     <td style=" width:60; text-align: center;"><a data-id="7" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr></tbody>
             </table>
         </div>
     </div>
+    <div class="layui-layer layui-layer-page" id="layui-layer9" type="page" times="9" showtime="0" contype="object" style="z-index: 19891023; width: 620px; position: fixed; top: -28.5px; left: 319.5px; display: none">
+        <div id="" class="layui-layer-content" style="height: 615px;">
+            <div class="open-commodity layui-layer-wrap" style="">
+                <div class="layout commodity-di" style="">
+                    <div class="layout-content __html">
+                        <form class="commodity-form">
+                            <p class="commodity_name">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保180天 - 5刀余额</p>
+                            <p class="share_url" data-clipboard-text="https://buy.bchatgpt.top?code=YT0yJmI9MTc%3D"><i class="fa fa-share"></i> 将宝贝分享给好友</p>
+                            <p class="description"><p>OpenAI个人独享，自行登陆提取key</p><p>先看教程<a href="http://jc.bchatgpt.top/" target="_blank" style="font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, Tahoma, Arial, sans-serif; font-size: 14px; text-align: var(--bs-body-text-align);">http://jc.bchatgpt.top/</a></p><p><font size="5">支付异常加QQ：735323047</font></p><p>工作时间：早九晚八</p></p>
+                            <p class="seckill general" style="display: none;">限时秒杀：<span class="seckill_timer"></span></p>
+                            <p class="general">商品单价：<span class="price">¥99 </span></p>
+                            <p class="general">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>
+                            <p class="general">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>
+                            <p class="password general" style="display: none;">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>
+                            <p class="widget general"></p>
+                            <p class="coupon general" style="display: none;">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>
+                            <p class="general race-view" style="display: none;">选择种类：<span></span></p>
+                            <p class="general">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>
+                            <p class="general captcha_status" style="display: none;">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>
+                            <p class="purchase_count general" style="display: none;"></p>
+                            <p class="general">订单金额：<span class="trade_amount">¥99</span></p>
+                            <p class="general">售前客服：<a target="_blank" class="qq-service" href="https://wpa.qq.com/msgrd?v=1&amp;uin=735323047"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="https://buy.bchatgpt.top/"><i class="fa fa-user-plus"></i> 网页客服</a></p>
+                            <p class="lot" style="display: none;"></p>
+                            <p class="draft_status" style="display: none;"></p>
+                        </form>
+                    </div>
+                </div>
+                <div class="layout pay-content">
+                    <label><i class="fa fa-shopping-cart"></i> 付款</label>
+                    <div class="pay_list">
+                        <a class="pay-button" onclick="acg.API.tradePerform(10)" style="line-height: 22px;"><img src="./OpenAIModal_files/202303132031168684016.jpg"> 微信支付</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="layui-layer-setwin">
+            <a class="layui-layer-ico layui-layer-close layui-layer-close2" href="javascript:;"></a>
+        </span>
+        <span class="layui-layer-resize"></span>
+    </div>
+
 </div>
