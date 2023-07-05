@@ -25,28 +25,28 @@
                     <td style="padding: 1px; height: 74px; width: 50%; line-height: 24px; font-weight:400; font-size: 14px;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥39.9</td>
                     <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
-                    <td style=" width:60; text-align: center;"><a data-id="12" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                    <td style=" width:60; text-align: center;"><a data-id="12" href="javascript:void (0);" class="commodity-click-2" onclick="$('#layui-layer9').modal('show')"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr><tr class="itemgpt">
                     <td style="padding: 1px; height: 74px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥35.9</td>
                     <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
-                    <td style=" width:60; text-align: center;"><a data-id="11" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                    <td style=" width:60; text-align: center;"><a data-id="11" href="javascript:void (0);" class="commodity-click-2" onclick="$('#layui-layer9').modal('show')"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr><tr class="itemgpt">
                     <td style="padding: 1px; height: 74px;line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥24.9</td>
                     <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
-                    <td style=" width:60; text-align: center;"><a data-id="14" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                    <td style=" width:60; text-align: center;"><a data-id="14" href="javascript:void (0);" class="commodity-click-2" onclick="$('#layui-layer9').modal('show')"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr><tr class="itemgpt">
                     <td style="padding: 1px; height: 74px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 5刀余额  - 无质保 - 适合老手拍 - 无售后</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥19.9</td>
                     <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
-                    <td style=" width:60; text-align: center;"><a data-id="7" href="javascript:void (0);" class="commodity-click-2"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                    <td style=" width:60; text-align: center;"><a data-id="7" href="javascript:void (0);" class="commodity-click-2" onclick="$('#layui-layer9').modal('show')"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
                 </tr></tbody>
             </table>
         </div>
     </div>
     <div class="layui-layer layui-layer-page" id="layui-layer9" type="page" times="9" showtime="0" contype="object" style="z-index: 19891023; width: 620px; position: fixed; top: -28.5px; left: 319.5px; display: none">
-        <div id="" class="layui-layer-content" style="height: 615px;">
+        <div id="" class="layui-layer-content" style="height: 600px;">
             <div class="open-commodity layui-layer-wrap" style="">
                 <div class="layout commodity-di" style="">
                     <div class="layout-content __html">
