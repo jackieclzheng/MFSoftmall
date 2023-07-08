@@ -120,7 +120,7 @@
 	<body {if isset($page_name)}id="{$page_name|escape:'htmlall':'UTF-8'}"{/if} class="shop-{$cart->id_shop} responsive {if isset($page_name)}{$page_name|escape:'html':'UTF-8'}{/if}{if isset($body_classes) && $body_classes|@count} {implode value=$body_classes separator=' '}{/if}{if $hide_left_column} hide-left-column{/if}{if $hide_right_column} hide-right-column{/if}{if $content_only} content_only{/if} lang_{$lang_iso}">
 	<div class="loader">
 	  <div class="bubblingG">
-	  	<img src="{$content_dir}themes/{$themename}/img/ajax-loader.gif" />
+	  	<img src="{$content_dir}themes/{$themename}/img/ajax-loader.gif"/>
 	   </div>
 	</div>
 	<nav id="off-canvas-menu">

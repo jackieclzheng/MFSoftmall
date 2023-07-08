@@ -45,7 +45,7 @@
             </table>
         </div>
     </div>
-    <div class="layui-layer layui-layer-page" id="layui-layer9" type="page" times="9" showtime="0" contype="object" style="z-index: 19891023; width: 620px; position: fixed; top: -28.5px; left: 319.5px; display: none">
+    <div class="layui-layer layui-layer-page" id="layui-layer9" type="page" times="9" showtime="0" contype="object" style="z-index: 19891023; width: 620px; position: fixed; top: 15px; left: 319.5px; display: none">
         <div id="" class="layui-layer-content" style="height: 600px;">
             <div class="open-commodity layui-layer-wrap" style="">
                 <div class="layout commodity-di" style="">
@@ -75,7 +75,7 @@
                 <div class="layout pay-content">
                     <label><i class="fa fa-shopping-cart"></i> 付款</label>
                     <div class="pay_list">
-                        <a class="pay-button" onclick="acg.API.tradePerform(10)" style="line-height: 22px;"><img src="./OpenAIModal_files/202303132031168684016.jpg"> 微信支付</a>
+                        <a class="pay-button" onclick="acg.API.tradePerform(10)" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">微信支付</a>
                     </div>
                 </div>
             </div>
