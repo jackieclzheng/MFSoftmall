@@ -81,7 +81,7 @@
             </div>
         </div>
         <span class="layui-layer-setwin">
-            <a class="layui-layer-ico layui-layer-close layui-layer-close2" href="javascript:;"></a>
+            <a class="layui-layer-ico layui-layer-close layui-layer-close2" onclick="$('#layui-layer9').modal('hide')"></a>
         </span>
         <span class="layui-layer-resize"></span>
     </div>
