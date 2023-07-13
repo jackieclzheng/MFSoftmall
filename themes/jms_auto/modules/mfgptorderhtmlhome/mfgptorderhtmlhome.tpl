@@ -45,7 +45,7 @@
             </table>
         </div>
     </div>
-    <div class="layui-layer layui-layer-page" id="layui-layer9" type="page" times="9" showtime="0" contype="object" style="z-index: 19891023; width: 620px; position: fixed; top: 15px; left: 319.5px; display: none">
+    <div class="layui-layer layui-layer-page" id="layui-layer9" type="page" times="9" showtime="0" contype="object" style="z-index: 19891023; width: 620px; position: fixed; top: 15px; left: 319.5px; display: none; text-align:left">
         <div id="" class="layui-layer-content" style="height: 600px;">
             <div class="open-commodity layui-layer-wrap" style="">
                 <div class="layout commodity-di" style="">
@@ -87,3 +87,21 @@
     </div>
 
 </div>
+<script>
+
+$(document).ready(function(){
+     var newImage = new Image(); //预载入图片 
+     var oldImage = $('img').attr('src'); 
+     newImage.src = './images/img03.jpg'; 
+     $('img').hover(function()
+     { //鼠标滑过图片切换 
+     $('img').attr('src',newImage.src); 
+    }, 
+    
+    function(){
+         $('img').attr('src',oldImage); 
+        
+    }); 
+})
+
+</script>
