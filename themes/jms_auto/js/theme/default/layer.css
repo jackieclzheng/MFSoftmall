@@ -454,12 +454,28 @@ html #layuicss-layer {
     width: 30px;
     height: 30px;
     margin-left: 0;
-    background-position: -180px -31px;
-    *right: -18px;
-    _display: none
+    background-position: -149px -31px;
+    /* *right: -18px;
+    _display: none */
+}
+
+.layui-layer-setwin .layui-layer-close3 {
+    position: absolute;
+    right: -28px;
+    top: -28px;
+    width: 30px;
+    height: 30px;
+    margin-left: 0;
+    background-position: -149px -31px;
+    /* *right: -18px;
+    _display: none */
 }
 
 .layui-layer-setwin .layui-layer-close2:hover {
+    background-position: -180px -31px
+}
+
+.layui-layer-setwin .layui-layer-close3:hover {
     background-position: -180px -31px
 }
 
@@ -951,8 +967,10 @@ html #layuicss-layer {
     animation-name: layer-bounceOut;
     -webkit-animation-fill-mode: both;
     animation-fill-mode: both;
-    -webkit-animation-duration: .2s;
-    animation-duration: .2s
+    /* -webkit-animation-duration: .2s; */
+    -webkit-animation-duration: 0;
+    /* animation-duration: .2s */
+    animation-duration: 0
 }
 
 @media screen and (max-width:1100px) {

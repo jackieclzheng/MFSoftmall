@@ -82,7 +82,9 @@
         </div>
         <span class="layui-layer-setwin">
             <a class="layui-layer-ico layui-layer-close layui-layer-close2" onclick="$('#layui-layer9').modal('hide')"></a>
+            <div style="clear: both;"></div>
         </span>
+        <div style="clear: both;"></div>
         <span class="layui-layer-resize"></span>
     </div>
 
