@@ -75,6 +75,7 @@
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/i.css">
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/Main.css">
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/layergpt.css">
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/layui.css">
 
 
 {if $layout=='layout2'}
@@ -103,6 +104,7 @@
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/acg.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/layergpt.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/clipboard.js"></script>
+<script type="text/javascript" src="{$content_dir}themes/{$themename}/js/layui.js"></script>
 
 
 {if $tools && !$content_only}

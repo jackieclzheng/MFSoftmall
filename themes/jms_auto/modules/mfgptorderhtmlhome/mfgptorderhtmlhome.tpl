@@ -5,6 +5,11 @@
  * @license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
  * @Website: http://www.joommasters.com
 *}
+
+{* <head>
+  <link href="./layui/css/layui.css" rel="stylesheet">
+</head> *}
+
 <div class="home-banner" style="-webkit-font-smoothing: auto; ">
 {* {$html_home} *}
     <div class="card">
@@ -25,7 +30,21 @@
                     <td style="padding: 1px; height: 74px; width: 50%; line-height: 24px; font-weight:400; font-size: 14px;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥39.9</td>
                     <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
-                    <td style=" width:60; text-align: center;"><a onclick="$('#layui-layer9').modal('show')" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;"><i class="fa fa-shopping-cart" aria-hidden="true"></i> 购买</a></td>
+                    {* <td style=" width:60; text-align: center;">
+                        <a onclick="$('#layui-layer9').modal('show')" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
+                            <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
+                            购买
+                            <button type="button" class="layui-btn layui-btn-primary" lay-on="test-page-move">
+                            绑定弹层的拖拽元素
+                            </button>
+                        </a>
+                    </td> *}
+                    <td style=" width:60; text-align: center;">
+                        <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
+                            <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
+                            购买
+                        </a>
+                    </td>
                 </tr><tr class="itemgpt">
                     <td style="padding: 1px; height: 74px; line-height: 24px; font-weight:400; font-size: 14px"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥35.9</td>
@@ -89,21 +108,30 @@
     </div>
 
 </div>
+
+{* <script src="./layui/layui.js"></script>  *}
 <script>
-
-$(document).ready(function(){
-     var newImage = new Image(); //预载入图片 
-     var oldImage = $('img').attr('src'); 
-     newImage.src = './images/img03.jpg'; 
-     $('img').hover(function()
-     { //鼠标滑过图片切换 
-     $('img').attr('src',newImage.src); 
-    }, 
-    
-    function(){
-         $('img').attr('src',oldImage); 
-        
-    }); 
-})
-
+layui.use(function(){
+  var $ = layui.$;
+  var layer = layui.layer;
+  var util = layui.util;
+  var form = layui.form;
+  // 事件
+  util.on('lay-on', {
+    'test-page-move': function(){
+      layer.open({
+        type: 1,
+        area: ['420px', '240px'], // 宽高
+        title: false,
+        content: ['<div style="padding: 11px;">',
+          '任意 HTML 内容',
+          '<div style="padding: 16px 0;">',
+            '<button class="layui-btn" id="ID-test-layer-move">拖拽此处移动弹层</button>',
+          '</div>',
+        '</div>'].join(''),
+        move: '#ID-test-layer-move'
+      });
+    },
+  })
+});
 </script>
