@@ -128,7 +128,7 @@ layui.use(function(){
                         '<div class="layout-content __html">',
                             '<form class="commodity-form">',
                                 '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保180天 - 5刀余额</p>',
-                                '<p class="share_url" style="margin-bottom: 16px" data-clipboard-text="https://buy.bchatgpt.top?code=YT0yJmI9MTc%3D"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
+                                '<p class="share_url" style="margin-bottom: 16px; line-height: 24px" data-clipboard-text="https://buy.bchatgpt.top?code=YT0yJmI9MTc%3D"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
                                 '<p class="description" style="margin-bottom: 16px"><p>OpenAI个人独享，自行登陆提取key</p><p>先看教程<a href="http://jc.bchatgpt.top/" target="_blank" style="font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, Tahoma, Arial, sans-serif; font-size: 14px; text-align: var(--bs-body-text-align);">http://jc.bchatgpt.top/</a></p><p><font size="5">支付异常加QQ：735323047</font></p><p>工作时间：早九晚八</p></p>',
                                 '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
                                 '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">¥99 </span></p>',
