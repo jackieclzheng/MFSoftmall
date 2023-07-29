@@ -123,7 +123,7 @@ layui.use(function(){
         type: 1,
         area: ['620px', '615px'], // 宽高
         title: false,
-        content: ['<div style="padding: 11px;">',
+        content: ['<div style="padding: 20px;">',
                     '<div class="layout commodity-di" style="">', 
                         '<div class="layout-content __html">',
                             '<form class="commodity-form">',
