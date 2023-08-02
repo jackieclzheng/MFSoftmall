@@ -153,6 +153,12 @@ layui.use(function(){
                             '</form>',
                         '</div>',
                     '</div>', 
+                    '<div class="layout pay-content">',
+                        '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
+                        '<div class="pay_list">',
+                            '<a class="pay-button" onclick="acg.API.tradePerform(10)" style="line-height: 22px;"><img src="/assets/cache/images/202303132031168684016.jpg"> 微信支付</a>',
+                        '</div>',
+                    '</div>',
         '</div>'].join(''),
         move: '#ID-test-layer-move'
       });
