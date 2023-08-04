@@ -105,6 +105,7 @@
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/layergpt.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/clipboard.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/layui.js"></script>
+{* <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/mfgptorderpop.js"></script> *}
 
 
 {if $tools && !$content_only}

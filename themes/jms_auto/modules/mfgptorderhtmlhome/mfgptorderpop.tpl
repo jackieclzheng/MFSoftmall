@@ -1,7 +1,10 @@
 
+<head>
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/layui.css">
+</head>
 
 
-{/* <script> */}
+<script> 
 layui.use(function(){
   var $ = layui.$;
   var layer = layui.layer;
@@ -56,4 +59,4 @@ layui.use(function(){
     },
   })
 });
-// </script>
+</script>

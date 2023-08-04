@@ -109,8 +109,10 @@
 
 </div>
 
+{include file='./mfgptorderpop.tpl'}
+
 {* <script src="./layui/layui.js"></script>  *}
-<script>
+{* <script>
 layui.use(function(){
   var $ = layui.$;
   var layer = layui.layer;
@@ -165,4 +167,4 @@ layui.use(function(){
     },
   })
 });
-</script>
+</script> *}
