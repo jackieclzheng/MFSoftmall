@@ -20,16 +20,16 @@
             <table class="layui-table" style="background-color: transparent">
                 <tbody class="category-list">
                 <tr class="head">
-                    <th style="font-weight: 700; font-size:14px; width:762; line-height: 24px"><i class="fa fa-ioxhost" aria-hidden="true"></i> 商品名称</th>
-                    <th style="width:80; font-size:14px; text-align:center"><i class="fa fa-buysellads" aria-hidden="true"></i> 单价</th>
-                    <th style="width:80; font-size:14px; text-align:center"><i class="fa" aria-hidden="true"></i> 库存</th>
-                    <th></th>
+                    <th style="font-weight: 700; font-size:14px; width:762; line-height: 24px; border-top-color: transparent; border-left-color: transparent; border-bottom-color: transparent; border-right-color: transparent"><i class="fa fa-ioxhost" aria-hidden="true"></i> 商品名称</th>
+                    <th style="width:80; font-size:14px; text-align:center; border-top-color: transparent; border-left-color: transparent; border-bottom-color: transparent; border-right-color: transparent"><i class="fa fa-buysellads" aria-hidden="true"></i> 单价</th>
+                    <th style="width:80; font-size:14px; text-align:center; border-top-color: transparent; border-left-color: transparent; border-bottom-color: transparent; border-right-color: transparent"><i class="fa" aria-hidden="true"></i> 库存</th>
+                    <th style="border-top-color: transparent; border-left-color: transparent; border-bottom-color: transparent; border-right-color: transparent"></th>
                 </tr>
 
                 <tr class="itemgpt">
                     <td style="padding: 1px; height: 74px; width: 50%; line-height: 24px; font-weight:400; font-size: 14px;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额</td>
                     <td style="text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px;">￥39.9</td>
-                    <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px;">充足</td>
+                    <td style="width:80; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">充足</td>
                     {* <td style=" width:60; text-align: center;">
                         <a onclick="$('#layui-layer9').modal('show')" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
                             <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
@@ -158,7 +158,7 @@ layui.use(function(){
                     '<div class="layout pay-content">',
                         '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
                         '<div class="pay_list">',
-                            '<a class="pay-button" onclick="acg.API.tradePerform(10)" style="line-height: 22px;"><img src="/assets/cache/images/202303132031168684016.jpg"> 微信支付</a>',
+                            '<a class="pay-button" onclick="acg.API.tradePerform(10)" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
                         '</div>',
                     '</div>',
         '</div>'].join(''),
