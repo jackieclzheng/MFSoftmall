@@ -75,7 +75,7 @@
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/i.css">
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/Main.css">
 <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/layergpt.css">
-{* <link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/layui.css"> *}
+<link rel="stylesheet" type="text/css" href="{$content_dir}themes/{$themename}/css/layui.css">
 
 
 {if $layout=='layout2'}

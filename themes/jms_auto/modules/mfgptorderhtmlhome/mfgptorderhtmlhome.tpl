@@ -17,7 +17,7 @@
             <p class="card-title"> OpenAI ChatGPT成品账号自动发货</p>
         </div>
         <div class="card-block">
-            <table class="layui-table">
+            <table class="layui-table" style="background-color: transparent">
                 <tbody class="category-list">
                 <tr class="head">
                     <th style="font-weight: 700; font-size:14px; width:762; line-height: 24px"><i class="fa fa-ioxhost" aria-hidden="true"></i> 商品名称</th>
@@ -109,10 +109,10 @@
 
 </div>
 
-{include file='./mfgptorderpop.tpl'}
+{* {include file='./mfgptorderpop.tpl'} *}
 
 {* <script src="./layui/layui.js"></script>  *}
-{* <script>
+<script>
 layui.use(function(){
   var $ = layui.$;
   var layer = layui.layer;
@@ -167,4 +167,4 @@ layui.use(function(){
     },
   })
 });
-</script> *}
+</script>
