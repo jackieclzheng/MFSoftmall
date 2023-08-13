@@ -16599,8 +16599,8 @@ CREATE TABLE `ps_jms_sliderlayer_slides` (
 ) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
 
 INSERT INTO `ps_jms_sliderlayer_slides` VALUES
-('2','Slide 1','fade','7','500','7000','#','_blank','1','gptSlide1.jpg','#ffffff','','0','0','','1','cover','','center top','','0','1'),
-('3','Slide 2','fade','7','500','7000','#','_blank','1','gptSlide2.jpg','#FFFFFF','','0','12000','','1','cover','','center top','','1','1'),
+('2','Slide 1','fade','7','500','7000','#','_blank','1','gptSlide17.jpg','#ffffff','','0','0','','1','cover','','center top','','0','1'),
+('3','Slide 2','fade','7','500','7000','#','_blank','1','gptSlide3.jpg','#FFFFFF','','0','12000','','1','cover','','center top','','1','1'),
 ('4','Slide 3','fade','7','500','7000','#','_blank','1','512461de15dd44a6d65ab990ead16098.jpg','#FFFFFF','','0','0','','1','cover','','center top','','2','0');
 /* Scheme for table ps_jmsadvf_blocks */
 DROP TABLE IF EXISTS `ps_jmsadvf_blocks`;
