@@ -133,7 +133,7 @@ layui.use(function(){
     'test-page-move': function(){
       layer.open({
         type: 1,
-        area: ['620px', '615px'], // 宽高
+        area: ['580px', '590px'], // 宽高
         title: false,
         content: ['<div style="padding: 20px;">',
                     '<div class="layout commodity-di" style="">', 
@@ -159,7 +159,7 @@ layui.use(function(){
                                 '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
                                 '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
                                 '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount">¥99</span></p>',
-                                '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="https://wpa.qq.com/msgrd?v=1&amp;uin=735323047"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="https://buy.bchatgpt.top/"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
+                                '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
                                 '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
                                 '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
                             '</form>',
