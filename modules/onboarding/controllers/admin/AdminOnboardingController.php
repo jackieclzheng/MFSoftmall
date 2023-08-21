@@ -33,6 +33,9 @@ class AdminOnboardingController extends ModuleAdminController
 
 		$current_step = (int)Tools::getValue('current_step');
 
+		// echo("admin-currentstep");
+		// echo($current_step);
+
 		$links = array(
 			0 => $this->context->link->getAdminLink('AdminDashboard').'&onboarding',
 			1 => $this->context->link->getAdminLink('AdminThemes').'&onboarding',

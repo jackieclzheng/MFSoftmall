@@ -114,6 +114,8 @@ class OnBoarding extends Module
 	public function hookDisplayBackOfficeTop()
 	{
 		$current_step = (int)Configuration::get('PS_ONBOARDING_CURRENT_STEP');
+		
+		// echo($current_step);
 
 		$this->context->smarty->assign(array(
 			'display_onboarding_modal' => (int)Tools::isSubmit('onboarding'),
