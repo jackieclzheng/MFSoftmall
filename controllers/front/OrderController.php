@@ -148,6 +148,10 @@ class OrderControllerCore extends ParentOrderController
 			break;
 
 			case 1:
+				
+				// var_dump("order-case-1");
+				// die;
+
 				$this->_assignAddress();
 				$this->processAddressFormat();
 				if (Tools::getValue('multi-shipping') == 1)
@@ -161,6 +165,10 @@ class OrderControllerCore extends ParentOrderController
 			break;
 
 			case 2:
+
+				// var_dump("order-case-2");
+				// die;
+
 				if (Tools::isSubmit('processAddress'))
 					$this->processAddress();
 				$this->autoStep();
@@ -169,6 +177,10 @@ class OrderControllerCore extends ParentOrderController
 			break;
 
 			case 3:
+				
+				// var_dump("order-case-3");
+				// die;
+				
 				// Check that the conditions (so active) were accepted by the customer
 				$cgv = Tools::getValue('cgv') || $this->context->cookie->check_cgv;
 				if (Configuration::get('PS_CONDITIONS') && (!Validate::isBool($cgv) || $cgv == false))
@@ -211,6 +223,10 @@ class OrderControllerCore extends ParentOrderController
 				// assign some informations to display cart
 				$this->_assignSummaryInformations();
 				$this->setTemplate(_PS_THEME_DIR_.'order-payment.tpl');
+				
+				// var_dump("order-case-3-end");
+				// die;
+
 			break;
 
 			default:
