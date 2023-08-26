@@ -303,6 +303,10 @@ class OrderCore extends ObjectModel
 	{
 		if (parent::add($autodate, $null_values))
 			return SpecificPrice::deleteByIdCart($this->id_cart);
+		
+		// var_dump("Order add end");
+		// die;	
+
 		return false;
 	}
 

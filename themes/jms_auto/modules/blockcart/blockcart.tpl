@@ -52,7 +52,7 @@
 		<div class="total">{l s='Total' mod='blockcart'}: <span class="cart_block_total ajax_block_cart_total">{$total}</span></div>
 		<a id="button_order_cart" class="btn btn-default" href="{$link->getPageLink("$order_process", true)|escape:"html":"UTF-8"}" title="{l s='Check out' mod='blockcart'}" rel="nofollow">
 			<span>
-				{l s='Check out' mod='blockcart'}
+				{l s='Check out Test' mod='blockcart'}
 			</span>
 		</a>        
 	</div>

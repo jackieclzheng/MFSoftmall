@@ -458,21 +458,34 @@ abstract class ObjectModelCore
 	 */
 	public function add($autodate = true, $null_values = false)
 	{
+		// var_dump($this->def['table']);
+		// var_dump("object model order1");
+		// die;
+
 		if (!ObjectModel::$db)
 			ObjectModel::$db = Db::getInstance();
+
+		// var_dump("object model order2");
+		// die;
 
 		if (isset($this->id) && !$this->force_id)
 			unset($this->id);
 
+		// var_dump("object model order3");	
+
 		// @hook actionObject*AddBefore
 		Hook::exec('actionObjectAddBefore', array('object' => $this));
 		Hook::exec('actionObject'.get_class($this).'AddBefore', array('object' => $this));
+
+		// var_dump("object model order4");
 
 		// Automatically fill dates
 		if ($autodate && property_exists($this, 'date_add'))
 			$this->date_add = date('Y-m-d H:i:s');
 		if ($autodate && property_exists($this, 'date_upd'))
 			$this->date_upd = date('Y-m-d H:i:s');
+
+		// var_dump("object model order5");
 
 		if (Shop::isTableAssociated($this->def['table']))
 		{
@@ -481,18 +494,30 @@ abstract class ObjectModelCore
 				$id_shop_list = $this->id_shop_list;
 		}
 
+		// var_dump("object model order6");
+		// var_dump($this->def['table']);
+
 		// Database insertion
 		if (Shop::checkIdShopDefault($this->def['table']))
 			$this->id_shop_default = min($id_shop_list);
 		if (!$result = ObjectModel::$db->insert($this->def['table'], $this->getFields(), $null_values))
+			// var_dump("object model order6-1");
+			// var_dump($result);
 			return false;
+
+		// var_dump($result);	
+		// var_dump("object model order7");
 
 		// Get object id in database
 		$this->id = ObjectModel::$db->Insert_ID();
 
+		// var_dump("object model order8");
+		// var_dump($this->def['table']);
+
 		// Database insertion for multishop fields related to the object
 		if (Shop::isTableAssociated($this->def['table']))
 		{
+			// var_dump("object model order8-1");
 			$fields = $this->getFieldsShop();
 			$fields[$this->def['primary']] = (int)$this->id;
 
@@ -500,11 +525,17 @@ abstract class ObjectModelCore
 			{
 				$fields['id_shop'] = (int)$id_shop;
 				$result &= ObjectModel::$db->insert($this->def['table'].'_shop', $fields, $null_values);
+				// var_dump($result);
+				// var_dump("object model order8-2");
 			}
 		}
 
+		// var_dump("object model order9");
+
 		if (!$result)
 			return false;
+
+		// var_dump("object model order10");
 
 		// Database insertion for multilingual fields related to the object
 		if (!empty($this->def['multilang']))
@@ -526,18 +557,26 @@ abstract class ObjectModelCore
 						foreach ($shops as $id_shop)
 						{
 							$field['id_shop'] = (int)$id_shop;
+							// var_dump("object model order10-1");
 							$result &= ObjectModel::$db->insert($this->def['table'].'_lang', $field);
 						}
 					}
 					else
+						// var_dump("object model order10-2");
 						$result &= ObjectModel::$db->insert($this->def['table'].'_lang', $field);
 				}
 			}
 		}
 
+		// var_dump("object model order11");
+
 		// @hook actionObject*AddAfter
 		Hook::exec('actionObjectAddAfter', array('object' => $this));
 		Hook::exec('actionObject'.get_class($this).'AddAfter', array('object' => $this));
+
+		// var_dump($result);
+		// var_dump("object model order12");
+		// die;
 
 		return $result;
 	}

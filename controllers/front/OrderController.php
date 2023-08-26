@@ -361,6 +361,9 @@ class OrderControllerCore extends ParentOrderController
 	 */
 	protected function processCarrier()
 	{
+		// var_dump("postcarrier");
+		// die;
+
 		global $orderTotal;
 		parent::_processCarrier();
 
@@ -372,6 +375,10 @@ class OrderControllerCore extends ParentOrderController
 			$this->displayContent();
 		}
 		$orderTotal = $this->context->cart->getOrderTotal();
+
+		// var_dump("postcarrier-end");
+		// var_dump($orderTotal);
+		// die;
 	}
 
 	/**

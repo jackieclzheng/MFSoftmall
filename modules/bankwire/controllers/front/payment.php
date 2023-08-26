@@ -37,6 +37,10 @@ class BankwirePaymentModuleFrontController extends ModuleFrontController
 	 */
 	public function initContent()
 	{
+		
+		// var_dump("bankwire payment");
+		// die;
+
 		parent::initContent();
 
 		$cart = $this->context->cart;
@@ -54,5 +58,8 @@ class BankwirePaymentModuleFrontController extends ModuleFrontController
 		));
 
 		$this->setTemplate('payment_execution.tpl');
+
+		// var_dump("bankwire payment end");
+		// die;
 	}
 }

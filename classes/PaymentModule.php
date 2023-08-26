@@ -331,8 +331,16 @@ abstract class PaymentModuleCore extends Module
 					if (self::DEBUG_MODE)
 						PrestaShopLogger::addLog('PaymentModule::validateOrder - Order is about to be added', 1, null, 'Cart', (int)$id_cart, true);
 
+					// var_dump("creating order before");
+					// die;
+
+
 					// Creating order
 					$result = $order->add();
+
+					// var_dump("creating order after");
+					// var_dump($result);
+					// die;
 
 					if (!$result)
 					{

@@ -69,7 +69,7 @@
 <p>
 	{l s='Bank wire account information will be displayed on the next page.' mod='bankwire'}
 	<br /><br />
-	<b>{l s='Please confirm your order by clicking "I confirm my order."' mod='bankwire'}.</b>
+	<b>{l s='Please confirm your order by clicking "I confirm my order Test."' mod='bankwire'}.</b>
 </p>
 <p class="cart_navigation" id="cart_navigation">
 	<input type="submit" value="{l s='I confirm my order' mod='bankwire'}" class="btn btn-default" />
