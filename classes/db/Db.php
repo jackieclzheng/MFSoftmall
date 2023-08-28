@@ -356,11 +356,18 @@ abstract class DbCore
 	 */
 	public function insert($table, $data, $null_values = false, $use_cache = true, $type = Db::INSERT, $add_prefix = true)
 	{
+		// var_dump("db insert1");
+		
+		// die;
+
 		if (!$data && !$null_values)
 			return true;
 
 		if ($add_prefix)
 			$table = _DB_PREFIX_.$table;
+
+		// var_dump($table);
+		// var_dump("db insert2");
 
 		if ($type == Db::INSERT)
 			$insert_keyword = 'INSERT';
@@ -371,10 +378,32 @@ abstract class DbCore
 		else
 			throw new PrestaShopDatabaseException('Bad keyword, must be Db::INSERT or Db::INSERT_IGNORE or Db::REPLACE');
 
+		// var_dump("db insert3");
+
+		
+
 		// Check if $data is a list of row
 		$current = current($data);
 		if (!is_array($current) || isset($current['type']))
 			$data = array($data);
+
+		// var_dump($data);
+
+		// var_dump($data[0]);
+		// var_dump("db insert3-0-0-0");
+		// var_dump($data[0]["invoice_date"]);
+		// var_dump($data[0]["delivery_date"]);
+		// var_dump($data[0]["date_add"]);
+		// var_dump("db insert3-0-0");
+		
+		$data[0]["invoice_date"] = "2023-08-28 10:43:55";
+		$data[0]["delivery_date"] = "2023-08-28 10:43:55";
+
+		// var_dump($data[0]["invoice_date"]);
+		// var_dump($data[0]["delivery_date"]);
+		// var_dump("db insert3-0-1");
+
+		// var_dump("db insert3-0");
 
 		$keys = array();
 		$values_stringified = array();
@@ -403,7 +432,16 @@ abstract class DbCore
 			$values_stringified[] = '('.implode(', ', $values).')';
 		}
 
+		// var_dump($values_stringified);
+		// var_dump("db insert4-0");
+
 		$sql = $insert_keyword.' INTO `'.$table.'` ('.$keys_stringified.') VALUES '.implode(', ', $values_stringified);
+		
+
+		// var_dump($sql);
+		// var_dump("db insert4");
+		// die;
+
 		return (bool)$this->q($sql, $use_cache);
 	}
 
