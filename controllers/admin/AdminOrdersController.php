@@ -1970,8 +1970,13 @@ class AdminOrdersControllerCore extends AdminController
 			$minimal_quantity = ($product_informations['product_attribute_id']) ? Attribute::getAttributeMinimalQty($product_informations['product_attribute_id']) : $product->minimal_quantity;
 			die(Tools::jsonEncode(array('error' => sprintf(Tools::displayError('You must add %d minimum quantity', false), $minimal_quantity))));
 		}
-		elseif (!$update_quantity)
+		elseif (!$update_quantity){
+
+			// var_dump("admin order controller");
 			die(Tools::jsonEncode(array('error' => Tools::displayError('You already have the maximum quantity available for this product.', false))));
+
+		}
+			
 
 		// If order is valid, we can create a new invoice or edit an existing invoice
 		if ($order->hasInvoice())

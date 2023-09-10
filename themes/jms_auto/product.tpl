@@ -264,7 +264,11 @@
 						<div class="quantity-cart">
 							{if !$PS_CATALOG_MODE}
 								<div class="option">
-									<div id="quantity_wanted_p"{if (!$allow_oosp && $product->quantity <= 0) || !$product->available_for_order || $PS_CATALOG_MODE} style="display: none;"{/if} class="input-group quantity-control">
+									<div id="quantity_wanted_p"
+										{if (!$allow_oosp && $product->quantity <= 0) || !$product->available_for_order || $PS_CATALOG_MODE} 
+											style="display: none;"
+										{/if} 
+										class="input-group quantity-control">
 										<span class="input-group-addon">-</span>								
 										<input type="text" name="qty" id="quantity_wanted" class="text form-control" value="{if isset($quantityBackup)}{$quantityBackup|intval}{else}{if $product->minimal_quantity > 1}{$product->minimal_quantity}{else}1{/if}{/if}" />
 										<span class="input-group-addon">+</span>

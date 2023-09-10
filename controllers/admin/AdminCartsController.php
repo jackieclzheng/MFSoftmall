@@ -453,8 +453,13 @@ class AdminCartsControllerCore extends AdminController
 				else
 					$operator = 'up';
 
-				if (!($qty_upd = $this->context->cart->updateQty($qty, $id_product, (int)$id_product_attribute, (int)$id_customization, $operator)))
+				if (!($qty_upd = $this->context->cart->updateQty($qty, $id_product, (int)$id_product_attribute, (int)$id_customization, $operator))){
+
+					// var_dump("admin cart controller");
+					// die;
 					$errors[] = Tools::displayError('You already have the maximum quantity available for this product.');
+				}
+					
 				elseif ($qty_upd < 0)
 				{
 					$minimal_qty = $id_product_attribute ? Attribute::getAttributeMinimalQty((int)$id_product_attribute) : $product->minimal_quantity;

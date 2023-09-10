@@ -280,8 +280,13 @@ class CartControllerCore extends FrontController
 					$minimal_quantity = ($this->id_product_attribute) ? Attribute::getAttributeMinimalQty($this->id_product_attribute) : $product->minimal_quantity;
 					$this->errors[] = sprintf(Tools::displayError('You must add %d minimum quantity', !Tools::getValue('ajax')), $minimal_quantity);
 				}
-				elseif (!$update_quantity)
+				elseif (!$update_quantity){
+					var_dump("car controller");
+					var_dump($update_quantity);
+					die;
 					$this->errors[] = Tools::displayError('You already have the maximum quantity available for this product.', !Tools::getValue('ajax'));
+
+				}
 				elseif ((int)Tools::getValue('allow_refresh'))
 				{
 					// If the cart rules has changed, we need to refresh the whole cart

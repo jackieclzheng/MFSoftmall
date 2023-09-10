@@ -830,6 +830,9 @@ class CartCore extends ObjectModel
 	public function updateQty($quantity, $id_product, $id_product_attribute = null, $id_customization = false,
 		$operator = 'up', $id_address_delivery = 0, Shop $shop = null, $auto_add_cart_rule = true)
 	{
+		var_dump("quantity");
+		
+
 		if (!$shop)
 			$shop = Context::getContext()->shop;
 
@@ -844,14 +847,21 @@ class CartCore extends ObjectModel
 		}
 
 		$quantity = (int)$quantity;
+		var_dump($quantity);
 		$id_product = (int)$id_product;
+		var_dump($id_product);
 		$id_product_attribute = (int)$id_product_attribute;
+		var_dump($id_product_attribute);
 		$product = new Product($id_product, false, Configuration::get('PS_LANG_DEFAULT'), $shop->id);
+
+		var_dump("updateQty1-1");
 
 		if ($id_product_attribute)
 		{
 			$combination = new Combination((int)$id_product_attribute);
 			if ($combination->id_product != $id_product)
+				// var_dump("updateQty1");
+				// die;
 				return false;
 		}
 
@@ -882,10 +892,16 @@ class CartCore extends ObjectModel
 			'auto_add_cart_rule' => $auto_add_cart_rule,
 		));
 
+		var_dump("updateQty2-1");
 		if ((int)$quantity <= 0)
 			return $this->deleteProduct($id_product, $id_product_attribute, (int)$id_customization);
-		elseif (!$product->available_for_order || (Configuration::get('PS_CATALOG_MODE') && !defined('_PS_ADMIN_DIR_')))
+		elseif (!$product->available_for_order || (Configuration::get('PS_CATALOG_MODE') && !defined('_PS_ADMIN_DIR_'))){
+			// var_dump("updateQty2");
+			// die;
 			return false;
+		}
+		
+		
 		else
 		{
 			/* Check if the product is already in the cart */
@@ -909,8 +925,13 @@ class CartCore extends ObjectModel
 					$new_qty = (int)$result['quantity'] + (int)$quantity;
 					$qty = '+ '.(int)$quantity;
 
+					var_dump("updateQty3-1");
+
 					if (!Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']))
 						if ($new_qty > $product_qty)
+
+							// var_dump("updateQty4");
+							// die;
 							return false;
 				}
 				elseif ($operator == 'down')
@@ -920,7 +941,9 @@ class CartCore extends ObjectModel
 					if ($new_qty < $minimal_quantity && $minimal_quantity > 1)
 						return -1;
 				}
-				else
+				else					
+					// var_dump("updateQty5");
+					// die;
 					return false;
 
 				/* Delete product from cart */
@@ -938,6 +961,8 @@ class CartCore extends ObjectModel
 						LIMIT 1'
 					);
 			}
+
+			
 			/* Add product to the cart */
 			elseif ($operator == 'up')
 			{
@@ -954,6 +979,8 @@ class CartCore extends ObjectModel
 
 				if (!Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']))
 					if ((int)$quantity > $result2['quantity'])
+						// var_dump("updateQty6");
+						// die;
 						return false;
 
 				if ((int)$quantity < $minimal_quantity)
@@ -970,9 +997,13 @@ class CartCore extends ObjectModel
 				));
 
 				if (!$result_add)
+					// var_dump("updateQty7");
+					// die;
 					return false;
 			}
 		}
+
+		var_dump("updateQty4-1");
 
 		// refresh cache of self::_products
 		$this->_products = $this->getProducts(true);
@@ -986,6 +1017,8 @@ class CartCore extends ObjectModel
 		if ($product->customizable)
 			return $this->_updateCustomizationQuantity((int)$quantity, (int)$id_customization, (int)$id_product, (int)$id_product_attribute, (int)$id_address_delivery, $operator);
 		else
+			// var_dump("updateQty8");
+			// die;
 			return true;
 	}
 
