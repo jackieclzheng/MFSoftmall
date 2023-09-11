@@ -904,18 +904,24 @@ class CartCore extends ObjectModel
 		
 		else
 		{
+			var_dump("updateQty2-2");
 			/* Check if the product is already in the cart */
 			$result = $this->containsProduct($id_product, $id_product_attribute, (int)$id_customization, (int)$id_address_delivery);
 
 			/* Update quantity if product already exist */
 			if ($result)
 			{
+				var_dump("updateQty2-3");
 				if ($operator == 'up')
 				{
+					var_dump("updateQty2-4");
 					$sql = 'SELECT stock.out_of_stock, IFNULL(stock.quantity, 0) as quantity
 							FROM '._DB_PREFIX_.'product p
 							'.Product::sqlStock('p', $id_product_attribute, true, $shop).'
 							WHERE p.id_product = '.$id_product;
+
+					var_dump("updateQty2-5");
+					var_dump($sql);
 
 					$result2 = Db::getInstance()->getRow($sql);
 					$product_qty = (int)$result2['quantity'];
@@ -966,26 +972,35 @@ class CartCore extends ObjectModel
 			/* Add product to the cart */
 			elseif ($operator == 'up')
 			{
+				var_dump("6-0");
 				$sql = 'SELECT stock.out_of_stock, IFNULL(stock.quantity, 0) as quantity
 						FROM '._DB_PREFIX_.'product p
 						'.Product::sqlStock('p', $id_product_attribute, true, $shop).'
 						WHERE p.id_product = '.$id_product;
 
-				$result2 = Db::getInstance()->getRow($sql);
+				var_dump($sql);
 
+				$result2 = Db::getInstance()->getRow($sql);
+				var_dump("6-0-0");
 				// Quantity for product pack
 				if (Pack::isPack($id_product))
 					$result2['quantity'] = Pack::getQuantity($id_product, $id_product_attribute);
 
+				var_dump("6-0-1");
+				var_dump(Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']));
+				var_dump("6-0-1-1-1");
 				if (!Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']))
+					var_dump("6-0-1-1");
 					if ((int)$quantity > $result2['quantity'])
-						// var_dump("updateQty6");
+						var_dump("updateQty6");
 						// die;
 						return false;
 
+				var_dump("6-0-2");
 				if ((int)$quantity < $minimal_quantity)
 					return -1;
 
+				var_dump("6-1");
 				$result_add = Db::getInstance()->insert('cart_product', array(
 					'id_product' => 			(int)$id_product,
 					'id_product_attribute' => 	(int)$id_product_attribute,
@@ -996,8 +1011,10 @@ class CartCore extends ObjectModel
 					'date_add' => 				date('Y-m-d H:i:s')
 				));
 
+				var_dump("6-2");
+				var_dump($result_add);
 				if (!$result_add)
-					// var_dump("updateQty7");
+					var_dump("updateQty7");
 					// die;
 					return false;
 			}

@@ -3115,7 +3115,13 @@ class ProductCore extends ObjectModel
 	public static function isAvailableWhenOutOfStock($out_of_stock)
 	{
 		// @TODO 1.5.0 Update of STOCK_MANAGEMENT & ORDER_OUT_OF_STOCK
+		var_dump("product");
+		var_dump($out_of_stock);
+
 		$return = (int)$out_of_stock == 2 ? (int)Configuration::get('PS_ORDER_OUT_OF_STOCK') : (int)$out_of_stock;
+		
+		var_dump(!Configuration::get('PS_STOCK_MANAGEMENT') ? true : $return);
+		var_dump("product end");
 		return !Configuration::get('PS_STOCK_MANAGEMENT') ? true : $return;
 	}
 
