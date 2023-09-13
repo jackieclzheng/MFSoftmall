@@ -368,6 +368,7 @@ abstract class DbCore
 
 		// var_dump($table);
 		// var_dump("db insert2");
+		// die;
 
 		if ($type == Db::INSERT)
 			$insert_keyword = 'INSERT';
@@ -396,8 +397,14 @@ abstract class DbCore
 		// var_dump($data[0]["date_add"]);
 		// var_dump("db insert3-0-0");
 		
-		$data[0]["invoice_date"] = "2023-08-28 10:43:55";
-		$data[0]["delivery_date"] = "2023-08-28 10:43:55";
+		if($table == "ps_orders"){
+			// var_dump("invoice date");
+			// die;
+			$data[0]["invoice_date"] = "2023-08-28 10:43:55";
+			$data[0]["delivery_date"] = "2023-08-28 10:43:55";
+
+		}
+		
 
 		// var_dump($data[0]["invoice_date"]);
 		// var_dump($data[0]["delivery_date"]);

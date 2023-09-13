@@ -281,9 +281,9 @@ class CartControllerCore extends FrontController
 					$this->errors[] = sprintf(Tools::displayError('You must add %d minimum quantity', !Tools::getValue('ajax')), $minimal_quantity);
 				}
 				elseif (!$update_quantity){
-					var_dump("car controller");
-					var_dump($update_quantity);
-					die;
+					// var_dump("car controller");
+					// var_dump($update_quantity);
+					// die;
 					$this->errors[] = Tools::displayError('You already have the maximum quantity available for this product.', !Tools::getValue('ajax'));
 
 				}

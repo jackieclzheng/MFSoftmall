@@ -830,7 +830,7 @@ class CartCore extends ObjectModel
 	public function updateQty($quantity, $id_product, $id_product_attribute = null, $id_customization = false,
 		$operator = 'up', $id_address_delivery = 0, Shop $shop = null, $auto_add_cart_rule = true)
 	{
-		var_dump("quantity");
+		// var_dump("quantity");
 		
 
 		if (!$shop)
@@ -847,14 +847,14 @@ class CartCore extends ObjectModel
 		}
 
 		$quantity = (int)$quantity;
-		var_dump($quantity);
+		// var_dump($quantity);
 		$id_product = (int)$id_product;
-		var_dump($id_product);
+		// var_dump($id_product);
 		$id_product_attribute = (int)$id_product_attribute;
-		var_dump($id_product_attribute);
+		// var_dump($id_product_attribute);
 		$product = new Product($id_product, false, Configuration::get('PS_LANG_DEFAULT'), $shop->id);
 
-		var_dump("updateQty1-1");
+		// var_dump("updateQty1-1");
 
 		if ($id_product_attribute)
 		{
@@ -892,7 +892,7 @@ class CartCore extends ObjectModel
 			'auto_add_cart_rule' => $auto_add_cart_rule,
 		));
 
-		var_dump("updateQty2-1");
+		// var_dump("updateQty2-1");
 		if ((int)$quantity <= 0)
 			return $this->deleteProduct($id_product, $id_product_attribute, (int)$id_customization);
 		elseif (!$product->available_for_order || (Configuration::get('PS_CATALOG_MODE') && !defined('_PS_ADMIN_DIR_'))){
@@ -904,24 +904,24 @@ class CartCore extends ObjectModel
 		
 		else
 		{
-			var_dump("updateQty2-2");
+			// var_dump("updateQty2-2");
 			/* Check if the product is already in the cart */
 			$result = $this->containsProduct($id_product, $id_product_attribute, (int)$id_customization, (int)$id_address_delivery);
 
 			/* Update quantity if product already exist */
 			if ($result)
 			{
-				var_dump("updateQty2-3");
+				// var_dump("updateQty2-3");
 				if ($operator == 'up')
 				{
-					var_dump("updateQty2-4");
+					// var_dump("updateQty2-4");
 					$sql = 'SELECT stock.out_of_stock, IFNULL(stock.quantity, 0) as quantity
 							FROM '._DB_PREFIX_.'product p
 							'.Product::sqlStock('p', $id_product_attribute, true, $shop).'
 							WHERE p.id_product = '.$id_product;
 
-					var_dump("updateQty2-5");
-					var_dump($sql);
+					// var_dump("updateQty2-5");
+					// var_dump($sql);
 
 					$result2 = Db::getInstance()->getRow($sql);
 					$product_qty = (int)$result2['quantity'];
@@ -931,7 +931,7 @@ class CartCore extends ObjectModel
 					$new_qty = (int)$result['quantity'] + (int)$quantity;
 					$qty = '+ '.(int)$quantity;
 
-					var_dump("updateQty3-1");
+					// var_dump("updateQty3-1");
 
 					if (!Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']))
 						if ($new_qty > $product_qty)
@@ -972,35 +972,42 @@ class CartCore extends ObjectModel
 			/* Add product to the cart */
 			elseif ($operator == 'up')
 			{
-				var_dump("6-0");
+				// var_dump("6-0");
 				$sql = 'SELECT stock.out_of_stock, IFNULL(stock.quantity, 0) as quantity
 						FROM '._DB_PREFIX_.'product p
 						'.Product::sqlStock('p', $id_product_attribute, true, $shop).'
 						WHERE p.id_product = '.$id_product;
 
-				var_dump($sql);
+				// var_dump($sql);
 
 				$result2 = Db::getInstance()->getRow($sql);
-				var_dump("6-0-0");
+				// var_dump("6-0-0");
 				// Quantity for product pack
 				if (Pack::isPack($id_product))
 					$result2['quantity'] = Pack::getQuantity($id_product, $id_product_attribute);
 
-				var_dump("6-0-1");
-				var_dump(Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']));
-				var_dump("6-0-1-1-1");
-				if (!Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']))
-					var_dump("6-0-1-1");
-					if ((int)$quantity > $result2['quantity'])
-						var_dump("updateQty6");
+				// var_dump("6-0-1");
+				// var_dump(Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock']));
+				// var_dump("6-0-1-1-1");
+				if (!Product::isAvailableWhenOutOfStock((int)$result2['out_of_stock'])){
+					// var_dump("6-0-1-1");
+					// var_dump("6-0-1-2");
+					if ((int)$quantity > $result2['quantity']){
+						// var_dump("updateQty6");
+						// var_dump("updateQty60");
 						// die;
 						return false;
+					}
+						
+				}
+					
 
-				var_dump("6-0-2");
+				// var_dump("6-0-2");
 				if ((int)$quantity < $minimal_quantity)
 					return -1;
 
-				var_dump("6-1");
+				// var_dump("6-1");
+				// die;
 				$result_add = Db::getInstance()->insert('cart_product', array(
 					'id_product' => 			(int)$id_product,
 					'id_product_attribute' => 	(int)$id_product_attribute,
@@ -1011,16 +1018,16 @@ class CartCore extends ObjectModel
 					'date_add' => 				date('Y-m-d H:i:s')
 				));
 
-				var_dump("6-2");
-				var_dump($result_add);
+				// var_dump("6-2");
+				// var_dump($result_add);
 				if (!$result_add)
-					var_dump("updateQty7");
+					// var_dump("updateQty7");
 					// die;
 					return false;
 			}
 		}
 
-		var_dump("updateQty4-1");
+		// var_dump("updateQty4-1");
 
 		// refresh cache of self::_products
 		$this->_products = $this->getProducts(true);
