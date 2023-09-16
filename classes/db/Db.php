@@ -397,11 +397,14 @@ abstract class DbCore
 		// var_dump($data[0]["date_add"]);
 		// var_dump("db insert3-0-0");
 		
+		// var_dump($table);
+
 		if($table == "ps_orders"){
 			// var_dump("invoice date");
 			// die;
-			$data[0]["invoice_date"] = "2023-08-28 10:43:55";
-			$data[0]["delivery_date"] = "2023-08-28 10:43:55";
+			
+			$data[0]["invoice_date"] = "1000-01-01 00:00:00";
+			$data[0]["delivery_date"] = "1000-01-01 00:00:00";
 
 		}
 		

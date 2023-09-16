@@ -96,7 +96,7 @@
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/owl.carousel.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/jquery.cookie.js"></script>
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/jquery.viewportchecker.js"></script>
-<script type="text/javascript" src="{$content_dir}themes/{$themename}/js/kefu.js"></script>
+{* <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/kefu.js"></script> *}
 
 {* ChatGPT page section js*}
 <script type="text/javascript" src="{$content_dir}themes/{$themename}/js/hm.js"></script>
