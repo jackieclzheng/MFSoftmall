@@ -52,6 +52,10 @@ class CartControllerCore extends FrontController
 	{
 		parent::init();
 
+		// var_dump("Cart Controller");
+		// die;
+
+
 		// Send noindex to avoid ghost carts by bots
 		header('X-Robots-Tag: noindex, nofollow', true);
 
@@ -92,6 +96,9 @@ class CartControllerCore extends FrontController
 					if (isset($regs[3]) && !Configuration::get('PS_CART_REDIRECT'))
 						Tools::redirect($_SERVER['HTTP_REFERER']);
 				}
+
+				// var_dump("Cart Controller before Order");
+				// die;
 
 				Tools::redirect('index.php?controller=order&'.(isset($this->id_product) ? 'ipa='.$this->id_product : ''));
 			}

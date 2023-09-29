@@ -290,6 +290,10 @@ class ProductControllerCore extends FrontController
 				'display_discount_price' => Configuration::get('PS_DISPLAY_DISCOUNT_PRICE'),
 			));
 		}
+
+		// var_dump("product controller");
+		// die;
+
 		$this->setTemplate(_PS_THEME_DIR_.'product.tpl');
 	}
 

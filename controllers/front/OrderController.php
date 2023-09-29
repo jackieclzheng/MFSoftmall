@@ -140,6 +140,9 @@ class OrderControllerCore extends ParentOrderController
 			$this->context->cart->setNoMultishipping();
 
 		// 4 steps to the order
+
+		// (int)$this->step = -1;
+
 		switch ((int)$this->step)
 		{
 			case -1;
