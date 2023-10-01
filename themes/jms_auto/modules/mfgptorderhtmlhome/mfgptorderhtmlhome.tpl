@@ -36,6 +36,27 @@
                                 <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
                                     <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
                                         {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
+                                        {* <button type="submit" name="Submit" onClick="uploadFile" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); "> *}
+                                        <input type="button" class="button" onclick="uploadFile();" value="{l s='购买'}" style="display: inline;" />
+                                        {* <input type="button" class="button" onclick="uploadFile();" style="display: inline;" />   *}
+                                            {* <span>  *}
+                                                {* 购买  *}
+                                            {* </span>  *}
+                                        {* </button> *}
+                                </a>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr class="itemgpt" style="height: 51px">
+                        <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
+                        <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥35.9</td>
+                        <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
+                        <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
+                            <form id="buy_block" action="http://mamppro.com/en/cart" method="post">
+                                <p class="hidden"> <input type="hidden" name="token" value="17c740b9007e92f2afa042057fcf8c4a"> <input type="hidden" name="id_product" value="10" id="product_page_product_id"> <input type="hidden" name="add" value="1"> <input type="hidden" name="id_product_attribute" id="idCombination" value="135"></p> 
+                                <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
+                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
+                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
                                         <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">  
                                             {* <span>  *}
                                                 购买 
@@ -46,25 +67,22 @@
                         </td>
                     </tr>
                     <tr class="itemgpt" style="height: 51px">
-                        <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
-                        <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥35.9</td>
-                        <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
-                        <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                            <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
-                                <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
-                                购买
-                            </a>
-                        </td>
-                    </tr>
-                    <tr class="itemgpt" style="height: 51px">
                         <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
                         <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥24.9</td>
                         <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
                         <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                            <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
-                                <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
-                                购买
-                            </a>
+                            <form id="buy_block" action="http://mamppro.com/en/cart" method="post">
+                                <p class="hidden"> <input type="hidden" name="token" value="17c740b9007e92f2afa042057fcf8c4a"> <input type="hidden" name="id_product" value="10" id="product_page_product_id"> <input type="hidden" name="add" value="1"> <input type="hidden" name="id_product_attribute" id="idCombination" value="135"></p> 
+                                <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
+                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
+                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
+                                        <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">  
+                                            {* <span>  *}
+                                                购买 
+                                            {* </span>  *}
+                                        </button>
+                                </a>
+                            </form>
                         </td>
                     </tr>
                     <tr class="itemgpt" style="height: 51px">
@@ -72,10 +90,18 @@
                         <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥19.9</td>
                         <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
                         <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                            <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
-                                <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
-                                购买
-                            </a>
+                            <form id="buy_block" action="http://mamppro.com/en/cart" method="post">
+                                <p class="hidden"> <input type="hidden" name="token" value="17c740b9007e92f2afa042057fcf8c4a"> <input type="hidden" name="id_product" value="10" id="product_page_product_id"> <input type="hidden" name="add" value="1"> <input type="hidden" name="id_product_attribute" id="idCombination" value="135"></p> 
+                                <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
+                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
+                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
+                                        <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">  
+                                            {* <span>  *}
+                                                购买 
+                                            {* </span>  *}
+                                        </button>
+                                </a>
+                            </form>
                         </td>
                     </tr>
                 </tbody>
@@ -191,4 +217,109 @@ layui.use(function(){
     },
   })
 });
+
+    //upload file
+    function uploadFile() {
+        
+        alert("testing");
+
+        $.ajax({
+                    type: 'post',
+                    url: 'index.php?controller=cart',
+                    // data: formData,
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    async: true,
+                    cache: false,
+                    success: function(data){
+                        alert("success");
+                    },
+                    error: function(request){
+                        alert("error"); 
+                    }
+            });
+        
+        // if (isClick){
+        //     isClick = false;
+        //     add_loading(true)
+        //     var name = tableName;
+        //     var reportId = $("#draftReportId").val();
+        //     if (document.getElementById('lefile').files[0]){
+        //         var formData = new FormData(document.getElementById('filetest'));
+        //         formData.append('frm_filename', document.getElementById('lefile').files[0]);
+        //         formData.append('op', 'uploadfile');
+        //         formData.append('columnName', columnName);
+        //         formData.append('tableName', tableName);
+        //         formData.append('id', id);
+        //         formData.append('reportId', reportId);
+        //         $.ajax({
+        //             type: 'post',
+        //             url: '/sharp/Govtinspection/file/uploadfile',
+        //             data: formData,
+        //             dataType: "json",
+        //             contentType: false,
+        //             processData: false,
+        //             async: true,
+        //             cache: false,
+        //             success: function(data){
+        //                 if (data.res==1){
+        //                     let op = 'del';
+        //                     if ($(name).selector == 'service_govt_insp_report'){
+        //                         if ($('#file_list').find('li').is('.file_group')){
+        //                             var className = $('#file_list').find('.file_group')[0]['className'];
+        //                             var folderId = className.replace(/[^0-9]/ig,"");
+        //                             $('.del_line_'+folderId+'').before('<li class="del_line_'+data.aFileInfo.id+'"><i class="tk-icon icon-tk-document"></i><span>'+document.getElementById('lefile').files[0].name+'</span>'
+        //                                 +'<div class="pull-right"><a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\''+data.aFileInfo.FilenameOriginal+'\')"></a>'
+        //                                 +'<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete btn-left" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" data-original-title title></i><?php }else{ ?><i class="tk-icon icon-tk-delete btn-left" ></i><?php } ?></div></li>')
+        //                         }else {
+        //                             $('#file_list').append('<li class="del_line_'+data.aFileInfo.id+'"><i class="tk-icon icon-tk-document"></i><span>'+document.getElementById('lefile').files[0].name+'</span>'
+        //                                 +'<div class="pull-right"><a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\''+data.aFileInfo.FilenameOriginal+'\')"></a>'
+        //                                 +'<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete btn-left" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" data-original-title title></i><?php }else{ ?><i class="tk-icon icon-tk-delete btn-left" ></i><?php } ?></div></li>');
+        //                         }
+        //                         files_show(this,'001');
+        //                         $('#show_icon').addClass('show_icon');
+        //                     }else if ($(name).selector == 'service_govt_insp_violation'){
+        //                         $('#UploadImg').append('<tr>\n' +
+        //                             '<td class="cus_th">\n' +
+        //                             '<p class="file-upload-name" title="' +data.aFileInfo.FilenameOriginal+ '">' +data.aFileInfo.FilenameOriginal+ '</p>\n' +
+        //                             '</td>\n' +
+        //                             '<td class="text-center">' + data.history.CreatedDate + '</td>\n' +
+        //                             '<td class="text-center">\n' +
+        //                             '<div class="min_icon_box" >\n' +
+        //                             '<a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\'' +data.aFileInfo.FilenameOriginal+ '\')"></a>\n' +
+        //                             '<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" ><?php }else{ ?><i class="tk-icon a-icon icon-tk-delete"><?php } ?></i>\n' +
+        //                             '</div>\n' +
+        //                             '</td>\n' +
+        //                             '</tr>');
+        //                     }
+        //                     isClick = true;
+        //                     $('#historyLog').append('<tr>\n' +
+        //                         ' <td class="text-center">'+data.history.Action+'</td>\n' +
+        //                         ' <td class="text-center">'+data.history.CreatedDate+'</td>\n' +
+        //                         ' <td class="text-center">'+data.history.CreatedBy+'</td>\n' +
+        //                         ' <td class="text-center">'+data.history.reportStatus+'</td>\n' +
+        //                         ' <td class="text-center"></td>\n' +
+        //                         ' </tr>');
+        //                 }
+        //                 add_loading(false);
+        //             },
+        //             error: function(request){
+
+        //             }
+        //         });
+        //     }else{
+        //         $("[id=prompt-box]").modal("show");
+        //         $("[id=prompt-box]").find('.modal-body').html('<p><?php echo html_xlate("Please select file",$modId); ?></p>');
+        //         $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').removeAttr('onclick');
+        //         $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').click(function(){
+        //             $("[id=prompt-box]").modal("hide");
+        //             textname(columnName,tableName);
+        //             $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').unbind();
+        //         });
+        //         return;
+        //     }
+        // }
+    }
+
 </script>

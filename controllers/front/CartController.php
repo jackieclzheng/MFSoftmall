@@ -72,8 +72,10 @@ class CartControllerCore extends FrontController
 		// Update the cart ONLY if $this->cookies are available, in order to avoid ghost carts created by bots
 		if ($this->context->cookie->exists() && !$this->errors && !($this->context->customer->isLogged() && !$this->isTokenValid()))
 		{
-			if (Tools::getIsset('add') || Tools::getIsset('update'))
+			if (Tools::getIsset('add') || Tools::getIsset('update')){
 				$this->processChangeProductInCart();
+				return "success"; 
+			}
 			elseif (Tools::getIsset('delete'))
 				$this->processDeleteProductInCart();
 			elseif (Tools::getIsset('changeAddressDelivery'))
@@ -85,27 +87,37 @@ class CartControllerCore extends FrontController
 			// Make redirection
 			if (!$this->errors && !$this->ajax)
 			{
-				$queryString = Tools::safeOutput(Tools::getValue('query', null));
-				if ($queryString && !Configuration::get('PS_CART_REDIRECT'))
-					Tools::redirect('index.php?controller=search&search='.$queryString);
+				// $queryString = Tools::safeOutput(Tools::getValue('query', null));
+				// if ($queryString && !Configuration::get('PS_CART_REDIRECT'))
+				// 	Tools::redirect('index.php?controller=search&search='.$queryString);
 
-				// Redirect to previous page
-				if (isset($_SERVER['HTTP_REFERER']))
-				{
-					preg_match('!http(s?)://(.*)/(.*)!', $_SERVER['HTTP_REFERER'], $regs);
-					if (isset($regs[3]) && !Configuration::get('PS_CART_REDIRECT'))
-						Tools::redirect($_SERVER['HTTP_REFERER']);
-				}
+				// // Redirect to previous page
+				// if (isset($_SERVER['HTTP_REFERER']))
+				// {
+				// 	preg_match('!http(s?)://(.*)/(.*)!', $_SERVER['HTTP_REFERER'], $regs);
+				// 	if (isset($regs[3]) && !Configuration::get('PS_CART_REDIRECT'))
+				// 		Tools::redirect($_SERVER['HTTP_REFERER']);
+				// }
+				
+				// var_dump("cat controller");
+				// die; 
+
+				return "success"; 
 
 				// var_dump("Cart Controller before Order");
 				// die;
 
-				Tools::redirect('index.php?controller=order&'.(isset($this->id_product) ? 'ipa='.$this->id_product : ''));
+				// Tools::redirect('index.php?controller=order&'.(isset($this->id_product) ? 'ipa='.$this->id_product : ''));
 			}
 
 		}
-		elseif (!$this->isTokenValid())
+		elseif (!$this->isTokenValid()){
+
+			// var_dump("cat controller2");
 			Tools::redirect('index.php');
+
+		}
+			
 	}
 
 	/**
