@@ -69,6 +69,11 @@ class CartControllerCore extends FrontController
 
 	public function postProcess()
 	{
+		var_dump("cart controller post process");
+		var_dump($this->id_product);
+		var_dump($this->id_product_attribute);
+		// die;
+		
 		// Update the cart ONLY if $this->cookies are available, in order to avoid ghost carts created by bots
 		if ($this->context->cookie->exists() && !$this->errors && !($this->context->customer->isLogged() && !$this->isTokenValid()))
 		{
