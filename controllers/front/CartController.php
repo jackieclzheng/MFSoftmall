@@ -51,6 +51,7 @@ class CartControllerCore extends FrontController
 	public function init()
 	{
 		parent::init();
+		$this->ajax = true;
 
 		// var_dump("Cart Controller");
 		// die;
@@ -69,9 +70,9 @@ class CartControllerCore extends FrontController
 
 	public function postProcess()
 	{
-		var_dump("cart controller post process");
-		var_dump($this->id_product);
-		var_dump($this->id_product_attribute);
+		// var_dump("cart controller post process");
+		// var_dump($this->id_product);
+		// var_dump($this->id_product_attribute);
 		// die;
 		
 		// Update the cart ONLY if $this->cookies are available, in order to avoid ghost carts created by bots
@@ -79,7 +80,15 @@ class CartControllerCore extends FrontController
 		{
 			if (Tools::getIsset('add') || Tools::getIsset('update')){
 				$this->processChangeProductInCart();
-				return "success"; 
+
+				// return "success"; 
+
+				var_dump("cart controller post process if");
+				var_dump($this->id_product);
+				var_dump($this->id_product_attribute);
+
+				// die;
+
 			}
 			elseif (Tools::getIsset('delete'))
 				$this->processDeleteProductInCart();
@@ -92,22 +101,27 @@ class CartControllerCore extends FrontController
 			// Make redirection
 			if (!$this->errors && !$this->ajax)
 			{
-				// $queryString = Tools::safeOutput(Tools::getValue('query', null));
-				// if ($queryString && !Configuration::get('PS_CART_REDIRECT'))
-				// 	Tools::redirect('index.php?controller=search&search='.$queryString);
+				$queryString = Tools::safeOutput(Tools::getValue('query', null));
+				if ($queryString && !Configuration::get('PS_CART_REDIRECT'))
+					Tools::redirect('index.php?controller=search&search='.$queryString);
 
-				// // Redirect to previous page
-				// if (isset($_SERVER['HTTP_REFERER']))
-				// {
-				// 	preg_match('!http(s?)://(.*)/(.*)!', $_SERVER['HTTP_REFERER'], $regs);
-				// 	if (isset($regs[3]) && !Configuration::get('PS_CART_REDIRECT'))
-				// 		Tools::redirect($_SERVER['HTTP_REFERER']);
-				// }
+				// Redirect to previous page
+				if (isset($_SERVER['HTTP_REFERER']))
+				{
+					preg_match('!http(s?)://(.*)/(.*)!', $_SERVER['HTTP_REFERER'], $regs);
+					if (isset($regs[3]) && !Configuration::get('PS_CART_REDIRECT'))
+						Tools::redirect($_SERVER['HTTP_REFERER']);
+				}
+
+				// var_dump("cart controller post process make direction");
+				// var_dump($this->id_product);
+				// var_dump($this->id_product_attribute);
+				// var_dump($this->ajax);
 				
 				// var_dump("cat controller");
 				// die; 
 
-				return "success"; 
+				// return "success"; 
 
 				// var_dump("Cart Controller before Order");
 				// die;
@@ -363,10 +377,19 @@ class CartControllerCore extends FrontController
 	 */
 	public function displayAjax()
 	{
-		if ($this->errors)
+		
+		var_dump("cart controller display ajax begin");
+
+		if ($this->errors){
+			var_dump("cart controller display ajax errors");
 			$this->ajaxDie(Tools::jsonEncode(array('hasError' => true, 'errors' => $this->errors)));
-		if ($this->ajax_refresh)
+		}
+			
+		if ($this->ajax_refresh){
+			var_dump("cart controller display ajax ajax refresh");
 			$this->ajaxDie(Tools::jsonEncode(array('refresh' => true)));
+		}
+			
 
 		// write cookie if can't on destruct
 		$this->context->cookie->write();
@@ -417,9 +440,13 @@ class CartControllerCore extends FrontController
 				Product::addCustomizationPrice($result['summary']['products'], $result['customizedDatas']);
 
 			Hook::exec('actionCartListOverride', array('summary' => $result, 'json' => &$json));
+			var_dump("display ajax end before ajax die");
 			$this->ajaxDie(Tools::jsonEncode(array_merge($result, (array)Tools::jsonDecode($json, true))));
 
 		}
+
+		// var_dump("display ajax end");
+
 		// @todo create a hook
 		elseif (file_exists(_PS_MODULE_DIR_.'/blockcart/blockcart-ajax.php'))
 			require_once(_PS_MODULE_DIR_.'/blockcart/blockcart-ajax.php');

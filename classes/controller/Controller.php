@@ -147,6 +147,8 @@ abstract class ControllerCore
 		$this->context->controller = $this;
 		// Usage of ajax parameter is deprecated
 		$this->ajax = Tools::getValue('ajax') || Tools::isSubmit('ajax');
+		// var_dump($this->ajax);
+		// die;
 
 		if (!headers_sent()
 			&& isset($_SERVER['HTTP_USER_AGENT'])
@@ -188,11 +190,20 @@ abstract class ControllerCore
 			// then using displayAjax[action]
 			if ($this->ajax)
 			{
+				// var_dump("controller ajax");
+				// die; 
+
 				$action = Tools::toCamelCase(Tools::getValue('action'), true);
-				if (!empty($action) && method_exists($this, 'displayAjax'.$action))
+				if (!empty($action) && method_exists($this, 'displayAjax'.$action)){
+					// var_dump("controller ajax if");
 					$this->{'displayAjax'.$action}();
-				elseif (method_exists($this, 'displayAjax'))
+					// die; 
+				}					
+				elseif (method_exists($this, 'displayAjax')){
+					// var_dump("controller ajax else");
 					$this->displayAjax();
+					// die;
+				}					
 			}
 			else
 				$this->display();
