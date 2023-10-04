@@ -83,9 +83,9 @@ class CartControllerCore extends FrontController
 
 				// return "success"; 
 
-				var_dump("cart controller post process if");
-				var_dump($this->id_product);
-				var_dump($this->id_product_attribute);
+				// var_dump("cart controller post process if");
+				// var_dump($this->id_product);
+				// var_dump($this->id_product_attribute);
 
 				// die;
 
@@ -378,15 +378,15 @@ class CartControllerCore extends FrontController
 	public function displayAjax()
 	{
 		
-		var_dump("cart controller display ajax begin");
+		// var_dump("cart controller display ajax begin");
 
 		if ($this->errors){
-			var_dump("cart controller display ajax errors");
+			// var_dump("cart controller display ajax errors");
 			$this->ajaxDie(Tools::jsonEncode(array('hasError' => true, 'errors' => $this->errors)));
 		}
 			
 		if ($this->ajax_refresh){
-			var_dump("cart controller display ajax ajax refresh");
+			// var_dump("cart controller display ajax ajax refresh");
 			$this->ajaxDie(Tools::jsonEncode(array('refresh' => true)));
 		}
 			
@@ -394,11 +394,15 @@ class CartControllerCore extends FrontController
 		// write cookie if can't on destruct
 		$this->context->cookie->write();
 
+		// var_dump("cart controller display ajax before if");
+
 		if (Tools::getIsset('summary'))
 		{
+			// var_dump("cart controller display ajax  if 0");
 			$result = array();
 			if (Configuration::get('PS_ORDER_PROCESS_TYPE') == 1)
 			{
+				// var_dump("cart controller display ajax  if 1");
 				$groups = (Validate::isLoadedObject($this->context->customer)) ? $this->context->customer->getGroups() : array(1);
 				if ($this->context->cart->id_address_delivery)
 					$deliveryAddress = new Address($this->context->cart->id_address_delivery);
@@ -411,11 +415,14 @@ class CartControllerCore extends FrontController
 			$result['HOOK_SHOPPING_CART'] = Hook::exec('displayShoppingCartFooter', $result['summary']);
 			$result['HOOK_SHOPPING_CART_EXTRA'] = Hook::exec('displayShoppingCart', $result['summary']);
 
+			// var_dump("cart controller display ajax  if 2");
 			foreach ($result['summary']['products'] as $key => &$product)
 			{
+				// var_dump("cart controller display ajax  if 3");
 				$product['quantity_without_customization'] = $product['quantity'];
 				if ($result['customizedDatas'] && isset($result['customizedDatas'][(int)$product['id_product']][(int)$product['id_product_attribute']]))
 				{
+					// var_dump("cart controller display ajax  if 4");
 					foreach ($result['customizedDatas'][(int)$product['id_product']][(int)$product['id_product_attribute']] as $addresses)
 						foreach ($addresses as $customization)
 							$product['quantity_without_customization'] -= (int)$customization['quantity'];
@@ -430,17 +437,23 @@ class CartControllerCore extends FrontController
 					false
 				);
 
+				// var_dump("cart controller display ajax  if 5");
+
 				if ($product['reduction_type'] == 'amount')
 				{
+					// var_dump("cart controller display ajax  if 6");
 					$reduction = (float)$product['price_wt'] - (float)$product['price_without_quantity_discount'];
 					$product['reduction_formatted'] = Tools::displayPrice($reduction);
 				}
 			}
+
+			// var_dump("cart controller display ajax  if 7");
+			
 			if ($result['customizedDatas'])
 				Product::addCustomizationPrice($result['summary']['products'], $result['customizedDatas']);
 
 			Hook::exec('actionCartListOverride', array('summary' => $result, 'json' => &$json));
-			var_dump("display ajax end before ajax die");
+			// var_dump("display ajax end before ajax die");
 			$this->ajaxDie(Tools::jsonEncode(array_merge($result, (array)Tools::jsonDecode($json, true))));
 
 		}
@@ -448,7 +461,12 @@ class CartControllerCore extends FrontController
 		// var_dump("display ajax end");
 
 		// @todo create a hook
-		elseif (file_exists(_PS_MODULE_DIR_.'/blockcart/blockcart-ajax.php'))
+		elseif (file_exists(_PS_MODULE_DIR_.'/blockcart/blockcart-ajax.php')){
+			
+			// var_dump("display ajax end");
 			require_once(_PS_MODULE_DIR_.'/blockcart/blockcart-ajax.php');
+
+		}
+			
 	}
 }

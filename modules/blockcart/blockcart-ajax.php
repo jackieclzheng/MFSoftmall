@@ -26,4 +26,9 @@
 // @TODO Find the reason why the blockcart.php is includ multiple time
 $context = Context::getContext();
 $blockCart = Module::getInstanceByName('blockcart');
+
+// var_dump("block-ajax");
+// var_dump($context->cookie);
+// var_dump($context->cart);
+
 echo $blockCart->hookAjaxCall(array('cookie' => $context->cookie, 'cart' => $context->cart));

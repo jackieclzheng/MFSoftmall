@@ -157,101 +157,21 @@
 
 {* <script src="./layui/layui.js"></script>  *}
 <script>
-layui.use(function(){
-  var $ = layui.$;
-  var layer = layui.layer;
-  var util = layui.util;
-  var form = layui.form;
+    layui.use(function(){
+    var $ = layui.$;
+    var layer = layui.layer;
+    var util = layui.util;
+    var form = layui.form;
 
-  // 事件
-  util.on('lay-on', {
-    'test-page-move': function(){
-      layer.open({
-        type: 1,
-        // area: ['580px', '590'], // 宽高
-        area: ['580px', '580'], // 宽高
-        title: false,
-        content: [
-            // '<div class="layui-layer layui-layer-page" id="layui-layer100001" type="page" times="100001" showtime="0" contype="string" style="z-index: 19991015; width: 580px; height: 590px; position: fixed; top: 13px; left: 63.5px;">',
-            '<div style="padding: 20px;">',
-                    '<div class="layout commodity-di" style="">', 
-                        '<div class="layout-content __html">',
-                            '<form class="commodity-form">',
-                                '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保180天 - 5刀余额</p>',
-                                '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
-                                // '<p class="description" style="margin-bottom: 16px">',
-                                '<p>OpenAI个人独享，自行登陆提取key</p>',
-                                '<p>先看教程<a href="http://www.mfmooc.com/" target="_blank" style="font-size: 14px;">http://www.mfmooc.com</a></p>',
-                                '<p><font size="5">支付异常加QQ：274175813</font></p>',
-                                '<p>工作时间：早九晚八</p>',
-                                // '</p>',
-                                '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
-                                '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">¥99 </span></p>',
-                                '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
-                                '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
-                                '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
-                                '<p class="widget general" style="margin-bottom: 16px;"></p>',
-                                '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
-                                '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
-                                '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
-                                '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
-                                '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
-                                '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount">¥99</span></p>',
-                                '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
-                                '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
-                                '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
-                            '</form>',
-                        '</div>',
-                    '</div>', 
-                    '<div class="layout pay-content">',
-                        '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
-                        '<div class="pay_list">',
-                            '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
-                        '</div>',
-                    '</div>',
-        // '</div>',
-        '</div>'].join(''),
-        move: '#ID-test-layer-move',
-        offset: '10px'
-      });
-    },
-  })
-});
+        // 事件
+        util.on('lay-on', {
+            'test-page-move': function(){
+                
+                alert("testing");
 
-    //upload file
-    function uploadFile() {
-        
-        alert("testing");
+                var formData = new FormData(document.getElementById('buy_block1'));
 
-        var formData = new FormData(document.getElementById('buy_block1'));
-
-        // var tokens = document.getElementsByName("token");
-        // if (tokens.length > 0){            
-        //     var token = tokens[0].value;
-        // }
-
-        // var idProducts = document.getElementsByName("id_product");
-        // if (idProducts.length > 0){            
-        //     var idProduct = idProducts[0].value;
-        // }
-
-        // var tags = document.getElementsByName("add");
-        // if (tags.length > 0){            
-        //     var tag = tags[0].value;
-        // }
-
-        // var productAttributes = document.getElementsByName("id_product_attribute");
-        // if (productAttributes.length > 0){            
-        //     var productAttribute = productAttributes[0].value;
-        // }
-
-        
-        // formData.append("token", token);
-        // formData.append("id", idProduct);
-        // formData.append("tag", tag);
-        // formData.append("productAttribute", productAttribute);
-
-        $.ajax({
+                $.ajax({
                     type: 'post',
                     url: 'index.php?controller=cart',
                     data: formData,
@@ -262,92 +182,254 @@ layui.use(function(){
                     cache: false,
                     success: function(data){
                         alert("success");
+                        layer.open({
+                                type: 1,
+                                // area: ['580px', '590'], // 宽高
+                                area: ['580px', '580'], // 宽高
+                                title: false,
+                                content: [
+                                    // '<div class="layui-layer layui-layer-page" id="layui-layer100001" type="page" times="100001" showtime="0" contype="string" style="z-index: 19991015; width: 580px; height: 590px; position: fixed; top: 13px; left: 63.5px;">',
+                                    '<div style="padding: 20px;">',
+                                            '<div class="layout commodity-di" style="">', 
+                                                '<div class="layout-content __html">',
+                                                    '<form class="commodity-form">',
+                                                        '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保180天 - 5刀余额</p>',
+                                                        '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
+                                                        // '<p class="description" style="margin-bottom: 16px">',
+                                                        '<p>OpenAI个人独享，自行登陆提取key</p>',
+                                                        '<p>先看教程<a href="http://www.mfmooc.com/" target="_blank" style="font-size: 14px;">http://www.mfmooc.com</a></p>',
+                                                        '<p><font size="5">支付异常加QQ：274175813</font></p>',
+                                                        '<p>工作时间：早九晚八</p>',
+                                                        // '</p>',
+                                                        '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">¥99 </span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
+                                                        '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
+                                                        '<p class="widget general" style="margin-bottom: 16px;"></p>',
+                                                        '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
+                                                        '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
+                                                        '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
+                                                        '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount">¥99</span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
+                                                        '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
+                                                        '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
+                                                    '</form>',
+                                                '</div>',
+                                            '</div>', 
+                                            '<div class="layout pay-content">',
+                                                '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
+                                                '<div class="pay_list">',
+                                                    '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                                                '</div>',
+                                            '</div>',
+                                // '</div>',
+                                '</div>'].join(''),
+                                move: '#ID-test-layer-move',
+                                offset: '10px'
+                            });
                     },
-                    error: function(request){
+                    error: function(jqXHR, textStatus, errorThrown){
+
+                        // console.log(jqXHR.status);
+                        // console.log(jqXHR.statusText);
+                        console.log(jqXHR.responseText);
+                        console.log(textStatus);
+                        console.log(errorThrown);
                         alert("error"); 
                     }
-            });
-        
-        // if (isClick){
-        //     isClick = false;
-        //     add_loading(true)
-        //     var name = tableName;
-        //     var reportId = $("#draftReportId").val();
-        //     if (document.getElementById('lefile').files[0]){
-        //         var formData = new FormData(document.getElementById('filetest'));
-        //         formData.append('frm_filename', document.getElementById('lefile').files[0]);
-        //         formData.append('op', 'uploadfile');
-        //         formData.append('columnName', columnName);
-        //         formData.append('tableName', tableName);
-        //         formData.append('id', id);
-        //         formData.append('reportId', reportId);
-        //         $.ajax({
-        //             type: 'post',
-        //             url: '/sharp/Govtinspection/file/uploadfile',
-        //             data: formData,
-        //             dataType: "json",
-        //             contentType: false,
-        //             processData: false,
-        //             async: true,
-        //             cache: false,
-        //             success: function(data){
-        //                 if (data.res==1){
-        //                     let op = 'del';
-        //                     if ($(name).selector == 'service_govt_insp_report'){
-        //                         if ($('#file_list').find('li').is('.file_group')){
-        //                             var className = $('#file_list').find('.file_group')[0]['className'];
-        //                             var folderId = className.replace(/[^0-9]/ig,"");
-        //                             $('.del_line_'+folderId+'').before('<li class="del_line_'+data.aFileInfo.id+'"><i class="tk-icon icon-tk-document"></i><span>'+document.getElementById('lefile').files[0].name+'</span>'
-        //                                 +'<div class="pull-right"><a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\''+data.aFileInfo.FilenameOriginal+'\')"></a>'
-        //                                 +'<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete btn-left" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" data-original-title title></i><?php }else{ ?><i class="tk-icon icon-tk-delete btn-left" ></i><?php } ?></div></li>')
-        //                         }else {
-        //                             $('#file_list').append('<li class="del_line_'+data.aFileInfo.id+'"><i class="tk-icon icon-tk-document"></i><span>'+document.getElementById('lefile').files[0].name+'</span>'
-        //                                 +'<div class="pull-right"><a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\''+data.aFileInfo.FilenameOriginal+'\')"></a>'
-        //                                 +'<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete btn-left" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" data-original-title title></i><?php }else{ ?><i class="tk-icon icon-tk-delete btn-left" ></i><?php } ?></div></li>');
-        //                         }
-        //                         files_show(this,'001');
-        //                         $('#show_icon').addClass('show_icon');
-        //                     }else if ($(name).selector == 'service_govt_insp_violation'){
-        //                         $('#UploadImg').append('<tr>\n' +
-        //                             '<td class="cus_th">\n' +
-        //                             '<p class="file-upload-name" title="' +data.aFileInfo.FilenameOriginal+ '">' +data.aFileInfo.FilenameOriginal+ '</p>\n' +
-        //                             '</td>\n' +
-        //                             '<td class="text-center">' + data.history.CreatedDate + '</td>\n' +
-        //                             '<td class="text-center">\n' +
-        //                             '<div class="min_icon_box" >\n' +
-        //                             '<a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\'' +data.aFileInfo.FilenameOriginal+ '\')"></a>\n' +
-        //                             '<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" ><?php }else{ ?><i class="tk-icon a-icon icon-tk-delete"><?php } ?></i>\n' +
-        //                             '</div>\n' +
-        //                             '</td>\n' +
-        //                             '</tr>');
-        //                     }
-        //                     isClick = true;
-        //                     $('#historyLog').append('<tr>\n' +
-        //                         ' <td class="text-center">'+data.history.Action+'</td>\n' +
-        //                         ' <td class="text-center">'+data.history.CreatedDate+'</td>\n' +
-        //                         ' <td class="text-center">'+data.history.CreatedBy+'</td>\n' +
-        //                         ' <td class="text-center">'+data.history.reportStatus+'</td>\n' +
-        //                         ' <td class="text-center"></td>\n' +
-        //                         ' </tr>');
-        //                 }
-        //                 add_loading(false);
-        //             },
-        //             error: function(request){
+                });
+                
+                // layer.open({
+                //     type: 1,
+                //     // area: ['580px', '590'], // 宽高
+                //     area: ['580px', '580'], // 宽高
+                //     title: false,
+                //     content: [
+                //         // '<div class="layui-layer layui-layer-page" id="layui-layer100001" type="page" times="100001" showtime="0" contype="string" style="z-index: 19991015; width: 580px; height: 590px; position: fixed; top: 13px; left: 63.5px;">',
+                //         '<div style="padding: 20px;">',
+                //                 '<div class="layout commodity-di" style="">', 
+                //                     '<div class="layout-content __html">',
+                //                         '<form class="commodity-form">',
+                //                             '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保180天 - 5刀余额</p>',
+                //                             '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
+                //                             // '<p class="description" style="margin-bottom: 16px">',
+                //                             '<p>OpenAI个人独享，自行登陆提取key</p>',
+                //                             '<p>先看教程<a href="http://www.mfmooc.com/" target="_blank" style="font-size: 14px;">http://www.mfmooc.com</a></p>',
+                //                             '<p><font size="5">支付异常加QQ：274175813</font></p>',
+                //                             '<p>工作时间：早九晚八</p>',
+                //                             // '</p>',
+                //                             '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
+                //                             '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">¥99 </span></p>',
+                //                             '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
+                //                             '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
+                //                             '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
+                //                             '<p class="widget general" style="margin-bottom: 16px;"></p>',
+                //                             '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
+                //                             '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
+                //                             '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
+                //                             '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
+                //                             '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
+                //                             '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount">¥99</span></p>',
+                //                             '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
+                //                             '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
+                //                             '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
+                //                         '</form>',
+                //                     '</div>',
+                //                 '</div>', 
+                //                 '<div class="layout pay-content">',
+                //                     '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
+                //                     '<div class="pay_list">',
+                //                         '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                //                     '</div>',
+                //                 '</div>',
+                //     // '</div>',
+                //     '</div>'].join(''),
+                //     move: '#ID-test-layer-move',
+                //     offset: '10px'
+                // });
+            },
+        })
+    });
 
-        //             }
-        //         });
-        //     }else{
-        //         $("[id=prompt-box]").modal("show");
-        //         $("[id=prompt-box]").find('.modal-body').html('<p><?php echo html_xlate("Please select file",$modId); ?></p>');
-        //         $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').removeAttr('onclick');
-        //         $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').click(function(){
-        //             $("[id=prompt-box]").modal("hide");
-        //             textname(columnName,tableName);
-        //             $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').unbind();
-        //         });
-        //         return;
-        //     }
-        // }
-    }
+    //upload file
+    // function uploadFile() {
+        
+    //     alert("testing");
+
+    //     var formData = new FormData(document.getElementById('buy_block1'));
+
+    //     // var tokens = document.getElementsByName("token");
+    //     // if (tokens.length > 0){            
+    //     //     var token = tokens[0].value;
+    //     // }
+
+    //     // var idProducts = document.getElementsByName("id_product");
+    //     // if (idProducts.length > 0){            
+    //     //     var idProduct = idProducts[0].value;
+    //     // }
+
+    //     // var tags = document.getElementsByName("add");
+    //     // if (tags.length > 0){            
+    //     //     var tag = tags[0].value;
+    //     // }
+
+    //     // var productAttributes = document.getElementsByName("id_product_attribute");
+    //     // if (productAttributes.length > 0){            
+    //     //     var productAttribute = productAttributes[0].value;
+    //     // }
+
+        
+    //     // formData.append("token", token);
+    //     // formData.append("id", idProduct);
+    //     // formData.append("tag", tag);
+    //     // formData.append("productAttribute", productAttribute);
+
+    //     $.ajax({
+    //                 type: 'post',
+    //                 url: 'index.php?controller=cart',
+    //                 data: formData,
+    //                 dataType: "json",
+    //                 contentType: false,
+    //                 processData: false,
+    //                 async: true,
+    //                 cache: false,
+    //                 success: function(data){
+    //                     alert("success");
+    //                 },
+    //                 error: function(jqXHR, textStatus, errorThrown){
+
+    //                     // console.log(jqXHR.status);
+    //                     // console.log(jqXHR.statusText);
+    //                     console.log(jqXHR.responseText);
+    //                     console.log(textStatus);
+    //                     console.log(errorThrown);
+    //                     alert("error"); 
+    //                 }
+    //     });
+        
+    //     // if (isClick){
+    //     //     isClick = false;
+    //     //     add_loading(true)
+    //     //     var name = tableName;
+    //     //     var reportId = $("#draftReportId").val();
+    //     //     if (document.getElementById('lefile').files[0]){
+    //     //         var formData = new FormData(document.getElementById('filetest'));
+    //     //         formData.append('frm_filename', document.getElementById('lefile').files[0]);
+    //     //         formData.append('op', 'uploadfile');
+    //     //         formData.append('columnName', columnName);
+    //     //         formData.append('tableName', tableName);
+    //     //         formData.append('id', id);
+    //     //         formData.append('reportId', reportId);
+    //     //         $.ajax({
+    //     //             type: 'post',
+    //     //             url: '/sharp/Govtinspection/file/uploadfile',
+    //     //             data: formData,
+    //     //             dataType: "json",
+    //     //             contentType: false,
+    //     //             processData: false,
+    //     //             async: true,
+    //     //             cache: false,
+    //     //             success: function(data){
+    //     //                 if (data.res==1){
+    //     //                     let op = 'del';
+    //     //                     if ($(name).selector == 'service_govt_insp_report'){
+    //     //                         if ($('#file_list').find('li').is('.file_group')){
+    //     //                             var className = $('#file_list').find('.file_group')[0]['className'];
+    //     //                             var folderId = className.replace(/[^0-9]/ig,"");
+    //     //                             $('.del_line_'+folderId+'').before('<li class="del_line_'+data.aFileInfo.id+'"><i class="tk-icon icon-tk-document"></i><span>'+document.getElementById('lefile').files[0].name+'</span>'
+    //     //                                 +'<div class="pull-right"><a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\''+data.aFileInfo.FilenameOriginal+'\')"></a>'
+    //     //                                 +'<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete btn-left" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" data-original-title title></i><?php }else{ ?><i class="tk-icon icon-tk-delete btn-left" ></i><?php } ?></div></li>')
+    //     //                         }else {
+    //     //                             $('#file_list').append('<li class="del_line_'+data.aFileInfo.id+'"><i class="tk-icon icon-tk-document"></i><span>'+document.getElementById('lefile').files[0].name+'</span>'
+    //     //                                 +'<div class="pull-right"><a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\''+data.aFileInfo.FilenameOriginal+'\')"></a>'
+    //     //                                 +'<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete btn-left" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" data-original-title title></i><?php }else{ ?><i class="tk-icon icon-tk-delete btn-left" ></i><?php } ?></div></li>');
+    //     //                         }
+    //     //                         files_show(this,'001');
+    //     //                         $('#show_icon').addClass('show_icon');
+    //     //                     }else if ($(name).selector == 'service_govt_insp_violation'){
+    //     //                         $('#UploadImg').append('<tr>\n' +
+    //     //                             '<td class="cus_th">\n' +
+    //     //                             '<p class="file-upload-name" title="' +data.aFileInfo.FilenameOriginal+ '">' +data.aFileInfo.FilenameOriginal+ '</p>\n' +
+    //     //                             '</td>\n' +
+    //     //                             '<td class="text-center">' + data.history.CreatedDate + '</td>\n' +
+    //     //                             '<td class="text-center">\n' +
+    //     //                             '<div class="min_icon_box" >\n' +
+    //     //                             '<a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\'' +data.aFileInfo.FilenameOriginal+ '\')"></a>\n' +
+    //     //                             '<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" ><?php }else{ ?><i class="tk-icon a-icon icon-tk-delete"><?php } ?></i>\n' +
+    //     //                             '</div>\n' +
+    //     //                             '</td>\n' +
+    //     //                             '</tr>');
+    //     //                     }
+    //     //                     isClick = true;
+    //     //                     $('#historyLog').append('<tr>\n' +
+    //     //                         ' <td class="text-center">'+data.history.Action+'</td>\n' +
+    //     //                         ' <td class="text-center">'+data.history.CreatedDate+'</td>\n' +
+    //     //                         ' <td class="text-center">'+data.history.CreatedBy+'</td>\n' +
+    //     //                         ' <td class="text-center">'+data.history.reportStatus+'</td>\n' +
+    //     //                         ' <td class="text-center"></td>\n' +
+    //     //                         ' </tr>');
+    //     //                 }
+    //     //                 add_loading(false);
+    //     //             },
+    //     //             error: function(request){
+
+    //     //             }
+    //     //         });
+    //     //     }else{
+    //     //         $("[id=prompt-box]").modal("show");
+    //     //         $("[id=prompt-box]").find('.modal-body').html('<p><?php echo html_xlate("Please select file",$modId); ?></p>');
+    //     //         $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').removeAttr('onclick');
+    //     //         $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').click(function(){
+    //     //             $("[id=prompt-box]").modal("hide");
+    //     //             textname(columnName,tableName);
+    //     //             $("[id=prompt-box]").find('.modal-footer').find('.btn-primary').unbind();
+    //     //         });
+    //     //         return;
+    //     //     }
+    //     // }
+    // }
 
 </script>
