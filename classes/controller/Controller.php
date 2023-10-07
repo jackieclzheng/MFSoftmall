@@ -163,6 +163,9 @@ abstract class ControllerCore
 	public function run()
 	{
 		$this->init();
+
+		// var_dump("controller run");
+
 		if ($this->checkAccess())
 		{
 			// setMedia MUST be called before postProcess

@@ -126,13 +126,15 @@ class CartControllerCore extends FrontController
 				// var_dump("Cart Controller before Order");
 				// die;
 
-				// Tools::redirect('index.php?controller=order&'.(isset($this->id_product) ? 'ipa='.$this->id_product : ''));
+				Tools::redirect('index.php?controller=order&'.(isset($this->id_product) ? 'ipa='.$this->id_product : ''));
 			}
 
 		}
 		elseif (!$this->isTokenValid()){
 
 			// var_dump("cat controller2");
+			// die;
+
 			Tools::redirect('index.php');
 
 		}
@@ -384,10 +386,18 @@ class CartControllerCore extends FrontController
 			// var_dump("cart controller display ajax errors");
 			$this->ajaxDie(Tools::jsonEncode(array('hasError' => true, 'errors' => $this->errors)));
 		}
-			
+
+
+		// $this->ajax_refresh = true;
+		
+		// var_dump($this->ajax_refresh);
+		// die; 
+
 		if ($this->ajax_refresh){
 			// var_dump("cart controller display ajax ajax refresh");
+			// die;
 			$this->ajaxDie(Tools::jsonEncode(array('refresh' => true)));
+			// die;
 		}
 			
 
