@@ -32,7 +32,13 @@
                         <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">充足</td>
                         <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
                             <form id="buy_block1" action="" method="post">
-                                <p class="hidden"> <input type="hidden" name="token" value="bdd15cd55825db7cc22d897b06a36579"> <input type="hidden" name="id_product" value="10" id="product_page_product_id"> <input type="hidden" name="add" value="1"> <input type="hidden" name="id_product_attribute" id="idCombination" value="135"></p> 
+                                <p class="hidden">
+                                    <input type="hidden" name="token" value="{$static_token}">
+                                    <input type="hidden" name="id_product" value="10" id="product_page_product_id"> 
+                                    {* <input type="hidden" name="id_product" value="{$product->id|intval}" id="product_page_product_id">  *}
+                                    <input type="hidden" name="add" value="1"> 
+                                    <input type="hidden" name="id_product_attribute" id="idCombination" value="135">
+                                 </p> 
                                 <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
                                     <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
                                         {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
@@ -182,6 +188,7 @@
                     cache: false,
                     success: function(data){
                         alert("success");
+                        alert(data.hasError);
                         layer.open({
                                 type: 1,
                                 // area: ['580px', '590'], // 宽高
@@ -202,7 +209,8 @@
                                                         '<p>工作时间：早九晚八</p>',
                                                         // '</p>',
                                                         '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">¥99 </span></p>',
+                                                        // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price"> ¥99 </span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">' + data.hasError + '</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
                                                         '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
