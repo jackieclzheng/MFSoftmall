@@ -43,7 +43,8 @@
                                     <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
                                         {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
                                         {* <button type="submit" name="Submit" onClick="uploadFile" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); "> *}
-                                        <input type="button" class="button" onclick="uploadFile();" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" />
+                                        {* <input type="button" class="button" onclick="uploadFile();" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" /> *}
+                                        <input type="button" class="button" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" />
                                         {* <input type="button" class="button" onclick="uploadFile();" style="display: inline;" />   *}
                                             {* <span>  *}
                                                 {* 购买  *}
@@ -209,18 +210,22 @@
                                                         '<p>工作时间：早九晚八</p>',
                                                         // '</p>',
                                                         '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
-                                                        // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price"> ¥99 </span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">' + data.hasError + '</span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="99"> ¥99 </span></p>',
+                                                        // '<p class="general" style="margin-bottom: 16px">商品单价：<input type="number" id="productPrice" value="99" readonly> </p>',
+                                                        // '<p>商品价格: <input type="number" id="productPrice" value="99" readonly></p>',
+                                                        // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price">' + data.hasError + '</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
                                                         '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
                                                         '<p class="widget general" style="margin-bottom: 16px;"></p>',
-                                                        '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
+                                                        // '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
+                                                        '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写"></p>',
                                                         '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
+                                                        // '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
                                                         '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
                                                         '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount">¥99</span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px" id="totalPrice">订单金额：<span class="trade_amount">¥99</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
                                                         '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
                                                         '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
@@ -235,6 +240,41 @@
                                             '</div>',
                                 // '</div>',
                                 '</div>'].join(''),
+
+                                success: function(layero, index) {
+                                            var productPrice = layero.find('#productPrice')[0];
+                                            var quantity = layero.find('#quantity')[0];
+                                            var totalPrice = layero.find('#totalPrice')[0];
+
+                                            // alert("productPrice");
+                                            // alert(productPrice);
+                                            // alert("quantity");
+                                            // alert(quantity);
+                                            // alert("totalPrice");
+                                            // alert(totalPrice);
+
+                                            var productPriceElement = document.querySelector('#productPrice');
+                                            var valueAttribute = productPriceElement.getAttribute('value');
+                                            console.log(valueAttribute);
+
+                                            console.log(layero.find('#productPrice')[0]);
+                                            console.log(layero.find('#quantity')[0]);
+                                            console.log(layero.find('#totalPrice')[0]);
+                                            console.log(layero.find('#productPrice')[0].value);
+                                            console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                            console.log(layero.find('#quantity')[0].value);
+                                            console.log(layero.find('#totalPrice')[0].value);
+                                            console.log(productPrice.value);
+                                            console.log(totalPrice.textContent);
+
+                                            // 当购买数量改变时更新合计金额
+                                            quantity.addEventListener('input', function() {
+                                                // var total = productPrice.value * quantity.value;
+                                                var total = productPrice.getAttribute('value') * quantity.value;
+                                                totalPrice.textContent = "订单金额：   ¥" + total;
+                                                // totalPrice.textContent = total;
+                                            });
+                                },
                                 move: '#ID-test-layer-move',
                                 offset: '10px'
                             });
@@ -439,5 +479,9 @@
     //     //     }
     //     // }
     // }
+
+
+
+
 
 </script>
