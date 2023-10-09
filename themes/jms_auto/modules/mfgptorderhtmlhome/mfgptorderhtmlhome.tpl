@@ -225,7 +225,7 @@
                                                         '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
                                                         '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
                                                         '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
-                                                        '<p class="general" style="margin-bottom: 16px" id="totalPrice">订单金额：<span class="trade_amount">¥99</span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ¥99 </span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
                                                         '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
                                                         '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
@@ -253,25 +253,26 @@
                                             // alert("totalPrice");
                                             // alert(totalPrice);
 
-                                            var productPriceElement = document.querySelector('#productPrice');
-                                            var valueAttribute = productPriceElement.getAttribute('value');
-                                            console.log(valueAttribute);
+                                            // var productPriceElement = document.querySelector('#productPrice');
+                                            // var valueAttribute = productPriceElement.getAttribute('value');
+                                            // console.log(valueAttribute);
 
-                                            console.log(layero.find('#productPrice')[0]);
-                                            console.log(layero.find('#quantity')[0]);
-                                            console.log(layero.find('#totalPrice')[0]);
-                                            console.log(layero.find('#productPrice')[0].value);
-                                            console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                            console.log(layero.find('#quantity')[0].value);
-                                            console.log(layero.find('#totalPrice')[0].value);
-                                            console.log(productPrice.value);
-                                            console.log(totalPrice.textContent);
+                                            // console.log(layero.find('#productPrice')[0]);
+                                            // console.log(layero.find('#quantity')[0]);
+                                            // console.log(layero.find('#totalPrice')[0]);
+                                            // console.log(layero.find('#productPrice')[0].value);
+                                            // console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                            // console.log(layero.find('#quantity')[0].value);
+                                            // console.log(layero.find('#totalPrice')[0].value);
+                                            // console.log(productPrice.value);
+                                            // console.log(totalPrice.textContent);
 
                                             // 当购买数量改变时更新合计金额
                                             quantity.addEventListener('input', function() {
                                                 // var total = productPrice.value * quantity.value;
                                                 var total = productPrice.getAttribute('value') * quantity.value;
-                                                totalPrice.textContent = "订单金额：   ¥" + total;
+                                                // totalPrice.textContent = "订单金额：   ¥" + total;
+                                                totalPrice.textContent = "¥" + total;
                                                 // totalPrice.textContent = total;
                                             });
                                 },
