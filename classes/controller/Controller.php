@@ -146,7 +146,9 @@ abstract class ControllerCore
 		$this->context = Context::getContext();
 		$this->context->controller = $this;
 		// Usage of ajax parameter is deprecated
+		// var_dump("ajax dugement begins");
 		$this->ajax = Tools::getValue('ajax') || Tools::isSubmit('ajax');
+		// var_dump("ajax dugement end");
 		// var_dump($this->ajax);
 		// die;
 

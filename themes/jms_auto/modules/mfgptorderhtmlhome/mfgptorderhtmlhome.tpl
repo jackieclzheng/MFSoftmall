@@ -177,6 +177,9 @@
                 alert("testing");
 
                 var formData = new FormData(document.getElementById('buy_block1'));
+                formData.append("ajax", "true");
+
+                console.log(formData);
 
                 $.ajax({
                     type: 'post',

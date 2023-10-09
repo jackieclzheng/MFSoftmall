@@ -50,8 +50,12 @@ class CartControllerCore extends FrontController
 	 */
 	public function init()
 	{
+		// var_dump("cart controller begin");
 		parent::init();
-		$this->ajax = true;
+		// var_dump("cart controller");
+		// var_dump($this->ajax);
+		// die;
+		// $this->ajax = true;
 
 		// var_dump("Cart Controller");
 		// die;

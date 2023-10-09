@@ -322,14 +322,28 @@ class ToolsCore
 	*/
 	public static function getValue($key, $default_value = false)
 	{
-		if (!isset($key) || empty($key) || !is_string($key))
+		// var_dump("controller get value");
+		// var_dump($key);
+
+		if (!isset($key) || empty($key) || !is_string($key)){
+			// var_dump("controller get value if1");
 			return false;
+		}
+			
 
 		$ret = (isset($_POST[$key]) ? $_POST[$key] : (isset($_GET[$key]) ? $_GET[$key] : $default_value));
+
+		// var_dump("controller get value if2");
+		// var_dump($_POST);
+		// var_dump($_GET);
+		// var_dump($_POST[$key]);
+		// var_dump($_GET[$key]);
+		// var_dump($ret);
 
 		if (is_string($ret))
 			return stripslashes(urldecode(preg_replace('/((\%5C0+)|(\%00+))/i', '', urlencode($ret))));
 
+		// var_dump("controller get value if3");
 		return $ret;
 	}
 
@@ -919,6 +933,10 @@ class ToolsCore
 	*/
 	public static function isSubmit($submit)
 	{
+		// var_dump("controller issubmit");
+		// var_dumnp(isset($_POST[$submit]) || isset($_POST[$submit.'_x']) || isset($_POST[$submit.'_y'])
+		// || isset($_GET[$submit]) || isset($_GET[$submit.'_x']) || isset($_GET[$submit.'_y'])); 
+
 		return (
 			isset($_POST[$submit]) || isset($_POST[$submit.'_x']) || isset($_POST[$submit.'_y'])
 			|| isset($_GET[$submit]) || isset($_GET[$submit.'_x']) || isset($_GET[$submit.'_y'])
