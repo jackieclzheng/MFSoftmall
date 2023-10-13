@@ -34,13 +34,23 @@ class OrderControllerCore extends ParentOrderController
 	 */
 	public function init()
 	{
+		
+		// var_dump("order controller");
+		// die;
+
 		global $orderTotal;
 
 		parent::init();
 
+		// var_dump("order controller1");
+		// die;
+
 		$this->step = (int)Tools::getValue('step');
 		if (!$this->nbProducts)
 			$this->step = -1;
+
+		// var_dump("order controller2");
+		// die;
 
 		$product = $this->context->cart->checkQuantities(true);
 
@@ -50,6 +60,9 @@ class OrderControllerCore extends ParentOrderController
 			$this->errors[] = sprintf(Tools::displayError('An item in your cart is no longer available (%1s). You cannot proceed with your order.'), Product::getProductName((int)$id_product));
 		}
 
+		// var_dump("order controller3");
+		// die;
+
 		// If some products have disappear
 		if (is_array($product))
 		{
@@ -57,13 +70,23 @@ class OrderControllerCore extends ParentOrderController
 			$this->errors[] = sprintf(Tools::displayError('An item (%1s) in your cart is no longer available in this quantity. You cannot proceed with your order until the quantity is adjusted.'), $product['name']);
 		}
 
+		// var_dump("order controller4");
+		// die;
+
 		// Check minimal amount
 		$currency = Currency::getCurrency((int)$this->context->cart->id_currency);
 
 		$orderTotal = $this->context->cart->getOrderTotal();
 		$minimal_purchase = Tools::convertPrice((float)Configuration::get('PS_PURCHASE_MINIMUM'), $currency);
+
+		// var_dump("order controller4-0");
+		// die;
+
 		if ($this->context->cart->getOrderTotal(false, Cart::ONLY_PRODUCTS) < $minimal_purchase && $this->step > 0)
 		{
+			// var_dump("order controller4-1");
+			// die;
+
 			$this->step = 0;
 			$this->errors[] = sprintf(
 				Tools::displayError('A minimum purchase total of %1s (tax excl.) is required to validate your order, current purchase total is %2s (tax excl.).'),
@@ -85,16 +108,30 @@ class OrderControllerCore extends ParentOrderController
 				$params['multi-shipping'] = $multi;
 			if ($guest = (int)Configuration::get('PS_GUEST_CHECKOUT_ENABLED'))
 				$params['display_guest_checkout'] = $guest;
+
+			// var_dump("order controller5");
+			// die;
+
 			Tools::redirect($this->context->link->getPageLink('authentication', true, (int)$this->context->language->id, $params));
 		}
 
 		if (Tools::getValue('multi-shipping') == 1)
 			$this->context->smarty->assign('multi_shipping', true);
-		else
+		else{
+			// var_dump("order controller 5");
+			// die;
 			$this->context->smarty->assign('multi_shipping', false);
+		}
+			
 
-		if ($this->context->customer->id)
+		if ($this->context->customer->id){
+			// var_dump("order controller 6");
+			// die;
 			$this->context->smarty->assign('address_list', $this->context->customer->getAddresses($this->context->language->id));
+			// var_dump("order controller 6-1");
+			// die;
+		}
+			
 		else
 			$this->context->smarty->assign('address_list', array());
 	}
@@ -114,6 +151,10 @@ class OrderControllerCore extends ParentOrderController
 	public function initContent()
 	{
 		parent::initContent();
+
+		// var_dump("order controller 7");
+		// die;
+
 
 		if (Tools::isSubmit('ajax') && Tools::getValue('method') == 'updateExtraCarrier')
 		{
@@ -146,6 +187,10 @@ class OrderControllerCore extends ParentOrderController
 		switch ((int)$this->step)
 		{
 			case -1;
+				
+				// var_dump("order-case- -1");
+				// die;
+
 				$this->context->smarty->assign('empty', 1);
 				$this->setTemplate(_PS_THEME_DIR_.'shopping-cart.tpl');
 			break;
@@ -233,8 +278,16 @@ class OrderControllerCore extends ParentOrderController
 			break;
 
 			default:
+				
+				// var_dump("order controller 8");
+				// die;
+
 				$this->_assignSummaryInformations();
 				$this->setTemplate(_PS_THEME_DIR_.'shopping-cart.tpl');
+
+				// var_dump("order controller 8-1");
+				// die;
+
 			break;
 		}
 	}
