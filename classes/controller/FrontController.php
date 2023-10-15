@@ -79,6 +79,14 @@ class FrontControllerCore extends Controller
 			// don't use theme tables if not configurated in DB
 			if ($colums)
 			{
+				// var_dump("front controller column");
+
+				// $colums['right_column'] = 1;
+
+				// var_dump($colums['right_column']);
+
+				// die;
+
 				$this->display_column_left = $colums['left_column'];
 				$this->display_column_right = $colums['right_column'];
 			}
@@ -544,6 +552,9 @@ class FrontControllerCore extends Controller
 	 */
 	public function displayHeader($display = true)
 	{
+		// var_dump("displayheader");
+		// die;
+
 		Tools::displayAsDeprecated();
 
 		$this->initHeader();

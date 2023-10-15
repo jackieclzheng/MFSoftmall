@@ -385,6 +385,9 @@ class CartControllerCore extends FrontController
 	{
 		
 		// var_dump("cart controller display ajax begin");
+		// var_dump($products);
+		// die;
+
 
 		if ($this->errors){
 			// var_dump("cart controller display ajax errors");
@@ -430,6 +433,9 @@ class CartControllerCore extends FrontController
 			$result['HOOK_SHOPPING_CART_EXTRA'] = Hook::exec('displayShoppingCart', $result['summary']);
 
 			// var_dump("cart controller display ajax  if 2");
+			// var_dump($result['summary']['products']);
+			// die;
+
 			foreach ($result['summary']['products'] as $key => &$product)
 			{
 				// var_dump("cart controller display ajax  if 3");

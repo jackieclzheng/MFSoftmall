@@ -201,6 +201,9 @@ class BlockCart extends Module
 
 	public function hookRightColumn($params)
 	{
+		// var_dump("blockcart");
+		// die;
+		
 		if (Configuration::get('PS_CATALOG_MODE'))
 			return;
 
