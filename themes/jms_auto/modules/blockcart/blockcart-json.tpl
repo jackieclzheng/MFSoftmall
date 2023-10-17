@@ -34,7 +34,7 @@
 		"quantity": {$product.cart_quantity|intval},
 		"image": {$link->getImageLink($product.link_rewrite, $product.id_image, 'home_default')|json_encode},
 		"image_cart": {$link->getImageLink($product.link_rewrite, $product.id_image, 'cart_default')|json_encode},
-		"unitPrice": {$product.price_wt|floatval|json_encode},
+		"unitPrice": {$product.price|floatval|json_encode},
 		"priceByLine": {if $priceDisplay == $smarty.const.PS_TAX_EXC}{displayWtPrice|json_encode p=$product.total}{else}{displayWtPrice|json_encode p=$product.total_wt}{/if},
 		"name": {$product.name|trim|html_entity_decode:2:'UTF-8'|truncate:15:'...':true|json_encode},
 		"price": {if $priceDisplay == $smarty.const.PS_TAX_EXC}{displayWtPrice|json_encode p=$product.total}{else}{displayWtPrice|json_encode p=$product.total_wt}{/if},

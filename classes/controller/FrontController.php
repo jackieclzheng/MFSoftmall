@@ -692,6 +692,9 @@ class FrontControllerCore extends Controller
 			// echo($template);
 			// die;
 
+			// var_dump($products);
+			// die;
+
 			$template = $this->context->smarty->assign('template', $template);
 			$this->smartyOutputContent($layout);
 		}
@@ -1454,6 +1457,9 @@ class FrontControllerCore extends Controller
 
 	public function addColorsToProductList(&$products)
 	{
+		// var_dump($products);
+		// die;
+
 		if (!is_array($products) || !count($products) || !file_exists(_PS_THEME_DIR_.'product-list-colors.tpl'))
 			return;
 

@@ -209,8 +209,16 @@ class MfGptorderhtmlHome extends Module
 		
 		// var_dump($html);
 
+		$products = array(1, 2, 3);
+
+		// var_dump("gpt order");
+		// var_dump($products);
+		// die;
+
 		$this->smarty->assign(array(			
+			'products' => $products,
 			'html_home' => $html
+			// 'products' => $products
 		));
 		
 		// var_dump("order module before return");
