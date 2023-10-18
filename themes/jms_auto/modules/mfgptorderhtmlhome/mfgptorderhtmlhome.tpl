@@ -32,17 +32,17 @@
                     
 
                         <tr class="itemgpt" style="height: 51px">
-                            <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent; "> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额</td>
-                            <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥39.9</td>
-                            <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">充足</td>
+                            <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent; ">{$product.name}</td>
+                            <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price}</td>
+                            <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.availability}</td>
                             <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
                                 <form id="buy_block1" action="" method="post">
                                     <p class="hidden">
                                         <input type="hidden" name="token" value="{$static_token}">
-                                        <input type="hidden" name="id_product" value="10" id="product_page_product_id"> 
+                                        <input type="hidden" name="id_product" value="{$product.id_product}" id="product_page_product_id"> 
                                         {* <input type="hidden" name="id_product" value="{$product->id|intval}" id="product_page_product_id">  *}
                                         <input type="hidden" name="add" value="1"> 
-                                        <input type="hidden" name="id_product_attribute" id="idCombination" value="135">
+                                        <input type="hidden" name="id_product_attribute" id="idCombination" value="{$product.id_combination}">
                                     </p> 
                                     <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
                                         <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
@@ -63,29 +63,29 @@
                     {/foreach}
 
                     <tr class="itemgpt" style="height: 51px">
-                        <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保30天 - 5刀余额</td>
-                        <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥35.9</td>
+                        <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
+                        <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥24.9</td>
                         <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
                         <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                            <form id="buy_block2" action="" method="post">
+                            <form id="buy_block1" action="" method="post">
                                 <p class="hidden">
                                     <input type="hidden" name="token" value="{$static_token}">
-                                    <input type="hidden" name="id_product" value="15" id="product_page_product_id"> 
+                                    <input type="hidden" name="id_product" value="10" id="product_page_product_id"> 
                                     {* <input type="hidden" name="id_product" value="{$product->id|intval}" id="product_page_product_id">  *}
                                     <input type="hidden" name="add" value="1"> 
-                                    <input type="hidden" name="id_product_attribute" id="idCombination" value="103">
+                                    <input type="hidden" name="id_product_attribute" id="idCombination" value="135">
                                  </p> 
                                 <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
                                     <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
-                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
-                                        {* <button type="submit" name="Submit" onClick="uploadFile" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); "> *}
-                                        {* <input type="button" class="button" onclick="uploadFile();" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" /> *}
+                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg">
+                                        <button type="submit" name="Submit" onClick="uploadFile" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">
+                                        <input type="button" class="button" onclick="uploadFile();" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" /> *}
                                         <input type="button" class="button" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" />
-                                        {* <input type="button" class="button" onclick="uploadFile();" style="display: inline;" />   *}
-                                            {* <span>  *}
-                                                {* 购买  *}
-                                            {* </span>  *}
-                                        {* </button> *}
+                                        {* <input type="button" class="button" onclick="uploadFile();" style="display: inline;" />  
+                                            <span> 
+                                                购买 
+                                            </span> 
+                                        </button> *}
                                 </a>
                             </form>
                         </td>
@@ -101,15 +101,15 @@
                                     <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
                                         {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
                                         <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">  
-                                            {* <span>  *}
+                                            <span> 
                                                 购买 
-                                            {* </span>  *}
+                                            </span> 
                                         </button>
                                 </a>
                             </form>
                         </td>
                     </tr>
-                    <tr class="itemgpt" style="height: 51px">
+                    {* <tr class="itemgpt" style="height: 51px">
                         <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;"> ChatGPT个人独享[自动发货] - 5刀余额  - 无质保 - 适合老手拍 - 无售后</td>
                         <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥19.9</td>
                         <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
@@ -117,17 +117,17 @@
                             <form id="buy_block" action="http://mamppro.com/en/cart" method="post">
                                 <p class="hidden"> <input type="hidden" name="token" value="17c740b9007e92f2afa042057fcf8c4a"> <input type="hidden" name="id_product" value="10" id="product_page_product_id"> <input type="hidden" name="add" value="1"> <input type="hidden" name="id_product_attribute" id="idCombination" value="135"></p> 
                                 <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
-                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
+                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>  *}
                                         {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
-                                        <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">  
+                                        {* <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">   *}
                                             {* <span>  *}
-                                                购买 
+                                                {* 购买  *}
                                             {* </span>  *}
-                                        </button>
+                                        {* </button>
                                 </a>
                             </form>
                         </td>
-                    </tr>
+                    </tr> *}
                 </tbody>
             </table>
         </div>
@@ -193,7 +193,7 @@
                 
                 alert("testing");
 
-                var formData = new FormData(document.getElementById('buy_block2'));
+                var formData = new FormData(document.getElementById('buy_block1'));
                 formData.append("ajax", "true");
 
                 console.log(formData);
@@ -210,7 +210,7 @@
                     success: function(data){
                         alert("success");
                         // alert(data.hasError);
-                        var unitPrice = data.products[1].unitPrice; 
+                        var unitPrice = data.products[0].unitPrice; 
                         // alert(unitPriceAlert); 
                         layer.open({
                                 type: 1,
@@ -288,15 +288,15 @@
                                             // var valueAttribute = productPriceElement.getAttribute('value');
                                             // console.log(valueAttribute);
 
-                                            // console.log(layero.find('#productPrice')[0]);
-                                            // console.log(layero.find('#quantity')[0]);
-                                            // console.log(layero.find('#totalPrice')[0]);
-                                            // console.log(layero.find('#productPrice')[0].value);
-                                            // console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                            // console.log(layero.find('#quantity')[0].value);
-                                            // console.log(layero.find('#totalPrice')[0].value);
-                                            // console.log(productPrice.value);
-                                            // console.log(totalPrice.textContent);
+                                            console.log(layero.find('#productPrice')[0]);
+                                            console.log(layero.find('#quantity')[0]);
+                                            console.log(layero.find('#totalPrice')[0]);
+                                            console.log(layero.find('#productPrice')[0].value);
+                                            console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                            console.log(layero.find('#quantity')[0].value);
+                                            console.log(layero.find('#totalPrice')[0].value);
+                                            console.log(productPrice.value);
+                                            console.log(totalPrice.textContent);
 
                                             // 当购买数量改变时更新合计金额
                                             quantity.addEventListener('input', function() {

@@ -209,7 +209,42 @@ class MfGptorderhtmlHome extends Module
 		
 		// var_dump($html);
 
-		$products = array(1, 2, 3);
+		// $products = array(1, 2, 3, 4);
+
+		$products = array(
+			array(
+				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额',
+				'price' => '￥39.9',
+				'availability' => '充足',
+				'id_product' => '10',
+				'unitPrice' => '10',
+				'id_combination' => '135'
+			),
+			array(
+				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额',
+				'price' => '￥35.9',
+				'availability' => '充足',
+				'id_product' => '15',
+				'unitPrice' => '10',
+				'id_combination' => '105'
+			),
+			array(
+				'name' => 'ChatGPT个人独享[自动发货] - 5刀余额 - 无质保 - 适合老手拍 - 无售后',
+				'price' => '￥19.9',
+				'availability' => '充足',
+				'id_product' => '12',
+				'unitPrice' => '10',
+				'id_combination' => '103'
+			),
+			// 添加其他产品信息...
+		);
+
+		// var_dump($products);
+		// die;
+
+		
+		// 将变量传递到模板
+		$this->context->smarty->assign('products', $products);
 
 		// var_dump("gpt order");
 		// var_dump($products);
