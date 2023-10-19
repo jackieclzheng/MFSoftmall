@@ -50,7 +50,7 @@ class BlockCart extends Module
 
 	public function assignContentVars($params)
 	{
-		// var_dump("blockcart.php");
+		var_dump("blockcart.php assignContentVars");
 		// die;
 
 		
@@ -67,6 +67,10 @@ class BlockCart extends Module
 		$useTax = !($taxCalculationMethod == PS_TAX_EXC);
 
 		$products = $params['cart']->getProducts(true);
+
+		var_dump($params['cart']);
+		var_dump($products);
+		
 		$nbTotalProducts = 0;
 		foreach ($products as $product)
 			$nbTotalProducts += (int)$product['cart_quantity'];
@@ -238,12 +242,17 @@ class BlockCart extends Module
 		if (Configuration::get('PS_CATALOG_MODE'))
 			return;
 
+
+		// var_dump("block ajax");
+		// var_dump($this->assignContentVars($params));
+		// die;
+
 		$this->assignContentVars($params);
 		$res = Tools::jsonDecode($this->display(__FILE__, 'blockcart-json.tpl'), true);
 
-		var_dump("block ajax");
-		var_dump($res);
-		die;
+		// var_dump("block ajax");
+		// var_dump($res);
+		// die;
 		
 
 		if (is_array($res) && ($id_product = Tools::getValue('id_product')) && Configuration::get('PS_BLOCK_CART_SHOW_CROSSSELLING'))
@@ -254,6 +263,12 @@ class BlockCart extends Module
 		}
 
 		$res = Tools::jsonEncode($res);
+
+		// var_dump("block ajax");
+		// var_dump($res);
+		// die;
+
+
 		return $res;
 	}
 
