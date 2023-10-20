@@ -236,6 +236,14 @@ class MfGptorderhtmlHome extends Module
 				'unitPrice' => '10',
 				'id_combination' => '103'
 			),
+			array(
+				'name' => 'ChatGPT企业号[自动发货] - 封号包补 - 人工注册 - 质保60天 - 2500刀余额',
+				'price' => '￥7500',
+				'availability' => '充足',
+				'id_product' => '13',
+				'unitPrice' => '2500',
+				'id_combination' => '104'
+			),
 			// 添加其他产品信息...
 		);
 

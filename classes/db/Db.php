@@ -328,6 +328,8 @@ abstract class DbCore
 		if ($sql instanceof DbQuery)
 			$sql = $sql->build();
 
+		// var_dump($sql);
+
 		$this->result = $this->_query($sql);
 
 		// echo("DB Query Result: " . $result);
@@ -562,6 +564,9 @@ abstract class DbCore
 			$this->last_cached = true;
 			return $result;
 		}
+
+		// var_dump($sql);
+		
 
 		$this->result = $this->query($sql);
 

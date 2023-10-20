@@ -50,7 +50,7 @@ class BlockCart extends Module
 
 	public function assignContentVars($params)
 	{
-		var_dump("blockcart.php assignContentVars");
+		// var_dump("blockcart.php assignContentVars");
 		// die;
 
 		
@@ -66,10 +66,12 @@ class BlockCart extends Module
 
 		$useTax = !($taxCalculationMethod == PS_TAX_EXC);
 
-		$products = $params['cart']->getProducts(true);
+		// $products = $params['cart']->getProducts(true);
+		$products = $params['cart']->getProducts(true, $id_product = 15);
 
-		var_dump($params['cart']);
-		var_dump($products);
+		// var_dump($params['cart']);
+		// var_dump($products);
+		// die;
 		
 		$nbTotalProducts = 0;
 		foreach ($products as $product)
