@@ -51,6 +51,7 @@ class BlockCart extends Module
 	public function assignContentVars($params)
 	{
 		// var_dump("blockcart.php assignContentVars");
+		// var_dump($params);
 		// die;
 
 		
@@ -66,8 +67,29 @@ class BlockCart extends Module
 
 		$useTax = !($taxCalculationMethod == PS_TAX_EXC);
 
+		
+		if (Tools::getValue('ajax') == True){
+
+			// var_dump("get products if");
+			// die;
+			// $id_product = Tools::getValue('id_product');
+			$id_product = $params['id_product'];
+
+			// var_dump($id_product);
+
+			$products = $params['cart']->getProducts(true, $id_product = $id_product);
+
+		}
+
+		else{
+			
+			// var_dump("get products else");
+			// die;
+			$products = $params['cart']->getProducts(true);
+
+		}
 		// $products = $params['cart']->getProducts(true);
-		$products = $params['cart']->getProducts(true, $id_product = 15);
+		// $products = $params['cart']->getProducts(true, $id_product = 15);
 
 		// var_dump($params['cart']);
 		// var_dump($products);

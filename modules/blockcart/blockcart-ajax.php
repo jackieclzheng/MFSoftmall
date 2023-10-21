@@ -27,8 +27,12 @@
 $context = Context::getContext();
 $blockCart = Module::getInstanceByName('blockcart');
 
+$id_product = Tools::getValue('id_product');
+
 // var_dump("block-ajax");
 // var_dump($context->cookie);
 // var_dump($context->cart);
+// var_dump($_POST);
+// die;
 
-echo $blockCart->hookAjaxCall(array('cookie' => $context->cookie, 'cart' => $context->cart));
+echo $blockCart->hookAjaxCall(array('cookie' => $context->cookie, 'cart' => $context->cart, 'id_product' => $id_product));

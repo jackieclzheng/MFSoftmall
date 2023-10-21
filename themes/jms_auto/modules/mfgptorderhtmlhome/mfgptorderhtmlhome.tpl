@@ -36,7 +36,7 @@
                             <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price}</td>
                             <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.availability}</td>
                             <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                                <form id="buy_block1" action="" method="post">
+                                <form id="buy_block" action="" method="post">
                                     <p class="hidden">
                                         <input type="hidden" name="token" value="{$static_token}">
                                         <input type="hidden" name="id_product" value="{$product.id_product}" id="product_page_product_id"> 
@@ -193,7 +193,7 @@
                 
                 alert("testing");
 
-                var formData = new FormData(document.getElementById('buy_block1'));
+                var formData = new FormData(document.getElementById('buy_block'));
                 formData.append("ajax", "true");
 
                 console.log(formData);
@@ -210,6 +210,8 @@
                     success: function(data){
                         alert("success");
                         // alert(data.hasError);
+                        console.log(data);
+                        console.log(data.products);
                         var unitPrice = data.products[0].unitPrice; 
                         // alert(unitPriceAlert); 
                         layer.open({

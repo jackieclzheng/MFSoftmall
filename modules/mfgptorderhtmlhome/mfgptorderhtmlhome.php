@@ -216,15 +216,15 @@ class MfGptorderhtmlHome extends Module
 				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额',
 				'price' => '￥39.9',
 				'availability' => '充足',
-				'id_product' => '10',
+				'id_product' => '15',
 				'unitPrice' => '10',
-				'id_combination' => '135'
+				'id_combination' => '105'
 			),
 			array(
 				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额',
 				'price' => '￥35.9',
 				'availability' => '充足',
-				'id_product' => '15',
+				'id_product' => '16',
 				'unitPrice' => '10',
 				'id_combination' => '105'
 			),
