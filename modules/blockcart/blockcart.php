@@ -67,6 +67,8 @@ class BlockCart extends Module
 
 		$useTax = !($taxCalculationMethod == PS_TAX_EXC);
 
+		// var_dump(Tools::getValue('ajax'));
+
 		
 		if (Tools::getValue('ajax') == True){
 

@@ -193,15 +193,44 @@
                 
                 alert("testing");
 
-                var formData = new FormData(document.getElementById('buy_block'));
-                formData.append("ajax", "true");
+                // var formData = new FormData(document.getElementById('buy_block'));
+                var formData = new FormData();
+                // formData.append("ajax", "true");
 
                 console.log(formData);
+
+                 // 获取当前行的数据
+                var row = $(this).closest('tr');
+                var productName = row.find('td:first').text(); // 产品名称
+                var productPrice = row.find('td:nth-child(2)').text(); // 产品价格
+                var availability = row.find('td:nth-child(3)').text(); // 产品库存状态
+                var token = row.find('input[name="token"]').val(); // token
+                var add = row.find('input[name="add"]').val(); // token
+                var productId = row.find('input[name="id_product"]').val(); // 产品ID
+                var productAttributeId = row.find('input[name="id_product_attribute"]').val(); // 产品属性ID
+                console.log(row);
+                console.log(productName);
+                console.log(add);
+                formData.append("token", token);
+                formData.append("id_product", productId);
+                formData.append("add", add);
+                formData.append("id_product_attribute", productAttributeId);
+                // formData.append("add", add);
+                formData.append("ajax", "true");
+
 
                 $.ajax({
                     type: 'post',
                     url: 'index.php?controller=cart',
                     data: formData,
+                    // data: {
+                    //     // "name": productName,
+                    //     // "price": productPrice,
+                    //     // "availability": availability,
+                    //     // "id_product": productId,
+                    //     // "id_product_attribute": productAttributeId,
+                    //     ajax: 'true'
+                    // },
                     dataType: "json",
                     contentType: false,
                     processData: false,
@@ -225,7 +254,9 @@
                                             '<div class="layout commodity-di" style="">', 
                                                 '<div class="layout-content __html">',
                                                     '<form class="commodity-form">',
-                                                        '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保180天 - 5刀余额</p>',
+                                                        '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">',
+                                                        productName,
+                                                        '</p>',
                                                         '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
                                                         // '<p class="description" style="margin-bottom: 16px">',
                                                         '<p>OpenAI个人独享，自行登陆提取key</p>',

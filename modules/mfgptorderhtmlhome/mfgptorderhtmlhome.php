@@ -216,16 +216,16 @@ class MfGptorderhtmlHome extends Module
 				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额',
 				'price' => '￥39.9',
 				'availability' => '充足',
-				'id_product' => '15',
-				'unitPrice' => '10',
-				'id_combination' => '105'
+				'id_product' => '10',
+				// 'unitPrice' => '10',
+				'id_combination' => '135'
 			),
 			array(
 				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额',
 				'price' => '￥35.9',
 				'availability' => '充足',
-				'id_product' => '16',
-				'unitPrice' => '10',
+				'id_product' => '15',
+				// 'unitPrice' => '10',
 				'id_combination' => '105'
 			),
 			array(
@@ -233,15 +233,15 @@ class MfGptorderhtmlHome extends Module
 				'price' => '￥19.9',
 				'availability' => '充足',
 				'id_product' => '12',
-				'unitPrice' => '10',
+				// 'unitPrice' => '10',
 				'id_combination' => '103'
 			),
 			array(
 				'name' => 'ChatGPT企业号[自动发货] - 封号包补 - 人工注册 - 质保60天 - 2500刀余额',
 				'price' => '￥7500',
 				'availability' => '充足',
-				'id_product' => '13',
-				'unitPrice' => '2500',
+				'id_product' => '14',
+				// 'unitPrice' => '2500',
 				'id_combination' => '104'
 			),
 			// 添加其他产品信息...
