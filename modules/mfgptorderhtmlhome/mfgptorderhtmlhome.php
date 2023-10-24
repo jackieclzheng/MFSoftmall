@@ -211,41 +211,50 @@ class MfGptorderhtmlHome extends Module
 
 		// $products = array(1, 2, 3, 4);
 
-		$products = array(
-			array(
-				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额',
-				'price' => '￥39.9',
-				'availability' => '充足',
-				'id_product' => '10',
-				// 'unitPrice' => '10',
-				'id_combination' => '135'
-			),
-			array(
-				'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额',
-				'price' => '￥35.9',
-				'availability' => '充足',
-				'id_product' => '15',
-				// 'unitPrice' => '10',
-				'id_combination' => '105'
-			),
-			array(
-				'name' => 'ChatGPT个人独享[自动发货] - 5刀余额 - 无质保 - 适合老手拍 - 无售后',
-				'price' => '￥19.9',
-				'availability' => '充足',
-				'id_product' => '12',
-				// 'unitPrice' => '10',
-				'id_combination' => '103'
-			),
-			array(
-				'name' => 'ChatGPT企业号[自动发货] - 封号包补 - 人工注册 - 质保60天 - 2500刀余额',
-				'price' => '￥7500',
-				'availability' => '充足',
-				'id_product' => '14',
-				// 'unitPrice' => '2500',
-				'id_combination' => '104'
-			),
-			// 添加其他产品信息...
-		);
+		$products = Product::getProducts($id_lang, 0, 10, 'id_product', 'ASC', $id_category=false, true);
+		// $products = $this->getProducts($this->context->language->id, 0, 10, 'name', 'ASC', $id_category, true);
+		// public static function getProducts($id_lang, $start, $limit, $order_by, $order_way, $id_category = false,
+		// $only_active = false, Context $context = null)
+
+		// var_dump($products);
+		// die;
+
+
+		// $products = array(
+		// 	array(
+		// 		'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额',
+		// 		'price' => '￥39.9',
+		// 		'availability' => '充足',
+		// 		'id_product' => '10',
+		// 		// 'unitPrice' => '10',
+		// 		'id_combination' => '135'
+		// 	),
+		// 	array(
+		// 		'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额',
+		// 		'price' => '￥35.9',
+		// 		'availability' => '充足',
+		// 		'id_product' => '15',
+		// 		// 'unitPrice' => '10',
+		// 		'id_combination' => '105'
+		// 	),
+		// 	array(
+		// 		'name' => 'ChatGPT个人独享[自动发货] - 5刀余额 - 无质保 - 适合老手拍 - 无售后',
+		// 		'price' => '￥19.9',
+		// 		'availability' => '充足',
+		// 		'id_product' => '12',
+		// 		// 'unitPrice' => '10',
+		// 		'id_combination' => '103'
+		// 	),
+		// 	array(
+		// 		'name' => 'ChatGPT企业号[自动发货] - 封号包补 - 人工注册 - 质保60天 - 2500刀余额',
+		// 		'price' => '￥7500',
+		// 		'availability' => '充足',
+		// 		'id_product' => '14',
+		// 		// 'unitPrice' => '2500',
+		// 		'id_combination' => '104'
+		// 	),
+		// 	// 添加其他产品信息...
+		// );
 
 		// var_dump($products);
 		// die;
