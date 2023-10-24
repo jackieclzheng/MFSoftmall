@@ -211,7 +211,7 @@ class MfGptorderhtmlHome extends Module
 
 		// $products = array(1, 2, 3, 4);
 
-		$products = Product::getProducts($id_lang, 0, 10, 'id_product', 'ASC', $id_category=false, true);
+		$products = Product::getProducts($id_lang, 0, 11, 'id_product', 'ASC', $id_category=false, true);
 		// $products = $this->getProducts($this->context->language->id, 0, 10, 'name', 'ASC', $id_category, true);
 		// public static function getProducts($id_lang, $start, $limit, $order_by, $order_way, $id_category = false,
 		// $only_active = false, Context $context = null)
