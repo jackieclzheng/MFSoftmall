@@ -212,10 +212,29 @@ class MfGptorderhtmlHome extends Module
 		// $products = array(1, 2, 3, 4);
 
 		$products = Product::getProducts($id_lang, 0, 11, 'id_product', 'ASC', $id_category=false, true);
+
+		foreach($products as &$product){
+
+			$product['availability'] = '充足';
+			// $product['available_for_order'] = '33';
+
+			// var_dump($product);
+			// var_dump($products[0]);
+			// var_dump($product['available_for_order']);
+			// var_dump($products[0]['available_for_order']);
+
+		}
+
+		// var_dump($products[0]);
+
+		// die;
+
+
 		// $products = $this->getProducts($this->context->language->id, 0, 10, 'name', 'ASC', $id_category, true);
 		// public static function getProducts($id_lang, $start, $limit, $order_by, $order_way, $id_category = false,
 		// $only_active = false, Context $context = null)
 
+		// var_dump($products[0]['available_for_order']);
 		// var_dump($products);
 		// die;
 
@@ -262,6 +281,8 @@ class MfGptorderhtmlHome extends Module
 		
 		// 将变量传递到模板
 		$this->context->smarty->assign('products', $products);
+
+		// $products['availability'] = '充足';
 
 		// var_dump("gpt order");
 		// var_dump($products);

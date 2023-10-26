@@ -34,7 +34,8 @@
                         <tr class="itemgpt" style="height: 51px">
                             <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent; ">{$product.name}</td>
                             <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price}</td>
-                            <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.availability}</td>
+                            {* <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.availability}</td> *}
+                            <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.quantity}</td>
                             <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
                                 <form id="buy_block" action="" method="post">
                                     <p class="hidden">
