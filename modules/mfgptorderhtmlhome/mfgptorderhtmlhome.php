@@ -227,6 +227,8 @@ class MfGptorderhtmlHome extends Module
 
 		// var_dump($products[0]);
 
+		// var_dump($products);
+
 		// die;
 
 

@@ -26,7 +26,7 @@
 <div class="container">
 {* {if isset($HOOK_HOME) && $HOOK_HOME|trim} *}
 {if isset($HOOK_GPT_ORDER) && $HOOK_GPT_ORDER|trim}	
-	{$HOOK_HOME}
+	{* {$HOOK_HOME} *}
 	{$HOOK_GPT_ORDER}
 {/if}
 </div>
