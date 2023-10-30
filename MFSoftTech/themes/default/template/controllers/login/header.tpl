@@ -27,6 +27,7 @@
 <!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8 ie7"> <![endif]-->
 <!--[if IE 8]>    <html class="no-js lt-ie9 ie8"> <![endif]-->
 <!--[if gt IE 8]> <html class="no-js ie9"> <![endif]-->
+{* 登录页面代码 *}
 <html lang="{$iso}">
 	<head>
 		<meta charset="utf-8">

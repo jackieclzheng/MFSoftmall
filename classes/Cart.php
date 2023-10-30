@@ -614,6 +614,9 @@ class CartCore extends ObjectModel
 				$cart_shop_context
 			);
 
+			// var_dump($row['price']);
+
+
 			switch (Configuration::get('PS_ROUND_TYPE'))
 			{
 				case Order::ROUND_TOTAL:

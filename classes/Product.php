@@ -2778,7 +2778,13 @@ class ProductCore extends ObjectModel
 			else
 				$sql->select('0 as id_product_attribute');
 
+			// var_dump("price0");
+			// var_dump($sql);
+			
 			$res = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
+
+			// var_dump("res");
+			// var_dump($res);
 
 			if (is_array($res) && count($res))
 				foreach ($res as $row)
@@ -2799,22 +2805,45 @@ class ProductCore extends ObjectModel
 			return;
 
 		$result = self::$_pricesLevel2[$cache_id_2][(int)$id_product_attribute];
+		// var_dump("result");
+		// var_dump(self::$_pricesLevel2[$cache_id_2]);
+		// var_dump($result);
 
-		if (!$specific_price || $specific_price['price'] < 0)
+
+		if (!$specific_price || $specific_price['price'] < 0){
+			// var_dump("price1");
 			$price = (float)$result['price'];
-		else
+			// var_dump($price);
+		}
+			
+		else{
+			// var_dump("price2");
 			$price = (float)$specific_price['price'];
+			// var_dump($price);
+		}
+			
+		
+		
 		// convert only if the specific price is in the default currency (id_currency = 0)
-		if (!$specific_price || !($specific_price['price'] >= 0 && $specific_price['id_currency']))
+		if (!$specific_price || !($specific_price['price'] >= 0 && $specific_price['id_currency'])){
+
+			// var_dump("price3");
 			$price = Tools::convertPrice($price, $id_currency);
+			// var_dump($price);
+		}
+			
 
 		// Attribute price
 		if (is_array($result) && (!$specific_price || !$specific_price['id_product_attribute'] || $specific_price['price'] < 0))
 		{
 			$attribute_price = Tools::convertPrice($result['attribute_price'] !== null ? (float)$result['attribute_price'] : 0, $id_currency);
 			// If you want the default combination, please use NULL value instead
-			if ($id_product_attribute !== false)
+			if ($id_product_attribute !== false){
+				// var_dump("price4");
 				$price += $attribute_price;
+				// var_dump($price);
+			}
+				
 		}
 
 		// Tax
@@ -2826,8 +2855,12 @@ class ProductCore extends ObjectModel
 		$product_tax_calculator = $tax_manager->getTaxCalculator();
 
 		// Add Tax
-		if ($use_tax)
+		if ($use_tax){
+			// var_dump("price5");
 			$price = $product_tax_calculator->addTaxes($price);
+			// var_dump($price);
+		}
+			
 
 		// Reduction
 		$specific_price_reduction = 0;
@@ -2849,8 +2882,13 @@ class ProductCore extends ObjectModel
 				$specific_price_reduction = $price * $specific_price['reduction'];
 		}
 
-		if ($use_reduc)
+		if ($use_reduc){
+
+			// var_dump("price6");
 			$price -= $specific_price_reduction;
+			// var_dump($price);
+		}
+			
 
 		// Group reduction
 		if ($use_group_reduction)
@@ -2867,8 +2905,13 @@ class ProductCore extends ObjectModel
 		if ($only_reduc)
 			return Tools::ps_round($group_reduction + $specific_price_reduction, $decimals);
 
-		if ($use_reduc)
+		if ($use_reduc){
+
+			// var_dump("price7");
 			$price -= $group_reduction;
+			// var_dump($price);
+		}
+			
 
 		// Eco Tax
 		if (($result['ecotax'] || isset($result['attribute_ecotax'])) && $with_ecotax)
@@ -2889,14 +2932,24 @@ class ProductCore extends ObjectModel
 				$ecotax_tax_calculator = $tax_manager->getTaxCalculator();
 				$price += $ecotax_tax_calculator->addTaxes($ecotax);
 			}
-			else
+			else{
+
+				// var_dump("price9");
 				$price += $ecotax;
+				// var_dump($price);
+			}
+				
 		}
 		$price = Tools::ps_round($price, $decimals);
 		if ($price < 0)
 			$price = 0;
 
 		self::$_prices[$cache_id] = $price;
+
+		// var_dump("price end");
+		// var_dump($price);
+		// die;
+
 		return self::$_prices[$cache_id];
 	}
 

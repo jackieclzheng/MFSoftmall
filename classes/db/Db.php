@@ -565,6 +565,7 @@ abstract class DbCore
 			return $result;
 		}
 
+		// var_dump("DB executeS");
 		// var_dump($sql);
 		
 
