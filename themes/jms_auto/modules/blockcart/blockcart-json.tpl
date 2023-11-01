@@ -42,6 +42,7 @@
 		"idCombination": {if isset($product.attributes_small)}{$productAttributeId|intval}{else}0{/if},
 		"idAddressDelivery": {if isset($product.id_address_delivery)}{$product.id_address_delivery|intval}{else}0{/if},
 		"is_gift": {if isset($product.is_gift) && $product.is_gift}true{else}false{/if},
+		"product_quantity": {$product.product_quantity|intval},
 {if isset($product.attributes_small)}
 		"hasAttributes": true,
 		"attributes": {$product.attributes_small|json_encode},

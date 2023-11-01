@@ -243,6 +243,9 @@
                         console.log(data);
                         console.log(data.products);
                         var unitPrice = data.products[0].unitPrice; 
+                        // var productName = data.products[0].name; 
+                        var productQuantity = data.products[0].product_quantity;
+                        console.log(productQuantity); 
                         // alert(unitPriceAlert); 
                         layer.open({
                                 type: 1,
@@ -283,7 +286,9 @@
                                                         '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写"></p>',
                                                         '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
                                                         // '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">', 
+                                                        productQuantity,
+                                                        '</span></span></p>',
                                                         '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
                                                         '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
                                                         '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + unitPrice + '</span></p>',

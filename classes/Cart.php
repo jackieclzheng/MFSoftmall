@@ -470,7 +470,7 @@ class CartCore extends ObjectModel
 		$sql = new DbQuery();
 
 		// Build SELECT
-		$sql->select('cp.`id_product_attribute`, cp.`id_product`, cp.`quantity` AS cart_quantity, cp.id_shop, pl.`name`, p.`is_virtual`,
+		$sql->select('cp.`id_product_attribute`, cp.`id_product`, cp.`quantity` AS cart_quantity, cp.id_shop, pl.`name`, p.`is_virtual`, p.`quantity` AS product_quantity,
 						pl.`description_short`, pl.`available_now`, pl.`available_later`, product_shop.`id_category_default`, p.`id_supplier`,
 						p.`id_manufacturer`, product_shop.`on_sale`, product_shop.`ecotax`, product_shop.`additional_shipping_cost`,
 						product_shop.`available_for_order`, product_shop.`price`, product_shop.`active`, product_shop.`unity`, product_shop.`unit_price_ratio`,
@@ -550,6 +550,9 @@ class CartCore extends ObjectModel
 		// var_dump($sql);
 
 		$result = Db::getInstance()->executeS($sql);
+		// var_dump("cart resutls");
+		// var_dump($result);
+
 
 		// Reset the cache before the following return, or else an empty cart will add dozens of queries
 		$products_ids = array();
