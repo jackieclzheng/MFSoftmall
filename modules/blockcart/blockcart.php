@@ -281,12 +281,12 @@ class BlockCart extends Module
 		// die;
 		
 
-		if (is_array($res) && ($id_product = Tools::getValue('id_product')) && Configuration::get('PS_BLOCK_CART_SHOW_CROSSSELLING'))
-		{
-			$this->smarty->assign('orderProducts', OrderDetail::getCrossSells($id_product, $this->context->language->id,
-				Configuration::get('PS_BLOCK_CART_XSELL_LIMIT')));
-			$res['crossSelling'] = $this->display(__FILE__, 'crossselling.tpl');
-		}
+		// if (is_array($res) && ($id_product = Tools::getValue('id_product')) && Configuration::get('PS_BLOCK_CART_SHOW_CROSSSELLING'))
+		// {
+		// 	$this->smarty->assign('orderProducts', OrderDetail::getCrossSells($id_product, $this->context->language->id,
+		// 		Configuration::get('PS_BLOCK_CART_XSELL_LIMIT')));
+		// 	$res['crossSelling'] = $this->display(__FILE__, 'crossselling.tpl');
+		// }
 
 		$res = Tools::jsonEncode($res);
 
