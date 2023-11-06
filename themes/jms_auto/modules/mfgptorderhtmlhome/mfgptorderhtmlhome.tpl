@@ -242,10 +242,10 @@
                         // alert(data.hasError);
                         console.log(data);
                         console.log(data.products);
-                        var unitPrice = data.products[0].unitPrice; 
-                        // var productName = data.products[0].name; 
-                        var productQuantity = data.products[0].product_quantity;
-                        console.log(productQuantity); 
+                        var popUnitPrice = data.products[0].unitPrice; 
+                        var popProductName = data.products[0].name; 
+                        var popProductQuantity = data.products[0].product_quantity;
+                        console.log(popProductQuantity); 
                         // alert(unitPriceAlert); 
                         layer.open({
                                 type: 1,
@@ -259,7 +259,7 @@
                                                 '<div class="layout-content __html">',
                                                     '<form class="commodity-form">',
                                                         '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">',
-                                                        productName,
+                                                        popProductName,
                                                         '</p>',
                                                         '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
                                                         // '<p class="description" style="margin-bottom: 16px">',
@@ -274,9 +274,9 @@
                                                         // '<p>商品价格: <input type="number" id="productPrice" value="99" readonly></p>',
                                                         // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice"> ￥' + data.products[0].unitPrice + '</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="',
-                                                        unitPrice,
+                                                        popUnitPrice,
                                                         '"> ￥',
-                                                        unitPrice,
+                                                        popUnitPrice,
                                                         '</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
@@ -287,11 +287,11 @@
                                                         '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
                                                         // '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">', 
-                                                        productQuantity,
+                                                        popProductQuantity,
                                                         '</span></span></p>',
                                                         '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
                                                         '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + unitPrice + '</span></p>',
+                                                        '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + popUnitPrice + '</span></p>',
                                                         '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
                                                         '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
                                                         '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',

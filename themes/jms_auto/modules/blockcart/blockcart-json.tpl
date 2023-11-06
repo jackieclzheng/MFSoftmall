@@ -36,38 +36,40 @@
 		{* "image_cart": {$link->getImageLink($product.link_rewrite, $product.id_image, 'cart_default')|json_encode}, *}
 		"unitPrice": {$product.price|floatval|json_encode},
 		{* "priceByLine": {if $priceDisplay == $smarty.const.PS_TAX_EXC}{displayWtPrice|json_encode p=$product.total}{else}{displayWtPrice|json_encode p=$product.total_wt}{/if}, *}
-		"name": {$product.name|trim|html_entity_decode:2:'UTF-8'|truncate:15:'...':true|json_encode},
+		{* "name": {$product.name|trim|html_entity_decode:2:'UTF-8'|truncate:15:'...':true|json_encode}, *}
+		"name": {$product.name|trim|html_entity_decode:2:'UTF-8'|json_encode},
 		{* "name2": {$product.name}, *}
 		{* "price": {if $priceDisplay == $smarty.const.PS_TAX_EXC}{displayWtPrice|json_encode p=$product.total}{else}{displayWtPrice|json_encode p=$product.total_wt}{/if},
 		"price_float": {$product.total|floatval|json_encode}, *}
 		{* "idCombination": {if isset($product.attributes_small)}{$productAttributeId|intval}{else}0{/if}, *}
 		{* "idAddressDelivery": {if isset($product.id_address_delivery)}{$product.id_address_delivery|intval}{else}0{/if}, *}
 		{* "is_gift": {if isset($product.is_gift) && $product.is_gift}true{else}false{/if}, *}
-		"product_quantity": {$product.product_quantity|intval},
-{* {if isset($product.attributes_small)} *}
+		"product_quantity": {$product.product_quantity|intval}
+		{* {if isset($product.attributes_small)} *}
 		{* "hasAttributes": true, *}
 		{* "attributes": {$product.attributes_small|json_encode}, *}
 		{* "attributes": {$product|json_encode}, *}
-{* {else} *}
+		{* {else} *}
 		{* "hasAttributes": false, *}
-{* {/if} *}
+		{* {/if} *}
 		{* "hasCustomizedDatas": {if isset($customizedDatas.$productId.$productAttributeId)}true{else}false{/if}, *}
-		"customizedDatas": [
-		{if isset($customizedDatas.$productId.$productAttributeId[$product.id_address_delivery])}
-		{foreach from=$customizedDatas.$productId.$productAttributeId[$product.id_address_delivery] key='id_customization' item='customization' name='customizedDatas'}{ldelim}
-{* This empty line was made in purpose (product addition debug), please leave it here *}
+		{* "customizedDatas1": [] *}
+		{* "customizedDatas": [ *}
+		{* {if isset($customizedDatas.$productId.$productAttributeId[$product.id_address_delivery])}
+		{foreach from=$customizedDatas.$productId.$productAttributeId[$product.id_address_delivery] key='id_customization' item='customization' name='customizedDatas'}{ldelim} *}
+		{* This empty line was made in purpose (product addition debug), please leave it here *}
 			{* "customizationId": {$id_customization|intval},
 			"quantity": {$customization.quantity|intval}, *}
-			"datas": [
+			{* "datas": [
 				{foreach from=$customization.datas key='type' item='datas' name='customization'}
-				{ldelim}
-					"type":	{$type|json_encode},
-					"datas": [
+				{ldelim} *}
+					{* "type":	{$type|json_encode}, *}
+					{* "datas": [
 					{foreach from=$datas key='index' item='data' name='datas'}
 						{ldelim}
-						"index": {$index|intval},
-						"value": {Tools::nl2br($data.value)|json_encode},
-						"truncatedValue": {Tools::nl2br($data.value|truncate:28:'...')|json_encode}
+						"index": {$index|intval}, *}
+						{* "value": {Tools::nl2br($data.value)|json_encode}, *}
+						{* "truncatedValue": {Tools::nl2br($data.value|truncate:28:'...')|json_encode}
 						{rdelim}{if !$smarty.foreach.datas.last},{/if}
 					{/foreach}]
 				{rdelim}{if !$smarty.foreach.customization.last},{/if}
@@ -75,9 +77,10 @@
 			]
 		{rdelim}{if !$smarty.foreach.customizedDatas.last},{/if}
 		{/foreach}
-		{/if}
-		]
-	{rdelim}{if !$smarty.foreach.products.last},{/if}
+		{/if} *}
+		{* ] *}
+	{rdelim}
+	{if !$smarty.foreach.products.last},{/if}
 {/foreach}{/if}
 ],
 {* "discounts": [
