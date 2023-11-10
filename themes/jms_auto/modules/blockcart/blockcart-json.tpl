@@ -41,7 +41,7 @@
 		{* "name2": {$product.name}, *}
 		{* "price": {if $priceDisplay == $smarty.const.PS_TAX_EXC}{displayWtPrice|json_encode p=$product.total}{else}{displayWtPrice|json_encode p=$product.total_wt}{/if},
 		"price_float": {$product.total|floatval|json_encode}, *}
-		{* "idCombination": {if isset($product.attributes_small)}{$productAttributeId|intval}{else}0{/if}, *}
+		"idCombination": {if isset($product.attributes_small)}{$productAttributeId|intval}{else}0{/if},
 		{* "idAddressDelivery": {if isset($product.id_address_delivery)}{$product.id_address_delivery|intval}{else}0{/if}, *}
 		{* "is_gift": {if isset($product.is_gift) && $product.is_gift}true{else}false{/if}, *}
 		"product_quantity": {$product.product_quantity|intval}

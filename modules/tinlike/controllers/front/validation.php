@@ -9,6 +9,9 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 	 */
 	public function postProcess()
 	{
+		// var_dump("alipay process");
+		// die;
+
 		$cart = $this->context->cart;
 		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
 			Tools::redirect('index.php?controller=order&step=1');

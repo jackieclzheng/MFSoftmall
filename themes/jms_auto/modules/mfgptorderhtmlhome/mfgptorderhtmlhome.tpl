@@ -243,6 +243,10 @@
                         console.log(data);
                         console.log(data.products);
                         var popUnitPrice = data.products[0].unitPrice; 
+                        // var roundedPrice = popUnitPrice.toFixed(2);
+                        var popUnitPrice = popUnitPrice.toFixed(2);
+                        // console.log(roundedPrice);
+                        console.log(popUnitPrice);
                         var popProductName = data.products[0].name; 
                         var popProductQuantity = data.products[0].product_quantity;
                         console.log(popProductQuantity); 

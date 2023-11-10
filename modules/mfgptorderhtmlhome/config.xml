@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
-	<name>jmscustomhtmlhome</name>
-	<displayName><![CDATA[Jms Custom Html Home.]]></displayName>
+	<name>mfgptorderhtmlhome</name>
+	<displayName><![CDATA[Mf Custom Html Home.]]></displayName>
 	<version><![CDATA[1.1]]></version>
 	<description><![CDATA[Enter html codes and show them in Home position of your theme.]]></description>
 	<author><![CDATA[Joommasters]]></author>

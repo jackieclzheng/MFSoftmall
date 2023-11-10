@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
-	<name>jmscustomhtmltop</name>
-	<displayName><![CDATA[Jms Custom Html Top.]]></displayName>
+	<name>mfgpthtmltop</name>
+	<displayName><![CDATA[Mf Gpt Html Top.]]></displayName>
 	<version><![CDATA[1.1]]></version>
 	<description><![CDATA[Enter html codes and show them in Top position of your theme.]]></description>
 	<author><![CDATA[Joommasters]]></author>

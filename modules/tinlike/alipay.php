@@ -6,7 +6,9 @@ class Alipay {
 	public $payment_type = '1';
 	public $sign_type = 'MD5';
 	public $input_charset = 'utf-8';
-	public $alipay_gateway_new = 'https://mapi.alipay.com/gateway.do?';
+	// public $alipay_gateway_new = 'https://mapi.alipay.com/gateway.do?';
+	// public $alipay_gateway_new = 'https://openapi.alipay.com/gateway.do?';
+	public $alipay_gateway_new = 'https://openapi-sandbox.dl.alipaydev.com/gateway.do?';
 	public $transport = 'http';
 	public $cacert;
 

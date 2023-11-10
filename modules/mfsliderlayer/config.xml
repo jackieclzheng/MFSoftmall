@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
-	<name>jmssliderlayer</name>
-	<displayName><![CDATA[Jms Slider Layer.]]></displayName>
+	<name>mfsliderlayer</name>
+	<displayName><![CDATA[Mf Slider Layer.]]></displayName>
 	<version><![CDATA[1.1]]></version>
 	<description><![CDATA[Slider layer for prestashop site.]]></description>
 	<author><![CDATA[Joommasters]]></author>
