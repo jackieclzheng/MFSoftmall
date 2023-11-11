@@ -612,18 +612,34 @@ class ToolsCore
 	{
 		static $default_currency = null;
 
-		if ($default_currency === null)
+		if ($default_currency === null){
+
+			// var_dump("currrency1");
 			$default_currency = (int)Configuration::get('PS_CURRENCY_DEFAULT');
+		}
+			
 
 		if (!$context)
 			$context = Context::getContext();
 		if ($currency === null)
 			$currency = $context->currency;
-		elseif (is_numeric($currency))
+		elseif (is_numeric($currency)){
+
+			// var_dump("currrency2");
 			$currency = Currency::getCurrencyInstance($currency);
+
+		}
+			
+
+		// var_dump("currrency3");
+		// var_dump($currency);
 
 		$c_id = (is_array($currency) ? $currency['id_currency'] : $currency->id);
 		$c_rate = (is_array($currency) ? $currency['conversion_rate'] : $currency->conversion_rate);
+
+		// var_dump("c_rate");
+		
+		// $c_rate = 1;
 
 		if ($c_id != $default_currency)
 		{

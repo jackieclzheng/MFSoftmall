@@ -2637,6 +2637,8 @@ class ProductCore extends ObjectModel
 
 		$id_currency = (int)Validate::isLoadedObject($context->currency) ? $context->currency->id : Configuration::get('PS_CURRENCY_DEFAULT');
 
+		// var_dump($id_currency);
+
 		// retrieve address informations
 		$id_country = (int)$context->country->id;
 		$id_state = 0;
@@ -2757,6 +2759,11 @@ class ProductCore extends ObjectModel
 			$id_cart,
 			$real_quantity
 		);
+
+		// var_dump($specific_price);
+
+		// $specific_price = 1;
+
 		if (isset(self::$_prices[$cache_id]))
 			return self::$_prices[$cache_id];
 
