@@ -59,6 +59,7 @@
 
     </form>
 	<form action="{$this_path_ssl}" id="alipaysubmit" name="alipaysubmit" method="post">
+    {* <form action="{$this_path_ssl}" id="alipaysubmit" name="alipaysubmit" method="alipay.trade.page.pay"> *}
 	    {foreach from=$aliparams key=k item=v}
            <input type="hidden" name="{$k}" value="{$v}">
         {/foreach}
