@@ -1,7 +1,8 @@
 <?php
 
 // require 'aop/AopCertClient.php';
-// require 'aop/request/AlipayTradePagePayRequest.php';
+require 'aop/AopClient.php';
+require 'aop/request/AlipayTradePagePayRequest.php';
 
 // <?php
 // require_once '../aop/AopClient.php';
@@ -27,39 +28,6 @@
 // 	"\"total_amount\":\"88.88\",".
 // 	"\"subject\":\"Iphone6 16G\",".
 // 	"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"".
-// "}");
-// $responseResult = $alipayClient->pageExecute($request);
-// echo $responseResult;
-
-
-// <?php
-// require_once '../aop/AopClient.php';
-// require_once '../aop/AopCertClient.php';
-// require_once '../aop/AopCertification.php';
-// require_once '../aop/AlipayConfig.php';
-// require_once '../aop/request/AlipayTradeWapPayRequest.php';
-
-// $privateKey = "MIIEogIBAAKCAQEAlynnwONKjqYA7jLWBJ18yM7Nv0+Y09Zyj6p/+oBa9GbYum6T+5Belg/ZjjITifX7jRDe9BpIh/IauB1FGki1N0eDLMh7htLbmHYt3Lbccm2rjisaaWOGMwWWjH3+0C3GEn1pvS5FNmPg/98sdTb9p5CpE51K5SpZLVwAVPaUL048DZK9EnXggzdwhPk/Wa4i4/vC9sYWBsIe7tcsDclVJhfa23A3COtoqHCYkLXoTFADBjrgv5j2IoJTzYGsREXDUJiAjqOj1Kbhlc1vkHthCiw3Nyz/TlxeC63iJQZV1vNK12MqW6OnBBv/P4AFlk2qi/guziM146W3QHPcTYnk5wIDAQABAoIBACaTri4+kydmW/RuCsowusiwZjd9g74EC0Z4t6JhIVUf7g1d7OwVQt4++0FbrDrYCLNOa+eV0Y7IDWORLLJxfbW2zVYfb87PfvUgq8GY9RdKv65Pd7UPjg71TR9bhCzykYrkcJiz9zvTL3d9J+Zd+0vJEi0MRjHHpex6fycvqk+L215ZYT7pE3xfjEhK3sF76kwKu7PWFwP5wh0YaXzQnLpRbpliwGlcPLUo6dtOQAMtuTLGtR4HY2R2T/kB0dkCCXPsaoXqIXEh+Y5tnGXjjS3tJYEEPE6LpU/9b3QjGcfgTp+32KOeqMO8LBPA6CcH988DwjEcIkTl6Ap/SAR5wukCgYEA+g2WGB8AqsK5yr94eWvP3tSwnL5DFvE1juUBvFQ28BpR45m9ExxF1QhaIRW9bFjP8pTTCvjx2aDRL02mQTKwTAWM5x/AlHuhm6+K3YvWDXVa+RdiQfoan18715HiVxMGCOQsDFKkMduaeF2flS8YzQybA8S90NiIw0iogv9qrMsCgYEAmsI+nwnM4Q34r5XaDghG35Ld/N6PGye4pM+84EEX62//Uf71V/7CeWJRGvryMDlFX6VnKcgdTRdsiFK00VF5gmf95KyrQzeZrHJD73Dg2iXq1BQpvdpXg0J3tpRjIqywtonqSfUcOlRgCg8+xiaUt25CCr392zF347Dnw9d0YNUCgYBY++C/8LhyDB3F0uFyhDVTHOlEvkhtr6TZlxFJDccHJrahgiJQ3KzVJMW+JFhmaCyILQH1U6XtRldqt/1EEl++jfMYhKoprN1T4+JM+OhRncOkBPhIdlJnCKLpEdc0GWb6Xwh10irwOy/7SYXytvHidmvrqWXLHmN86yxcgbxahQKBgDOeJErhdu99vHu8LJ3PjuwVTWuBRBQXnJOEIohdzb+efHd55ZUzCOR5sXmhR9Rj1crAHXenInbLIE0b4OmMFk4zp1B1cy4ZRm1pM1WSvbylNv0DuKR1Rgkmy00fky1Gki5gM7/1PDQMXngce6CVz7aa1PZGRnystENChxsgKtX9AoGAaPaxyAvJo2HeW4qZVParvLCKovjX/7okFRtZhCsXb6EQnaWlT8dwNN/l7SgmPA7rCkc86oakKTWj6NJLZtDxrGyuuAqfcYICkWjx/3wvR1XLmbWg/HDM3sXHXpwGWmm+EAyDtuJ39sOHRGR7Tw/KDH4H7lNbcqtkfly2ICDOskU=";
-// $alipayConfig = new AlipayConfig();
-// $alipayConfig->setPrivateKey($privateKey);
-// $alipayConfig->setServerUrl("https://openapi-sandbox.dl.alipaydev.com/gateway.do");
-// $alipayConfig->setAppId("9021000131683276");
-// $alipayConfig->setCharset("UTF-8");
-// $alipayConfig->setSignType("RSA2");
-// $alipayConfig->setEncryptKey("");
-// $alipayConfig->setFormat("json");
-// $alipayConfig->setAppCertContent("-----BEGIN CERTIFICATE-----\nMIIDmTCCAoGgAwIBAgIQICMREqAaAsdT5z8tg70eCzANBgkqhkiG9w0BAQsFADCBkTELMAkGA1UE\nBhMCQ04xGzAZBgNVBAoMEkFudCBGaW5hbmNpYWwgdGVzdDElMCMGA1UECwwcQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkgdGVzdDE+MDwGA1UEAww1QW50IEZpbmFuY2lhbCBDZXJ0aWZpY2F0aW9uIEF1\ndGhvcml0eSBDbGFzcyAyIFIxIHRlc3QwHhcNMjMxMTEyMDk0NTA5WhcNMjQxMTE2MDk0NTA5WjBr\nMQswCQYDVQQGEwJDTjEfMB0GA1UECgwWYml3bWhnNzEwM0BzYW5kYm94LmNvbTEPMA0GA1UECwwG\nQWxpcGF5MSowKAYDVQQDDCEyMDg4NzIxMDIxMzYxODIxLTkwMjEwMDAxMzE2ODMyNzYwggEiMA0G\nCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCXKefA40qOpgDuMtYEnXzIzs2/T5jT1nKPqn/6gFr0\nZti6bpP7kF6WD9mOMhOJ9fuNEN70GkiH8hq4HUUaSLU3R4MsyHuG0tuYdi3cttxybauOKxppY4Yz\nBZaMff7QLcYSfWm9LkU2Y+D/3yx1Nv2nkKkTnUrlKlktXABU9pQvTjwNkr0SdeCDN3CE+T9ZriLj\n+8L2xhYGwh7u1ywNyVUmF9rbcDcI62iocJiQtehMUAMGOuC/mPYiglPNgaxERcNQmICOo6PUpuGV\nzW+Qe2EKLDc3LP9OXF4LreIlBlXW80rXYypbo6cEG/8/gAWWTaqL+C7OIzXjpbdAc9xNieTnAgMB\nAAGjEjAQMA4GA1UdDwEB/wQEAwIE8DANBgkqhkiG9w0BAQsFAAOCAQEAR4GWn0UsYoxKep9QdRhw\n4LeiEOe54ieHQrKqUEUktW7cQICa2pOXTsSbnCNCRsgLoOiRyr95oB3wIGdTCJUdCt56khON0oYD\nanyOstPUdFR13BGPomYh1JfqEfgHVwYSy1t4Og2PISu8AKgrwxWig0yg6OpECnsvn6kDqnGHSzZk\niSkADfIvulxZa5atmLUVaA7gVKGK1ZNA5jkZaOYaf4AR3zoX2L5o/NO/smDx1tRR2xg5wzwnBdKJ\nsASKeAh9ErWQB9ohgzGNFqms/3II8myQok/v2L2qE85OAHxQ7yw9GezEVQtPXY2kU/fXvuuJujt7\nDQw1iwhCT8Z72+3+wQ==\n-----END CERTIFICATE-----");
-// $alipayConfig->setAlipayPublicCertContent("-----BEGIN CERTIFICATE-----\nMIIDszCCApugAwIBAgIQICMRE+yZhjN/4DxVwvCa/TANBgkqhkiG9w0BAQsFADCBkTELMAkGA1UE\nBhMCQ04xGzAZBgNVBAoMEkFudCBGaW5hbmNpYWwgdGVzdDElMCMGA1UECwwcQ2VydGlmaWNhdGlv\nbiBBdXRob3JpdHkgdGVzdDE+MDwGA1UEAww1QW50IEZpbmFuY2lhbCBDZXJ0aWZpY2F0aW9uIEF1\ndGhvcml0eSBDbGFzcyAyIFIxIHRlc3QwHhcNMjMxMTEzMDI0NzA1WhcNMjQxMTEyMDI0NzA1WjCB\nhDELMAkGA1UEBhMCQ04xHzAdBgNVBAoMFmJpd21oZzcxMDNAc2FuZGJveC5jb20xDzANBgNVBAsM\nBkFsaXBheTFDMEEGA1UEAww65pSv5LuY5a6dKOS4reWbvSnnvZHnu5zmioDmnK/mnInpmZDlhazl\nj7gtMjA4ODcyMTAyMTM2MTgyMTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAJFk0vBR\nL5a00zAfYaMcGSzm//ddK5S5PaXTimp9I+FJsYr7NOH2iAaLg1uLIMriVKpvioi6UnLFK7uad7qA\nrcnvJWJOQy4mTe9p5m0Qr0H3X645OGrN5KqltDxnk4HY4/mUA/lUoO8uVsGuD8EK0cZ/siRLegj3\nopkexu7lAzuKbDpmhE5n/TzPMf4FiMdUgXKTnVW+OOr0AJ4K5UY2yHHDKhtwYAdtijQDii32Y0KU\n2guskiBNHDwuBdOySa2Tug6qJWLPanMxNSajHcjvxOl8iMTOhmiLFWR5ApSNtNsPEMiqPqO7La/A\nbiGS55IgJAjSdubrFc5nBNO5NVfBXPkCAwEAAaMSMBAwDgYDVR0PAQH/BAQDAgTwMA0GCSqGSIb3\nDQEBCwUAA4IBAQCv0/h0BhZ2en/D6IYJpUrl0RUNEYOT0Q0YMXJYhDuJwZOGCxVJZUjqlL5xN4Py\nDlsDp1ncqcBiiF1CqMQ7sWH79nVtgVGainIgYck/hpzN53BvH4CCCFbv/IzS6JNt8HdirEqPnm/V\ni3Q2Mud7+2i/c/sUK4c2LWYpWRrR+oIYDGo0YFb1gbdcAGm0HPzBipUaA/Y49AFBJl38uoJNM569\nx3N1OOokCqOzKlUnzqvlkXqSgeLcB1KKkF6cdq+A1yepWrvJ7Sz2FQOwJhkVPwBEHtYWR43mfMho\nBpEk/1KUFqqeOHvz/wl4kPasp3sIOMGWH0RjxnSalE8Si+ClvRSy\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIDszCCApugAwIBAgIQIBkIGbgVxq210KxLJ+YA/TANBgkqhkiG9w0BAQsFADCBhDELMAkGA1UE\nBhMCQ04xFjAUBgNVBAoMDUFudCBGaW5hbmNpYWwxJTAjBgNVBAsMHENlcnRpZmljYXRpb24gQXV0\naG9yaXR5IHRlc3QxNjA0BgNVBAMMLUFudCBGaW5hbmNpYWwgQ2VydGlmaWNhdGlvbiBBdXRob3Jp\ndHkgUjEgdGVzdDAeFw0xOTA4MTkxMTE2MDBaFw0yNDA4MDExMTE2MDBaMIGRMQswCQYDVQQGEwJD\nTjEbMBkGA1UECgwSQW50IEZpbmFuY2lhbCB0ZXN0MSUwIwYDVQQLDBxDZXJ0aWZpY2F0aW9uIEF1\ndGhvcml0eSB0ZXN0MT4wPAYDVQQDDDVBbnQgRmluYW5jaWFsIENlcnRpZmljYXRpb24gQXV0aG9y\naXR5IENsYXNzIDIgUjEgdGVzdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMh4FKYO\nZyRQHD6eFbPKZeSAnrfjfU7xmS9Yoozuu+iuqZlb6Z0SPLUqqTZAFZejOcmr07ln/pwZxluqplxC\n5+B48End4nclDMlT5HPrDr3W0frs6Xsa2ZNcyil/iKNB5MbGll8LRAxntsKvZZj6vUTMb705gYgm\nVUMILwi/ZxKTQqBtkT/kQQ5y6nOZsj7XI5rYdz6qqOROrpvS/d7iypdHOMIM9Iz9DlL1mrCykbBi\nt25y+gTeXmuisHUwqaRpwtCGK4BayCqxRGbNipe6W73EK9lBrrzNtTr9NaysesT/v+l25JHCL9tG\nwpNr1oWFzk4IHVOg0ORiQ6SUgxZUTYcCAwEAAaMSMBAwDgYDVR0PAQH/BAQDAgTwMA0GCSqGSIb3\nDQEBCwUAA4IBAQBWThEoIaQoBX2YeRY/I8gu6TYnFXtyuCljANnXnM38ft+ikhE5mMNgKmJYLHvT\nyWWWgwHoSAWEuml7EGbE/2AK2h3k0MdfiWLzdmpPCRG/RJHk6UB1pMHPilI+c0MVu16OPpKbg5Vf\nLTv7dsAB40AzKsvyYw88/Ezi1osTXo6QQwda7uefvudirtb8FcQM9R66cJxl3kt1FXbpYwheIm/p\nj1mq64swCoIYu4NrsUYtn6CV542DTQMI5QdXkn+PzUUly8F6kDp+KpMNd0avfWNL5+O++z+F5Szy\n1CPta1D7EQ/eYmMP+mOQ35oifWIoFCpN6qQVBS/Hob1J/UUyg7BW\n-----END CERTIFICATE-----\n");
-// $alipayConfig->setRootCertContent("-----BEGIN CERTIFICATE-----\r\nMIIBszCCAVegAwIBAgIIaeL+wBcKxnswDAYIKoEcz1UBg3UFADAuMQswCQYDVQQG\r\nEwJDTjEOMAwGA1UECgwFTlJDQUMxDzANBgNVBAMMBlJPT1RDQTAeFw0xMjA3MTQw\r\nMzExNTlaFw00MjA3MDcwMzExNTlaMC4xCzAJBgNVBAYTAkNOMQ4wDAYDVQQKDAVO\r\nUkNBQzEPMA0GA1UEAwwGUk9PVENBMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE\r\nMPCca6pmgcchsTf2UnBeL9rtp4nw+itk1Kzrmbnqo05lUwkwlWK+4OIrtFdAqnRT\r\nV7Q9v1htkv42TsIutzd126NdMFswHwYDVR0jBBgwFoAUTDKxl9kzG8SmBcHG5Yti\r\nW/CXdlgwDAYDVR0TBAUwAwEB/zALBgNVHQ8EBAMCAQYwHQYDVR0OBBYEFEwysZfZ\r\nMxvEpgXBxuWLYlvwl3ZYMAwGCCqBHM9VAYN1BQADSAAwRQIgG1bSLeOXp3oB8H7b\r\n53W+CKOPl2PknmWEq/lMhtn25HkCIQDaHDgWxWFtnCrBjH16/W3Ezn7/U/Vjo5xI\r\npDoiVhsLwg==\r\n-----END CERTIFICATE-----\r\n\r\n-----BEGIN CERTIFICATE-----\r\nMIIF0zCCA7ugAwIBAgIIH8+hjWpIDREwDQYJKoZIhvcNAQELBQAwejELMAkGA1UE\r\nBhMCQ04xFjAUBgNVBAoMDUFudCBGaW5hbmNpYWwxIDAeBgNVBAsMF0NlcnRpZmlj\r\nYXRpb24gQXV0aG9yaXR5MTEwLwYDVQQDDChBbnQgRmluYW5jaWFsIENlcnRpZmlj\r\nYXRpb24gQXV0aG9yaXR5IFIxMB4XDTE4MDMyMTEzNDg0MFoXDTM4MDIyODEzNDg0\r\nMFowejELMAkGA1UEBhMCQ04xFjAUBgNVBAoMDUFudCBGaW5hbmNpYWwxIDAeBgNV\r\nBAsMF0NlcnRpZmljYXRpb24gQXV0aG9yaXR5MTEwLwYDVQQDDChBbnQgRmluYW5j\r\naWFsIENlcnRpZmljYXRpb24gQXV0aG9yaXR5IFIxMIICIjANBgkqhkiG9w0BAQEF\r\nAAOCAg8AMIICCgKCAgEAtytTRcBNuur5h8xuxnlKJetT65cHGemGi8oD+beHFPTk\r\nrUTlFt9Xn7fAVGo6QSsPb9uGLpUFGEdGmbsQ2q9cV4P89qkH04VzIPwT7AywJdt2\r\nxAvMs+MgHFJzOYfL1QkdOOVO7NwKxH8IvlQgFabWomWk2Ei9WfUyxFjVO1LVh0Bp\r\ndRBeWLMkdudx0tl3+21t1apnReFNQ5nfX29xeSxIhesaMHDZFViO/DXDNW2BcTs6\r\nvSWKyJ4YIIIzStumD8K1xMsoaZBMDxg4itjWFaKRgNuPiIn4kjDY3kC66Sl/6yTl\r\nYUz8AybbEsICZzssdZh7jcNb1VRfk79lgAprm/Ktl+mgrU1gaMGP1OE25JCbqli1\r\nPbw/BpPynyP9+XulE+2mxFwTYhKAwpDIDKuYsFUXuo8t261pCovI1CXFzAQM2w7H\r\nDtA2nOXSW6q0jGDJ5+WauH+K8ZSvA6x4sFo4u0KNCx0ROTBpLif6GTngqo3sj+98\r\nSZiMNLFMQoQkjkdN5Q5g9N6CFZPVZ6QpO0JcIc7S1le/g9z5iBKnifrKxy0TQjtG\r\nPsDwc8ubPnRm/F82RReCoyNyx63indpgFfhN7+KxUIQ9cOwwTvemmor0A+ZQamRe\r\n9LMuiEfEaWUDK+6O0Gl8lO571uI5onYdN1VIgOmwFbe+D8TcuzVjIZ/zvHrAGUcC\r\nAwEAAaNdMFswCwYDVR0PBAQDAgEGMAwGA1UdEwQFMAMBAf8wHQYDVR0OBBYEFF90\r\ntATATwda6uWx2yKjh0GynOEBMB8GA1UdIwQYMBaAFF90tATATwda6uWx2yKjh0Gy\r\nnOEBMA0GCSqGSIb3DQEBCwUAA4ICAQCVYaOtqOLIpsrEikE5lb+UARNSFJg6tpkf\r\ntJ2U8QF/DejemEHx5IClQu6ajxjtu0Aie4/3UnIXop8nH/Q57l+Wyt9T7N2WPiNq\r\nJSlYKYbJpPF8LXbuKYG3BTFTdOVFIeRe2NUyYh/xs6bXGr4WKTXb3qBmzR02FSy3\r\nIODQw5Q6zpXj8prYqFHYsOvGCEc1CwJaSaYwRhTkFedJUxiyhyB5GQwoFfExCVHW\r\n05ZFCAVYFldCJvUzfzrWubN6wX0DD2dwultgmldOn/W/n8at52mpPNvIdbZb2F41\r\nT0YZeoWnCJrYXjq/32oc1cmifIHqySnyMnavi75DxPCdZsCOpSAT4j4lAQRGsfgI\r\nkkLPGQieMfNNkMCKh7qjwdXAVtdqhf0RVtFILH3OyEodlk1HYXqX5iE5wlaKzDop\r\nPKwf2Q3BErq1xChYGGVS+dEvyXc/2nIBlt7uLWKp4XFjqekKbaGaLJdjYP5b2s7N\r\n1dM0MXQ/f8XoXKBkJNzEiM3hfsU6DOREgMc1DIsFKxfuMwX3EkVQM1If8ghb6x5Y\r\njXayv+NLbidOSzk4vl5QwngO/JYFMkoc6i9LNwEaEtR9PhnrdubxmrtM+RjfBm02\r\n77q3dSWFESFQ4QxYWew4pHE0DpWbWy/iMIKQ6UZ5RLvB8GEcgt8ON7BBJeMc+Dyi\r\nkT9qhqn+lw==\r\n-----END CERTIFICATE-----\r\n\r\n-----BEGIN CERTIFICATE-----\r\nMIICiDCCAgygAwIBAgIIQX76UsB/30owDAYIKoZIzj0EAwMFADB6MQswCQYDVQQG\r\nEwJDTjEWMBQGA1UECgwNQW50IEZpbmFuY2lhbDEgMB4GA1UECwwXQ2VydGlmaWNh\r\ndGlvbiBBdXRob3JpdHkxMTAvBgNVBAMMKEFudCBGaW5hbmNpYWwgQ2VydGlmaWNh\r\ndGlvbiBBdXRob3JpdHkgRTEwHhcNMTkwNDI4MTYyMDQ0WhcNNDkwNDIwMTYyMDQ0\r\nWjB6MQswCQYDVQQGEwJDTjEWMBQGA1UECgwNQW50IEZpbmFuY2lhbDEgMB4GA1UE\r\nCwwXQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxMTAvBgNVBAMMKEFudCBGaW5hbmNp\r\nYWwgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgRTEwdjAQBgcqhkjOPQIBBgUrgQQA\r\nIgNiAASCCRa94QI0vR5Up9Yr9HEupz6hSoyjySYqo7v837KnmjveUIUNiuC9pWAU\r\nWP3jwLX3HkzeiNdeg22a0IZPoSUCpasufiLAnfXh6NInLiWBrjLJXDSGaY7vaokt\r\nrpZvAdmjXTBbMAsGA1UdDwQEAwIBBjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBRZ\r\n4ZTgDpksHL2qcpkFkxD2zVd16TAfBgNVHSMEGDAWgBRZ4ZTgDpksHL2qcpkFkxD2\r\nzVd16TAMBggqhkjOPQQDAwUAA2gAMGUCMQD4IoqT2hTUn0jt7oXLdMJ8q4vLp6sg\r\nwHfPiOr9gxreb+e6Oidwd2LDnC4OUqCWiF8CMAzwKs4SnDJYcMLf2vpkbuVE4dTH\r\nRglz+HGcTLWsFs4KxLsq7MuU+vJTBUeDJeDjdA==\r\n-----END CERTIFICATE-----\r\n\r\n-----BEGIN CERTIFICATE-----\r\nMIIDxTCCAq2gAwIBAgIUEMdk6dVgOEIS2cCP0Q43P90Ps5YwDQYJKoZIhvcNAQEF\r\nBQAwajELMAkGA1UEBhMCQ04xEzARBgNVBAoMCmlUcnVzQ2hpbmExHDAaBgNVBAsM\r\nE0NoaW5hIFRydXN0IE5ldHdvcmsxKDAmBgNVBAMMH2lUcnVzQ2hpbmEgQ2xhc3Mg\r\nMiBSb290IENBIC0gRzMwHhcNMTMwNDE4MDkzNjU2WhcNMzMwNDE4MDkzNjU2WjBq\r\nMQswCQYDVQQGEwJDTjETMBEGA1UECgwKaVRydXNDaGluYTEcMBoGA1UECwwTQ2hp\r\nbmEgVHJ1c3QgTmV0d29yazEoMCYGA1UEAwwfaVRydXNDaGluYSBDbGFzcyAyIFJv\r\nb3QgQ0EgLSBHMzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOPPShpV\r\nnJbMqqCw6Bz1kehnoPst9pkr0V9idOwU2oyS47/HjJXk9Rd5a9xfwkPO88trUpz5\r\n4GmmwspDXjVFu9L0eFaRuH3KMha1Ak01citbF7cQLJlS7XI+tpkTGHEY5pt3EsQg\r\nwykfZl/A1jrnSkspMS997r2Gim54cwz+mTMgDRhZsKK/lbOeBPpWtcFizjXYCqhw\r\nWktvQfZBYi6o4sHCshnOswi4yV1p+LuFcQ2ciYdWvULh1eZhLxHbGXyznYHi0dGN\r\nz+I9H8aXxqAQfHVhbdHNzi77hCxFjOy+hHrGsyzjrd2swVQ2iUWP8BfEQqGLqM1g\r\nKgWKYfcTGdbPB1MCAwEAAaNjMGEwHQYDVR0OBBYEFG/oAMxTVe7y0+408CTAK8hA\r\nuTyRMB8GA1UdIwQYMBaAFG/oAMxTVe7y0+408CTAK8hAuTyRMA8GA1UdEwEB/wQF\r\nMAMBAf8wDgYDVR0PAQH/BAQDAgEGMA0GCSqGSIb3DQEBBQUAA4IBAQBLnUTfW7hp\r\nemMbuUGCk7RBswzOT83bDM6824EkUnf+X0iKS95SUNGeeSWK2o/3ALJo5hi7GZr3\r\nU8eLaWAcYizfO99UXMRBPw5PRR+gXGEronGUugLpxsjuynoLQu8GQAeysSXKbN1I\r\nUugDo9u8igJORYA+5ms0s5sCUySqbQ2R5z/GoceyI9LdxIVa1RjVX8pYOj8JFwtn\r\nDJN3ftSFvNMYwRuILKuqUYSHc2GPYiHVflDh5nDymCMOQFcFG3WsEuB+EYQPFgIU\r\n1DHmdZcz7Llx8UOZXX2JupWCYzK1XhJb+r4hK5ncf/w8qGtYlmyJpxk3hr1TfUJX\r\nYf4Zr0fJsGuv\r\n-----END CERTIFICATE-----");
-// $alipayClient = new AopCertClient($alipayConfig);
-// $alipayClient->isCheckAlipayPublicCert = true;
-// $request = new AlipayTradeWapPayRequest();
-// $request->setBizContent("{".
-// 	"\"out_trade_no\":\"70501111111S001111119\",".
-// 	"\"total_amount\":\"9.00\",".
-// 	"\"subject\":\"大乐透\",".
-// 	"\"product_code\":\"QUICK_WAP_WAY\",".
-// 	"\"seller_id\":\"2088102147948060\"".
 // "}");
 // $responseResult = $alipayClient->pageExecute($request);
 // echo $responseResult;
@@ -134,39 +102,40 @@ class Alipay {
 
 	/** 初始化 **/
 	// $aop = new AopCertClient;
+	$aop = new AopClient;
 
 	// /** 支付宝网关 **/
-	// $aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
+	$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
 
 	// /** 应用id,如何获取请参考：https://opensupport.alipay.com/support/helpcenter/190/201602493024 **/
-	// $aop->appId = "";
+	$aop->appId = "";
 
 	// /** 密钥格式为pkcs1，如何获取私钥请参考：https://opensupport.alipay.com/support/helpcenter/207/201602469554  **/
-	// $aop->rsaPrivateKey = '';
+	$aop->rsaPrivateKey = '';
 
 	// /** 应用公钥证书路径，下载后保存位置的绝对路径  **/
-	// $appCertPath = "";
+	$appCertPath = "";
 
 	// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
-	// $alipayCertPath = "";
+	$alipayCertPath = "";
 
 	// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
-	// $rootCertPath = "";
+	$rootCertPath = "";
 
 	// /** 设置签名类型 **/
-	// $aop->signType= "RSA2";
+	$aop->signType= "RSA2";
 
 	// /** 设置请求格式，固定值json **/
-	// $aop->format = "json";
+	$aop->format = "json";
 
 	// /** 设置编码格式 **/
-	// $aop->charset= "utf-8";
+	$aop->charset= "utf-8";
 
 	// /** 调用getPublicKey从支付宝公钥证书中提取公钥 **/
 	// $aop->alipayrsaPublicKey = $aop->getPublicKey($alipayCertPath);
 
 	// /** 是否校验自动下载的支付宝公钥证书，如果开启校验要保证支付宝根证书在有效期内 **/
-	// $aop->isCheckAlipayPublicCert = true;
+	$aop->isCheckAlipayPublicCert = true;
 
 	// /** 调用getCertSN获取证书序列号 **/
 	// $aop->appCertSN = $aop->getCertSN($appCertPath);
@@ -175,7 +144,7 @@ class Alipay {
 	// $aop->alipayRootCertSN = $aop->getRootCertSN($rootCertPath);
 
 	// /** 实例化具体API对应的request类，类名称和接口名称对应，当前调用接口名称：alipay.trade.page.pay **/
-	// $request = new  AlipayTradePagePayRequest ();
+	$request = new  AlipayTradePagePayRequest ();
 
 	// /** 设置业务参数 **/
 	// $request->setBizContent("{" .
@@ -183,18 +152,18 @@ class Alipay {
 	// 	"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
 	// 	"\"total_amount\":\"0.01\"," .//订单金额
 	// 	"\"subject\":\"订单标题\"," .
-	// 	/** 业务扩展参数 **/
-	// //  "\"extend_params\":{" .
-	// 			/** 系统商编号，填写服务商的PID用于获取返佣，返佣参数传值前提：传值账号需要签约返佣协议，用于isv商户。 **/
-	// 			//"\"sys_service_provider_id\":\"2088511833207846\"," .
+		/** 业务扩展参数 **/
+	//  "\"extend_params\":{" .
+				/** 系统商编号，填写服务商的PID用于获取返佣，返佣参数传值前提：传值账号需要签约返佣协议，用于isv商户。 **/
+				//"\"sys_service_provider_id\":\"2088511833207846\"," .
 				
-	// 			/** 花呗分期参数传值前提：必须有该接口花呗收款准入条件，且需签约花呗分期 **/
-	// 			/** 指定可选期数，只支持3/6/12期，还款期数越长手续费越高 **/
-	// 			// "\"hb_fq_num\":\"3\"," .
+				/** 花呗分期参数传值前提：必须有该接口花呗收款准入条件，且需签约花呗分期 **/
+				/** 指定可选期数，只支持3/6/12期，还款期数越长手续费越高 **/
+				// "\"hb_fq_num\":\"3\"," .
 						
-	// 			/** 指定花呗分期手续费承担方式，手续费可以由用户全承担（该值为0），也可以商户全承担（该值为100），但不可以共同承担，即不可取0和100外的其他值。 **/
-	// 			//"\"hb_fq_seller_percent\":\"100\"" .
-	// //  "}," .
+				/** 指定花呗分期手续费承担方式，手续费可以由用户全承担（该值为0），也可以商户全承担（该值为100），但不可以共同承担，即不可取0和100外的其他值。 **/
+				//"\"hb_fq_seller_percent\":\"100\"" .
+	//  "}," .
 							
 	// 	/** 订单描述 **/                    
 	// 	"\"body\":\"订单描述\"" .
