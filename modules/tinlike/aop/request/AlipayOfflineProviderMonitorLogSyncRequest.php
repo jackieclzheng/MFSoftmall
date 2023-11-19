@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.offline.provider.monitor.log.sync request
  *
  * @author auto create
- * @since 1.0, 2016-09-28 11:33:15
+ * @since 1.0, 2023-08-20 18:44:12
  */
 class AlipayOfflineProviderMonitorLogSyncRequest
-{
-	/** 
-	 * ISV服务商监控数据回流
-	 **/
+{
+	/** 
+	 * ISV服务商监控数据回流
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayOfflineProviderMonitorLogSyncRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

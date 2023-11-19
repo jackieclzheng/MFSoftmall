@@ -3,13 +3,13 @@
  * ALIPAY API: koubei.quality.test.cloudacpt.activity.query request
  *
  * @author auto create
- * @since 1.0, 2016-06-15 15:07:41
+ * @since 1.0, 2019-01-07 20:51:15
  */
 class KoubeiQualityTestCloudacptActivityQueryRequest
-{
-	/** 
-	 * 云验收活动列表查询
-	 **/
+{
+	/** 
+	 * 云验收活动列表查询
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class KoubeiQualityTestCloudacptActivityQueryRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.mobile.public.template.message.get request
  *
  * @author auto create
- * @since 1.0, 2017-04-07 20:48:27
+ * @since 1.0, 2023-09-12 06:57:38
  */
 class AlipayMobilePublicTemplateMessageGetRequest
-{
-	/** 
-	 * 消息母板id
-	 **/
+{
+	/** 
+	 * 消息母板id
+	 **/
 	private $templateId;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMobilePublicTemplateMessageGetRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setTemplateId($templateId)
-	{
-		$this->templateId = $templateId;
-		$this->apiParas["template_id"] = $templateId;
+	{
+		$this->templateId = $templateId;
+		$this->apiParas["template_id"] = $templateId;
 	}
-
+
 	public function getTemplateId()
-	{
-		return $this->templateId;
+	{
+		return $this->templateId;
 	}
 
 	public function getApiMethodName()

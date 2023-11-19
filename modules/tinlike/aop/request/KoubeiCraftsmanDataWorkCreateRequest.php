@@ -3,13 +3,13 @@
  * ALIPAY API: koubei.craftsman.data.work.create request
  *
  * @author auto create
- * @since 1.0, 2017-01-13 16:32:38
+ * @since 1.0, 2023-05-29 23:01:34
  */
 class KoubeiCraftsmanDataWorkCreateRequest
-{
-	/** 
-	 * 手艺人作品发布接口
-	 **/
+{
+	/** 
+	 * 手艺人作品发布接口
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class KoubeiCraftsmanDataWorkCreateRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

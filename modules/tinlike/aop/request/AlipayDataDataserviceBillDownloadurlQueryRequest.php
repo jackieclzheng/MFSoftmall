@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.data.dataservice.bill.downloadurl.query request
  *
  * @author auto create
- * @since 1.0, 2016-09-20 16:35:20
+ * @since 1.0, 2023-11-07 18:56:49
  */
 class AlipayDataDataserviceBillDownloadurlQueryRequest
-{
-	/** 
-	 * 无授权模式的查询对账单下载地址
-	 **/
+{
+	/** 
+	 * 无授权模式的查询对账单下载地址
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayDataDataserviceBillDownloadurlQueryRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

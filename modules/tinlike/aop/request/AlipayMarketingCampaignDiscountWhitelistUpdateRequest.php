@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.marketing.campaign.discount.whitelist.update request
  *
  * @author auto create
- * @since 1.0, 2017-03-03 16:47:53
+ * @since 1.0, 2023-09-04 00:08:35
  */
 class AlipayMarketingCampaignDiscountWhitelistUpdateRequest
-{
-	/** 
-	 * 优惠活动白名单设置
-	 **/
+{
+	/** 
+	 * 优惠活动白名单设置
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMarketingCampaignDiscountWhitelistUpdateRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

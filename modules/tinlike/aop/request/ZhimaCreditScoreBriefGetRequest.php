@@ -3,13 +3,13 @@
  * ALIPAY API: zhima.credit.score.brief.get request
  *
  * @author auto create
- * @since 1.0, 2016-11-24 11:11:01
+ * @since 1.0, 2023-08-21 02:36:47
  */
 class ZhimaCreditScoreBriefGetRequest
-{
-	/** 
-	 * 芝麻信用评分普惠版
-	 **/
+{
+	/** 
+	 * 芝麻信用评分普惠版
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class ZhimaCreditScoreBriefGetRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

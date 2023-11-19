@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.commerce.cityfacilitator.voucher.generate request
  *
  * @author auto create
- * @since 1.0, 2016-08-03 16:10:34
+ * @since 1.0, 2023-09-12 07:02:25
  */
 class AlipayCommerceCityfacilitatorVoucherGenerateRequest
-{
-	/** 
-	 * 地铁购票核销码发码
-	 **/
+{
+	/** 
+	 * 地铁购票核销码发码
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayCommerceCityfacilitatorVoucherGenerateRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

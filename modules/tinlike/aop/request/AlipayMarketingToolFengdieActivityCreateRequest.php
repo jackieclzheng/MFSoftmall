@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.marketing.tool.fengdie.activity.create request
  *
  * @author auto create
- * @since 1.0, 2017-03-20 10:29:17
+ * @since 1.0, 2023-05-29 21:16:30
  */
 class AlipayMarketingToolFengdieActivityCreateRequest
-{
-	/** 
-	 * 创建凤蝶活动
-	 **/
+{
+	/** 
+	 * 创建凤蝶活动
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMarketingToolFengdieActivityCreateRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

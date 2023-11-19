@@ -3,18 +3,18 @@
  * ALIPAY API: alipay.mobile.public.template.message.modify request
  *
  * @author auto create
- * @since 1.0, 2017-04-07 20:26:11
+ * @since 1.0, 2019-03-08 15:29:11
  */
 class AlipayMobilePublicTemplateMessageModifyRequest
-{
-	/** 
-	 * 模板id
-	 **/
-	private $templateId;
-	
-	/** 
-	 * 行业设置
-	 **/
+{
+	/** 
+	 * 模板id
+	 **/
+	private $templateId;
+	
+	/** 
+	 * 行业设置
+	 **/
 	private $tradeSetting;
 
 	private $apiParas = array();
@@ -26,27 +26,27 @@ class AlipayMobilePublicTemplateMessageModifyRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setTemplateId($templateId)
-	{
-		$this->templateId = $templateId;
-		$this->apiParas["template_id"] = $templateId;
+	{
+		$this->templateId = $templateId;
+		$this->apiParas["template_id"] = $templateId;
 	}
-
+
 	public function getTemplateId()
-	{
-		return $this->templateId;
+	{
+		return $this->templateId;
 	}
-
+
 	public function setTradeSetting($tradeSetting)
-	{
-		$this->tradeSetting = $tradeSetting;
-		$this->apiParas["trade_setting"] = $tradeSetting;
+	{
+		$this->tradeSetting = $tradeSetting;
+		$this->apiParas["trade_setting"] = $tradeSetting;
 	}
-
+
 	public function getTradeSetting()
-	{
-		return $this->tradeSetting;
+	{
+		return $this->tradeSetting;
 	}
 
 	public function getApiMethodName()

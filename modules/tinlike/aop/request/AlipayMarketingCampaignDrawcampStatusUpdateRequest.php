@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.marketing.campaign.drawcamp.status.update request
  *
  * @author auto create
- * @since 1.0, 2017-03-23 14:21:52
+ * @since 1.0, 2023-08-24 21:50:43
  */
 class AlipayMarketingCampaignDrawcampStatusUpdateRequest
-{
-	/** 
-	 * 抽奖活动状态变更
-	 **/
+{
+	/** 
+	 * 抽奖活动状态变更
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMarketingCampaignDrawcampStatusUpdateRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.open.servicemarket.commodity.shop.offline request
  *
  * @author auto create
- * @since 1.0, 2016-08-25 11:11:17
+ * @since 1.0, 2023-09-11 17:22:28
  */
 class AlipayOpenServicemarketCommodityShopOfflineRequest
-{
-	/** 
-	 * 下架商户门店
-	 **/
+{
+	/** 
+	 * 下架商户门店
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayOpenServicemarketCommodityShopOfflineRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

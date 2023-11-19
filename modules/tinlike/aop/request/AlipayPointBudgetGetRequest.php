@@ -3,7 +3,7 @@
  * ALIPAY API: alipay.point.budget.get request
  *
  * @author auto create
- * @since 1.0, 2017-04-07 18:39:49
+ * @since 1.0, 2022-10-12 19:35:32
  */
 class AlipayPointBudgetGetRequest
 {

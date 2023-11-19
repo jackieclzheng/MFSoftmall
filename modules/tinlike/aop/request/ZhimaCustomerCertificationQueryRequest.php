@@ -3,13 +3,13 @@
  * ALIPAY API: zhima.customer.certification.query request
  *
  * @author auto create
- * @since 1.0, 2017-01-10 16:08:28
+ * @since 1.0, 2023-05-31 22:09:14
  */
 class ZhimaCustomerCertificationQueryRequest
-{
-	/** 
-	 * 芝麻认证查询
-	 **/
+{
+	/** 
+	 * 芝麻认证查询
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class ZhimaCustomerCertificationQueryRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

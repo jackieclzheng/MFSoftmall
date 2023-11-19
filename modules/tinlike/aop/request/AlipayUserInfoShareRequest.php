@@ -3,7 +3,7 @@
  * ALIPAY API: alipay.user.info.share request
  *
  * @author auto create
- * @since 1.0, 2017-01-13 10:25:02
+ * @since 1.0, 2023-11-02 10:11:54
  */
 class AlipayUserInfoShareRequest
 {

@@ -3,13 +3,13 @@
  * ALIPAY API: koubei.marketing.campaign.recruit.shop.query request
  *
  * @author auto create
- * @since 1.0, 2016-12-19 14:48:59
+ * @since 1.0, 2021-08-17 10:46:17
  */
 class KoubeiMarketingCampaignRecruitShopQueryRequest
-{
-	/** 
-	 * 招商门店分页查询接口
-	 **/
+{
+	/** 
+	 * 招商门店分页查询接口
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class KoubeiMarketingCampaignRecruitShopQueryRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

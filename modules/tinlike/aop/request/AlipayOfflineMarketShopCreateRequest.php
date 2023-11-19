@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.offline.market.shop.create request
  *
  * @author auto create
- * @since 1.0, 2017-04-07 18:28:26
+ * @since 1.0, 2023-09-12 06:56:38
  */
 class AlipayOfflineMarketShopCreateRequest
-{
-	/** 
-	 * 系统商需要通过该接口在口碑平台帮助商户创建门店信息。
-	 **/
+{
+	/** 
+	 * 系统商需要通过该接口在口碑平台帮助商户创建门店信息。
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayOfflineMarketShopCreateRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.mobile.public.menu.user.query request
  *
  * @author auto create
- * @since 1.0, 2016-01-12 17:25:25
+ * @since 1.0, 2019-03-08 15:29:11
  */
 class AlipayMobilePublicMenuUserQueryRequest
-{
-	/** 
-	 * 用户openId
-	 **/
+{
+	/** 
+	 * 用户openId
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMobilePublicMenuUserQueryRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

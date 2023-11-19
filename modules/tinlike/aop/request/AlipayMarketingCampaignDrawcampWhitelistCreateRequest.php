@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.marketing.campaign.drawcamp.whitelist.create request
  *
  * @author auto create
- * @since 1.0, 2017-03-23 14:21:46
+ * @since 1.0, 2023-08-21 01:11:19
  */
 class AlipayMarketingCampaignDrawcampWhitelistCreateRequest
-{
-	/** 
-	 * 营销抽奖活动白名单创建
-	 **/
+{
+	/** 
+	 * 营销抽奖活动白名单创建
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMarketingCampaignDrawcampWhitelistCreateRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

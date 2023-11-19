@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.commerce.cityfacilitator.voucher.cancel request
  *
  * @author auto create
- * @since 1.0, 2016-04-28 14:25:54
+ * @since 1.0, 2022-10-12 19:58:17
  */
 class AlipayCommerceCityfacilitatorVoucherCancelRequest
-{
-	/** 
-	 * 钱包中地铁票购票，获得核销码，线下渠道商凭核销码撤销该笔交易
-	 **/
+{
+	/** 
+	 * 钱包中地铁票购票，获得核销码，线下渠道商凭核销码撤销该笔交易
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayCommerceCityfacilitatorVoucherCancelRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

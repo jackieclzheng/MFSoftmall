@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.marketing.campaign.activity.offline.trigger request
  *
  * @author auto create
- * @since 1.0, 2017-04-07 19:06:57
+ * @since 1.0, 2023-09-04 00:44:45
  */
 class AlipayMarketingCampaignActivityOfflineTriggerRequest
-{
-	/** 
-	 * 商户创建活动后，需营销核心平台，来发奖。
-	 **/
+{
+	/** 
+	 * 商户创建活动后，需营销核心平台，来发奖。
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMarketingCampaignActivityOfflineTriggerRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

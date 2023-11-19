@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.open.servicemarket.order.item.complete request
  *
  * @author auto create
- * @since 1.0, 2016-08-25 11:11:25
+ * @since 1.0, 2023-09-12 06:46:39
  */
 class AlipayOpenServicemarketOrderItemCompleteRequest
-{
-	/** 
-	 * 服务商完成订单内单个明细实施操作
-	 **/
+{
+	/** 
+	 * 服务商完成订单内单个明细实施操作
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayOpenServicemarketOrderItemCompleteRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.marketing.campaign.cash.status.modify request
  *
  * @author auto create
- * @since 1.0, 2017-01-05 15:04:17
+ * @since 1.0, 2023-09-12 06:59:38
  */
 class AlipayMarketingCampaignCashStatusModifyRequest
-{
-	/** 
-	 * 更改现金活动状态
-	 **/
+{
+	/** 
+	 * 更改现金活动状态
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMarketingCampaignCashStatusModifyRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

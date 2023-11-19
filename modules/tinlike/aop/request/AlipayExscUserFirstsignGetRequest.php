@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.exsc.user.firstsign.get request
  *
  * @author auto create
- * @since 1.0, 2017-03-29 17:13:27
+ * @since 1.0, 2019-03-08 15:29:11
  */
 class AlipayExscUserFirstsignGetRequest
-{
-	/** 
-	 * 支付宝 cif的accountNo 格式：支付宝userId+0156
-	 **/
+{
+	/** 
+	 * 支付宝 cif的accountNo 格式：支付宝userId+0156
+	 **/
 	private $alipayId;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayExscUserFirstsignGetRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setAlipayId($alipayId)
-	{
-		$this->alipayId = $alipayId;
-		$this->apiParas["alipay_id"] = $alipayId;
+	{
+		$this->alipayId = $alipayId;
+		$this->apiParas["alipay_id"] = $alipayId;
 	}
-
+
 	public function getAlipayId()
-	{
-		return $this->alipayId;
+	{
+		return $this->alipayId;
 	}
 
 	public function getApiMethodName()

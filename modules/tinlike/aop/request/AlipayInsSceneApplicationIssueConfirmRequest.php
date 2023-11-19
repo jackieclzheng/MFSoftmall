@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.ins.scene.application.issue.confirm request
  *
  * @author auto create
- * @since 1.0, 2017-03-20 14:55:26
+ * @since 1.0, 2023-05-30 21:57:49
  */
 class AlipayInsSceneApplicationIssueConfirmRequest
-{
-	/** 
-	 * 投保订单出单确认
-	 **/
+{
+	/** 
+	 * 投保订单出单确认
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayInsSceneApplicationIssueConfirmRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

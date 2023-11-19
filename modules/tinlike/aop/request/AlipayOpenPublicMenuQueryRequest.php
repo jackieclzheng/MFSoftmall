@@ -3,7 +3,7 @@
  * ALIPAY API: alipay.open.public.menu.query request
  *
  * @author auto create
- * @since 1.0, 2016-12-08 11:57:40
+ * @since 1.0, 2023-09-11 18:20:05
  */
 class AlipayOpenPublicMenuQueryRequest
 {

@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.security.prod.fingerprint.apply.initialize request
  *
  * @author auto create
- * @since 1.0, 2017-01-12 17:27:31
+ * @since 1.0, 2023-08-20 18:40:34
  */
 class AlipaySecurityProdFingerprintApplyInitializeRequest
-{
-	/** 
-	 * 指纹注册初始化
-	 **/
+{
+	/** 
+	 * 指纹注册初始化
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipaySecurityProdFingerprintApplyInitializeRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

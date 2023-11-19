@@ -3,7 +3,7 @@
  * ALIPAY API: alipay.open.servicemarket.order.notify request
  *
  * @author auto create
- * @since 1.0, 2017-01-03 20:05:26
+ * @since 1.0, 2023-09-11 19:21:47
  */
 class AlipayOpenServicemarketOrderNotifyRequest
 {

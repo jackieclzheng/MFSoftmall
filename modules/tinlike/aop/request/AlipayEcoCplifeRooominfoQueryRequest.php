@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.eco.cplife.rooominfo.query request
  *
  * @author auto create
- * @since 1.0, 2017-02-10 18:51:44
+ * @since 1.0, 2019-01-07 20:51:15
  */
 class AlipayEcoCplifeRooominfoQueryRequest
-{
-	/** 
-	 * 查询小区房屋信息列表
-	 **/
+{
+	/** 
+	 * 查询小区房屋信息列表
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayEcoCplifeRooominfoQueryRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.micropay.order.get request
  *
  * @author auto create
- * @since 1.0, 2016-06-06 17:49:51
+ * @since 1.0, 2022-12-08 13:56:38
  */
 class AlipayMicropayOrderGetRequest
-{
-	/** 
-	 * 支付宝订单号，冻结流水号(创建冻结订单返回)
-	 **/
+{
+	/** 
+	 * 支付宝订单号，冻结流水号(创建冻结订单返回)
+	 **/
 	private $alipayOrderNo;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayMicropayOrderGetRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setAlipayOrderNo($alipayOrderNo)
-	{
-		$this->alipayOrderNo = $alipayOrderNo;
-		$this->apiParas["alipay_order_no"] = $alipayOrderNo;
+	{
+		$this->alipayOrderNo = $alipayOrderNo;
+		$this->apiParas["alipay_order_no"] = $alipayOrderNo;
 	}
-
+
 	public function getAlipayOrderNo()
-	{
-		return $this->alipayOrderNo;
+	{
+		return $this->alipayOrderNo;
 	}
 
 	public function getApiMethodName()

@@ -3,13 +3,13 @@
  * ALIPAY API: koubei.marketing.campaign.crowd.batchquery request
  *
  * @author auto create
- * @since 1.0, 2017-02-15 16:30:54
+ * @since 1.0, 2022-06-27 11:29:39
  */
 class KoubeiMarketingCampaignCrowdBatchqueryRequest
-{
-	/** 
-	 * 口碑商户人群组列表查询接口
-	 **/
+{
+	/** 
+	 * 口碑商户人群组列表查询接口
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class KoubeiMarketingCampaignCrowdBatchqueryRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()

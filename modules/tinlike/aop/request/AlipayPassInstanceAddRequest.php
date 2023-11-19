@@ -3,13 +3,13 @@
  * ALIPAY API: alipay.pass.instance.add request
  *
  * @author auto create
- * @since 1.0, 2017-03-31 15:33:21
+ * @since 1.0, 2023-08-23 20:56:45
  */
 class AlipayPassInstanceAddRequest
-{
-	/** 
-	 * 支付宝pass新建卡券实例接口
-	 **/
+{
+	/** 
+	 * 支付宝pass新建卡券实例接口
+	 **/
 	private $bizContent;
 
 	private $apiParas = array();
@@ -21,16 +21,16 @@ class AlipayPassInstanceAddRequest
 	private $returnUrl;
     private $needEncrypt=false;
 
-	
+	
 	public function setBizContent($bizContent)
-	{
-		$this->bizContent = $bizContent;
-		$this->apiParas["biz_content"] = $bizContent;
+	{
+		$this->bizContent = $bizContent;
+		$this->apiParas["biz_content"] = $bizContent;
 	}
-
+
 	public function getBizContent()
-	{
-		return $this->bizContent;
+	{
+		return $this->bizContent;
 	}
 
 	public function getApiMethodName()
