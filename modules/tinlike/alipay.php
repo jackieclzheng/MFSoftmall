@@ -108,7 +108,7 @@ class Alipay {
 	$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
 
 	// /** 应用id,如何获取请参考：https://opensupport.alipay.com/support/helpcenter/190/201602493024 **/
-	$aop->appId = "";
+	$aop->appId = "9021000131683276";
 
 	// /** 密钥格式为pkcs1，如何获取私钥请参考：https://opensupport.alipay.com/support/helpcenter/207/201602469554  **/
 	$aop->rsaPrivateKey = '';
@@ -182,19 +182,66 @@ class Alipay {
 	}
 	
 	public function buildRequestPara($para_temp) {
+		
+		$aop = new AopCertClient;
+		
+		// /** 支付宝网关 **/
+		$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
+
+		// /** 应用id,如何获取请参考：https://opensupport.alipay.com/support/helpcenter/190/201602493024 **/
+		$aop->appId = "9021000131683276";
+
+		// /** 密钥格式为pkcs1，如何获取私钥请参考：https://opensupport.alipay.com/support/helpcenter/207/201602469554  **/
+		$aop->rsaPrivateKey = '';
+
+		// /** 应用公钥证书路径，下载后保存位置的绝对路径  **/
+		$appCertPath = "";
+
+		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
+		$alipayCertPath = "";
+
+		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
+		$rootCertPath = "";
+
+		// /** 设置签名类型 **/
+		$aop->signType = "RSA2";
+
+		// /** 设置请求格式，固定值json **/
+		$aop->format = "json";
+
+		// /** 设置编码格式 **/
+		$aop->charset = "utf-8";
+
+		// /** 调用getPublicKey从支付宝公钥证书中提取公钥 **/
+		$aop->alipayrsaPublicKey = $aop->getPublicKey($alipayCertPath);
+
+		// /** 是否校验自动下载的支付宝公钥证书，如果开启校验要保证支付宝根证书在有效期内 **/
+		$aop->isCheckAlipayPublicCert = true;
+
+		// /** 调用getCertSN获取证书序列号 **/
+		$aop->appCertSN = $aop->getCertSN($appCertPath);
+
+		// /** 调用getRootCertSN获取支付宝根证书序列号 **/
+		$aop->alipayRootCertSN = $aop->getRootCertSN($rootCertPath);
+		
 		$temp = array(
 		    'payment_type' => $this->payment_type,
 			'sign_type' => $this->sign_type,
+			'sign_type' => $aop->signType,
 			// '_input_charset' => $this->input_charset,
-			'charset' => $this->input_charset,
+			// 'charset' => $this->input_charset,
+			'charset' => $aop->charset,
 			'service' => $this->alipay_config['service'],
 			'partner' => $this->alipay_config['partner'],
 			'notify_url' => $this->alipay_config['notify_url'],
 			'return_url' => $this->alipay_config['return_url'],
 			'seller_email' => $this->alipay_config['seller_email'],
-			'private_key' => $this->privateKey,
-			'app_id' => $this->appId,
-			'format' => $this->format,
+			// 'private_key' => $this->privateKey,
+			'private_key' => $aop->rsaPrivateKey,
+			// 'app_id' => $this->appId,
+			'app_id' => $aop->appId,
+			// 'format' => $this->format,
+			'format' => $aop->format,
 		);	
 		$para_temp = array_merge($temp, $para_temp);
 		$para_filter = $this->paraFilter($para_temp);

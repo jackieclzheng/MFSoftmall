@@ -10,6 +10,8 @@ class TinlikePaymentModuleFrontController extends ModuleFrontController
 	public function initContent()
 	{
 		parent::initContent();
+		// var_dump($this->module);
+		// die;
 
 		$cart = $this->context->cart;
 		if (!$this->module->checkCurrency($cart))

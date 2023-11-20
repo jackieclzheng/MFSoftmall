@@ -47,7 +47,7 @@ class Tinlike extends PaymentModule
 		$this->page = basename(__FILE__, '.php');
 		$this->displayName = $this->l('Aipay Module');
 		$this->description = $this->l('Accepts payments by Alipay.');
-		$this->author = 'www.tinlike.com';
+		$this->author = 'www.mfmooc.com';
 		$this->confirmUninstall = $this->l('Are you sure you want to delete your details ?');
 		if (!isset($this->partner) OR !isset($this->key) OR !isset($this->seller_email) OR !isset($this->service))
 			$this->warning = $this->l('Account owner and details must be configured in order to use this module correctly');
