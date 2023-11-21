@@ -226,7 +226,7 @@ class Alipay {
 		
 		$temp = array(
 		    'payment_type' => $this->payment_type,
-			'sign_type' => $this->sign_type,
+			// 'sign_type' => $this->sign_type,
 			'sign_type' => $aop->signType,
 			// '_input_charset' => $this->input_charset,
 			// 'charset' => $this->input_charset,
