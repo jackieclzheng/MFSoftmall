@@ -13,28 +13,29 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 	 */
 	public function postProcess()
 	{
-		var_dump("alipay process");
+		// var_dump("alipay process");
 		$aop = new AopCertClient;
 		
 		// /** 支付宝网关 **/
-		$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
+		// $aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
+		$aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
 
 		// /** 应用id,如何获取请参考：https://opensupport.alipay.com/support/helpcenter/190/201602493024 **/
 		$aop->appId = "9021000131683276";
 
-		var_dump($aop->appId);
+		// var_dump($aop->appId);
 
 		// /** 密钥格式为pkcs1，如何获取私钥请参考：https://opensupport.alipay.com/support/helpcenter/207/201602469554  **/
-		$aop->rsaPrivateKey = '';
+		$aop->rsaPrivateKey = 'MIIEogIBAAKCAQEAlynnwONKjqYA7jLWBJ18yM7Nv0+Y09Zyj6p/+oBa9GbYum6T+5Belg/ZjjITifX7jRDe9BpIh/IauB1FGki1N0eDLMh7htLbmHYt3Lbccm2rjisaaWOGMwWWjH3+0C3GEn1pvS5FNmPg/98sdTb9p5CpE51K5SpZLVwAVPaUL048DZK9EnXggzdwhPk/Wa4i4/vC9sYWBsIe7tcsDclVJhfa23A3COtoqHCYkLXoTFADBjrgv5j2IoJTzYGsREXDUJiAjqOj1Kbhlc1vkHthCiw3Nyz/TlxeC63iJQZV1vNK12MqW6OnBBv/P4AFlk2qi/guziM146W3QHPcTYnk5wIDAQABAoIBACaTri4+kydmW/RuCsowusiwZjd9g74EC0Z4t6JhIVUf7g1d7OwVQt4++0FbrDrYCLNOa+eV0Y7IDWORLLJxfbW2zVYfb87PfvUgq8GY9RdKv65Pd7UPjg71TR9bhCzykYrkcJiz9zvTL3d9J+Zd+0vJEi0MRjHHpex6fycvqk+L215ZYT7pE3xfjEhK3sF76kwKu7PWFwP5wh0YaXzQnLpRbpliwGlcPLUo6dtOQAMtuTLGtR4HY2R2T/kB0dkCCXPsaoXqIXEh+Y5tnGXjjS3tJYEEPE6LpU/9b3QjGcfgTp+32KOeqMO8LBPA6CcH988DwjEcIkTl6Ap/SAR5wukCgYEA+g2WGB8AqsK5yr94eWvP3tSwnL5DFvE1juUBvFQ28BpR45m9ExxF1QhaIRW9bFjP8pTTCvjx2aDRL02mQTKwTAWM5x/AlHuhm6+K3YvWDXVa+RdiQfoan18715HiVxMGCOQsDFKkMduaeF2flS8YzQybA8S90NiIw0iogv9qrMsCgYEAmsI+nwnM4Q34r5XaDghG35Ld/N6PGye4pM+84EEX62//Uf71V/7CeWJRGvryMDlFX6VnKcgdTRdsiFK00VF5gmf95KyrQzeZrHJD73Dg2iXq1BQpvdpXg0J3tpRjIqywtonqSfUcOlRgCg8+xiaUt25CCr392zF347Dnw9d0YNUCgYBY++C/8LhyDB3F0uFyhDVTHOlEvkhtr6TZlxFJDccHJrahgiJQ3KzVJMW+JFhmaCyILQH1U6XtRldqt/1EEl++jfMYhKoprN1T4+JM+OhRncOkBPhIdlJnCKLpEdc0GWb6Xwh10irwOy/7SYXytvHidmvrqWXLHmN86yxcgbxahQKBgDOeJErhdu99vHu8LJ3PjuwVTWuBRBQXnJOEIohdzb+efHd55ZUzCOR5sXmhR9Rj1crAHXenInbLIE0b4OmMFk4zp1B1cy4ZRm1pM1WSvbylNv0DuKR1Rgkmy00fky1Gki5gM7/1PDQMXngce6CVz7aa1PZGRnystENChxsgKtX9AoGAaPaxyAvJo2HeW4qZVParvLCKovjX/7okFRtZhCsXb6EQnaWlT8dwNN/l7SgmPA7rCkc86oakKTWj6NJLZtDxrGyuuAqfcYICkWjx/3wvR1XLmbWg/HDM3sXHXpwGWmm+EAyDtuJ39sOHRGR7Tw/KDH4H7lNbcqtkfly2ICDOskU=';
 
 		// /** 应用公钥证书路径，下载后保存位置的绝对路径  **/
-		$appCertPath = "";
+		$appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/appPublicCert.crt";
 
 		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
-		$alipayCertPath = "";
+		$alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayPublicCert.crt";
 
 		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
-		$rootCertPath = "";
+		$rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayRootCert.crt";
 
 		// /** 设置签名类型 **/
 		$aop->signType= "RSA2";
@@ -45,7 +46,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// /** 设置编码格式 **/
 		$aop->charset = "utf-8";
 
-		var_dump($aop->charset);
+		// var_dump($aop->charset);
 
 		// /** 调用getPublicKey从支付宝公钥证书中提取公钥 **/
 		$aop->alipayrsaPublicKey = $aop->getPublicKey($alipayCertPath);
@@ -63,7 +64,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		// /** 设置业务参数 **/
 		$request->setBizContent("{" .
-			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000001\"," .
+			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000005\"," .
 			"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
 			"\"total_amount\":\"0.01\"," .//订单金额
 			"\"subject\":\"订单标题\"," .
@@ -86,17 +87,17 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		// /**注：支付结果以异步通知为准，不能以同步返回为准，因为如果实际支付成功，但因为外力因素，如断网、断电等导致页面没有跳转，则无法接收到同步通知；**/
 		// /** 支付完成的跳转地址,用于用户视觉感知支付已成功，传值外网可以访问的地址，如果同步未跳转可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602474937 **/
-		$request->setReturnUrl("");
+		$request->setReturnUrl("http://mamppro.com/en/order-confirmation");
 
 		// /** 异步通知地址，以http或者https开头的，商户外网可以post访问的异步地址，用于接收支付宝返回的支付结果，如果未收到该通知可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602475759 **/
 		$request->setNotifyUrl("");
 
-		var_dump($request);
+		// var_dump($request);
 
 		// /** 调用SDK生成form表单 **/
-		// $result = $aop->pageExecute ($request); 
+		$result = $aop->pageExecute($request); 
 
-		// var_dump($result);
+		var_dump($result);
 
 		die;
 
