@@ -64,7 +64,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		// /** 设置业务参数 **/
 		$request->setBizContent("{" .
-			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000005\"," .
+			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000011\"," .
 			"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
 			"\"total_amount\":\"0.01\"," .//订单金额
 			"\"subject\":\"订单标题\"," .
@@ -87,7 +87,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		// /**注：支付结果以异步通知为准，不能以同步返回为准，因为如果实际支付成功，但因为外力因素，如断网、断电等导致页面没有跳转，则无法接收到同步通知；**/
 		// /** 支付完成的跳转地址,用于用户视觉感知支付已成功，传值外网可以访问的地址，如果同步未跳转可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602474937 **/
-		$request->setReturnUrl("http://mamppro.com/en/order-confirmation");
+		$request->setReturnUrl("http://mamppro.com");
 
 		// /** 异步通知地址，以http或者https开头的，商户外网可以post访问的异步地址，用于接收支付宝返回的支付结果，如果未收到该通知可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602475759 **/
 		$request->setNotifyUrl("");
@@ -97,9 +97,11 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// /** 调用SDK生成form表单 **/
 		$result = $aop->pageExecute($request); 
 
-		var_dump($result);
+		// var_dump($result);
 
-		die;
+		echo($result);
+
+		// die;
 
 		$cart = $this->context->cart;
 		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
@@ -141,6 +143,12 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		}
 
 		$this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
+		
+		// die;
+		var_dump("validation end1");
+
 		Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+
+		var_dump("validation end2");
 	}
 }
