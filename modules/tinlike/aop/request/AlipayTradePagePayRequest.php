@@ -50,6 +50,8 @@ class AlipayTradePagePayRequest
 
 	public function setReturnUrl($returnUrl)
 	{
+		var_dump($returnUrl);
+		// die;
 		$this->returnUrl=$returnUrl;
 	}
 
