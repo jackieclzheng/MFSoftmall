@@ -73,7 +73,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		// /** 设置业务参数 **/
 		$request->setBizContent("{" .
-			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000019\"," .
+			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000023\"," .
 			"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
 			"\"total_amount\":\"0.01\"," .//订单金额
 			"\"subject\":\"订单标题\"," .
@@ -99,8 +99,38 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		
 		// $request->setReturnUrl("http://mamppro.com/en/order-confirmation"); //http://mamppro.com/en/order-confirmation
 
+		$cart = $this->context->cart;
+		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
+			Tools::redirect('index.php?controller=order&step=1');
+		
 		// $returnUrl = "http://mamppro.com?param1=".$variable1."&param2=".$variable2;
+		// $returnUrl = 'http://mamppro.com/index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key;
+		
+		// Check that this payment option is still available in case the customer changed his address just before the end of the checkout process
+		$authorized = false;
+		foreach (Module::getPaymentModules() as $module)
+			if ($module['name'] == 'tinlike')
+			{
+				$authorized = true;
+				break;
+			}
+		if (!$authorized)
+			die($this->module->l('This payment method is not available.', 'validation'));
+
+		$customer = new Customer($cart->id_customer);
+	
+		if (!Validate::isLoadedObject($customer))
+			Tools::redirect('index.php?controller=order&step=1');
+
+		$currency = $this->context->currency;
+		$total = (float)$cart->getOrderTotal(true, Cart::BOTH);
+		
+		$status = Configuration::get('PS_OS_ERROR');
+
+		// $this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
+		
 		$returnUrl = 'http://mamppro.com/index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key;
+
 		// var_dump($returnUrl);
 		// die;
 		$request->setReturnUrl($returnUrl);

@@ -1,0 +1,180 @@
+<?php
+ 
+include_once(dirname(__FILE__).'/../../alipay.php');
+include_once(dirname(__FILE__).'/../../aop/AopCertClient.php');
+include_once(dirname(__FILE__).'/../../aop/AlipayTradePagePayRequest.php');
+// require 'aop/AopCertClient.php';
+// require 'aop/request/AlipayTradePagePayRequest.php';
+
+class TinlikePaidOrderModuleFrontController extends ModuleFrontController
+{
+	/**
+	 * @see FrontController::postProcess()
+	 */
+	public function postProcess()
+	{
+		// var_dump("alipay process");
+
+		echo("validation2");
+
+		// $aop = new AopCertClient;
+		
+		// /** 支付宝网关 **/
+		// $aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
+		// $aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
+
+		// /** 应用id,如何获取请参考：https://opensupport.alipay.com/support/helpcenter/190/201602493024 **/
+		// $aop->appId = "9021000131683276";
+		// $aop->appId = "2021004124650959";
+
+		// var_dump($aop->appId);
+
+		// /** 密钥格式为pkcs1，如何获取私钥请参考：https://opensupport.alipay.com/support/helpcenter/207/201602469554  **/
+		// $aop->rsaPrivateKey = 'MIIEogIBAAKCAQEAlynnwONKjqYA7jLWBJ18yM7Nv0+Y09Zyj6p/+oBa9GbYum6T+5Belg/ZjjITifX7jRDe9BpIh/IauB1FGki1N0eDLMh7htLbmHYt3Lbccm2rjisaaWOGMwWWjH3+0C3GEn1pvS5FNmPg/98sdTb9p5CpE51K5SpZLVwAVPaUL048DZK9EnXggzdwhPk/Wa4i4/vC9sYWBsIe7tcsDclVJhfa23A3COtoqHCYkLXoTFADBjrgv5j2IoJTzYGsREXDUJiAjqOj1Kbhlc1vkHthCiw3Nyz/TlxeC63iJQZV1vNK12MqW6OnBBv/P4AFlk2qi/guziM146W3QHPcTYnk5wIDAQABAoIBACaTri4+kydmW/RuCsowusiwZjd9g74EC0Z4t6JhIVUf7g1d7OwVQt4++0FbrDrYCLNOa+eV0Y7IDWORLLJxfbW2zVYfb87PfvUgq8GY9RdKv65Pd7UPjg71TR9bhCzykYrkcJiz9zvTL3d9J+Zd+0vJEi0MRjHHpex6fycvqk+L215ZYT7pE3xfjEhK3sF76kwKu7PWFwP5wh0YaXzQnLpRbpliwGlcPLUo6dtOQAMtuTLGtR4HY2R2T/kB0dkCCXPsaoXqIXEh+Y5tnGXjjS3tJYEEPE6LpU/9b3QjGcfgTp+32KOeqMO8LBPA6CcH988DwjEcIkTl6Ap/SAR5wukCgYEA+g2WGB8AqsK5yr94eWvP3tSwnL5DFvE1juUBvFQ28BpR45m9ExxF1QhaIRW9bFjP8pTTCvjx2aDRL02mQTKwTAWM5x/AlHuhm6+K3YvWDXVa+RdiQfoan18715HiVxMGCOQsDFKkMduaeF2flS8YzQybA8S90NiIw0iogv9qrMsCgYEAmsI+nwnM4Q34r5XaDghG35Ld/N6PGye4pM+84EEX62//Uf71V/7CeWJRGvryMDlFX6VnKcgdTRdsiFK00VF5gmf95KyrQzeZrHJD73Dg2iXq1BQpvdpXg0J3tpRjIqywtonqSfUcOlRgCg8+xiaUt25CCr392zF347Dnw9d0YNUCgYBY++C/8LhyDB3F0uFyhDVTHOlEvkhtr6TZlxFJDccHJrahgiJQ3KzVJMW+JFhmaCyILQH1U6XtRldqt/1EEl++jfMYhKoprN1T4+JM+OhRncOkBPhIdlJnCKLpEdc0GWb6Xwh10irwOy/7SYXytvHidmvrqWXLHmN86yxcgbxahQKBgDOeJErhdu99vHu8LJ3PjuwVTWuBRBQXnJOEIohdzb+efHd55ZUzCOR5sXmhR9Rj1crAHXenInbLIE0b4OmMFk4zp1B1cy4ZRm1pM1WSvbylNv0DuKR1Rgkmy00fky1Gki5gM7/1PDQMXngce6CVz7aa1PZGRnystENChxsgKtX9AoGAaPaxyAvJo2HeW4qZVParvLCKovjX/7okFRtZhCsXb6EQnaWlT8dwNN/l7SgmPA7rCkc86oakKTWj6NJLZtDxrGyuuAqfcYICkWjx/3wvR1XLmbWg/HDM3sXHXpwGWmm+EAyDtuJ39sOHRGR7Tw/KDH4H7lNbcqtkfly2ICDOskU=';
+		// live私钥
+		$aop->rsaPrivateKey = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCEb0ksx0kOu0cjfry6+l6rs8ADAs1/cOMGyD9EAEuu5nSN0FI5VAkgAeqos5ef4Ql4tRoS6tb/MSuYOsUsEC9oQ36P7toqOPVbbeS3T1oT+By8NAqUMJymMkLwTGeQxkNXQrs5rmquuYHeirR6VCe54rzrOweYR2kIdotersH2twxStum3ERzlwTcYIMrY9z56U1/N5VXso+Zt/v6P6QkcbLRQxxKTskSFO5pwjL/kn0lNMn7lUid5BaTMrM9nHa35MDALXcsrdAVLT5hh4+64IoK71Trt5PNiTqIGzyoK1bqncPvLznPGedow+1SVSlq9bKkFrVyOJEprK8ZDHCwXAgMBAAECggEAQzHDyviCVPsoqRXQ5H3MMwpMzjpJ0fOQ/Qv1LaeIvwEm+h1M2tGMn7TZPyeAMxqXF6urwxVsaKamG+MVz7mWlCxKtvTVtL6Znv4vIeMdLSyiR8uP4oiXsqul0w6xLX+rA0dUf3vDnUt6XVO7JqY0Udh9Skz1GYqB/E1JgYzh1S9f1xPCtVl9OMDviY9lxfEbnUgLgFBJOMk0z7EPo1KEEF1a63ZmU5QevXd0shBHByrtZfvm9MX8E2L/YhV1WIT4ilNUT7NeJw7SGu79gA+5WDBmzsBus0qQLFvp3RGvyplSSNfVW6S5WgtRexo/FQCnv3s0rfnV+xR+kBvSg8+4oQKBgQD4E054aBNrKcD0noqxm87Fd8kyyWlllkDKSqclUvVQtDFgn9fys43DqcxoY1uriGSGOYaEpHRoQtVJRZMfnNs7E4qaL1Khu4lU03WFY+ESWCQ1mtkOZXYOUilKYc6nF8AIMlejRHXVocEnnec3bp5BnTmnmgNgEhQVXJGm8xivJQKBgQCIqk0NTuWnfj16aRacoaa4hZtC2Tf2Ta8pX4CgYyb32pAsTEEuBq3ktq3JDye1m58mWnW1kzSFZg060KH1piZbAWTtFC+EQ6A3vNr2wqjV+GKT9tUVcE+UisV9o1+RymVTl3saewMXjCBbj0MXJtvqzw/l2Y1wg38mRU6AAxnXiwKBgQDgIyl6Fqa84yvImNo9IMZQmir6LQqCU6BUZeDhEzQ8Z6JZZ/KIAXzrtSXPhz4THJeewqjsfV4DuabVnfwQyvs1RDGtn2YsZLHvJ2N+UsDPfz2wBSlqHXft9oQCBZ7eT9IcVcfi5v8ENzK6pat75QEtzW2DJd841Py6VDnxOqEp1QKBgE9dbu+6kL2rHzK2Uo5VhgeEd3zjvo8H4CALuRvrWNb5E17WTcfX0yaOO/AWH/5kSJEyWUdAHHEXqbktLdEFUyLodV8EqO+LgkC8KQDCXOAdpcm9v1L67QwbZsMmnDqDKkLYJoJjS5FiK+xgDxsj0vTSmK3noC7l/nIQL51Br8EvAoGAaXQmRs0I98De3RsUwbUvc1jI++qoxzgAMlTki2aADrCAaz/L8n21Oau4xPlEhUxBGcvzjitDSfmxYmakwxVAT4goIaWOBESDK1P88Uof/nIJraHprSVTHPo0tMMhWlK2ylHb2AdU5guONITVKlEpEGUyOgBfnv83G7ceWXGcCpw=';
+
+		// /** 应用公钥证书路径，下载后保存位置的绝对路径  **/
+		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/appPublicCert.crt";
+		// live应用公钥
+		$appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/appCertPublicKey_2021004124650959.crt";
+
+		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
+		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayPublicCert.crt";
+		// live支付宝公钥
+		$alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayCertPublicKey_RSA2.crt";
+
+		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
+		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayRootCert.crt";
+		// live支付宝根证书
+		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayRootCert.crt";
+
+		// /** 设置签名类型 **/
+		// $aop->signType= "RSA2";
+
+		// /** 设置请求格式，固定值json **/
+		// $aop->format = "json";
+
+		// /** 设置编码格式 **/
+		// $aop->charset = "utf-8";
+
+		// var_dump($aop->charset);
+
+		// /** 调用getPublicKey从支付宝公钥证书中提取公钥 **/
+		// $aop->alipayrsaPublicKey = $aop->getPublicKey($alipayCertPath);
+
+		// /** 是否校验自动下载的支付宝公钥证书，如果开启校验要保证支付宝根证书在有效期内 **/
+		// $aop->isCheckAlipayPublicCert = true;
+
+		// /** 调用getCertSN获取证书序列号 **/
+		// $aop->appCertSN = $aop->getCertSN($appCertPath);
+
+		// /** 调用getRootCertSN获取支付宝根证书序列号 **/
+		// $aop->alipayRootCertSN = $aop->getRootCertSN($rootCertPath);
+
+		// $request = new  AlipayTradePagePayRequest();
+
+		// /** 设置业务参数 **/
+		// $request->setBizContent("{" .
+		// 	"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000019\"," .
+		// 	"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
+		// 	"\"total_amount\":\"0.01\"," .//订单金额
+		// 	"\"subject\":\"订单标题\"," .
+			/** 业务扩展参数 **/
+		//  "\"extend_params\":{" .
+					/** 系统商编号，填写服务商的PID用于获取返佣，返佣参数传值前提：传值账号需要签约返佣协议，用于isv商户。 **/
+					//"\"sys_service_provider_id\":\"2088511833207846\"," .
+					
+					/** 花呗分期参数传值前提：必须有该接口花呗收款准入条件，且需签约花呗分期 **/
+					/** 指定可选期数，只支持3/6/12期，还款期数越长手续费越高 **/
+					// "\"hb_fq_num\":\"3\"," .
+							
+					/** 指定花呗分期手续费承担方式，手续费可以由用户全承担（该值为0），也可以商户全承担（该值为100），但不可以共同承担，即不可取0和100外的其他值。 **/
+					//"\"hb_fq_seller_percent\":\"100\"" .
+		//  "}," .
+								
+			/** 订单描述 **/                    
+		// 	"\"body\":\"订单描述\"" .
+		// "}");
+
+		// /**注：支付结果以异步通知为准，不能以同步返回为准，因为如果实际支付成功，但因为外力因素，如断网、断电等导致页面没有跳转，则无法接收到同步通知；**/
+		// /** 支付完成的跳转地址,用于用户视觉感知支付已成功，传值外网可以访问的地址，如果同步未跳转可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602474937 **/
+		
+		// $request->setReturnUrl("http://mamppro.com/en/order-confirmation"); //http://mamppro.com/en/order-confirmation
+
+		// $cart = $this->context->cart;
+		// if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
+		// 	Tools::redirect('index.php?controller=order&step=1');
+		
+		// // $returnUrl = "http://mamppro.com?param1=".$variable1."&param2=".$variable2;
+		// $returnUrl = 'http://mamppro.com/index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key;
+		// var_dump($returnUrl);
+		// die;
+		// $request->setReturnUrl($returnUrl);
+
+		Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+
+
+		// /** 异步通知地址，以http或者https开头的，商户外网可以post访问的异步地址，用于接收支付宝返回的支付结果，如果未收到该通知可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602475759 **/
+		// $request->setNotifyUrl("");
+
+		// var_dump($request);
+
+		// /** 调用SDK生成form表单 **/
+		// $result = $aop->pageExecute($request); 
+
+		// var_dump($result);
+
+		// echo($result);
+
+		// die;
+
+		// $cart = $this->context->cart;
+		// if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
+		// 	Tools::redirect('index.php?controller=order&step=1');
+
+		// Check that this payment option is still available in case the customer changed his address just before the end of the checkout process
+		// $authorized = false;
+		// foreach (Module::getPaymentModules() as $module)
+		// 	if ($module['name'] == 'tinlike')
+		// 	{
+		// 		$authorized = true;
+		// 		break;
+		// 	}
+		// if (!$authorized)
+		// 	die($this->module->l('This payment method is not available.', 'validation'));
+			
+		// $customer = new Customer($cart->id_customer);
+		
+		// if (!Validate::isLoadedObject($customer))
+		// 	Tools::redirect('index.php?controller=order&step=1');
+			
+		// $currency = $this->context->currency;
+		// $total = (float)$cart->getOrderTotal(true, Cart::BOTH);
+		
+		// $status = Configuration::get('PS_OS_ERROR');
+		
+		// $alipay_config = array(
+		// 	'service' => $this->module->service,
+		// 	'partner' => $this->module->partner,
+		// 	'key' => $this->module->key,
+		// );
+		
+		// $alipay = new Alipay($alipay_config);
+		// $verify_result = $alipay->verifyReturn();
+
+		// if($verify_result)
+		// {
+        //     $status = Configuration::get('PS_OS_PAYMENT');
+		// }
+
+		// $this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
+		
+		// die;
+		// var_dump("validation end1");
+
+		// Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+
+		// var_dump("validation end2");
+	}
+}
