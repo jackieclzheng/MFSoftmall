@@ -175,7 +175,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
         //     $status = Configuration::get('PS_OS_PAYMENT');
 		// }
 
-		// $this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
+		$this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
 		
 		// die;
 		// var_dump("validation end1");
