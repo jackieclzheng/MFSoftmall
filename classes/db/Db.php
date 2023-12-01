@@ -452,6 +452,7 @@ abstract class DbCore
 
 		// var_dump($sql);
 		// var_dump("db insert4");
+		// var_dump((bool)$this->q($sql, $use_cache));
 		// die;
 
 		return (bool)$this->q($sql, $use_cache);
@@ -528,6 +529,10 @@ abstract class DbCore
 	{
 		if ($sql instanceof DbQuery)
 			$sql = $sql->build();
+
+		// var_dump("db execute sql");
+		// var_dump($sql);
+		// die;
 
 		$this->result = $this->query($sql);
 		if ($use_cache && $this->is_cache_enabled)
