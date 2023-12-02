@@ -340,6 +340,8 @@ abstract class PaymentModuleCore extends Module
 
 					// Creating order
 					$result = $order->add();
+					// var_dump($result);
+					// die;
 
 					// var_dump("creating order after");
 					// var_dump($result);
@@ -384,6 +386,8 @@ abstract class PaymentModuleCore extends Module
 					}
 				}
 
+			// var_dump("validate order");
+
 			// The country can only change if the address used for the calculation is the delivery address, and if multi-shipping is activated
 			if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_delivery')
 				$this->context->country = $context_country;
@@ -403,6 +407,9 @@ abstract class PaymentModuleCore extends Module
 				// $order is the last order loop in the foreach
 				// The method addOrderPayment of the class Order make a create a paymentOrder
 				//     linked to the order reference and not to the order id
+				// var_dump("validate order10");
+				// die;
+
 				if (isset($extra_vars['transaction_id']))
 					$transaction_id = $extra_vars['transaction_id'];
 				else
@@ -414,6 +421,8 @@ abstract class PaymentModuleCore extends Module
 					throw new PrestaShopException('Can\'t save Order Payment');
 				}
 			}
+
+			// var_dump("validate order1");
 
 			// Next !
 			$only_one_gift = false;
@@ -807,6 +816,7 @@ abstract class PaymentModuleCore extends Module
 				}
 			} // End foreach $order_detail_list
 
+			// var_dump("validate order2");
 			// Update Order Details Tax in case cart rules have free shipping
 			foreach ($order->getOrderDetailList() as $detail)
 			{
@@ -814,6 +824,7 @@ abstract class PaymentModuleCore extends Module
 					$order_detail->updateTaxAmount($order);
 			}
 
+			// var_dump("validate order3");
 			// Use the last order as currentOrder
 			if (isset($order) && $order->id)
 				$this->currentOrder = (int)$order->id;
@@ -829,6 +840,9 @@ abstract class PaymentModuleCore extends Module
 			PrestaShopLogger::addLog($error, 4, '0000001', 'Cart', intval($this->context->cart->id));
 			die($error);
 		}
+
+		// var_dump("validate order end");
+		// die;
 	}
 
 	public function formatProductAndVoucherForEmail($content)
