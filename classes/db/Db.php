@@ -492,6 +492,13 @@ abstract class DbCore
 			$sql .= ' WHERE '.$where;
 		if ($limit)
 			$sql .= ' LIMIT '.(int)$limit;
+
+		// var_dump("update sql");
+		// var_dump($sql);
+		// var_dump((bool)$this->q($sql, $use_cache));
+
+		// die;
+
 		return (bool)$this->q($sql, $use_cache);
 	}
 

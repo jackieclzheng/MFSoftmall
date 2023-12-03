@@ -668,8 +668,13 @@ abstract class ObjectModelCore
 		if (Shop::checkIdShopDefault($this->def['table']) && !$this->id_shop_default)
 			$this->id_shop_default = min($id_shop_list);
 		// Database update
-		if (!$result = ObjectModel::$db->update($this->def['table'], $this->getFields(), '`'.pSQL($this->def['primary']).'` = '.(int)$this->id, 0, $null_values))
+		if (!$result = ObjectModel::$db->update($this->def['table'], $this->getFields(), '`'.pSQL($this->def['primary']).'` = '.(int)$this->id, 0, $null_values)){
+
+			// var_dump("object model update if1");
+			// die;
 			return false;
+		}
+			
 
 		// Database insertion for multishop fields related to the object
 		if (Shop::isTableAssociated($this->def['table']))
@@ -751,6 +756,9 @@ abstract class ObjectModelCore
 		// @hook actionObject*UpdateAfter
 		Hook::exec('actionObjectUpdateAfter', array('object' => $this));
 		Hook::exec('actionObject'.get_class($this).'UpdateAfter', array('object' => $this));
+
+		// var_dump("object update");
+		// var_dump($result);
 
 		return $result;
 	}

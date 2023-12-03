@@ -66,9 +66,21 @@ class OrderPaymentCore extends ObjectModel
 
 		if (parent::add($autodate, $nullValues))
 		{
+			
+			// var_dump("order payment if");
+			// die;
+
 			Hook::exec('actionPaymentCCAdd', array('paymentCC' => $this));
+
+			// var_dump("order payment if after");
+			// die;
+
 			return true;
 		}
+
+		// var_dump("order payment");
+		// die;
+
 		return false;
 	}
 

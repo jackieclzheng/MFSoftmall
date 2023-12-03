@@ -1606,11 +1606,28 @@ class OrderCore extends ObjectModel
 		else
 			$this->total_paid_real += Tools::ps_round(Tools::convertPrice($order_payment->amount, $order_payment->id_currency, false), 2);
 
+		// var_dump("order before res1");
+		// var_dump($order_payment->add(is_null($order_payment->date_add)));
+		// var_dump($this->update());
+		// var_dump($order_payment->add(is_null($order_payment->date_add)) && $this->update());
+		// die;
+		
 		// We put autodate parameter of add method to true if date_add field is null
 		$res = $order_payment->add(is_null($order_payment->date_add)) && $this->update();
 
-		if (!$res)
+		// var_dump("order after res1");
+		// var_dump($res);
+		// var_dump($order_payment->add(is_null($order_payment->date_add)));
+
+		// die;
+
+		if (!$res){
+
+			// var_dump("Order add if");
+			// die;
 			return false;
+		}
+			
 
 		if (!is_null($order_invoice))
 		{
