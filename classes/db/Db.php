@@ -476,6 +476,33 @@ abstract class DbCore
 		if ($add_prefix)
 			$table = _DB_PREFIX_.$table;
 
+		// var_dump($table);
+		// var_dump($data);
+		// var_dump("db update");
+		// var_dump(_DB_PREFIX_."orders");
+
+		// $data["invoice_date"] = "1000-01-01 00:00:00";
+		// $data["delivery_date"] = "1000-01-01 00:00:00";
+
+		// // var_dump($data["id_order"]);
+		// if ($table == "ps_orders"){
+		// 	var_dump($data["invoice_date"]);
+		// 	var_dump($data["delivery_date"]);
+		// }
+		
+		// die;
+
+
+		// if($table == "ps_orders"){
+		if($table == _DB_PREFIX_."orders"){
+			// var_dump("invoice date");
+			// die;
+			
+			$data["invoice_date"] = "1000-01-01 00:00:00";
+			$data["delivery_date"] = "1000-01-01 00:00:00";
+
+		}
+
 		$sql = 'UPDATE `'.bqSQL($table).'` SET ';
 		foreach ($data as $key => $value)
 		{
