@@ -25,7 +25,8 @@
 
 {capture name=path}{l s='Order confirmation'}{/capture}
 
-<h1 class="page-heading">{l s='Order confirmation'}</h1>
+{* <h1 class="page-heading">{l s='Order confirmation'}</h1> *}
+<h1 class="page-heading" style="margin-left: 16px;">{l s='订单确认'}</h1>
 
 {assign var='current_step' value='payment'}
 {include file="$tpl_dir./order-steps.tpl"}
@@ -41,6 +42,7 @@
     </p>
 {else}
 <p class="cart_navigation exclusive">
-	<a class="btn btn-default" href="{$link->getPageLink('history', true)|escape:'html':'UTF-8'}" title="{l s='Back to orders'}">{l s='Back to orders'}</a>
+	{* <a class="btn btn-default" href="{$link->getPageLink('history', true)|escape:'html':'UTF-8'}" title="{l s='Back to orders'}">{l s='Back to orders'}</a> *}
+	<a class="btn btn-default" href="{$link->getPageLink('history', true)|escape:'html':'UTF-8'}" title="{l s='Back to orders'}" style="margin-left: 15px; font-size: 12px; font-weight: bold; padding-left: 2px;padding-top: 2px;padding-right: 2px;padding-bottom: 2px; border-radius: 5px;">{l s='返回订单'}</a>
 </p>
 {/if}

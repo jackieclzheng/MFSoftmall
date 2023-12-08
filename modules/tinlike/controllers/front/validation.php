@@ -73,10 +73,10 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		// /** 设置业务参数 **/
 		$request->setBizContent("{" .
-			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000109\"," .
+			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000121\"," .
 			"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
-			"\"total_amount\":\"0.01\"," .//订单金额
-			"\"subject\":\"订单标题\"," .
+			"\"total_amount\":\"10\"," .//订单金额
+			"\"subject\":\"ChatGPT账号\"," .
 			/** 业务扩展参数 **/
 		//  "\"extend_params\":{" .
 					/** 系统商编号，填写服务商的PID用于获取返佣，返佣参数传值前提：传值账号需要签约返佣协议，用于isv商户。 **/
