@@ -22,30 +22,55 @@
 *  @license    http://opensource.org/licenses/afl-3.0.php  Academic Free License (AFL 3.0)
 *  International Registered Trademark & Property of PrestaShop SA
 *}
+
+
+
+
+{literal}
+	<style>
+	.table-bordered {
+            margin-right: 20px; /* 增加右侧空隙 */
+        }
+        .table-bordered th, .table-bordered td {
+            text-align: center; /* 内容居中 */
+        }
+        .status-column {
+            width: 40px; /* 状态列宽度调整为80px，您可以根据需求调整这个值 */
+        }
+
+
+	</style>
+{/literal}
+
+
 {capture name=path}
 	<a href="{$link->getPageLink('my-account', true)|escape:'html':'UTF-8'}">
 		{l s='My account'}
 	</a>
 	<span class="navigation-pipe">{$navigationPipe}</span>
-	<span class="navigation_page">{l s='Order history'}</span>
+	<span class="navigation_page">{l s='Order history1'}</span>
+	{* <h1 class="page-heading" style="margin-left: 75px; font-size: 32px">{l s='订单确认'}</h1> *}
 {/capture}
 {include file="$tpl_dir./errors.tpl"}
-<h1 class="page-heading bottom-indent">{l s='Order history'}</h1>
-<p class="info-title">{l s='Here are the orders you\'ve placed since your account was created.'}</p>
+{* <h1 class="page-heading bottom-indent">{l s='Order history1'}</h1> *}
+<h1 class="page-heading bottom-indent" style="margin-left: 75px; font-size: 32px">{l s='订单历史'}</h1>
+{* <p class="info-title">{l s='Here are the orders you\'ve placed since your account was created.'}</p> *}
+<p class="info-title" style="margin-left: 75px">{l s='请参考您当前的账号创建的所有订单历史记录。'}</p>
 {if $slowValidation}
 	<div class="alert alert-warning"><button data-dismiss="alert" type="button" class="close">X</button>{l s='If you have just placed an order, it may take a few minutes for it to be validated. Please refresh this page if your order is missing.'}</div>
 {/if}
 <div class="block-center" id="block-history">
 	{if $orders && count($orders)}
-		<table id="order-list" class="table table-bordered footab">
+		<table id="order-list" class="table table-bordered footab" style="margin-left: 75px; margin-right: 30px;">
 			<thead>
 				<tr>
 					<th class="first_item" data-sort-ignore="true">{l s='Order reference'}</th>
 					<th class="item">{l s='Date'}</th>
 					<th data-hide="phone" class="item">{l s='Total price'}</th>
 					<th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Payment'}</th>
-					<th class="item">{l s='Status'}</th>
-					<th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Invoice'}</th>
+					{* <th class="item">{l s='Status'}</th> *}
+					<th class="item status-column">{l s='Status'}</th>
+					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Invoice'}</th> *}
 					<th data-sort-ignore="true" data-hide="phone,tablet" class="last_item">&nbsp;</th>
 				</tr>
 			</thead>
@@ -76,7 +101,7 @@
 								</span>
 							{/if}
 						</td>
-						<td class="history_invoice">
+						{* <td class="history_invoice">
 							{if (isset($order.invoice) && $order.invoice && isset($order.invoice_number) && $order.invoice_number) && isset($invoiceAllowed) && $invoiceAllowed == true}
 								<a class="link-button" href="{$link->getPageLink('pdf-invoice', true, NULL, "id_order={$order.id_order}")|escape:'html':'UTF-8'}" title="{l s='Invoice'}" target="_blank">
 									<i class="fa fa-file-text large"></i>{l s='PDF'}
@@ -84,7 +109,7 @@
 							{else}
 								-
 							{/if}
-						</td>
+						</td> *}
 						<td class="history_detail">
 							<a class="btn btn-default" href="javascript:showOrder(1, {$order.id_order|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');">
 								<span>
