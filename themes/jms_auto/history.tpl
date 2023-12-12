@@ -35,7 +35,7 @@
             text-align: center; /* 内容居中 */
         }
         .status-column {
-            width: 40px; /* 状态列宽度调整为80px，您可以根据需求调整这个值 */
+            width: 20px; /* 状态列宽度调整为80px，您可以根据需求调整这个值 */
         }
 
 
@@ -61,17 +61,23 @@
 {/if}
 <div class="block-center" id="block-history">
 	{if $orders && count($orders)}
-		<table id="order-list" class="table table-bordered footab" style="margin-left: 75px; margin-right: 30px;">
+		{* <table id="order-list" class="table table-bordered footab" style="margin-left: 75px; margin-right: 40px; !important; width: 100%;"> *}
+		<table id="order-list" class="table table-bordered footab" style="width: 90%; margin-left: 75px; margin-right: auto;">
 			<thead>
 				<tr>
-					<th class="first_item" data-sort-ignore="true">{l s='Order reference'}</th>
-					<th class="item">{l s='Date'}</th>
-					<th data-hide="phone" class="item">{l s='Total price'}</th>
-					<th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Payment'}</th>
+					{* <th class="first_item" data-sort-ignore="true">{l s='Order reference'}</th> *}
+					<th class="first_item status-column" data-sort-ignore="true">{l s='订单号'}</th>
+					{* <th class="item">{l s='Date'}</th> *}
+					<th class="item status-column">{l s='日期'}</th>
+					{* <th data-hide="phone" class="item">{l s='Total price'}</th> *}
+					<th data-hide="phone" class="item status-column">{l s='总价'}</th>
+					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Payment'}</th> *}
+					<th data-sort-ignore="true" data-hide="phone,tablet" class="item status-column">{l s='付款方式'}</th>
 					{* <th class="item">{l s='Status'}</th> *}
-					<th class="item status-column">{l s='Status'}</th>
+					<th class="item status-column">{l s='订单状态'}</th>
 					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Invoice'}</th> *}
-					<th data-sort-ignore="true" data-hide="phone,tablet" class="last_item">&nbsp;</th>
+					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="last_item">&nbsp;</th> *}
+					<th data-sort-ignore="true" data-hide="phone,tablet" class="last_item status-column">{l s='订单详情'}</th>
 				</tr>
 			</thead>
 			<tbody>
