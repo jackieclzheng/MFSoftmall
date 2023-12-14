@@ -28,7 +28,7 @@
 
 {literal}
 	<style>
-	.table-bordered {
+		.table-bordered {
             margin-right: 20px; /* 增加右侧空隙 */
         }
         .table-bordered th, .table-bordered td {
@@ -37,6 +37,17 @@
         .status-column {
             width: 20px; /* 状态列宽度调整为80px，您可以根据需求调整这个值 */
         }
+
+		#order-list td, #order-list th {
+  			vertical-align: middle !important;
+		}
+
+		#order-list {
+    		table-layout: fixed; /* 添加这个属性 */
+    		width: 90%; /* 表格宽度 */
+    		margin-left: 75px;
+    		margin-right: auto;
+  		}
 
 
 	</style>
@@ -58,7 +69,7 @@
 <h1 class="page-heading bottom-indent" style="margin-left: 75px; font-size: 32px">{l s='订单历史'}</h1>
 <br />
 {* <p class="info-title">{l s='Here are the orders you\'ve placed since your account was created.'}</p> *}
-<p class="info-title" style="margin-left: 75px">{l s='请参考您当前的账号创建的所有订单历史记录。'}</p>
+<p class="info-title" style="margin-left: 75px;  margin-bottom: 10px;">{l s='请参考您当前的账号创建的所有订单历史记录。'}</p>
 {* <br /> *}
 {if $slowValidation}
 	<div class="alert alert-warning"><button data-dismiss="alert" type="button" class="close">X</button>{l s='If you have just placed an order, it may take a few minutes for it to be validated. Please refresh this page if your order is missing.'}</div>
