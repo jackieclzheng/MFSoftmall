@@ -45,8 +45,8 @@ class Tinlike extends PaymentModule
 		parent::__construct();
 
 		$this->page = basename(__FILE__, '.php');
-		$this->displayName = $this->l('Aipay Module');
-		// $this->displayName = $this->l('支付宝');
+		// $this->displayName = $this->l('Alipay Module');
+		$this->displayName = $this->l('支付宝');
 		$this->description = $this->l('Accepts payments by Alipay.');
 		$this->author = 'www.mfmooc.com';
 		$this->confirmUninstall = $this->l('Are you sure you want to delete your details ?');
