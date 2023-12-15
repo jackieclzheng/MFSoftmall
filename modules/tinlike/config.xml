@@ -2,6 +2,7 @@
 <module>
 	<name>tinlike</name>
 	<displayName><![CDATA[Tinlike Aipay Module]]></displayName>
+	<!-- <displayName><![CDATA[支付宝]]></displayName> -->
 	<version><![CDATA[0.1]]></version>
 	<description><![CDATA[Accepts payments by Alipay.]]></description>
 	<author><![CDATA[www.tinlike.com]]></author>

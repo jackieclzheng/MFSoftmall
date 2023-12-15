@@ -35,7 +35,7 @@
             text-align: center; /* 内容居中 */
         }
         .status-column {
-            width: 20px; /* 状态列宽度调整为80px，您可以根据需求调整这个值 */
+            width: 150px; /* 状态列宽度调整为80px，您可以根据需求调整这个值 */
         }
 
 		#order-list td, #order-list th {
@@ -81,15 +81,20 @@
 			<thead>
 				<tr>
 					{* <th class="first_item" data-sort-ignore="true">{l s='Order reference'}</th> *}
-					<th class="first_item status-column" data-sort-ignore="true">{l s='订单号'}</th>
+					{* <th class="first_item status-column" data-sort-ignore="true">{l s='订单号'}</th> *}
+					<th class="first_item" data-sort-ignore="true">{l s='订单号'}</th>
 					{* <th class="item">{l s='Date'}</th> *}
-					<th class="item status-column">{l s='日期'}</th>
+					{* <th class="item status-column">{l s='日期'}</th> *}
+					<th class="item">{l s='日期'}</th>
 					{* <th data-hide="phone" class="item">{l s='Total price'}</th> *}
-					<th data-hide="phone" class="item status-column">{l s='总价'}</th>
+					{* <th data-hide="phone" class="item status-column">{l s='总价'}</th> *}
+					<th data-hide="phone" class="item">{l s='总价'}</th>
 					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Payment'}</th> *}
-					<th data-sort-ignore="true" data-hide="phone,tablet" class="item status-column">{l s='付款方式'}</th>
+					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="item status-column">{l s='付款方式'}</th> *}
+					<th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='付款方式'}</th>
 					{* <th class="item">{l s='Status'}</th> *}
-					<th class="item status-column">{l s='订单状态'}</th>
+					{* <th class="item status-column">{l s='订单状态'}</th> *}
+					<th class="item">{l s='订单状态'}</th>
 					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='Invoice'}</th> *}
 					{* <th data-sort-ignore="true" data-hide="phone,tablet" class="last_item">&nbsp;</th> *}
 					<th data-sort-ignore="true" data-hide="phone,tablet" class="last_item status-column">{l s='订单详情'}</th>
@@ -132,17 +137,19 @@
 							{/if}
 						</td> *}
 						<td class="history_detail">
-							<a class="btn btn-default" href="javascript:showOrder(1, {$order.id_order|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');">
-								<span>
-									{l s='Details'}
+							{* <a class="btn btn-default" href="javascript:showOrder(1, {$order.id_order|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');"> *}
+							<a href="javascript:showOrder(1, {$order.id_order|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');">
+								<span style="font-size: 14px;">
+									{* {l s='Details'} *}
+									{l s='详情'}
 								</span>
 							</a>
-							{if isset($opc) && $opc}
+							{* {if isset($opc) && $opc}
 								<a class="link-button" href="{$link->getPageLink('order-opc', true, NULL, "submitReorder&id_order={$order.id_order}")|escape:'html':'UTF-8'}" title="{l s='Reorder'}">
 							{else}
 								<a class="link-button" href="{$link->getPageLink('order', true, NULL, "submitReorder&id_order={$order.id_order}")|escape:'html':'UTF-8'}" title="{l s='Reorder'}">
 							{/if}
-		                        <i class="icon-refresh"></i>{l s='Reorder'}
+		                        <i class="icon-refresh"></i>{l s='Reorder'} *}
 							</a>
 						</td>
 					</tr>
@@ -157,14 +164,18 @@
 <ul class="footer_links clearfix">
 	<li>
 		<a class="btn btn-default" href="{$link->getPageLink('my-account', true)|escape:'html':'UTF-8'}">
-			<span>
-				{l s='Back to Your Account'}
+			{* <span style="font-size: 12px; font-weight: bold;"> *}
+			<span style="font-size: 12px; padding: 2px 2px !important; margin: 0px">
+				{* {l s='Back to Your Account'} *}
+				{l s='我的账户'}
 			</span>
 		</a>
 	</li>
 	<li>
 		<a class="btn btn-default" href="{$base_dir}">
-			<span>{l s='Home'}</span>
+			{* <span>{l s='Home'}</span> *}
+			{* <span style="font-size: 12px; font-weight: bold;">{l s='首页'}</span> *}
+			<span style="font-size: 12px; padding: 2px 2px !important; margin: 0px">{l s='首页'}</span>
 		</a>
 	</li>
 </ul>
