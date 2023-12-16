@@ -306,7 +306,8 @@
                                                 '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
                                                 '<div class="pay_list">',
                                                     // '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
-                                                    '<a class="pay-button" href="http://mamppro.com/en/module/tinlike/validation" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                                                    // '<a class="pay-button" href="http://mamppro.com/en/module/tinlike/validation" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                                                    '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</button>',
                                                 '</div>',
                                             '</div>',
                                 // '</div>',
@@ -365,6 +366,44 @@
                         console.log(errorThrown);
                         alert("error"); 
                     }
+                });
+
+                $(document).on('click', '#wechatPayButton', function() {
+                    alert('按钮被点击了！');
+                    console.log('按钮被点击了！');
+                    // ... 其余的 AJAX 代码
+                });
+
+                $(document).ready(function() {
+                    // 当微信支付按钮被点击
+                    $('#wechatPayButton').on('click', function() {
+                        // 获取订单金额
+                        var orderAmount = $('#totalPrice').text().replace('￥', '').trim();
+
+                        // 发送 AJAX 请求
+                        $.ajax({
+                            type: 'post',
+                            url: 'http://mamppro.com/en/module/tinlike/validation',
+                            data: {
+                                order_amount: orderAmount // 将订单金额作为参数发送
+                            },
+                            dataType: "json",
+                            success: function(data){
+                                // 处理成功的响应
+                                alert("支付请求已发送！");
+                                console.log(data);
+                                // 如果服务器返回了跳转链接，则可以重定向到该链接
+                                if (data.paymentUrl) {
+                                    window.location.href = data.paymentUrl;
+                                }
+                            },
+                            error: function(jqXHR, textStatus, errorThrown){
+                                // 处理错误的响应
+                                console.error("AJAX 请求失败：", textStatus, errorThrown);
+                                alert("支付请求失败，请稍后再试！");
+                            }
+                        });
+                    });
                 });
                 
                 // layer.open({
