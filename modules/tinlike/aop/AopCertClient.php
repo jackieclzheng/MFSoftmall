@@ -518,6 +518,9 @@ class AopCertClient
         } else {
             //拼接表单字符串
             return $this->buildRequestForm($totalParams);
+            // $this->buildRequestForm($totalParams);
+            // return "data: success";
+            // return "https://excashier-sandbox.dl.alipaydev.com/standard/auth.htm?payOrderId=ae4c21be1b2b4c819f36c49a46541714.00";
         }
     }
 

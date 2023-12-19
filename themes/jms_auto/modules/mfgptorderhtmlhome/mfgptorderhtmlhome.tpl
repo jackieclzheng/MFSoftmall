@@ -370,41 +370,82 @@
 
                 $(document).on('click', '#wechatPayButton', function() {
                     alert('按钮被点击了！');
-                    console.log('按钮被点击了！');
+                    console.log('按钮被点击了');
                     // ... 其余的 AJAX 代码
-                });
 
-                $(document).ready(function() {
-                    // 当微信支付按钮被点击
-                    $('#wechatPayButton').on('click', function() {
-                        // 获取订单金额
-                        var orderAmount = $('#totalPrice').text().replace('￥', '').trim();
+                    // 获取订单金额
+                    var orderAmount = $('#totalPrice').text().replace('￥', '').trim();
 
-                        // 发送 AJAX 请求
-                        $.ajax({
-                            type: 'post',
-                            url: 'http://mamppro.com/en/module/tinlike/validation',
-                            data: {
-                                order_amount: orderAmount // 将订单金额作为参数发送
-                            },
-                            dataType: "json",
-                            success: function(data){
-                                // 处理成功的响应
-                                alert("支付请求已发送！");
-                                console.log(data);
-                                // 如果服务器返回了跳转链接，则可以重定向到该链接
-                                if (data.paymentUrl) {
-                                    window.location.href = data.paymentUrl;
-                                }
-                            },
-                            error: function(jqXHR, textStatus, errorThrown){
-                                // 处理错误的响应
-                                console.error("AJAX 请求失败：", textStatus, errorThrown);
-                                alert("支付请求失败，请稍后再试！");
-                            }
-                        });
+                    console.log(orderAmount);
+
+                    var paymentUrl = "https://excashier-sandbox.dl.alipaydev.com/standard/auth.htm?payOrderId=ae4c21be1b2b4c819f36c49a46541714.00"; 
+
+                    // 发送 AJAX 请求
+                    $.ajax({
+                        type: 'post',
+                        url: 'http://mamppro.com/en/module/tinlike/validation',
+                        data: {
+                            order_amount: orderAmount // 将订单金额作为参数发送
+                        },
+                        dataType: "json",
+                        success: function(data){
+                            // 处理成功的响应
+                            alert("支付请求已发送！");
+                            console.log(data);
+                            console.log(paymentUrl);
+                            console.log("跳转链接");
+                            window.location.href = 'https://excashier-sandbox.dl.alipaydev.com/standard/auth.htm?payOrderId=ae4c21be1b2b4c819f36c49a46541714.00';
+                            // 如果服务器返回了跳转链接，则可以重定向到该链接
+                        // https://excashier-sandbox.dl.alipaydev.com/standard/auth.htm?payOrderId=ae4c21be1b2b4c819f36c49a46541714.00
+                            // if (data.paymentUrl) {
+                            //     window.location.href = data.paymentUrl;
+                            // }
+                            // if (paymentUrl) {
+                                
+                            //     console.log(paymentUrl);
+                            //     window.location.href = paymentUrl;
+                            // }
+                        },
+                        error: function(jqXHR, textStatus, errorThrown){
+                            // 处理错误的响应
+                            console.error("AJAX 请求失败：", textStatus, errorThrown);
+                            alert("支付请求失败，请稍后再试！");
+                        }
                     });
+
                 });
+
+                // $(document).ready(function() {
+                //     // 当微信支付按钮被点击
+                //     $('#wechatPayButton').on('click', function() {
+                //         // 获取订单金额
+                //         var orderAmount = $('#totalPrice').text().replace('￥', '').trim();
+
+                //         // 发送 AJAX 请求
+                //         $.ajax({
+                //             type: 'post',
+                //             url: 'http://mamppro.com/en/module/tinlike/validation',
+                //             data: {
+                //                 order_amount: orderAmount // 将订单金额作为参数发送
+                //             },
+                //             dataType: "json",
+                //             success: function(data){
+                //                 // 处理成功的响应
+                //                 alert("支付请求已发送！");
+                //                 console.log(data);
+                //                 // 如果服务器返回了跳转链接，则可以重定向到该链接
+                //                 if (data.paymentUrl) {
+                //                     window.location.href = data.paymentUrl;
+                //                 }
+                //             },
+                //             error: function(jqXHR, textStatus, errorThrown){
+                //                 // 处理错误的响应
+                //                 console.error("AJAX 请求失败：", textStatus, errorThrown);
+                //                 alert("支付请求失败，请稍后再试！");
+                //             }
+                //         });
+                //     });
+                // });
                 
                 // layer.open({
                 //     type: 1,
