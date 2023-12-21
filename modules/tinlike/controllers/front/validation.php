@@ -13,6 +13,17 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 	 */
 	public function postProcess()
 	{
+		
+		$orderAmount = Tools::getValue('order_amount');
+
+		// var_dump($orderAmount);
+		// die;
+
+		if ($orderAmount === false) {
+			// 处理错误或分配一个默认值
+			$orderAmount = '0.01'; // 这里可以设置一个默认值或进行错误处理
+		}
+
 		// var_dump("alipay process");
 		$aop = new AopCertClient;
 		
@@ -79,9 +90,11 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		// /** 设置业务参数 **/
 		$request->setBizContent("{" .
-			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000137\"," .
+			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000143\"," .
 			"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
-			"\"total_amount\":\"0.01\"," .//订单金额
+			// "\"total_amount\":\"0.01\"," .//订单金额
+			"\"total_amount\":\"$orderAmount\"," . // 订单金额，使用从URL获取的值
+			// "\"total_amount\":\"{$orderAmount}\"," .
 			"\"subject\":\"ChatGPT账号\"," .
 			/** 业务扩展参数 **/
 		//  "\"extend_params\":{" .
