@@ -188,13 +188,16 @@
     var util = layui.util;
     var form = layui.form;
 
-    function handleWechatPay() {
+    // function handleWechatPay() {
 
-        var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
-        var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
-        // 使用 window.location.href 跳转到微信支付链接
-        window.location.href = wechatPayUrl;
-    }
+    //     var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
+    //     console.log("order amount");
+    //     console.log(orderAmount);
+    //     console.log(layero.find('#productPrice')[0].value);
+    //     var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+    //     // 使用 window.location.href 跳转到微信支付链接
+    //     // window.location.href = wechatPayUrl;
+    // }
 
         // 事件
         util.on('lay-on', {
@@ -259,6 +262,18 @@
                         var popProductQuantity = data.products[0].product_quantity;
                         console.log(popProductQuantity); 
                         // alert(unitPriceAlert); 
+
+                        // function handleWechatPay() {
+                            
+                        //     var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
+                        //     console.log("order amount");
+                        //     console.log(orderAmount);
+                        //     console.log(layero.find('#productPrice')[0].value);
+                        //     var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                        //     // 使用 window.location.href 跳转到微信支付链接
+                        //     // window.location.href = wechatPayUrl;
+                        // }
+
                         layer.open({
                                 type: 1,
                                 // area: ['580px', '590'], // 宽高
@@ -351,8 +366,26 @@
                                             console.log(productPrice.value);
                                             console.log(totalPrice.textContent);
 
-                                            
+                                            function handleWechatPay() {
+                            
+                                                // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
+                                                // console.log("order amount");
+                                                // console.log(orderAmount);
+                                                orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
 
+                                                // console.log(layero.find('#productPrice')[0].value);
+                                                console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                                console.log(orderAmountValue);
+                                                orderAmountFloat = parseFloat(orderAmountValue);
+                                                console.log(orderAmountFloat);
+
+                                                // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                                                var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                                // 使用 window.location.href 跳转到微信支付链接
+                                                console.log(wechatPayUrl);
+                                                window.location.href = wechatPayUrl;
+                                            }
+                                            
                                             // 当购买数量改变时更新合计金额
                                             quantity.addEventListener('input', function() {
                                                 // var total = productPrice.value * quantity.value;

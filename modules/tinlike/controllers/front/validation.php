@@ -88,9 +88,12 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		$request = new  AlipayTradePagePayRequest();
 
+		$orderNumber = date('YmdHis') . rand(1000, 9999);
+
 		// /** 设置业务参数 **/
 		$request->setBizContent("{" .
-			"\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000143\"," .
+			// "\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000145\"," .
+			"\"out_trade_no\":\"$orderNumber\"," .
 			"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
 			// "\"total_amount\":\"0.01\"," .//订单金额
 			"\"total_amount\":\"$orderAmount\"," . // 订单金额，使用从URL获取的值
