@@ -331,10 +331,11 @@
                                                     // '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
                                                     // '<a class="pay-button" href="http://mamppro.com/en/module/tinlike/validation" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
                                                     '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">微信支付</button>',
+                                                    '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">支付宝支付</button>' ,
                                                 '</div>',
                                             '</div>',
                                 // '</div>',
-                                '</div>'].join(''),
+                                '</div>'].join(''), 
 
                                 success: function(layero, index) {
                                             var productPrice = layero.find('#productPrice')[0];
