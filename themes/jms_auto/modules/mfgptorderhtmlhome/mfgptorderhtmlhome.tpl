@@ -319,9 +319,11 @@
                                                         '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
                                                         '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
                                                         '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + popUnitPrice + '</span></p>',
+                                                        '<input type="hidden" id="hiddenTotalPrice" value="">' , 
                                                         '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
                                                         '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
                                                         '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
+                                                        // '<input type="hidden" id="hiddenTotalPrice" name="totalPrice" value="10.00">' ,
                                                     '</form>',
                                                 '</div>',
                                             '</div>', 
@@ -331,7 +333,7 @@
                                                     // '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
                                                     // '<a class="pay-button" href="http://mamppro.com/en/module/tinlike/validation" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
                                                     '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">微信支付</button>',
-                                                    '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">支付宝支付</button>' ,
+                                                    '<button id="aliPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">支付宝支付</button>' ,
                                                 '</div>',
                                             '</div>',
                                 // '</div>',
@@ -377,7 +379,8 @@
                                                 // console.log(layero.find('#productPrice')[0].value);
                                                 console.log(layero.find('#productPrice')[0].getAttribute('value'));
                                                 console.log(orderAmountValue);
-                                                orderAmountFloat = parseFloat(orderAmountValue);
+                                                // orderAmountFloat = parseFloat(orderAmountValue);
+                                                var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
                                                 console.log(orderAmountFloat);
 
                                                 // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
@@ -386,18 +389,52 @@
                                                 console.log(wechatPayUrl);
                                                 window.location.href = wechatPayUrl;
                                             }
+
+                                            function handleAliPay() {
+                            
+                                                // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
+                                                // console.log("order amount");
+                                                // console.log(orderAmount);
+                                                orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                                                
+
+                                                // console.log(layero.find('#productPrice')[0].value);
+                                                console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                                console.log(orderAmountValue);
+                                                // orderAmountFloat = parseFloat(orderAmountValue);
+                                                var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
+                                                console.log(orderAmountFloat);
+
+                                                // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                                                var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                                // 使用 window.location.href 跳转到微信支付链接
+                                                console.log(aliPayUrl);
+                                                window.location.href = aliPayUrl;
+                                            }
                                             
                                             // 当购买数量改变时更新合计金额
                                             quantity.addEventListener('input', function() {
+                                                
+                                                var productPriceValue = parseFloat(productPrice.getAttribute('value'));
                                                 // var total = productPrice.value * quantity.value;
-                                                var total = productPrice.getAttribute('value') * quantity.value;
+                                                // var total = productPrice.getAttribute('value') * quantity.value;
+                                                var total = productPriceValue * this.value;
                                                 // var total = priceNumber * quantity.value;
+
+                                                var formattedTotal = total.toFixed(2);
+
                                                 // totalPrice.textContent = "订单金额：   ¥" + total;
-                                                totalPrice.textContent = "¥" + total;
+                                                // totalPrice.textContent = "¥" + total;
                                                 // totalPrice.textContent = total;
+                                                totalPrice.textContent = "￥" + formattedTotal;
+
+                                                // document.getElementById('hiddenTotalPrice').value = total; // 更新隐藏域的值
+                                                document.getElementById('hiddenTotalPrice').value = formattedTotal;
                                             });
 
                                             layero.find('#wechatPayButton').on('click', handleWechatPay);
+                                            // aliPayButton
+                                            layero.find('#aliPayButton').on('click', handleAliPay);
                                 },
                                 move: '#ID-test-layer-move',
                                 offset: '10px'
