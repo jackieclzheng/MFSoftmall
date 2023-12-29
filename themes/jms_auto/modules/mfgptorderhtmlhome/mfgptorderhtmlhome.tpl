@@ -62,120 +62,10 @@
                         </tr>
 
                     {/foreach}
-
-                    {* <tr class="itemgpt" style="height: 51px">
-                        <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
-                        <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥24.9</td>
-                        <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
-                        <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                            <form id="buy_block1" action="" method="post">
-                                <p class="hidden">
-                                    <input type="hidden" name="token" value="{$static_token}">
-                                    <input type="hidden" name="id_product" value="10" id="product_page_product_id">  *}
-                                    {* <input type="hidden" name="id_product" value="{$product->id|intval}" id="product_page_product_id">  *}
-                                    {* <input type="hidden" name="add" value="1"> 
-                                    <input type="hidden" name="id_product_attribute" id="idCombination" value="135">
-                                 </p> 
-                                <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
-                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>  *}
-                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg">
-                                        <button type="submit" name="Submit" onClick="uploadFile" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">
-                                        <input type="button" class="button" onclick="uploadFile();" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" /> *}
-                                        {* <input type="button" class="button" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" /> *}
-                                        {* <input type="button" class="button" onclick="uploadFile();" style="display: inline;" />  
-                                            <span> 
-                                                购买 
-                                            </span> 
-                                        </button> *}
-                                {* </a>
-                            </form>
-                        </td>
-                    </tr> *}
-                    {* <tr class="itemgpt" style="height: 51px">
-                        <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;"> ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额</td>
-                        <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥24.9</td>
-                        <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
-                        <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                            <form id="buy_block" action="http://mamppro.com/en/cart" method="post">
-                                <p class="hidden"> <input type="hidden" name="token" value="17c740b9007e92f2afa042057fcf8c4a"> <input type="hidden" name="id_product" value="10" id="product_page_product_id"> <input type="hidden" name="add" value="1"> <input type="hidden" name="id_product_attribute" id="idCombination" value="135"></p> 
-                                <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
-                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>  *}
-                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
-                                        {* <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">  
-                                            <span> 
-                                                购买 
-                                            </span> 
-                                        </button>
-                                </a>
-                            </form>
-                        </td>
-                    </tr> *}
-                    {* <tr class="itemgpt" style="height: 51px">
-                        <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;"> ChatGPT个人独享[自动发货] - 5刀余额  - 无质保 - 适合老手拍 - 无售后</td>
-                        <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px;padding-right: 2px; padding-left: 0px; border-right-color: transparent;">￥19.9</td>
-                        <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent;">充足</td>
-                        <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                            <form id="buy_block" action="http://mamppro.com/en/cart" method="post">
-                                <p class="hidden"> <input type="hidden" name="token" value="17c740b9007e92f2afa042057fcf8c4a"> <input type="hidden" name="id_product" value="10" id="product_page_product_id"> <input type="hidden" name="add" value="1"> <input type="hidden" name="id_product_attribute" id="idCombination" value="135"></p> 
-                                <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
-                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>  *}
-                                        {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
-                                        {* <button type="submit" name="Submit" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); ">   *}
-                                            {* <span>  *}
-                                                {* 购买  *}
-                                            {* </span>  *}
-                                        {* </button>
-                                </a>
-                            </form>
-                        </td>
-                    </tr> *}
                 </tbody>
             </table>
         </div>
     </div>
-    {* <div class="layui-layer layui-layer-page" id="layui-layer9" type="page" times="9" showtime="0" contype="object" style="z-index: 19891023; width: 620px; position: fixed; top: 15px; left: 319.5px; display: none; text-align:left">
-        <div id="" class="layui-layer-content" style="height: 600px;">
-            <div class="open-commodity layui-layer-wrap" style="">
-                <div class="layout commodity-di" style="">
-                    <div class="layout-content __html">
-                        <form class="commodity-form" action="{$link->getPageLink('order', true, NULL, 'multi-shipping=1')|escape:'html':'UTF-8'}" method="post">
-                            <p class="commodity_name">ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保180天 - 5刀余额</p>
-                            <p class="share_url" data-clipboard-text="https://buy.bchatgpt.top?code=YT0yJmI9MTc%3D"><i class="fa fa-share"></i> 将宝贝分享给好友</p>
-                            <p class="description"><p>OpenAI个人独享，自行登陆提取key</p><p>先看教程<a href="http://jc.bchatgpt.top/" target="_blank" style="font-family: &quot;Helvetica Neue&quot;, Helvetica, &quot;PingFang SC&quot;, Tahoma, Arial, sans-serif; font-size: 14px; text-align: var(--bs-body-text-align);">http://jc.bchatgpt.top/</a></p><p><font size="5">支付异常加QQ：735323047</font></p><p>工作时间：早九晚八</p></p>
-                            <p class="seckill general" style="display: none;">限时秒杀：<span class="seckill_timer"></span></p>
-                            <p class="general">商品单价：<span class="price">¥99 </span></p>
-                            <p class="general">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>
-                            <p class="general">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>
-                            <p class="password general" style="display: none;">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>
-                            <p class="widget general"></p>
-                            <p class="coupon general" style="display: none;">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>
-                            <p class="general race-view" style="display: none;">选择种类：<span></span></p>
-                            <p class="general">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>
-                            <p class="general captcha_status" style="display: none;">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>
-                            <p class="purchase_count general" style="display: none;"></p>
-                            <p class="general">订单金额：<span class="trade_amount">¥99</span></p>
-                            <p class="general">售前客服：<a target="_blank" class="qq-service" href="https://wpa.qq.com/msgrd?v=1&amp;uin=735323047"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="https://buy.bchatgpt.top/"><i class="fa fa-user-plus"></i> 网页客服</a></p>
-                            <p class="lot" style="display: none;"></p>
-                            <p class="draft_status" style="display: none;"></p>
-                        </form>
-                    </div>
-                </div>
-                <div class="layout pay-content">
-                    <label><i class="fa fa-shopping-cart"></i> 付款</label>
-                    <div class="pay_list">
-                        <a class="pay-button" onclick="acg.API.tradePerform(10)" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">微信支付</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <span class="layui-layer-setwin">
-            <a class="layui-layer-ico layui-layer-close layui-layer-close2" onclick="$('#layui-layer9').modal('hide')"></a>
-            <div style="clear: both;"></div>
-        </span>
-        <div style="clear: both;"></div>
-        <span class="layui-layer-resize"></span>
-    </div> *}
-
 </div>
 
 {* {include file='./mfgptorderpop.tpl'} *}
@@ -219,211 +109,336 @@
                 // formData.append("add", add);
                 formData.append("ajax", "true");
 
+                layer.open({
+                    type: 1,
+                    // area: ['580px', '590'], // 宽高
+                    area: ['580px', '580'], // 宽高
+                    title: false,
+                    content: [
+                        // '<div class="layui-layer layui-layer-page" id="layui-layer100001" type="page" times="100001" showtime="0" contype="string" style="z-index: 19991015; width: 580px; height: 590px; position: fixed; top: 13px; left: 63.5px;">',
+                        '<div style="padding: 20px;">',
+                                '<div class="layout commodity-di" style="">', 
+                                    '<div class="layout-content __html">',
+                                        '<form class="commodity-form">',
+                                            '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">',
+                                            popProductName,
+                                            '</p>',
+                                            '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
+                                            // '<p class="description" style="margin-bottom: 16px">',
+                                            '<p>OpenAI个人独享，自行登陆提取key</p>',
+                                            '<p>先看教程<a href="http://www.mfmooc.com/" target="_blank" style="font-size: 14px;">http://www.mfmooc.com</a></p>',
+                                            '<p><font size="5">支付异常加QQ：274175813</font></p>',
+                                            '<p>工作时间：早九晚八</p>',
+                                            // '</p>',
+                                            '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
+                                            // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="99"> ¥99 </span></p>',
+                                            // '<p class="general" style="margin-bottom: 16px">商品单价：<input type="number" id="productPrice" value="99" readonly> </p>',
+                                            // '<p>商品价格: <input type="number" id="productPrice" value="99" readonly></p>',
+                                            // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice"> ￥' + data.products[0].unitPrice + '</span></p>',
+                                            '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="',
+                                            popUnitPrice,
+                                            '"> ￥',
+                                            popUnitPrice,
+                                            '</span></p>',
+                                            '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
+                                            '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
+                                            '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
+                                            '<p class="widget general" style="margin-bottom: 16px;"></p>',
+                                            // '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
+                                            '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写"></p>',
+                                            '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
+                                            // '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
+                                            '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">', 
+                                            popProductQuantity,
+                                            '</span></span></p>',
+                                            '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
+                                            '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
+                                            '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + popUnitPrice + '</span></p>',
+                                            '<input type="hidden" id="hiddenTotalPrice" value="'  + popUnitPrice + '">' , 
+                                            '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
+                                            '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
+                                            '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
+                                            // '<input type="hidden" id="hiddenTotalPrice" name="totalPrice" value="10.00">' ,
+                                        '</form>',
+                                    '</div>',
+                                '</div>', 
+                                '<div class="layout pay-content">',
+                                    '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
+                                    '<div class="pay_list">',
+                                        // '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                                        // '<a class="pay-button" href="http://mamppro.com/en/module/tinlike/validation" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                                        '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/wechat.jpg">微信支付</button>',
+                                        '<button id="aliPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/alipay.jpg">支付宝支付</button>' ,
+                                    '</div>',
+                                '</div>',
+                    // '</div>',
+                    '</div>'].join(''), 
 
-                $.ajax({
-                    type: 'post',
-                    url: 'index.php?controller=cart',
-                    data: formData,
-                    dataType: "json",
-                    contentType: false,
-                    processData: false,
-                    async: true,
-                    cache: false,
-                    success: function(data){
-                        alert("success");
-                        // alert(data.hasError);
-                        console.log(data);
-                        console.log(data.products);
-                        var popUnitPrice = data.products[0].unitPrice; 
-                        // var roundedPrice = popUnitPrice.toFixed(2);
-                        var popUnitPrice = popUnitPrice.toFixed(2);
-                        // console.log(roundedPrice);
-                        console.log(popUnitPrice);
-                        var popProductName = data.products[0].name; 
-                        var popProductQuantity = data.products[0].product_quantity;
-                        console.log(popProductQuantity); 
-                        // alert(unitPriceAlert); 
+                    success: function(layero, index) {
+                                var productPrice = layero.find('#productPrice')[0];
+                                var quantity = layero.find('#quantity')[0];
+                                var totalPrice = layero.find('#totalPrice')[0];
+                                console.log(layero.find('#productPrice')[0]);
+                                console.log(layero.find('#quantity')[0]);
+                                console.log(layero.find('#totalPrice')[0]);
+                                console.log(layero.find('#productPrice')[0].value);
+                                console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                console.log(layero.find('#quantity')[0].value);
+                                console.log(layero.find('#totalPrice')[0].value);
+                                console.log(productPrice.value);
+                                console.log(totalPrice.textContent);
 
-                        layer.open({
-                                type: 1,
-                                // area: ['580px', '590'], // 宽高
-                                area: ['580px', '580'], // 宽高
-                                title: false,
-                                content: [
-                                    // '<div class="layui-layer layui-layer-page" id="layui-layer100001" type="page" times="100001" showtime="0" contype="string" style="z-index: 19991015; width: 580px; height: 590px; position: fixed; top: 13px; left: 63.5px;">',
-                                    '<div style="padding: 20px;">',
-                                            '<div class="layout commodity-di" style="">', 
-                                                '<div class="layout-content __html">',
-                                                    '<form class="commodity-form">',
-                                                        '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">',
-                                                        popProductName,
-                                                        '</p>',
-                                                        '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
-                                                        // '<p class="description" style="margin-bottom: 16px">',
-                                                        '<p>OpenAI个人独享，自行登陆提取key</p>',
-                                                        '<p>先看教程<a href="http://www.mfmooc.com/" target="_blank" style="font-size: 14px;">http://www.mfmooc.com</a></p>',
-                                                        '<p><font size="5">支付异常加QQ：274175813</font></p>',
-                                                        '<p>工作时间：早九晚八</p>',
-                                                        // '</p>',
-                                                        '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
-                                                        // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="99"> ¥99 </span></p>',
-                                                        // '<p class="general" style="margin-bottom: 16px">商品单价：<input type="number" id="productPrice" value="99" readonly> </p>',
-                                                        // '<p>商品价格: <input type="number" id="productPrice" value="99" readonly></p>',
-                                                        // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice"> ￥' + data.products[0].unitPrice + '</span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="',
-                                                        popUnitPrice,
-                                                        '"> ￥',
-                                                        popUnitPrice,
-                                                        '</span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
-                                                        '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
-                                                        '<p class="widget general" style="margin-bottom: 16px;"></p>',
-                                                        // '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
-                                                        '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写"></p>',
-                                                        '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
-                                                        // '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">', 
-                                                        popProductQuantity,
-                                                        '</span></span></p>',
-                                                        '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
-                                                        '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
-                                                        '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + popUnitPrice + '</span></p>',
-                                                        '<input type="hidden" id="hiddenTotalPrice" value="'  + popUnitPrice + '">' , 
-                                                        '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
-                                                        '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
-                                                        '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
-                                                        // '<input type="hidden" id="hiddenTotalPrice" name="totalPrice" value="10.00">' ,
-                                                    '</form>',
-                                                '</div>',
-                                            '</div>', 
-                                            '<div class="layout pay-content">',
-                                                '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
-                                                '<div class="pay_list">',
-                                                    // '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
-                                                    // '<a class="pay-button" href="http://mamppro.com/en/module/tinlike/validation" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
-                                                    '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">微信支付</button>',
-                                                    '<button id="aliPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg">支付宝支付</button>' ,
-                                                '</div>',
-                                            '</div>',
-                                // '</div>',
-                                '</div>'].join(''), 
+                                function handleWechatPay() {
+                                    orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                                    // console.log(layero.find('#productPrice')[0].value);
+                                    console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                    console.log(orderAmountValue);
+                                    // orderAmountFloat = parseFloat(orderAmountValue);
+                                    var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
+                                    console.log(orderAmountFloat);
 
-                                success: function(layero, index) {
-                                            var productPrice = layero.find('#productPrice')[0];
-                                            var quantity = layero.find('#quantity')[0];
-                                            var totalPrice = layero.find('#totalPrice')[0];
+                                    // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                                    var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                    // 使用 window.location.href 跳转到微信支付链接
+                                    console.log(wechatPayUrl);
+                                    window.location.href = wechatPayUrl;
+                                }
 
-                                            // let spanContent = document.getElementById('productPrice').textContent;
-                                            // let priceNumber = spanContent.replace('￥', '').trim();
-                                            // console.log(priceNumber);  // 输出: [data.products[0].unitPrice的值]
+                                function handleAliPay() {
+                
+                                    // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
+                                    // console.log("order amount");
+                                    // console.log(orderAmount);
+                                    orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                                    
 
-                                            // alert("productPrice");
-                                            // alert(productPrice);
-                                            // alert("quantity");
-                                            // alert(quantity);
-                                            // alert("totalPrice");
-                                            // alert(totalPrice);
+                                    // console.log(layero.find('#productPrice')[0].value);
+                                    console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                    console.log(orderAmountValue);
+                                    // orderAmountFloat = parseFloat(orderAmountValue);
+                                    var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
+                                    console.log(orderAmountFloat);
 
-                                            // var productPriceElement = document.querySelector('#productPrice');
-                                            // var valueAttribute = productPriceElement.getAttribute('value');
-                                            // console.log(valueAttribute);
+                                    // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                                    var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                    // 使用 window.location.href 跳转到微信支付链接
+                                    console.log(aliPayUrl);
+                                    window.location.href = aliPayUrl;
+                                }
+                                
+                                // 当购买数量改变时更新合计金额
+                                quantity.addEventListener('input', function() {
+                                    
+                                    var productPriceValue = parseFloat(productPrice.getAttribute('value'));
+                                    // var total = productPrice.value * quantity.value;
+                                    // var total = productPrice.getAttribute('value') * quantity.value;
+                                    var total = productPriceValue * this.value;
+                                    // var total = priceNumber * quantity.value;
 
-                                            console.log(layero.find('#productPrice')[0]);
-                                            console.log(layero.find('#quantity')[0]);
-                                            console.log(layero.find('#totalPrice')[0]);
-                                            console.log(layero.find('#productPrice')[0].value);
-                                            console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                            console.log(layero.find('#quantity')[0].value);
-                                            console.log(layero.find('#totalPrice')[0].value);
-                                            console.log(productPrice.value);
-                                            console.log(totalPrice.textContent);
+                                    var formattedTotal = total.toFixed(2);
 
-                                            function handleWechatPay() {
-                            
-                                                // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
-                                                // console.log("order amount");
-                                                // console.log(orderAmount);
-                                                orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                                    // totalPrice.textContent = "订单金额：   ¥" + total;
+                                    // totalPrice.textContent = "¥" + total;
+                                    // totalPrice.textContent = total;
+                                    totalPrice.textContent = "￥" + formattedTotal;
 
-                                                // console.log(layero.find('#productPrice')[0].value);
-                                                console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                                console.log(orderAmountValue);
-                                                // orderAmountFloat = parseFloat(orderAmountValue);
-                                                var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
-                                                console.log(orderAmountFloat);
+                                    // document.getElementById('hiddenTotalPrice').value = total; // 更新隐藏域的值
+                                    document.getElementById('hiddenTotalPrice').value = formattedTotal;
+                                });
 
-                                                // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
-                                                var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
-                                                // 使用 window.location.href 跳转到微信支付链接
-                                                console.log(wechatPayUrl);
-                                                window.location.href = wechatPayUrl;
-                                            }
-
-                                            function handleAliPay() {
-                            
-                                                // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
-                                                // console.log("order amount");
-                                                // console.log(orderAmount);
-                                                orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
-                                                
-
-                                                // console.log(layero.find('#productPrice')[0].value);
-                                                console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                                console.log(orderAmountValue);
-                                                // orderAmountFloat = parseFloat(orderAmountValue);
-                                                var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
-                                                console.log(orderAmountFloat);
-
-                                                // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
-                                                var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
-                                                // 使用 window.location.href 跳转到微信支付链接
-                                                console.log(aliPayUrl);
-                                                window.location.href = aliPayUrl;
-                                            }
-                                            
-                                            // 当购买数量改变时更新合计金额
-                                            quantity.addEventListener('input', function() {
-                                                
-                                                var productPriceValue = parseFloat(productPrice.getAttribute('value'));
-                                                // var total = productPrice.value * quantity.value;
-                                                // var total = productPrice.getAttribute('value') * quantity.value;
-                                                var total = productPriceValue * this.value;
-                                                // var total = priceNumber * quantity.value;
-
-                                                var formattedTotal = total.toFixed(2);
-
-                                                // totalPrice.textContent = "订单金额：   ¥" + total;
-                                                // totalPrice.textContent = "¥" + total;
-                                                // totalPrice.textContent = total;
-                                                totalPrice.textContent = "￥" + formattedTotal;
-
-                                                // document.getElementById('hiddenTotalPrice').value = total; // 更新隐藏域的值
-                                                document.getElementById('hiddenTotalPrice').value = formattedTotal;
-                                            });
-
-                                            layero.find('#wechatPayButton').on('click', handleWechatPay);
-                                            // aliPayButton
-                                            layero.find('#aliPayButton').on('click', handleAliPay);
-                                },
-                                move: '#ID-test-layer-move',
-                                offset: '10px'
-                            });
+                                layero.find('#wechatPayButton').on('click', handleWechatPay);
+                                // aliPayButton
+                                layero.find('#aliPayButton').on('click', handleAliPay);
                     },
-                    error: function(jqXHR, textStatus, errorThrown){
-
-                        // console.log(jqXHR.status);
-                        // console.log(jqXHR.statusText);
-                        console.log(jqXHR.responseText);
-                        console.log(textStatus);
-                        console.log(errorThrown);
-                        alert("error"); 
-                    }
+                    move: '#ID-test-layer-move',
+                    offset: '10px'
                 });
+            }
 
-            },
-        })
-    });
+
+                // $.ajax({
+                //     type: 'post',
+                //     url: 'index.php?controller=cart',
+                //     data: formData,
+                //     dataType: "json",
+                //     contentType: false,
+                //     processData: false,
+                //     async: true,
+                //     cache: false,
+                //     success: function(data){
+                //         alert("success");
+                //         // alert(data.hasError);
+                //         console.log(data);
+                //         console.log(data.products);
+                //         var popUnitPrice = data.products[0].unitPrice; 
+                //         // var roundedPrice = popUnitPrice.toFixed(2);
+                //         var popUnitPrice = popUnitPrice.toFixed(2);
+                //         // console.log(roundedPrice);
+                //         console.log(popUnitPrice);
+                //         var popProductName = data.products[0].name; 
+                //         var popProductQuantity = data.products[0].product_quantity;
+                //         console.log(popProductQuantity); 
+                //         // alert(unitPriceAlert); 
+
+                //         layer.open({
+                //                 type: 1,
+                //                 // area: ['580px', '590'], // 宽高
+                //                 area: ['580px', '580'], // 宽高
+                //                 title: false,
+                //                 content: [
+                //                     // '<div class="layui-layer layui-layer-page" id="layui-layer100001" type="page" times="100001" showtime="0" contype="string" style="z-index: 19991015; width: 580px; height: 590px; position: fixed; top: 13px; left: 63.5px;">',
+                //                     '<div style="padding: 20px;">',
+                //                             '<div class="layout commodity-di" style="">', 
+                //                                 '<div class="layout-content __html">',
+                //                                     '<form class="commodity-form">',
+                //                                         '<p class="commodity_name" style="margin-bottom: 16px; font-size: 24px; text-align: center; margin-bottom: 20px; padding-bottom: 15px">',
+                //                                         popProductName,
+                //                                         '</p>',
+                //                                         '<p class="share_url" style="margin-bottom: 16px; line-height: 24px; font-weight: bold;" data-clipboard-text="http://www.mfmooc.com"><i class="fa fa-share"></i> 将宝贝分享给好友</p>',
+                //                                         // '<p class="description" style="margin-bottom: 16px">',
+                //                                         '<p>OpenAI个人独享，自行登陆提取key</p>',
+                //                                         '<p>先看教程<a href="http://www.mfmooc.com/" target="_blank" style="font-size: 14px;">http://www.mfmooc.com</a></p>',
+                //                                         '<p><font size="5">支付异常加QQ：274175813</font></p>',
+                //                                         '<p>工作时间：早九晚八</p>',
+                //                                         // '</p>',
+                //                                         '<p class="seckill general" style="display: none; margin-bottom: 16px">限时秒杀：<span class="seckill_timer"></span></p>',
+                //                                         // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="99"> ¥99 </span></p>',
+                //                                         // '<p class="general" style="margin-bottom: 16px">商品单价：<input type="number" id="productPrice" value="99" readonly> </p>',
+                //                                         // '<p>商品价格: <input type="number" id="productPrice" value="99" readonly></p>',
+                //                                         // '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice"> ￥' + data.products[0].unitPrice + '</span></p>',
+                //                                         '<p class="general" style="margin-bottom: 16px">商品单价：<span class="price" id="productPrice" value="',
+                //                                         popUnitPrice,
+                //                                         '"> ￥',
+                //                                         popUnitPrice,
+                //                                         '</span></p>',
+                //                                         '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
+                //                                         '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
+                //                                         '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
+                //                                         '<p class="widget general" style="margin-bottom: 16px;"></p>',
+                //                                         // '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
+                //                                         '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写"></p>',
+                //                                         '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
+                //                                         // '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
+                //                                         '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">', 
+                //                                         popProductQuantity,
+                //                                         '</span></span></p>',
+                //                                         '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
+                //                                         '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
+                //                                         '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + popUnitPrice + '</span></p>',
+                //                                         '<input type="hidden" id="hiddenTotalPrice" value="'  + popUnitPrice + '">' , 
+                //                                         '<p class="general" style="margin-bottom: 16px">售前客服：<a target="_blank" class="qq-service" href="http://www.mfmooc.com"><i class="fa fa-qq"></i> QQ客服</a><a target="_blank" class="web-service" href="http://www.mfmooc.com"><i class="fa fa-user-plus"></i> 网页客服</a></p>',
+                //                                         '<p class="lot" style="display: none; margin-bottom: 16px"></p>',
+                //                                         '<p class="draft_status" style="display: none; margin-bottom: 16px"></p>',
+                //                                         // '<input type="hidden" id="hiddenTotalPrice" name="totalPrice" value="10.00">' ,
+                //                                     '</form>',
+                //                                 '</div>',
+                //                             '</div>', 
+                //                             '<div class="layout pay-content">',
+                //                                 '<label><i class="fa fa-shopping-cart"></i> 付款</label>',
+                //                                 '<div class="pay_list">',
+                //                                     // '<a class="pay-button" href="http://mamppro.com/index.php?controller=order-detail&id_order=1" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                //                                     // '<a class="pay-button" href="http://mamppro.com/en/module/tinlike/validation" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/202303132031168684016.jpg"> 微信支付</a>',
+                //                                     '<button id="wechatPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/wechat.jpg">微信支付</button>',
+                //                                     '<button id="aliPayButton" class="pay-button" style="line-height: 22px;"><img src="{$content_dir}themes/{$themename}/images/chatGpt/alipay.jpg">支付宝支付</button>' ,
+                //                                 '</div>',
+                //                             '</div>',
+                //                 // '</div>',
+                //                 '</div>'].join(''), 
+
+                //                 success: function(layero, index) {
+                //                             var productPrice = layero.find('#productPrice')[0];
+                //                             var quantity = layero.find('#quantity')[0];
+                //                             var totalPrice = layero.find('#totalPrice')[0];
+                //                             console.log(layero.find('#productPrice')[0]);
+                //                             console.log(layero.find('#quantity')[0]);
+                //                             console.log(layero.find('#totalPrice')[0]);
+                //                             console.log(layero.find('#productPrice')[0].value);
+                //                             console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                //                             console.log(layero.find('#quantity')[0].value);
+                //                             console.log(layero.find('#totalPrice')[0].value);
+                //                             console.log(productPrice.value);
+                //                             console.log(totalPrice.textContent);
+
+                //                             function handleWechatPay() {
+                //                                 orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                //                                 // console.log(layero.find('#productPrice')[0].value);
+                //                                 console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                //                                 console.log(orderAmountValue);
+                //                                 // orderAmountFloat = parseFloat(orderAmountValue);
+                //                                 var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
+                //                                 console.log(orderAmountFloat);
+
+                //                                 // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                //                                 var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                //                                 // 使用 window.location.href 跳转到微信支付链接
+                //                                 console.log(wechatPayUrl);
+                //                                 window.location.href = wechatPayUrl;
+                //                             }
+
+                //                             function handleAliPay() {
+                            
+                //                                 // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
+                //                                 // console.log("order amount");
+                //                                 // console.log(orderAmount);
+                //                                 orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                                                
+
+                //                                 // console.log(layero.find('#productPrice')[0].value);
+                //                                 console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                //                                 console.log(orderAmountValue);
+                //                                 // orderAmountFloat = parseFloat(orderAmountValue);
+                //                                 var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
+                //                                 console.log(orderAmountFloat);
+
+                //                                 // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                //                                 var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                //                                 // 使用 window.location.href 跳转到微信支付链接
+                //                                 console.log(aliPayUrl);
+                //                                 window.location.href = aliPayUrl;
+                //                             }
+                                            
+                //                             // 当购买数量改变时更新合计金额
+                //                             quantity.addEventListener('input', function() {
+                                                
+                //                                 var productPriceValue = parseFloat(productPrice.getAttribute('value'));
+                //                                 // var total = productPrice.value * quantity.value;
+                //                                 // var total = productPrice.getAttribute('value') * quantity.value;
+                //                                 var total = productPriceValue * this.value;
+                //                                 // var total = priceNumber * quantity.value;
+
+                //                                 var formattedTotal = total.toFixed(2);
+
+                //                                 // totalPrice.textContent = "订单金额：   ¥" + total;
+                //                                 // totalPrice.textContent = "¥" + total;
+                //                                 // totalPrice.textContent = total;
+                //                                 totalPrice.textContent = "￥" + formattedTotal;
+
+                //                                 // document.getElementById('hiddenTotalPrice').value = total; // 更新隐藏域的值
+                //                                 document.getElementById('hiddenTotalPrice').value = formattedTotal;
+                //                             });
+
+                //                             layero.find('#wechatPayButton').on('click', handleWechatPay);
+                //                             // aliPayButton
+                //                             layero.find('#aliPayButton').on('click', handleAliPay);
+                //                 },
+                //                 move: '#ID-test-layer-move',
+                //                 offset: '10px'
+                //             });
+                //     },
+                //     error: function(jqXHR, textStatus, errorThrown){
+
+                //         // console.log(jqXHR.status);
+                //         // console.log(jqXHR.statusText);
+                //         console.log(jqXHR.responseText);
+                //         console.log(textStatus);
+                //         console.log(errorThrown);
+                //         alert("error"); 
+                //     }
+                // });
+
+            });
+        });
+    // });
 
     //upload file
     // function uploadFile() {
