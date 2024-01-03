@@ -269,15 +269,23 @@
                 success: function(data){
                     alert("success");
                     // alert(data.hasError);
+                    console.log("success");
                     console.log(data);
-                    console.log(data.products);
-                    var popUnitPrice = data.products[0].unitPrice; 
+                    console.log(data.productName);
+                    console.log(data.stockQuantity);
+                    console.log(data.productPrice);
+                    console.log("end");
+                    // console.log(data.products);
+                    // var popUnitPrice = data.products[0].unitPrice; 
+                    var popUnitPrice = data.productPrice; 
                     // var roundedPrice = popUnitPrice.toFixed(2);
                     var popUnitPrice = popUnitPrice.toFixed(2);
                     // console.log(roundedPrice);
                     console.log(popUnitPrice);
-                    var popProductName = data.products[0].name; 
-                    var popProductQuantity = data.products[0].product_quantity;
+                    // var popProductName = data.products[0].name; 
+                    var popProductName = data.productName; 
+                    // var popProductQuantity = data.products[0].product_quantity;
+                    var popProductQuantity = data.stockQuantity;
                     console.log(popProductQuantity); 
                     // alert(unitPriceAlert); 
 

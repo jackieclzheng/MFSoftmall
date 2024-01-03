@@ -75,6 +75,9 @@ class ProductControllerCore extends FrontController
 	 */
 	public function init()
 	{
+		// var_dump("product controller");
+		// die;
+
 		parent::init();
 
 		if ($id_product = (int)Tools::getValue('id_product'))
@@ -728,8 +731,8 @@ class ProductControllerCore extends FrontController
 
 	public function displayAjax()
     {
-        var_dump("product controller ajax");
-		die;
+        // var_dump("product controller ajax");
+		// die;
 		
 		// 你的 AJAX 逻辑代码
         $response = ['success' => true, 'message' => '处理成功'];
@@ -843,6 +846,58 @@ class ProductControllerCore extends FrontController
 			
 	}
 
+	public function postProcess(){
 
-    }
+		// var_dump("ajax die1");
+		// die;
+
+		// 获取传递的参数
+		$idProduct = (int)Tools::getValue('id_product');
+
+		// 检查产品是否存在
+		$product = new Product($idProduct, true, $this->context->language->id);
+
+		if (!Validate::isLoadedObject($product)) {
+			$this->errors[] = $this->trans('Product not found', array(), 'Admin.Notifications.Error');
+			return;
+		}
+
+		// 获取产品信息
+		$productName = $product->name;
+		$stockQuantity = $product->quantity;
+		$productPrice = $product->getPrice();
+
+		// 在这里可以根据需要使用获取到的产品信息进行后续处理
+
+		// 输出产品信息
+		// echo "Product Name: $productName<br>";
+		// echo "Stock Quantity: $stockQuantity<br>";
+		// echo "Product Price: $productPrice<br>";
+
+		// 构建返回的 JSON 数据
+		$jsonData = array(
+			'productName' => $productName,
+			'stockQuantity' => $stockQuantity,
+			'productPrice' => $productPrice,
+		);
+	
+		// 将数组转换为 JSON 格式
+		$jsonResponse = Tools::jsonEncode($jsonData);
+	
+		// 设置 JSON 响应头
+		header('Content-Type: application/json');
+	
+		// 输出 JSON 数据
+		// echo $jsonResponse;
+
+		$this->ajaxDie($jsonResponse);
+		
+
+		// 在这里可以继续添加其他逻辑
+
+		// 调用父类的postProcess方法
+		// parent::postProcess();
+
+	}
+
 }
