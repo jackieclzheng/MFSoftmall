@@ -104,6 +104,9 @@ class	PrestaShopLoggerCore extends ObjectModel
 	 */
 	public static function addLog($message, $severity = 1, $error_code = null, $object_type = null, $object_id = null, $allow_duplicate = false, $id_employee = null)
 	{
+		// var_dump("add log");
+		// die;
+
 		$log = new PrestaShopLogger();
 		$log->severity = intval($severity);
 		$log->error_code = intval($error_code);
@@ -134,6 +137,9 @@ class	PrestaShopLoggerCore extends ObjectModel
 				return true;
 			}
 		}
+
+		// var_dump("log end");
+
 		return false;
 	}
 
