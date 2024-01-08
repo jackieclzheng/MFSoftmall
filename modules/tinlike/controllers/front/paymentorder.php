@@ -326,181 +326,240 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				}
 			}
 
-			// $order = new Order();
-			// // 假设你已经有了产品列表、用户ID、发票地址、送货地址等信息
-			// // 以下为示例值，你需要根据实际情况替换这些值
-			// $product_list = []; // 你的产品列表数组
-			// $id_customer = 1; // 客户ID
-			// $id_address_invoice = 1; // 发票地址ID
-			// $id_address_delivery = 1; // 送货地址ID
-			// $id_currency = 1; // 货币ID
-			// $id_lang = 1; // 语言ID
-			// $id_shop = 1; // 商店ID
-			// $id_shop_group = 1; // 商店组ID
-			// $secure_key = 'some_secure_key'; // 安全密钥
-			// $payment_method = 'Some Payment Method'; // 支付方式
-			// $amount_paid = 100.00; // 支付金额
+			$order = new Order();
+			// 假设你已经有了产品列表、用户ID、发票地址、送货地址等信息
+			// 以下为示例值，你需要根据实际情况替换这些值
+			$product_list = []; // 你的产品列表数组
+			$id_customer = 1; // 客户ID
+			$id_address_invoice = 1; // 发票地址ID
+			$id_address_delivery = 1; // 送货地址ID
+			$id_currency = 1; // 货币ID
+			$id_lang = 1; // 语言ID
+			
+			$id_shop = 1; // 商店ID
+			$id_shop_group = 1; // 商店组ID
+			$secure_key = 'some_secure_key'; // 安全密钥
+			$payment_method = 'Some Payment Method'; // 支付方式
+			$amount_paid = 100.00; // 支付金额
+			
+			$id_carrier = 0;
 
-			// $order->product_list = $product_list;
+			$order->product_list = $product_list;
 
-			// // 其他代码...
-			// // 以下是设置订单对象属性的代码，替换为实际的值
-			// $order->id_customer = (int)$id_customer;
-			// $order->id_address_invoice = (int)$id_address_invoice;
-			// $order->id_address_delivery = (int)$id_address_delivery;
-			// $order->id_currency = $id_currency;
-			// $order->id_lang = (int)$id_lang;
-			// $order->id_shop = (int)$id_shop;
-			// $order->id_shop_group = (int)$id_shop_group;
+			// 其他代码...
+			// 以下是设置订单对象属性的代码，替换为实际的值
+			$order->id_customer = (int)$id_customer;
+			$order->id_address_invoice = (int)$id_address_invoice;
+			$order->id_address_delivery = (int)$id_address_delivery;
+			$order->id_currency = $id_currency;
+			$order->id_lang = (int)$id_lang;
+			$order->id_shop = (int)$id_shop;
+			$order->id_cart = 20240108;
+			$order->id_carrier = 0;
+			$order->id_shop_group = (int)$id_shop_group;
 			// $order->secure_key = pSQL($secure_key);
+			$order->payment = $payment_method;
+			// ... 其他需要设置的属性
+
+			// 假设你已经计算了订单的总额、总重量等
+			$order->total_paid_real = 0.0; // 实际支付总额
+			$order->total_products = 100.00; // 产品总额
+			$order->total_products_wt = 120.00; // 含税产品总额
+			//补其它参数
+			$order->secure_key = ($secure_key ? pSQL($secure_key) : pSQL($this->context->customer->secure_key));
+			var_dump("order secure_key1");
+			var_dump($order->secure_key);
+			$order->secure_key = "40ed06c6b64686145d6d9acc186dc1b7";
+			var_dump("order secure_key2");
+			var_dump($order->secure_key);
+			// die;
 			// $order->payment = $payment_method;
-			// // ... 其他需要设置的属性
+			if (isset($this->name))
+				$order->module = $this->name;
+			$order->recyclable = $this->context->cart->recyclable;
+			$order->gift = (int)$this->context->cart->gift;
+			$order->gift_message = $this->context->cart->gift_message;
+			$order->mobile_theme = $this->context->cart->mobile_theme;
+			$order->conversion_rate = $this->context->currency->conversion_rate;
+			$amount_paid = !$dont_touch_amount ? Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
+			$order->total_paid_real = 0;
 
-			// // 假设你已经计算了订单的总额、总重量等
-			// $order->total_paid_real = 0.0; // 实际支付总额
-			// $order->total_products = 100.00; // 产品总额
-			// $order->total_products_wt = 120.00; // 含税产品总额
-			// // ... 其他需要计算的金额
+			// $order->total_products = (float)$this->context->cart->getOrderTotal(false, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
+			$order->total_products = 100.00;
+			// $order->total_products_wt = (float)$this->context->cart->getOrderTotal(true, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
+			$order->total_products_wt = 100.00;
 
-			// // 创建订单
-			// $result = $order->add();
+			// $order->total_discounts_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
+			$order->total_discounts_tax_excl = 100.00;
+			// $order->total_discounts_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
+			$order->total_discounts_tax_incl = 100.00;
+			$order->total_discounts = $order->total_discounts_tax_incl;
 
-			// if (!$result) {
-			// 	throw new PrestaShopException('Can\'t save Order');
-			// }
+			// $order->total_shipping_tax_excl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, false, null, $order->product_list);
+			$order->total_shipping_tax_excl = 100.00;
+			// $order->total_shipping_tax_incl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, true, null, $order->product_list);
+			$order->total_shipping_tax_incl = 100.00;
+			$order->total_shipping = $order->total_shipping_tax_incl;
+
+			// if (!is_null($carrier) && Validate::isLoadedObject($carrier))
+			// 	$order->carrier_tax_rate = $carrier->getTaxesRate(new Address($this->context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}));
+			$order->carrier_tax_rate = 0.01;
+			// $order->total_wrapping_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
+			$order->total_wrapping_tax_excl = 100.00;
+			// $order->total_wrapping_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
+			$order->total_wrapping_tax_incl = 100.00;
+			$order->total_wrapping = $order->total_wrapping_tax_incl;
+
+			// $order->total_paid_tax_excl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(false, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
+			$order->total_paid_tax_excl = 100.00;
+			// $order->total_paid_tax_incl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(true, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
+			$order->total_paid_tax_incl = 100.00;
+			$order->total_paid = $order->total_paid_tax_incl;
+			$order->round_mode = Configuration::get('PS_PRICE_ROUND_MODE');
+
+			$order->invoice_date = '0000-00-00 00:00:00';
+			$order->delivery_date = '0000-00-00 00:00:00';
+			// ... 其他需要计算的金额
+
+			// 创建订单
+			$result = $order->add();
+
+			if (!$result) {
+				throw new PrestaShopException('Can\'t save Order');
+			}
 
 			// 根据需要添加其他逻辑，例如处理订单详情、运输信息等
 
 
-			foreach ($package_list as $id_address => $packageByAddress)
-				foreach ($packageByAddress as $id_package => $package)
-				{
-					$order = new Order();
-					$order->product_list = $package['product_list'];
+			// foreach ($package_list as $id_address => $packageByAddress)
+			// 	foreach ($packageByAddress as $id_package => $package)
+			// 	{
+			// 		$order = new Order();
+			// 		$order->product_list = $package['product_list'];
 
-					if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_delivery')
-					{
-						$address = new Address($id_address);
-						$this->context->country = new Country($address->id_country, $this->context->cart->id_lang);
-						if (!$this->context->country->active)
-							throw new PrestaShopException('The delivery address country is not active.');
-					}
+			// 		if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_delivery')
+			// 		{
+			// 			$address = new Address($id_address);
+			// 			$this->context->country = new Country($address->id_country, $this->context->cart->id_lang);
+			// 			if (!$this->context->country->active)
+			// 				throw new PrestaShopException('The delivery address country is not active.');
+			// 		}
 
-					$carrier = null;
-					if (!$this->context->cart->isVirtualCart() && isset($package['id_carrier']))
-					{
-						$carrier = new Carrier($package['id_carrier'], $this->context->cart->id_lang);
-						$order->id_carrier = (int)$carrier->id;
-						$id_carrier = (int)$carrier->id;
-					}
-					else
-					{
-						$order->id_carrier = 0;
-						$id_carrier = 0;
-					}
+			// 		$carrier = null;
+			// 		if (!$this->context->cart->isVirtualCart() && isset($package['id_carrier']))
+			// 		{
+			// 			$carrier = new Carrier($package['id_carrier'], $this->context->cart->id_lang);
+			// 			$order->id_carrier = (int)$carrier->id;
+			// 			$id_carrier = (int)$carrier->id;
+			// 		}
+			// 		else
+			// 		{
+			// 			$order->id_carrier = 0;
+			// 			$id_carrier = 0;
+			// 		}
 
-					$order->id_customer = (int)$this->context->cart->id_customer;
-					$order->id_address_invoice = (int)$this->context->cart->id_address_invoice;
-					$order->id_address_delivery = (int)$id_address;
-					$order->id_currency = $this->context->currency->id;
-					$order->id_lang = (int)$this->context->cart->id_lang;
-					$order->id_cart = (int)$this->context->cart->id;
-					$order->reference = $reference;
-					$order->id_shop = (int)$this->context->shop->id;
-					$order->id_shop_group = (int)$this->context->shop->id_shop_group;
+			// 		$order->id_customer = (int)$this->context->cart->id_customer;
+			// 		$order->id_address_invoice = (int)$this->context->cart->id_address_invoice;
+			// 		$order->id_address_delivery = (int)$id_address;
+			// 		$order->id_currency = $this->context->currency->id;
+			// 		$order->id_lang = (int)$this->context->cart->id_lang;
+			// 		$order->id_cart = (int)$this->context->cart->id;
+			// 		$order->reference = $reference;
+			// 		$order->id_shop = (int)$this->context->shop->id;
+			// 		$order->id_shop_group = (int)$this->context->shop->id_shop_group;
 
-					$order->secure_key = ($secure_key ? pSQL($secure_key) : pSQL($this->context->customer->secure_key));
-					$order->payment = $payment_method;
-					if (isset($this->name))
-						$order->module = $this->name;
-					$order->recyclable = $this->context->cart->recyclable;
-					$order->gift = (int)$this->context->cart->gift;
-					$order->gift_message = $this->context->cart->gift_message;
-					$order->mobile_theme = $this->context->cart->mobile_theme;
-					$order->conversion_rate = $this->context->currency->conversion_rate;
-					$amount_paid = !$dont_touch_amount ? Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
-					$order->total_paid_real = 0;
+			// 		$order->secure_key = ($secure_key ? pSQL($secure_key) : pSQL($this->context->customer->secure_key));
+			// 		$order->payment = $payment_method;
+			// 		if (isset($this->name))
+			// 			$order->module = $this->name;
+			// 		$order->recyclable = $this->context->cart->recyclable;
+			// 		$order->gift = (int)$this->context->cart->gift;
+			// 		$order->gift_message = $this->context->cart->gift_message;
+			// 		$order->mobile_theme = $this->context->cart->mobile_theme;
+			// 		$order->conversion_rate = $this->context->currency->conversion_rate;
+			// 		$amount_paid = !$dont_touch_amount ? Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
+			// 		$order->total_paid_real = 0;
 
-					$order->total_products = (float)$this->context->cart->getOrderTotal(false, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
-					$order->total_products_wt = (float)$this->context->cart->getOrderTotal(true, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
+			// 		$order->total_products = (float)$this->context->cart->getOrderTotal(false, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
+			// 		$order->total_products_wt = (float)$this->context->cart->getOrderTotal(true, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
 
-					$order->total_discounts_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
-					$order->total_discounts_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
-					$order->total_discounts = $order->total_discounts_tax_incl;
+			// 		$order->total_discounts_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
+			// 		$order->total_discounts_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
+			// 		$order->total_discounts = $order->total_discounts_tax_incl;
 
-					$order->total_shipping_tax_excl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, false, null, $order->product_list);
-					$order->total_shipping_tax_incl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, true, null, $order->product_list);
-					$order->total_shipping = $order->total_shipping_tax_incl;
+			// 		$order->total_shipping_tax_excl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, false, null, $order->product_list);
+			// 		$order->total_shipping_tax_incl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, true, null, $order->product_list);
+			// 		$order->total_shipping = $order->total_shipping_tax_incl;
 
-					if (!is_null($carrier) && Validate::isLoadedObject($carrier))
-						$order->carrier_tax_rate = $carrier->getTaxesRate(new Address($this->context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}));
+			// 		if (!is_null($carrier) && Validate::isLoadedObject($carrier))
+			// 			$order->carrier_tax_rate = $carrier->getTaxesRate(new Address($this->context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}));
 
-					$order->total_wrapping_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
-					$order->total_wrapping_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
-					$order->total_wrapping = $order->total_wrapping_tax_incl;
+			// 		$order->total_wrapping_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
+			// 		$order->total_wrapping_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
+			// 		$order->total_wrapping = $order->total_wrapping_tax_incl;
 
-					$order->total_paid_tax_excl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(false, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
-					$order->total_paid_tax_incl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(true, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
-					$order->total_paid = $order->total_paid_tax_incl;
-					$order->round_mode = Configuration::get('PS_PRICE_ROUND_MODE');
+			// 		$order->total_paid_tax_excl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(false, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
+			// 		$order->total_paid_tax_incl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(true, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
+			// 		$order->total_paid = $order->total_paid_tax_incl;
+			// 		$order->round_mode = Configuration::get('PS_PRICE_ROUND_MODE');
 
-					$order->invoice_date = '0000-00-00 00:00:00';
-					$order->delivery_date = '0000-00-00 00:00:00';
+			// 		$order->invoice_date = '0000-00-00 00:00:00';
+			// 		$order->delivery_date = '0000-00-00 00:00:00';
 
-					if (self::DEBUG_MODE)
-						PrestaShopLogger::addLog('PaymentModule::validateOrder - Order is about to be added', 1, null, 'Cart', (int)$id_cart, true);
+			// 		if (self::DEBUG_MODE)
+			// 			PrestaShopLogger::addLog('PaymentModule::validateOrder - Order is about to be added', 1, null, 'Cart', (int)$id_cart, true);
 
-					var_dump("creating order before");
-					// die;
+			// 		var_dump("creating order before");
+			// 		// die;
 
 
-					// Creating order
-					$result = $order->add();
-					// var_dump($result);
-					// die;
+			// 		// Creating order
+			// 		$result = $order->add();
+			// 		// var_dump($result);
+			// 		// die;
 
-					var_dump("creating order after");
-					// var_dump($result);
-					// die;
+			// 		var_dump("creating order after");
+			// 		// var_dump($result);
+			// 		// die;
 
-					if (!$result)
-					{
-						PrestaShopLogger::addLog('PaymentModule::validateOrder - Order cannot be created', 3, null, 'Cart', (int)$id_cart, true);
-						throw new PrestaShopException('Can\'t save Order');
-					}
+			// 		if (!$result)
+			// 		{
+			// 			PrestaShopLogger::addLog('PaymentModule::validateOrder - Order cannot be created', 3, null, 'Cart', (int)$id_cart, true);
+			// 			throw new PrestaShopException('Can\'t save Order');
+			// 		}
 
-					// Amount paid by customer is not the right one -> Status = payment error
-					// We don't use the following condition to avoid the float precision issues : http://www.php.net/manual/en/language.types.float.php
-					// if ($order->total_paid != $order->total_paid_real)
-					// We use number_format in order to compare two string
-					if ($order_status->logable && number_format($cart_total_paid, _PS_PRICE_COMPUTE_PRECISION_) != number_format($amount_paid, _PS_PRICE_COMPUTE_PRECISION_))
-						$id_order_state = Configuration::get('PS_OS_ERROR');
+			// 		// Amount paid by customer is not the right one -> Status = payment error
+			// 		// We don't use the following condition to avoid the float precision issues : http://www.php.net/manual/en/language.types.float.php
+			// 		// if ($order->total_paid != $order->total_paid_real)
+			// 		// We use number_format in order to compare two string
+			// 		if ($order_status->logable && number_format($cart_total_paid, _PS_PRICE_COMPUTE_PRECISION_) != number_format($amount_paid, _PS_PRICE_COMPUTE_PRECISION_))
+			// 			$id_order_state = Configuration::get('PS_OS_ERROR');
 
-					$order_list[] = $order;
+			// 		$order_list[] = $order;
 
-					if (self::DEBUG_MODE)
-						PrestaShopLogger::addLog('PaymentModule::validateOrder - OrderDetail is about to be added', 1, null, 'Cart', (int)$id_cart, true);
+			// 		if (self::DEBUG_MODE)
+			// 			PrestaShopLogger::addLog('PaymentModule::validateOrder - OrderDetail is about to be added', 1, null, 'Cart', (int)$id_cart, true);
 
-					// Insert new Order detail list using cart for the current order
-					$order_detail = new OrderDetail(null, null, $this->context);
-					$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, $package_list[$id_address][$id_package]['id_warehouse']);
-					$order_detail_list[] = $order_detail;
+			// 		// Insert new Order detail list using cart for the current order
+			// 		$order_detail = new OrderDetail(null, null, $this->context);
+			// 		$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, $package_list[$id_address][$id_package]['id_warehouse']);
+			// 		$order_detail_list[] = $order_detail;
 
-					if (self::DEBUG_MODE)
-						PrestaShopLogger::addLog('PaymentModule::validateOrder - OrderCarrier is about to be added', 1, null, 'Cart', (int)$id_cart, true);
+			// 		if (self::DEBUG_MODE)
+			// 			PrestaShopLogger::addLog('PaymentModule::validateOrder - OrderCarrier is about to be added', 1, null, 'Cart', (int)$id_cart, true);
 
-					// Adding an entry in order_carrier table
-					if (!is_null($carrier))
-					{
-						$order_carrier = new OrderCarrier();
-						$order_carrier->id_order = (int)$order->id;
-						$order_carrier->id_carrier = (int)$id_carrier;
-						$order_carrier->weight = (float)$order->getTotalWeight();
-						$order_carrier->shipping_cost_tax_excl = (float)$order->total_shipping_tax_excl;
-						$order_carrier->shipping_cost_tax_incl = (float)$order->total_shipping_tax_incl;
-						$order_carrier->add();
-					}
-				}
+			// 		// Adding an entry in order_carrier table
+			// 		if (!is_null($carrier))
+			// 		{
+			// 			$order_carrier = new OrderCarrier();
+			// 			$order_carrier->id_order = (int)$order->id;
+			// 			$order_carrier->id_carrier = (int)$id_carrier;
+			// 			$order_carrier->weight = (float)$order->getTotalWeight();
+			// 			$order_carrier->shipping_cost_tax_excl = (float)$order->total_shipping_tax_excl;
+			// 			$order_carrier->shipping_cost_tax_incl = (float)$order->total_shipping_tax_incl;
+			// 			$order_carrier->add();
+			// 		}
+			// 	}
 
 			var_dump("validate order function1");
 
