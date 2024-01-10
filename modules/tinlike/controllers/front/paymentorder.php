@@ -8,6 +8,23 @@ include_once(dirname(__FILE__).'/../../aop/AlipayTradePagePayRequest.php');
 
 class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 {
+	// public function __construct() {
+    //     $this->name = 'tinlikepaymentorder';
+    //     // $this->tab = 'front_office_features';
+    //     // $this->version = '1.0.0';
+    //     // $this->author = 'MyName';
+    //     // $this->need_instance = 0;
+    //     // $this->ps_versions_compliancy = array('min' => '1.6', 'max' => _PS_VERSION_);
+    //     // $this->bootstrap = true;
+
+    //     // parent::__construct();
+
+    //     // $this->displayName = $this->l('My Custom Module');
+    //     // $this->description = $this->l('Description of my custom module.');
+
+    //     // $this->confirmUninstall = $this->l('Are you sure you want to uninstall?');
+    // }
+	
 	/**
 	 * @see FrontController::postProcess()
 	 */
@@ -374,8 +391,18 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			var_dump($order->secure_key);
 			// die;
 			// $order->payment = $payment_method;
+
+			$this->name = "tinlikepaymentorder";
+
 			if (isset($this->name))
 				$order->module = $this->name;
+
+			// var_dump("this name");
+			// var_dump($this->name);
+			// var_dump("order->module");
+			// var_dump($order->module);
+			// die;
+
 			$order->recyclable = $this->context->cart->recyclable;
 			$order->gift = (int)$this->context->cart->gift;
 			$order->gift_message = $this->context->cart->gift_message;
@@ -423,6 +450,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 			// 创建订单
 			$result = $order->add();
+
+			var_dump("after order");
+			var_dump($result);
+			// die;
+
 
 			if (!$result) {
 				throw new PrestaShopException('Can\'t save Order');
