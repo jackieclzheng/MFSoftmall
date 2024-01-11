@@ -407,6 +407,12 @@ abstract class DbCore
 			
 			$data[0]["invoice_date"] = "1000-01-01 00:00:00";
 			$data[0]["delivery_date"] = "1000-01-01 00:00:00";
+			$data[0]["reference"] = "orders";
+
+			// var_dump("order creation data");
+			// var_dump($data);
+			// die;
+
 
 		}
 		
@@ -449,7 +455,7 @@ abstract class DbCore
 
 		$sql = $insert_keyword.' INTO `'.$table.'` ('.$keys_stringified.') VALUES '.implode(', ', $values_stringified);
 		
-
+		// var_dump("order creation sql");
 		// var_dump($sql);
 		// var_dump("db insert4");
 		// var_dump((bool)$this->q($sql, $use_cache));
