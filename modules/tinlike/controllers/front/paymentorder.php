@@ -598,6 +598,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// The country can only change if the address used for the calculation is the delivery address, and if multi-shipping is activated
 			if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_delivery')
 				$this->context->country = $context_country;
+			
+			var_dump("validate order function10");
 
 			if (!$this->context->country->active)
 			{
@@ -605,8 +607,12 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				throw new PrestaShopException('The order address country is not active.');
 			}
 
-			if (self::DEBUG_MODE)
-				PrestaShopLogger::addLog('PaymentModule::validateOrder - Payment is about to be added', 1, null, 'Cart', (int)$id_cart, true);
+			var_dump("validate order function11");
+
+			// if (self::DEBUG_MODE)
+			// 	PrestaShopLogger::addLog('PaymentModule::validateOrder - Payment is about to be added', 1, null, 'Cart', (int)$id_cart, true);
+
+			var_dump("validate order function12");
 
 			// Register Payment only if the order status validate the order
 			if ($order_status->logable)
@@ -1036,8 +1042,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			if (isset($order) && $order->id)
 				$this->currentOrder = (int)$order->id;
 
-			if (self::DEBUG_MODE)
-				PrestaShopLogger::addLog('PaymentModule::validateOrder - End of validateOrder', 1, null, 'Cart', (int)$id_cart, true);
+			// if (self::DEBUG_MODE)
+			// 	PrestaShopLogger::addLog('PaymentModule::validateOrder - End of validateOrder', 1, null, 'Cart', (int)$id_cart, true);
+
+			// die;
 
 			return true;
 		// }

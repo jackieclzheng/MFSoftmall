@@ -107,6 +107,7 @@ class OrderConfirmationControllerCore extends FrontController
 	 */
 	public function displayPaymentReturn()
 	{
+		var_dump("displayPaymentReturn");
 		if (Validate::isUnsignedId($this->id_order) && Validate::isUnsignedId($this->id_module))
 		{
 			$params = array();
@@ -131,6 +132,8 @@ class OrderConfirmationControllerCore extends FrontController
 	 */
 	public function displayOrderConfirmation()
 	{
+		
+		var_dump("displayOrderConfirmation");
 		if (Validate::isUnsignedId($this->id_order))
 		{
 			$params = array();
