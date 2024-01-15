@@ -467,7 +467,8 @@ class LinkCore
 		}
 
 		$uri_path = Dispatcher::getInstance()->createUrl($controller, $id_lang, $request, false, '', $id_shop);
-
+		// var_dump("get page link");
+		// var_dump($uri_path);
 		return $this->getBaseLink($id_shop, $ssl, $relative_protocol).$this->getLangLink($id_lang, null, $id_shop).ltrim($uri_path, '/');
 	}
 
@@ -645,17 +646,51 @@ class LinkCore
 			$ssl = $force_ssl;
 		}
 
-		if (Configuration::get('PS_MULTISHOP_FEATURE_ACTIVE') && $id_shop !== null)
+		if (Configuration::get('PS_MULTISHOP_FEATURE_ACTIVE') && $id_shop !== null){
 			$shop = new Shop($id_shop);
-		else
+			// var_dump("shop1");
+			// var_dump($shop);
+		}
+			
+		else{
 			$shop = Context::getContext()->shop;
+			// var_dump("shop2");
+			// var_dump($shop);
+		}
+			
 
-		if ($relative_protocol)
+		if ($relative_protocol){
+			
 			$base = '//'.($ssl && $this->ssl_enable ? $shop->domain_ssl : $shop->domain);
-		else
+			// var_dump("base 1");
+			// var_dump($base);
+		}
+			
+		else{
+			
 			$base = (($ssl && $this->ssl_enable) ? 'https://'.$shop->domain_ssl : 'http://'.$shop->domain);
+			// var_dump("base 2");
+			// var_dump($base);
+		}
+			
 
-		return $base.$shop->getBaseURI();
+		// var_dump("get baselink");
+		// var_dump($base);
+		// var_dump($base.$shop->getBaseURI());
+		// die;
+		if($base.$shop->getBaseURI() == "http://"){
+			
+			// var_dump("getbaselink if");
+			return "http://mamppro.com/";
+
+		}
+		else{
+
+			// var_dump("getbaselink else");
+			return $base.$shop->getBaseURI();
+
+		}
+		
 	}
 
 	public static function getQuickLink($url)

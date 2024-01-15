@@ -76,27 +76,57 @@ class ToolsCore
 	 */
 	public static function redirect($url, $base_uri = __PS_BASE_URI__, Link $link = null, $headers = null)
 	{
+		// var_dump("tools redirection");
+		// var_dump($url);
+		// var_dump("base url");
+		// var_dump($base_uri);
+		// var_dump("link");
+		// var_dump($link);
+
+		// die;
+
 		if (!$link)
 			$link = Context::getContext()->link;
+
+		// var_dump("link");
+		// var_dump($link);
+		
+		// die;
 
 		if (strpos($url, 'http://') === false && strpos($url, 'https://') === false && $link)
 		{
 			if (strpos($url, $base_uri) === 0)
 				$url = substr($url, strlen($base_uri));
+				// var_dump("tools redirection1");
+				// var_dump($url);
 			if (strpos($url, 'index.php?controller=') !== false && strpos($url, 'index.php/') == 0)
 			{
 				$url = substr($url, strlen('index.php?controller='));
+				// var_dump("tools redirection2");
+				// var_dump($url);
 				if (Configuration::get('PS_REWRITING_SETTINGS'))
 					$url = Tools::strReplaceFirst('&', '?', $url);
+					// var_dump("tools redirection3");
+					// var_dump($url);
 			}
 
 			$explode = explode('?', $url);
+			// var_dump("explode");
+			// var_dump($explode);
 			// don't use ssl if url is home page
 			// used when logout for example
 			$use_ssl = !empty($url);
+
+			// var_dump("use_ssl");
+			// var_dump($use_ssl);
+
 			$url = $link->getPageLink($explode[0], $use_ssl);
+			// var_dump("tools redirection4");
+			// var_dump($url);
 			if (isset($explode[1]))
 				$url .= '?'.$explode[1];
+				// var_dump("tools redirection5");
+				// var_dump($url);
 		}
 
 		// Send additional headers
@@ -108,6 +138,10 @@ class ToolsCore
 			foreach ($headers as $header)
 				header($header);
 		}
+
+		// var_dump("url end");
+		// var_dump($url);
+		// die;
 
 		header('Location: '.$url);
 		exit;

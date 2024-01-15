@@ -41,6 +41,8 @@ class OrderConfirmationControllerCore extends FrontController
 	public function init()
 	{
 		parent::init();
+		var_dump("order confirmation init");
+		// die;
 
 		$this->id_cart = (int)(Tools::getValue('id_cart', 0));
 		$is_guest = false;
@@ -54,6 +56,7 @@ class OrderConfirmationControllerCore extends FrontController
 		else
 			$redirectLink = 'index.php?controller=history';
 
+		var_dump("order confirmation init1");
 		$this->id_module = (int)(Tools::getValue('id_module', 0));
 		$this->id_order = Order::getOrderByCartId((int)($this->id_cart));
 		$this->secure_key = Tools::getValue('key', false);
@@ -64,12 +67,19 @@ class OrderConfirmationControllerCore extends FrontController
 			$redirectLink .= '&id_order='.$order->reference.'&email='.urlencode($customer->email);
 		}
 		if (!$this->id_order || !$this->id_module || !$this->secure_key || empty($this->secure_key))
+			var_dump("order confirmation init2");
+			var_dump($redirectLink.(Tools::isSubmit('slowvalidation') ? '&slowvalidation' : ''));
+			// die;
 			Tools::redirect($redirectLink.(Tools::isSubmit('slowvalidation') ? '&slowvalidation' : ''));
 		$this->reference = $order->reference;
 		if (!Validate::isLoadedObject($order) || $order->id_customer != $this->context->customer->id || $this->secure_key != $order->secure_key)
+			var_dump("order confirmation init3");
+			// die;
 			Tools::redirect($redirectLink);
 		$module = Module::getInstanceById((int)($this->id_module));
 		if ($order->module != $module->name)
+			var_dump("order confirmation init4");
+			// die;
 			Tools::redirect($redirectLink);
 	}
 
@@ -107,7 +117,8 @@ class OrderConfirmationControllerCore extends FrontController
 	 */
 	public function displayPaymentReturn()
 	{
-		var_dump("displayPaymentReturn");
+		// var_dump("displayPaymentReturn");
+		// die;
 		if (Validate::isUnsignedId($this->id_order) && Validate::isUnsignedId($this->id_module))
 		{
 			$params = array();
@@ -133,7 +144,8 @@ class OrderConfirmationControllerCore extends FrontController
 	public function displayOrderConfirmation()
 	{
 		
-		var_dump("displayOrderConfirmation");
+		// var_dump("displayOrderConfirmation");
+		// die;
 		if (Validate::isUnsignedId($this->id_order))
 		{
 			$params = array();

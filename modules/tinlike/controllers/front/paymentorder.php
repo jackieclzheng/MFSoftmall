@@ -200,13 +200,23 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
 		
 		// die;
-		// var_dump("validation end1");
+		var_dump("validation end1");
 		// die;
 		
+		$cart->id = "20240115";
+		var_dump("cart id");
+		var_dump($cart->id);
+		// die;
 
-		Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+		// Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+		// Tools::redirect('index.php?controller=order-confirmation&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+		// Tools::redirect('index.php?controller=history');
+		Tools::redirect('index.php?controller=history');
+		// index.php?controller=history
 
 		// var_dump("validation end2");
+		// die;
+
 	}
 
 	public function validateOrder($id_cart, $id_order_state, $amount_paid, $payment_method = 'Unknown',
