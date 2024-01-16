@@ -244,7 +244,26 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		$this->context->language = new Language($this->context->cart->id_lang);
 		var_dump("validate order function02");
+
+		$host = $_SERVER['HTTP_HOST'];
+		$db = Db::getInstance();
+		$sql = 'SELECT id_shop FROM ' . _DB_PREFIX_ . 'shop_url WHERE domain = "' . pSQL($host) . '"';
+		$shop_id = $db->getValue($sql);
+
+		if ($shop_id) {
+			$shop = new Shop($shop_id);
+			Context::getContext()->shop = $shop;
+		}
+
+		// if ($shop_id) {
+		// 	$shop = new Shop($shop_id);
+		// 	Context::getContext()->shop = $shop;
+		// }
+		
 		$this->context->shop = ($shop ? $shop : new Shop($this->context->cart->id_shop));
+		var_dump($this->context->shop);
+		// die;
+		// $this->context->shop = ($shop ? $shop : new Shop($this->context->cart->id_shop));
 		var_dump("validate order function03");
 		ShopUrl::resetMainDomainCache();
 		var_dump("validate order function04");

@@ -681,15 +681,56 @@ class LinkCore
 		if($base.$shop->getBaseURI() == "http://"){
 			
 			// var_dump("getbaselink if");
-			return "http://mamppro.com/";
+			$domain = $_SERVER['HTTP_HOST'];
+			// var_dump($domain);
+			// var_dump("base domain");
+			// var_dump($base.$domain);
+			// die;
+			// return "http://mamppro.com/";
+
+			$domainLink = $base.$domain."/"; 
+			// var_dump($domainLink);
+			// die;
+			// return $base.$domain;
+			return $domainLink;
 
 		}
 		else{
 
 			// var_dump("getbaselink else");
+			// var_dump($base.$shop->getBaseURI());
+			// die;
 			return $base.$shop->getBaseURI();
 
 		}
+
+		// 判断是否启用了多店铺功能
+		// if (Configuration::get('PS_MULTISHOP_FEATURE_ACTIVE') && $shop_id = Context::getContext()->shop->id) {
+		// 	// 获取多店铺环境下的商铺域名
+		// 	$shop = new Shop($shop_id);
+		// 	$domain = ($shop->domain ? $shop->domain : $_SERVER['HTTP_HOST']);
+		// } else {
+		// 	// 如果不是多店铺环境，使用以下任一方法获取域名
+
+		// 	// 1. 使用服务器变量
+		// 	// $domain = $_SERVER['HTTP_HOST'];
+
+		// 	// 2. 检查配置文件
+		// 	// require_once(_PS_CONFIG_DIR_.'settings.inc.php');
+		// 	// $domain = _PS_BASE_URL_;
+
+		// 	// 3. 环境变量
+		// 	// $domain = getenv('MY_SHOP_DOMAIN');
+
+		// 	// 4. 数据库查询
+		// 	// $db = Db::getInstance();
+		// 	// $result = $db->getRow('SELECT domain FROM '._DB_PREFIX_.'shop_url WHERE main = 1');
+		// 	// $domain = $result['domain'];
+
+		// 	// 5. PrestaShop 的配置类
+		// 	// $domain = Configuration::get('PS_SHOP_DOMAIN');
+		// }
+
 		
 	}
 
