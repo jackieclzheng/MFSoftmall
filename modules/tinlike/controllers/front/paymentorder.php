@@ -208,10 +208,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump($cart->id);
 		// die;
 
-		// Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+		Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
 		// Tools::redirect('index.php?controller=order-confirmation&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
 		// Tools::redirect('index.php?controller=history');
-		Tools::redirect('index.php?controller=history');
+		// Tools::redirect('index.php?controller=history');
 		// index.php?controller=history
 
 		// var_dump("validation end2");
@@ -252,7 +252,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		if ($shop_id) {
 			$shop = new Shop($shop_id);
-			Context::getContext()->shop = $shop;
+			// Context::getContext()->shop = $shop;
+			$this->context->shop = $shop;
 		}
 
 		// if ($shop_id) {
@@ -260,7 +261,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// 	Context::getContext()->shop = $shop;
 		// }
 		
-		$this->context->shop = ($shop ? $shop : new Shop($this->context->cart->id_shop));
+		// $this->context->shop = ($shop ? $shop : new Shop($this->context->cart->id_shop));
 		var_dump($this->context->shop);
 		// die;
 		// $this->context->shop = ($shop ? $shop : new Shop($this->context->cart->id_shop));
@@ -382,9 +383,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$id_currency = 1; // 货币ID
 			$id_lang = 1; // 语言ID
 			
-			$id_shop = 1; // 商店ID
+			// $id_shop = 1; // 商店ID
 			$id_shop_group = 1; // 商店组ID
-			$secure_key = 'some_secure_key'; // 安全密钥
+			// $secure_key = 'some_secure_key'; // 安全密钥
 			$payment_method = 'Some Payment Method'; // 支付方式
 			$amount_paid = 100.00; // 支付金额
 			
@@ -399,8 +400,36 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$order->id_address_delivery = (int)$id_address_delivery;
 			$order->id_currency = $id_currency;
 			$order->id_lang = (int)$id_lang;
-			$order->id_shop = (int)$id_shop;
-			$order->id_cart = 20240108;
+			// $order->id_shop = (int)$id_shop;
+
+			// $db = Db::getInstance();
+
+			// 查询订单表中最大的购物车 ID
+			$maxCartIdInOrders = $db->getValue('SELECT MAX(id_cart) FROM ' . _DB_PREFIX_ . 'orders');
+
+			// 如果找到了最大的购物车 ID，则设置新的购物车 ID 为最大值加 1
+			if ($maxCartIdInOrders) {
+				$newCartId = $maxCartIdInOrders + 1;
+			} else {
+				// 如果订单表中没有记录，则从 1 开始
+				$newCartId = 1;
+			}
+
+			// 创建新的购物车对象
+			$cart = new Cart();
+			$cart->id = $newCartId;
+			// 设置其他必要的购物车属性
+			// ...
+
+			// 保存新的购物车对象
+			// $cart->add();
+
+			// $order->id_cart = 20240108;
+			$order->id_cart = $cart->id;
+			var_dump("order cart id");
+			var_dump($order->id_cart);
+			// die;
+
 			$order->id_carrier = 0;
 			$order->id_shop_group = (int)$id_shop_group;
 			// $order->secure_key = pSQL($secure_key);
@@ -415,7 +444,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$order->secure_key = ($secure_key ? pSQL($secure_key) : pSQL($this->context->customer->secure_key));
 			var_dump("order secure_key1");
 			var_dump($order->secure_key);
-			$order->secure_key = "40ed06c6b64686145d6d9acc186dc1b7";
+			// $order->secure_key = "40ed06c6b64686145d6d9acc186dc1b7";
 			var_dump("order secure_key2");
 			var_dump($order->secure_key);
 			// die;
