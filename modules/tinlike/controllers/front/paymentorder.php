@@ -334,7 +334,15 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$reference = Order::generateReference();
 			while (Order::getByReference($reference)->count());
 
+			var_dump("reference");
+			var_dump($reference);
+			// die;
+
 			$this->currentOrderReference = $reference;
+
+			var_dump("this->currentOrderReference");
+			var_dump($this->currentOrderReference);
+			// die; 
 
 			$order_creation_failed = false;
 			$cart_total_paid = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(true, Cart::BOTH), 2);
@@ -377,7 +385,34 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// 假设你已经有了产品列表、用户ID、发票地址、送货地址等信息
 			// 以下为示例值，你需要根据实际情况替换这些值
 			$product_list = []; // 你的产品列表数组
-			$id_customer = 1; // 客户ID
+			// $id_customer = 1; // 客户ID
+			// $id_customer = (int)$this->context->customer->id;
+
+			
+			// 确保这段代码在PrestaShop的上下文中运行
+			// if (isset($this->context->cookie->id_customer)) {
+			// 	$customerId = (int)$this->context->cookie->id_customer;
+			// 	// 现在您有了客户ID
+			// 	echo "Customer ID: " . $customerId;
+			// } else {
+			// 	echo "No customer logged in";
+			// }
+
+			if (isset($this->context->cookie->id_customer)) {
+				$id_customer = (int)$this->context->cookie->id_customer;
+				// 现在您有了客户ID
+				// echo "Customer ID: " . $id_customer;
+			} 
+			// else {
+			// 	echo "No customer logged in";
+			// }
+
+			var_dump("id_customer");
+			// var_dump($customerId);
+			var_dump($id_customer);
+			// die;
+
+			// $id_customer = 2; // 客户ID
 			$id_address_invoice = 1; // 发票地址ID
 			$id_address_delivery = 1; // 送货地址ID
 			$id_currency = 1; // 货币ID
@@ -505,6 +540,13 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$order->invoice_date = '0000-00-00 00:00:00';
 			$order->delivery_date = '0000-00-00 00:00:00';
 			// ... 其他需要计算的金额
+
+			var_dump("order before creation");
+			var_dump($order);
+			$order->reference = $reference;
+			var_dump("order before creation2");
+			var_dump($order);
+			// die;
 
 			// 创建订单
 			$result = $order->add();

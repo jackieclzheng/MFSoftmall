@@ -67,6 +67,9 @@ class HistoryControllerCore extends FrontController
 			'slowValidation' => Tools::isSubmit('slowvalidation')
 		));
 
+		// var_dump("history");
+		// die;
+
 		$this->setTemplate(_PS_THEME_DIR_.'history.tpl');
 	}
 }
