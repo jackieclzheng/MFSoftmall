@@ -169,6 +169,10 @@ class ConfigurationCore extends ObjectModel
 		{
 			Configuration::loadConfiguration();
 			if (!self::$_cache[self::$definition['table']])
+
+				// var_dump("configration get");
+				// var_dump('SELECT `value` FROM `'._DB_PREFIX_.bqSQL(self::$definition['table']).'` WHERE `name` = "'.pSQL($key).'"');
+				// die;
 				return Db::getInstance()->getValue('SELECT `value` FROM `'._DB_PREFIX_.bqSQL(self::$definition['table']).'` WHERE `name` = "'.pSQL($key).'"');
 		}
 		$id_lang = (int)$id_lang;

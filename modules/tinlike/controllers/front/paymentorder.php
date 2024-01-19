@@ -173,6 +173,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $status = Configuration::get('PS_OS_ERROR');
 
 		$status = Configuration::get('PS_OS_PAYMENT');
+		
+		var_dump("order status init");
+		var_dump($status);
+		
+		// die;
 
 
 		// var_dump($status);
@@ -421,7 +426,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// $id_shop = 1; // 商店ID
 			$id_shop_group = 1; // 商店组ID
 			// $secure_key = 'some_secure_key'; // 安全密钥
-			$payment_method = 'Some Payment Method'; // 支付方式
+			// $payment_method = 'Some Payment Method'; // 支付方式
 			$amount_paid = 100.00; // 支付金额
 			
 			$id_carrier = 0;
