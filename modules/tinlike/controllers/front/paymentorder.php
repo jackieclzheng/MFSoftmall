@@ -741,16 +741,28 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			}
 
 			var_dump("validate order1");
+			// die;
 
 			// Next !
 			$only_one_gift = false;
 			$cart_rule_used = array();
 			$products = $this->context->cart->getProducts();
 
+			// Set the order status
+			$new_history = new OrderHistory();
+			$new_history->id_order = (int)$order->id;
+			$new_history->changeIdOrderState((int)$id_order_state, $order, true);
+			$new_history->addWithemail(true, $extra_vars);
+
+			var_dump("validate order2");
+			// die;
+
 			// Make sure CarRule caches are empty
 			CartRule::cleanCache();
 			foreach ($order_detail_list as $key => $order_detail)
 			{
+				// var_dump("validate order3");
+				// die;
 				$order = $order_list[$key];
 				if (!$order_creation_failed && isset($order->id))
 				{
