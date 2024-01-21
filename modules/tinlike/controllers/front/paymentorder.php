@@ -30,6 +30,24 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 	 */
 	public function postProcess()
 	{
+		
+		// Inside your postProcess method
+		$orderAmountFromUrl = Tools::getValue('orderAmount');
+		// var_dump("order amount from url0");
+		// var_dump($orderAmountFromUrl);
+		// die;
+
+		// if ($orderAmountFromUrl !== false) {
+		// 	// Use $orderAmountFromUrl as needed
+		// 	var_dump("order amount from url");
+		// 	var_dump($orderAmountFromUrl);
+		// 	die; 
+		// } else {
+		// 	// Handle the case when orderAmount is not present in the URL
+		// 	var_dump("order amount from url else");
+		// 	die;
+		// }
+
 		// var_dump("alipay process");
 
 		// echo("validation2");
@@ -168,7 +186,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			Tools::redirect('index.php?controller=order&step=1');
 			
 		$currency = $this->context->currency;
-		$total = (float)$cart->getOrderTotal(true, Cart::BOTH);
+		// $total = (float)$cart->getOrderTotal(true, Cart::BOTH);
+		$total = $orderAmountFromUrl;
+		var_dump("total");
+		var_dump($total);
+		// die;
 		
 		// $status = Configuration::get('PS_OS_ERROR');
 
@@ -228,6 +250,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$message = null, $extra_vars = array(), $currency_special = null, $dont_touch_amount = false,
 		$secure_key = false, Shop $shop = null)
 	{
+		var_dump("amount_paid");
+		var_dump($amount_paid);
+		// die;
+
 		var_dump("validate order function");
 		// die;
 
@@ -427,7 +453,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$id_shop_group = 1; // 商店组ID
 			// $secure_key = 'some_secure_key'; // 安全密钥
 			// $payment_method = 'Some Payment Method'; // 支付方式
-			$amount_paid = 100.00; // 支付金额
+			// $amount_paid = 100.00; // 支付金额
 			
 			$id_carrier = 0;
 
@@ -477,9 +503,12 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// ... 其他需要设置的属性
 
 			// 假设你已经计算了订单的总额、总重量等
-			$order->total_paid_real = 0.0; // 实际支付总额
-			$order->total_products = 100.00; // 产品总额
-			$order->total_products_wt = 120.00; // 含税产品总额
+			// $order->total_paid_real = 0.0; // 实际支付总额
+			$order->total_paid_real = $amount_paid; // 实际支付总额
+			// $order->total_products = 100.00; // 产品总额
+			$order->total_products = $amount_paid; // 产品总额
+			// $order->total_products_wt = 120.00; // 含税产品总额
+			$order->total_products_wt = $amount_paid; // 含税产品总额
 			//补其它参数
 			$order->secure_key = ($secure_key ? pSQL($secure_key) : pSQL($this->context->customer->secure_key));
 			var_dump("order secure_key1");
@@ -507,38 +536,54 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$order->mobile_theme = $this->context->cart->mobile_theme;
 			$order->conversion_rate = $this->context->currency->conversion_rate;
 			$amount_paid = !$dont_touch_amount ? Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
-			$order->total_paid_real = 0;
+			
+			var_dump("amount paid2");
+			var_dump($amount_paid);
+
+			// die;
+			// $order->total_paid_real = 0;
+			$order->total_paid_real = $amount_paid;
 
 			// $order->total_products = (float)$this->context->cart->getOrderTotal(false, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
-			$order->total_products = 100.00;
+			// $order->total_products = 100.00;
+			$order->total_products = $amount_paid;
 			// $order->total_products_wt = (float)$this->context->cart->getOrderTotal(true, Cart::ONLY_PRODUCTS, $order->product_list, $id_carrier);
-			$order->total_products_wt = 100.00;
+			// $order->total_products_wt = 100.00;
+			$order->total_products_wt = $amount_paid;
 
 			// $order->total_discounts_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
-			$order->total_discounts_tax_excl = 100.00;
+			// $order->total_discounts_tax_excl = 100.00;
+			$order->total_discounts_tax_excl = $amount_paid;
 			// $order->total_discounts_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
-			$order->total_discounts_tax_incl = 100.00;
+			// $order->total_discounts_tax_incl = 100.00;
+			$order->total_discounts_tax_incl = $amount_paid;;
 			$order->total_discounts = $order->total_discounts_tax_incl;
 
 			// $order->total_shipping_tax_excl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, false, null, $order->product_list);
-			$order->total_shipping_tax_excl = 100.00;
+			// $order->total_shipping_tax_excl = 100.00;
+			$order->total_shipping_tax_excl = $amount_paid;;
 			// $order->total_shipping_tax_incl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, true, null, $order->product_list);
-			$order->total_shipping_tax_incl = 100.00;
+			// $order->total_shipping_tax_incl = 100.00;
+			$order->total_shipping_tax_incl = $amount_paid;;
 			$order->total_shipping = $order->total_shipping_tax_incl;
 
 			// if (!is_null($carrier) && Validate::isLoadedObject($carrier))
 			// 	$order->carrier_tax_rate = $carrier->getTaxesRate(new Address($this->context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}));
 			$order->carrier_tax_rate = 0.01;
 			// $order->total_wrapping_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
-			$order->total_wrapping_tax_excl = 100.00;
+			// $order->total_wrapping_tax_excl = 100.00;
+			$order->total_wrapping_tax_excl = $amount_paid;
 			// $order->total_wrapping_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
-			$order->total_wrapping_tax_incl = 100.00;
+			// $order->total_wrapping_tax_incl = 100.00;
+			$order->total_wrapping_tax_incl = $amount_paid;
 			$order->total_wrapping = $order->total_wrapping_tax_incl;
 
 			// $order->total_paid_tax_excl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(false, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
-			$order->total_paid_tax_excl = 100.00;
+			// $order->total_paid_tax_excl = 100.00;
+			$order->total_paid_tax_excl = $amount_paid;
 			// $order->total_paid_tax_incl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(true, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
-			$order->total_paid_tax_incl = 100.00;
+			// $order->total_paid_tax_incl = 100.00;
+			$order->total_paid_tax_incl = $amount_paid;
 			$order->total_paid = $order->total_paid_tax_incl;
 			$order->round_mode = Configuration::get('PS_PRICE_ROUND_MODE');
 
