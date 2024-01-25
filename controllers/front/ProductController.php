@@ -867,6 +867,10 @@ class ProductControllerCore extends FrontController
 		$stockQuantity = $product->quantity;
 		$productPrice = $product->getPrice();
 
+		// var_dump($productPrice);
+		// die;
+
+
 		// 在这里可以根据需要使用获取到的产品信息进行后续处理
 
 		// 输出产品信息

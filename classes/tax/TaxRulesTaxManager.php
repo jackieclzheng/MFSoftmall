@@ -61,6 +61,7 @@ class TaxRulesTaxManagerCore implements TaxManagerInterface
 	*/
 	public function getTaxCalculator()
 	{
+		// var_dump("getTaxCalculator");
 		static $tax_enabled = null;
 
 		if (isset($this->tax_calculator))
@@ -94,6 +95,19 @@ class TaxRulesTaxManagerCore implements TaxManagerInterface
 					OR (tr.`zipcode_to` = 0 AND tr.`zipcode_from` IN(0, \''.pSQL($postcode).'\')))
 				ORDER BY tr.`zipcode_from` DESC, tr.`zipcode_to` DESC, tr.`id_state` DESC, tr.`id_country` DESC');
 
+			// var_dump("tax sql");
+			// var_dump('
+			// SELECT tr.*
+			// FROM `'._DB_PREFIX_.'tax_rule` tr
+			// JOIN `'._DB_PREFIX_.'tax_rules_group` trg ON (tr.`id_tax_rules_group` = trg.`id_tax_rules_group`)
+			// WHERE trg.`active` = 1
+			// AND tr.`id_country` = '.(int)$this->address->id_country.'
+			// AND tr.`id_tax_rules_group` = '.(int)$this->type.'
+			// AND tr.`id_state` IN (0, '.(int)$this->address->id_state.')
+			// AND (\''.pSQL($postcode).'\' BETWEEN tr.`zipcode_from` AND tr.`zipcode_to`
+			// 	OR (tr.`zipcode_to` = 0 AND tr.`zipcode_from` IN(0, \''.pSQL($postcode).'\')))
+			// ORDER BY tr.`zipcode_from` DESC, tr.`zipcode_to` DESC, tr.`id_state` DESC, tr.`id_country` DESC');
+
 			$behavior = 0;
 			$first_row = true;
 
@@ -101,7 +115,13 @@ class TaxRulesTaxManagerCore implements TaxManagerInterface
 			{
 				$tax = new Tax((int)$row['id_tax']);
 
+				// var_dump("tax00");
+				// var_dump($tax);
+				
 				$taxes[] = $tax;
+
+				// var_dump("tax000");
+				// var_dump($taxes);
 
 				// the applied behavior correspond to the most specific rules
 				if ($first_row)

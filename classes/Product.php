@@ -2676,6 +2676,31 @@ class ProductCore extends ObjectModel
 		if (is_null($id_customer) && Validate::isLoadedObject($context->customer))
 			$id_customer = $context->customer->id;
 
+		// var_dump("getPriceStatic priceCalculation");
+		// var_dump(Product::priceCalculation(
+		// 	$context->shop->id,
+		// 	$id_product,
+		// 	$id_product_attribute,
+		// 	$id_country,
+		// 	$id_state,
+		// 	$zipcode,
+		// 	$id_currency,
+		// 	$id_group,
+		// 	$quantity,
+		// 	$usetax,
+		// 	$decimals,
+		// 	$only_reduc,
+		// 	$usereduc,
+		// 	$with_ecotax,
+		// 	$specific_price_output,
+		// 	$use_group_reduction,
+		// 	$id_customer,
+		// 	$use_customer_price,
+		// 	$id_cart,
+		// 	$cart_quantity
+		// ));
+		// die;
+
 		return Product::priceCalculation(
 			$context->shop->id,
 			$id_product,
@@ -3001,6 +3026,9 @@ class ProductCore extends ObjectModel
 	public function getPrice($tax = true, $id_product_attribute = null, $decimals = 6,
 		$divisor = null, $only_reduc = false, $usereduc = true, $quantity = 1)
 	{
+		// var_dump("getPrice");
+		// var_dump(Product::getPriceStatic((int)$this->id, $tax, $id_product_attribute, $decimals, $divisor, $only_reduc, $usereduc, $quantity));
+		// die;
 		return Product::getPriceStatic((int)$this->id, $tax, $id_product_attribute, $decimals, $divisor, $only_reduc, $usereduc, $quantity);
 	}
 

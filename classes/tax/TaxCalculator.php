@@ -66,6 +66,8 @@ class TaxCalculatorCore
 				throw new Exception('Invalid Tax Object');
 
 		$this->taxes = $taxes;
+		// var_dump("construc tax");
+		// var_dump($this->taxes);
 		$this->computation_method = (int)$computation_method;
 	}
 
@@ -77,6 +79,10 @@ class TaxCalculatorCore
 	 */
 	public function addTaxes($price_te)
 	{
+		// var_dump("add taxes");
+		// var_dump($this->getTotalRate());
+		// var_dump($price_te * (1 + ($this->getTotalRate() / 100)));
+
 		return $price_te * (1 + ($this->getTotalRate() / 100));
 	}
 
@@ -100,6 +106,7 @@ class TaxCalculatorCore
 		$taxes = 0;
 		if ($this->computation_method == TaxCalculator::ONE_AFTER_ANOTHER_METHOD)
 		{
+			// var_dump("getTotalRate1");
 			$taxes = 1;
 			foreach ($this->taxes as $tax)
 				$taxes *= (1 + (abs($tax->rate) / 100));
@@ -109,8 +116,16 @@ class TaxCalculatorCore
 		}
 		else
 		{
-			foreach ($this->taxes as $tax)
+			// var_dump("getTotalRate2");
+			foreach ($this->taxes as $tax){
+
+				// var_dump("taxes0");
+				// var_dump($taxes);
 				$taxes += abs($tax->rate);
+				// var_dump("taxes");
+				// var_dump($taxes);
+			}
+				
 		}
 
 		return (float)$taxes;
