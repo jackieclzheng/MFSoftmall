@@ -687,8 +687,15 @@ abstract class DbCore
 		if ($sql instanceof DbQuery)
 			$sql = $sql->build();
 
+		// var_dump("sql");
+		// var_dump($sql);
+
 		if (!$result = $this->getRow($sql, $use_cache))
 			return false;
+
+		// var_dump("result");
+		// var_dump($result);
+
 		return array_shift($result);
 	}
 

@@ -266,6 +266,9 @@ abstract class ObjectModelCore
 						$this->{$key} = $value;
 			}
 		}
+		// var_dump("object_datas");
+		// var_dump($object_datas);
+		// die;
 	}
 
 	/**

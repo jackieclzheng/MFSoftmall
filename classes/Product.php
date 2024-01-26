@@ -470,6 +470,9 @@ class ProductCore extends ObjectModel
 		if (!$context)
 			$context = Context::getContext();
 
+		// var_dump("product construct1");
+		// var_dump($this->quantity);
+
 		if ($full && $this->id)
 		{
 			$this->isFullyLoaded = $full;
@@ -480,23 +483,48 @@ class ProductCore extends ObjectModel
 			if (is_object($context->cart) && $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')} != null)
 				$address = $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
 
+			// var_dump("product construct10");
+			// var_dump($this->quantity);
 			$this->tax_rate = $this->getTaxesRate(new Address($address));
 
 			$this->new = $this->isNew();
 
+			// var_dump("product construct11");
+			// var_dump($this->quantity);
+
 			// keep base price
 			$this->base_price = $this->price;
 
+			// var_dump("product construct12");
+			// var_dump($this->quantity);
+
 			$this->price = Product::getPriceStatic((int)$this->id, false, null, 6, null, false, true, 1, false, null, null, null, $this->specificPrice);
+			
+			// var_dump("product construct13");
+			// var_dump($this->quantity);
+
 			$this->unit_price = ($this->unit_price_ratio != 0  ? $this->price / $this->unit_price_ratio : 0);
 			if ($this->id)
 				$this->tags = Tag::getProductTags((int)$this->id);
 
+			// var_dump("product construct14");
+			// var_dump($this->quantity);
+
 			$this->loadStockData();
+
+			// var_dump("product construct15");
+			// var_dump($this->quantity);
 		}
+
+		// var_dump("product construct2");
+		// var_dump($this->quantity);
 
 		if ($this->id_category_default)
 			$this->category = Category::getLinkRewrite((int)$this->id_category_default, (int)$id_lang);
+
+		// var_dump("product construct");
+		// var_dump($this->quantity);
+		// die;
 	}
 
 	/**
@@ -5581,12 +5609,31 @@ class ProductCore extends ObjectModel
 	{
 		if (Validate::isLoadedObject($this))
 		{
+			
+			// var_dump("loadStockData0");
+			// var_dump($this->quantity);
+			
 			// By default, the product quantity correspond to the available quantity to sell in the current shop
 			$this->quantity = StockAvailable::getQuantityAvailableByProduct($this->id, 0);
+
+			// var_dump("loadStockData1");
+			// var_dump($this->quantity);
+
 			$this->out_of_stock = StockAvailable::outOfStock($this->id);
+
+			// var_dump("loadStockData2");
+			// var_dump($this->quantity);
+
 			$this->depends_on_stock = StockAvailable::dependsOnStock($this->id);
+
+			// var_dump("loadStockData3");
+			// var_dump($this->quantity);
+
 			if (Context::getContext()->shop->getContext() == Shop::CONTEXT_GROUP && Context::getContext()->shop->getContextShopGroup()->share_stock == 1)
 				$this->advanced_stock_management = $this->useAdvancedStockManagement();
+
+			// var_dump("loadStockData4");
+			// var_dump($this->quantity);
 		}
 	}
 

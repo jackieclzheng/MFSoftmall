@@ -854,8 +854,16 @@ class ProductControllerCore extends FrontController
 		// 获取传递的参数
 		$idProduct = (int)Tools::getValue('id_product');
 
+		var_dump($idProduct);
+
 		// 检查产品是否存在
-		$product = new Product($idProduct, true, $this->context->language->id);
+		// $product = new Product($idProduct, true, $this->context->language->id);
+
+		$products = Product::getProducts($id_lang, 0, $idProduct, 'id_product', 'ASC', $id_category=false, true);
+
+		var_dump($products);
+		die;
+
 
 		if (!Validate::isLoadedObject($product)) {
 			$this->errors[] = $this->trans('Product not found', array(), 'Admin.Notifications.Error');
@@ -865,10 +873,12 @@ class ProductControllerCore extends FrontController
 		// 获取产品信息
 		$productName = $product->name;
 		$stockQuantity = $product->quantity;
+		// var_dump("stock quantity");
+		// var_dump($stockQuantity);
 		$productPrice = $product->getPrice();
 
 		// var_dump($productPrice);
-		// die;
+		die;
 
 
 		// 在这里可以根据需要使用获取到的产品信息进行后续处理

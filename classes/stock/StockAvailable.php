@@ -373,6 +373,10 @@ class StockAvailableCore extends ObjectModel
 
 			$query->where('id_product_attribute = '.(int)$id_product_attribute);
 			$query = StockAvailable::addSqlShopRestriction($query, $id_shop);
+			
+			// var_dump("query");
+			// var_dump($query);
+
 			Cache::store($key, (int)Db::getInstance(_PS_USE_SQL_SLAVE_)->getValue($query));
 		}
 
