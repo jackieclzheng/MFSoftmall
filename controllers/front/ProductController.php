@@ -859,9 +859,12 @@ class ProductControllerCore extends FrontController
 		// 检查产品是否存在
 		// $product = new Product($idProduct, true, $this->context->language->id);
 
-		$products = Product::getProducts($id_lang, 0, $idProduct, 'id_product', 'ASC', $id_category=false, true);
+		// $products = Product::getProducts($id_lang, 0, $idProduct, 'id_product', 'ASC', $id_category=false, true);
 
-		var_dump($products);
+		$product = $this->getProductInfoById($idProduct);
+
+		var_dump("product");
+		var_dump($product);
 		die;
 
 
@@ -878,7 +881,7 @@ class ProductControllerCore extends FrontController
 		$productPrice = $product->getPrice();
 
 		// var_dump($productPrice);
-		die;
+		// die;
 
 
 		// 在这里可以根据需要使用获取到的产品信息进行后续处理
@@ -913,5 +916,66 @@ class ProductControllerCore extends FrontController
 		// parent::postProcess();
 
 	}
+
+	function getProductInfoById($id_product) {
+		
+		// $sql = "SELECT p.name AS product_name, p.price, sa.quantity AS stock
+        //    FROM `'._DB_PREFIX_.'product` p
+		// 	'.Shop::addSqlAssociation('product', 'p').'
+		// 	LEFT JOIN `'._DB_PREFIX_.'product_lang` pl ON (p.`id_product` = pl.`id_product` '.Shop::addSqlRestrictionOnLang('pl').')
+        //     LEFT JOIN "._DB_PREFIX_."stock_available sa ON (p.id_product = sa.id_product)
+        //     WHERE p.id_product = ".(int)$id_product;
+
+		$id_lang = Context::getContext()->language->id;
+
+		$sql = 'SELECT pl.name AS product_name, p.price, sa.quantity AS stock
+		FROM `'._DB_PREFIX_.'product` p
+		'.Shop::addSqlAssociation('product', 'p').'
+		LEFT JOIN `'._DB_PREFIX_.'product_lang` pl ON (p.`id_product` = pl.`id_product` '.Shop::addSqlRestrictionOnLang('pl').')
+		LEFT JOIN `'._DB_PREFIX_.'stock_available` sa ON (p.id_product = sa.id_product)
+		WHERE p.`id_product` = '.(int)$id_product. 
+			' AND pl.`id_lang` = '.(int)$id_lang.
+			($only_active ? ' AND product_shop.`active` = 1' : '').
+			' LIMIT 1';
+
+		var_dump("sql");
+		var_dump($sql);
+
+    	$result = Db::getInstance()->getRow($sql);
+
+		// 检查是否获取到了结果
+		if ($result) {
+			return $result;
+		} else {
+			return false; // 如果产品不存在或者获取失败，返回 false 或者适当的错误处理
+		}
+		
+		
+		// // 创建一个 Product 实例，通过传入的 $id_product 获取产品信息
+		// $product = new Product($id_product);
+
+		// // $productQuantiy = $product->quantity;
+		// // var_dump("quantity");
+		// // var_dump($productQuantiy);
+	
+		// // 检查产品是否存在
+		// if (!Validate::isLoadedObject($product)) {
+		// 	return false; // 如果产品不存在，返回 false 或者适当的错误处理
+		// }
+	
+		// // 获取产品的名称、价格和库存
+		// $product_name = $product->name;
+		// $product_price = $product->getPrice();
+		// // $product_stock = StockAvailable::getQuantityAvailableByProduct($id_product);
+		// $product_stock = $product->quantity;
+	
+		// // 返回产品信息数组
+		// return array(
+		// 	'name' => $product_name,
+		// 	'price' => $product_price,
+		// 	'stock' => $product_stock
+		// );
+	}
+	
 
 }
