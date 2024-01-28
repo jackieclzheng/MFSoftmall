@@ -286,7 +286,7 @@
                     var popUnitPrice = parseFloat(data.productPrice);
                     if (!isNaN(popUnitPrice)) {
                         var popUnitPrice = popUnitPrice.toFixed(2);
-                        console.log(popUnitPrice);
+                        // console.log(popUnitPrice);
                     } else {
                         console.error('data.productPrice is not a valid number');
                     }
