@@ -854,7 +854,7 @@ class ProductControllerCore extends FrontController
 		// 获取传递的参数
 		$idProduct = (int)Tools::getValue('id_product');
 
-		var_dump($idProduct);
+		// var_dump($idProduct);
 
 		// 检查产品是否存在
 		// $product = new Product($idProduct, true, $this->context->language->id);
@@ -863,23 +863,39 @@ class ProductControllerCore extends FrontController
 
 		$product = $this->getProductInfoById($idProduct);
 
-		var_dump("product");
-		var_dump($product);
-		die;
+		// var_dump("product");
+		// var_dump($product);
+		// var_dump("product name");
+		// var_dump($product->name);
+		// var_dump("product array product name");
+		// var_dump($product["product_name"]);
+		// var_dump("product array stockQuantity");
+		// var_dump($product["stock"]);
+		// var_dump("product array product price");
+		// var_dump($product["price"]);
+		// die;
 
 
-		if (!Validate::isLoadedObject($product)) {
-			$this->errors[] = $this->trans('Product not found', array(), 'Admin.Notifications.Error');
-			return;
-		}
+		// if (!Validate::isLoadedObject($product)) {
+		// 	$this->errors[] = $this->trans('Product not found', array(), 'Admin.Notifications.Error');
+		// 	return;
+		// }
 
 		// 获取产品信息
-		$productName = $product->name;
-		$stockQuantity = $product->quantity;
+		// $productName = $product->name;
+		$productName = $product["product_name"];
+		// $stockQuantity = $product->quantity;
+		$stockQuantity = $product["stock"];
 		// var_dump("stock quantity");
 		// var_dump($stockQuantity);
-		$productPrice = $product->getPrice();
+		// $productPrice = $product->getPrice();
+		$productPrice = $product["price"];
 
+		// var_dump("product array product name");
+		// var_dump($productName);
+		// var_dump("product array stockQuantity");
+		// var_dump($stockQuantity);
+		// var_dump("product array product price");
 		// var_dump($productPrice);
 		// die;
 
@@ -897,6 +913,9 @@ class ProductControllerCore extends FrontController
 			'stockQuantity' => $stockQuantity,
 			'productPrice' => $productPrice,
 		);
+
+		// var_dump($jsonData);
+		// die;
 	
 		// 将数组转换为 JSON 格式
 		$jsonResponse = Tools::jsonEncode($jsonData);
@@ -929,19 +948,23 @@ class ProductControllerCore extends FrontController
 		$id_lang = Context::getContext()->language->id;
 
 		$sql = 'SELECT pl.name AS product_name, p.price, sa.quantity AS stock
-		FROM `'._DB_PREFIX_.'product` p
-		'.Shop::addSqlAssociation('product', 'p').'
-		LEFT JOIN `'._DB_PREFIX_.'product_lang` pl ON (p.`id_product` = pl.`id_product` '.Shop::addSqlRestrictionOnLang('pl').')
-		LEFT JOIN `'._DB_PREFIX_.'stock_available` sa ON (p.id_product = sa.id_product)
-		WHERE p.`id_product` = '.(int)$id_product. 
-			' AND pl.`id_lang` = '.(int)$id_lang.
-			($only_active ? ' AND product_shop.`active` = 1' : '').
-			' LIMIT 1';
+				FROM `'._DB_PREFIX_.'product` p
+				'.Shop::addSqlAssociation('product', 'p').'
+				LEFT JOIN `'._DB_PREFIX_.'product_lang` pl ON (p.`id_product` = pl.`id_product` '.Shop::addSqlRestrictionOnLang('pl').')
+				LEFT JOIN `'._DB_PREFIX_.'stock_available` sa ON (p.id_product = sa.id_product)
+				WHERE p.`id_product` = '.(int)$id_product. 
+					' AND pl.`id_lang` = '.(int)$id_lang.
+					($only_active ? ' AND product_shop.`active` = 1' : '');
+			// ' LIMIT 1';
 
-		var_dump("sql");
-		var_dump($sql);
+		// var_dump("sql");
+		// var_dump($sql);
 
     	$result = Db::getInstance()->getRow($sql);
+		// $result = Db::getInstance()->execute($sql);
+
+		// var_dump("result");
+		// var_dump($result);
 
 		// 检查是否获取到了结果
 		if ($result) {

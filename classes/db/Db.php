@@ -652,6 +652,9 @@ abstract class DbCore
 		
 		// echo("DB getRow" . $sql);
 		// die;
+		// var_dump("get row sql");
+		// var_dump($sql);
+
 
 		$this->result = false;
 		$this->last_query = $sql;
