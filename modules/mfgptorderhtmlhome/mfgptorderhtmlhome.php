@@ -213,9 +213,18 @@ class MfGptorderhtmlHome extends Module
 
 		$products = Product::getProducts($id_lang, 0, 11, 'id_product', 'ASC', $id_category=false, true);
 
+
+		// $product = new Product($idProduct, true, $this->context->language->id);
+
+
+		// $product_stock = StockAvailable::getQuantityAvailableByProduct($id_product);
+		// var_dump($products);
+		// die;
+
 		foreach($products as &$product){
 
-			$product['availability'] = '充足';
+			// $product['availability'] = '充足';
+			$product['product_stock'] = StockAvailable::getQuantityAvailableByProduct($product["id_product"]);
 			// $product['available_for_order'] = '33';
 
 			// var_dump($product);
@@ -224,6 +233,10 @@ class MfGptorderhtmlHome extends Module
 			// var_dump($products[0]['available_for_order']);
 
 		}
+
+		// var_dump("product stock");
+		// var_dump($products);
+		// die;
 
 		// var_dump($products[0]);
 
@@ -308,59 +321,59 @@ class MfGptorderhtmlHome extends Module
 	{
 		$return = true;
 		$html_demo = '<div class="home_center">
-<h3>Welcome to super auto</h3>
-<p class="descripion">Pellentesque cursus, tortor eget vehicula tristique, risus diam ultrices ante, semper dignissim lectus turpis vel purus. Sed leo dui, ultrices non nibh eget, cursus eleifend turpis.</p>
-<div class="row">
-<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
-<div class="hexagon hexagon1">
-<div class="hexagon-in1">
-<div class="hexagon-in2 hexagon_img1">
-<p>anh 1</p>
-</div>
-</div>
-</div>
-<a title="" href="#">Sedans</a>
-<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
-<div class="button btn-default"><a title="" href="#">View More</a></div>
-</div>
-<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
-<div class="hexagon hexagon1">
-<div class="hexagon-in1">
-<div class="hexagon-in2 hexagon_img2">
-<p>anh 2</p>
-</div>
-</div>
-</div>
-<a title="" href="#">Sport Cars</a>
-<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
-<div class="button btn-default"><a title="" href="#">View More</a></div>
-</div>
-<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
-<div class="hexagon hexagon1">
-<div class="hexagon-in1">
-<div class="hexagon-in2 hexagon_img3">
-<p>anh 3</p>
-</div>
-</div>
-</div>
-<a title="" href="#">Pickup & SUVs</a>
-<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
-<div class="button btn-default"><a title="" href="#">View More</a></div>
-</div>
-<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
-<div class="hexagon hexagon1">
-<div class="hexagon-in1">
-<div class="hexagon-in2 hexagon_img4">
-<p>anh 3</p>
-</div>
-</div>
-</div>
-<a title="" href="#">Vans & Trucks</a>
-<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
-<div class="button btn-default"><a title="" href="#">View More</a></div>
-</div>
-</div>
-</div>';
+					<h3>Welcome to super auto</h3>
+					<p class="descripion">Pellentesque cursus, tortor eget vehicula tristique, risus diam ultrices ante, semper dignissim lectus turpis vel purus. Sed leo dui, ultrices non nibh eget, cursus eleifend turpis.</p>
+					<div class="row">
+					<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
+					<div class="hexagon hexagon1">
+					<div class="hexagon-in1">
+					<div class="hexagon-in2 hexagon_img1">
+					<p>anh 1</p>
+					</div>
+					</div>
+					</div>
+					<a title="" href="#">Sedans</a>
+					<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
+					<div class="button btn-default"><a title="" href="#">View More</a></div>
+					</div>
+					<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
+					<div class="hexagon hexagon1">
+					<div class="hexagon-in1">
+					<div class="hexagon-in2 hexagon_img2">
+					<p>anh 2</p>
+					</div>
+					</div>
+					</div>
+					<a title="" href="#">Sport Cars</a>
+					<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
+					<div class="button btn-default"><a title="" href="#">View More</a></div>
+					</div>
+					<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
+					<div class="hexagon hexagon1">
+					<div class="hexagon-in1">
+					<div class="hexagon-in2 hexagon_img3">
+					<p>anh 3</p>
+					</div>
+					</div>
+					</div>
+					<a title="" href="#">Pickup & SUVs</a>
+					<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
+					<div class="button btn-default"><a title="" href="#">View More</a></div>
+					</div>
+					<div class="col-md-3 col-lg-3 col-sm-6 home_detail">
+					<div class="hexagon hexagon1">
+					<div class="hexagon-in1">
+					<div class="hexagon-in2 hexagon_img4">
+					<p>anh 3</p>
+					</div>
+					</div>
+					</div>
+					<a title="" href="#">Vans & Trucks</a>
+					<p class="detail">Duis porttitor, tortor vel posuere laoreet,nulla molestie felis, sed blandit leo.</p>
+					<div class="button btn-default"><a title="" href="#">View More</a></div>
+					</div>
+					</div>
+					</div>';
 		$info = new MfHtmlHome();
 		foreach (Language::getLanguages(false) as $lang)
 			$info->html[$lang['id_lang']] = $html_demo;
