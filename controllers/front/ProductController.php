@@ -948,7 +948,7 @@ class ProductControllerCore extends FrontController
 		$id_lang = Context::getContext()->language->id;
 
 		$sql = 'SELECT pl.name AS product_name, p.price, sa.quantity AS stock
-				FROM `'._DB_PREFIX_.'product` p
+				FROM `'._DB_PREFIX_.'product_shop` p
 				'.Shop::addSqlAssociation('product', 'p').'
 				LEFT JOIN `'._DB_PREFIX_.'product_lang` pl ON (p.`id_product` = pl.`id_product` '.Shop::addSqlRestrictionOnLang('pl').')
 				LEFT JOIN `'._DB_PREFIX_.'stock_available` sa ON (p.id_product = sa.id_product)
@@ -959,6 +959,7 @@ class ProductControllerCore extends FrontController
 
 		// var_dump("sql");
 		// var_dump($sql);
+		// die;
 
     	$result = Db::getInstance()->getRow($sql);
 		// $result = Db::getInstance()->execute($sql);

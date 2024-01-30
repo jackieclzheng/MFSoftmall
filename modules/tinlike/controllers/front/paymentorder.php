@@ -802,6 +802,25 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			var_dump("validate order2");
 			// die;
 
+			// updates stock in shops
+			if (Configuration::get('PS_ADVANCED_STOCK_MANAGEMENT'))
+			{
+				$product_list = $order->getProducts();
+				foreach ($product_list as $product)
+				{
+					// if the available quantities depends on the physical stock
+					if (StockAvailable::dependsOnStock($product['product_id']))
+					{
+						// synchronizes
+						StockAvailable::synchronize($product['product_id'], $order->id_shop);
+					}
+				}
+			}
+
+			var_dump("update order stock");
+			// die;
+
+
 			// Make sure CarRule caches are empty
 			CartRule::cleanCache();
 			foreach ($order_detail_list as $key => $order_detail)
