@@ -524,6 +524,13 @@ class OrderCore extends ObjectModel
 
 	public function getProductsDetail()
 	{
+		// var_dump("order product sql");
+		// var_dump('SELECT *
+		// FROM `'._DB_PREFIX_.'order_detail` od
+		// LEFT JOIN `'._DB_PREFIX_.'product` p ON (p.id_product = od.product_id)
+		// LEFT JOIN `'._DB_PREFIX_.'product_shop` ps ON (ps.id_product = p.id_product AND ps.id_shop = od.id_shop)
+		// WHERE od.`id_order` = '.(int)($this->id));
+
 		return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
 		SELECT *
 		FROM `'._DB_PREFIX_.'order_detail` od
@@ -578,6 +585,9 @@ class OrderCore extends ObjectModel
 	{
 		if (!$products)
 			$products = $this->getProductsDetail();
+
+		// var_dump("order products");	
+		// var_dump($products);
 
 		$customized_datas = Product::getAllCustomizedDatas($this->id_cart);
 

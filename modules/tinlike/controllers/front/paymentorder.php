@@ -610,6 +610,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				throw new PrestaShopException('Can\'t save Order');
 			}
 
+			//  Insert new Order detail list using cart for the current order
+			$order_detail = new OrderDetail(null, null, $this->context);
+			$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, $package_list[$id_address][$id_package]['id_warehouse']);
+			$order_detail_list[] = $order_detail;
+
 			// 根据需要添加其他逻辑，例如处理订单详情、运输信息等
 
 
@@ -800,17 +805,28 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$new_history->addWithemail(true, $extra_vars);
 
 			var_dump("validate order2");
+
+			var_dump("configuration get PS_ADVANCED_STOCK_MANAGEMENT");
+			var_dump(Configuration::get('PS_ADVANCED_STOCK_MANAGEMENT'));
 			// die;
 
 			// updates stock in shops
 			if (Configuration::get('PS_ADVANCED_STOCK_MANAGEMENT'))
 			{
+				var_dump("update order stock0");
+				var_dump("order get products");
+				var_dump($order->getProducts());
 				$product_list = $order->getProducts();
+
+
+				// var_dump("update order stock01");
 				foreach ($product_list as $product)
 				{
+					var_dump("update order stock02");
 					// if the available quantities depends on the physical stock
 					if (StockAvailable::dependsOnStock($product['product_id']))
 					{
+						var_dump("update order stock03");
 						// synchronizes
 						StockAvailable::synchronize($product['product_id'], $order->id_shop);
 					}
