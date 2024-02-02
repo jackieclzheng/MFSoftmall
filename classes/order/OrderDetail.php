@@ -243,15 +243,22 @@ class OrderDetailCore extends ObjectModel
 
 	public function __construct($id = null, $id_lang = null, $context = null)
 	{
+		// var_dump("order detail construct");
 		$this->context = $context;
 		$id_shop = null;
 		if ($this->context != null && isset($this->context->shop))
 			$id_shop = $this->context->shop->id;
+
+		// var_dump("id");
+		// var_dump($id);
 		parent::__construct($id, $id_lang, $id_shop);
 
 		if ($context == null)
 			$context = Context::getContext();
 		$this->context = $context->cloneContext();
+		// var_dump("order detail construct end");
+		// var_dump("order detail");
+		// var_dump($this);
 	}
 
 	public function delete()
@@ -626,6 +633,7 @@ class OrderDetailCore extends ObjectModel
 	*/
 	public function createList(Order $order, Cart $cart, $id_order_state, $product_list, $id_order_invoice = 0, $use_taxes = true, $id_warehouse = 0)
 	{
+		// var_dump("order detail create list"); 
 		$this->vat_address = new Address((int)$order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
 		$this->customer = new Customer((int)$order->id_customer);
 

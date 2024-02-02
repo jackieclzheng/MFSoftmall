@@ -238,6 +238,10 @@ abstract class ObjectModelCore
 						$sql = 'SELECT * FROM `'.pSQL(_DB_PREFIX_.$this->def['table']).'_lang`
 								WHERE `'.bqSQL($this->def['primary']).'` = '.(int)$id
 								.(($this->id_shop && $this->isLangMultishop()) ? ' AND `id_shop` = '.$this->id_shop : '');
+						// var_dump("construct sql");
+						// var_dump($sql);
+						// die;
+						
 						if ($object_datas_lang = ObjectModel::$db->executeS($sql))
 							foreach ($object_datas_lang as $row)
 								foreach ($row as $key => $value)

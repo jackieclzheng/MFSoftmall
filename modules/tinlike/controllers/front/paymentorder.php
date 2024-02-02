@@ -612,8 +612,29 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 			//  Insert new Order detail list using cart for the current order
 			$order_detail = new OrderDetail(null, null, $this->context);
-			$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, $package_list[$id_address][$id_package]['id_warehouse']);
+			var_dump("order detail00");
+			var_dump($order_detail);
+			var_dump("order detail0");
+			// die;
+			var_dump("order detail order");
+			var_dump($order);
+			var_dump("order detail cart");
+			$id_cart = 242;
+			$cart = new Cart($id_cart);
+			var_dump($this->cart);
+			var_dump("order detail order state");
+			var_dump($id_order_state);
+			var_dump("order detail product list");
+			var_dump($order->product_list);
+
+			$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, 0);
+			var_dump("order detail1");
 			$order_detail_list[] = $order_detail;
+
+			var_dump("order detail");
+			var_dump($order_detail_list);
+			die;
+
 
 			// 根据需要添加其他逻辑，例如处理订单详情、运输信息等
 
