@@ -391,7 +391,8 @@
                                             console.log(orderAmountFloat);
 
                                             // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
-                                            var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                            // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                            var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
                                             // 使用 window.location.href 跳转到微信支付链接
                                             console.log(wechatPayUrl);
                                             window.location.href = wechatPayUrl;
@@ -413,8 +414,10 @@
                                             console.log(orderAmountFloat);
 
                                             // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
-                                            var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                            // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                            var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
                                             // 使用 window.location.href 跳转到微信支付链接
+                                            console.log("aliPayUrl");
                                             console.log(aliPayUrl);
                                             window.location.href = aliPayUrl;
                                         }
@@ -428,7 +431,7 @@
                                             var total = productPriceValue * this.value;
                                             // var total = priceNumber * quantity.value;
 
-                                           // var formattedTotal = total.toFixed(2);
+                                           var formattedTotal = total.toFixed(2);
 
                                             // totalPrice.textContent = "订单金额：   ¥" + total;
                                             // totalPrice.textContent = "¥" + total;

@@ -621,10 +621,13 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			var_dump("order detail cart");
 			$id_cart = 242;
 			$cart = new Cart($id_cart);
+			$this->cart = $cart; 
+			var_dump("this cart");
 			var_dump($this->cart);
 			var_dump("order detail order state");
 			var_dump($id_order_state);
 			var_dump("order detail product list");
+			$product_list = $order->getProducts();
 			var_dump($order->product_list);
 
 			$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, 0);
