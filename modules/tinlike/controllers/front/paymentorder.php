@@ -619,7 +619,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			var_dump("order detail order");
 			var_dump($order);
 			var_dump("order detail cart");
-			$id_cart = 242;
+			// $id_cart = 170;
+			$id_cart = 173;
 			$cart = new Cart($id_cart);
 			$this->cart = $cart; 
 			var_dump("this cart");
@@ -627,11 +628,65 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			var_dump("order detail order state");
 			var_dump($id_order_state);
 			var_dump("order detail product list");
-			$product_list = $order->getProducts();
+
+			// $product_list = array(
+			// 	array(
+			// 		'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保60天 - 5刀余额',
+			// 		'price' => '￥39.9',
+			// 		'availability' => '充足',
+			// 		'id_product' => '10',
+			// 		// 'unitPrice' => '10',
+			// 		'id_combination' => '135'
+			// 	),
+			// 	array(
+			// 		'name' => 'ChatGPT个人独享[自动发货] - 封号包补 - 人工注册 - 质保15天 - 5刀余额',
+			// 		'price' => '￥35.9',
+			// 		'availability' => '充足',
+			// 		'id_product' => '15',
+			// 		// 'unitPrice' => '10',
+			// 		'id_combination' => '105'
+			// 	),
+			// 	array(
+			// 		'name' => 'ChatGPT个人独享[自动发货] - 5刀余额 - 无质保 - 适合老手拍 - 无售后',
+			// 		'price' => '￥19.9',
+			// 		'availability' => '充足',
+			// 		'id_product' => '12',
+			// 		// 'unitPrice' => '10',
+			// 		'id_combination' => '103'
+			// 	),
+			// 	array(
+			// 		'name' => 'ChatGPT企业号[自动发货] - 封号包补 - 人工注册 - 质保60天 - 2500刀余额',
+			// 		'price' => '￥7500',
+			// 		'availability' => '充足',
+			// 		'id_product' => '14',
+			// 		// 'unitPrice' => '2500',
+			// 		'id_combination' => '104'
+			// 	),
+			// 	// 添加其他产品信息...
+			// );
+
+			// $product_list = $order->getProducts();
+			// $product_list = Cart::getProducts();
+			// $id_product = 10; 
+			$id_product = 12; 
+			$product_list = $cart->getProducts($id_product);
+
+			// $product_list = $this->getProductById($id_product);
+			// $product_list = $cart->getProducts();
+			// $product_list = Cart::getProducts($id_product);
+			// $product_list = $cart->getPackageList();
+			$order->product_list = $product_list;
+			var_dump("order product list");
 			var_dump($order->product_list);
 
+			// die;
+
 			$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, 0);
+			
+			// die;
+			
 			var_dump("order detail1");
+			var_dump($order_detail);
 			$order_detail_list[] = $order_detail;
 
 			var_dump("order detail");
@@ -1280,4 +1335,81 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// var_dump("validate order end");
 		// die;
 	}
+
+	public function getProductList() {
+		static $cache = array();
+	
+		// 如果缓存存在并且未刷新，则直接返回缓存结果
+		if (isset($cache[$this->id]) && !$flush) {
+			return $cache[$this->id];
+		}
+	
+		// 获取购物车中的产品列表
+		$product_list = $this->getProducts();
+	
+		// 将产品列表保存到缓存中并返回
+		$cache[$this->id] = $product_list;
+		return $product_list;
+	}
+
+	public function getProductById($id_product)
+	{
+		// Build query
+		$sql = new DbQuery();
+
+		// Build SELECT
+		$sql->select('cp.`id_product_attribute`, cp.`id_product`, cp.`quantity` AS cart_quantity, cp.id_shop, pl.`name`, p.`is_virtual`, p.`quantity` AS product_quantity,
+							pl.`description_short`, pl.`available_now`, pl.`available_later`, product_shop.`id_category_default`, p.`id_supplier`,
+							p.`id_manufacturer`, product_shop.`on_sale`, product_shop.`ecotax`, product_shop.`additional_shipping_cost`,
+							product_shop.`available_for_order`, product_shop.`price`, product_shop.`active`, product_shop.`unity`, product_shop.`unit_price_ratio`,
+							stock.`quantity` AS quantity_available, p.`width`, p.`height`, p.`depth`, stock.`out_of_stock`, p.`weight`,
+							p.`date_add`, p.`date_upd`, IFNULL(stock.quantity, 0) as quantity, pl.`link_rewrite`, cl.`link_rewrite` AS category,
+							CONCAT(LPAD(cp.`id_product`, 10, 0), LPAD(IFNULL(cp.`id_product_attribute`, 0), 10, 0), IFNULL(cp.`id_address_delivery`, 0)) AS unique_id, cp.id_address_delivery,
+							product_shop.advanced_stock_management, ps.product_supplier_reference supplier_reference, IFNULL(sp.`reduction_type`, 0) AS reduction_type');
+		
+		// Build FROM
+		$sql->from('cart_product', 'cp');
+
+		// Build JOIN
+		$sql->leftJoin('product', 'p', 'p.`id_product` = cp.`id_product`');
+		$sql->innerJoin('product_shop', 'product_shop', '(product_shop.`id_shop` = cp.`id_shop` AND product_shop.`id_product` = p.`id_product`)');
+		$sql->leftJoin('product_lang', 'pl', '
+			p.`id_product` = pl.`id_product`
+			AND pl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('pl', 'cp.id_shop')
+		);
+
+		$sql->leftJoin('category_lang', 'cl', '
+			product_shop.`id_category_default` = cl.`id_category`
+			AND cl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('cl', 'cp.id_shop') );
+			
+		$sql->leftJoin('product_supplier', 'ps', 'ps.`id_product` = cp.`id_product` AND ps.`id_product_attribute` = cp.`id_product_attribute` AND ps.`id_supplier` = p.`id_supplier`'); 
+		$sql->leftJoin('specific_price', 'sp', 'sp.`id_product` = cp.`id_product`'); 
+		// AND 'sp.`id_shop` = cp.`id_shop` 
+		// @todo test if everything is ok, then refactorise call of this method 
+		$sql->join(Product::sqlStock('cp', 'cp')); // Build WHERE clauses 
+		$sql->where('cp.`id_product` = '.(int)$id_product); $sql->where('p.`id_product` IS NOT NULL'); 
+		// Build GROUP BY 
+		$sql->groupBy('unique_id'); 
+		// Build ORDER BY 
+		$sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC LIMIT 1'); 
+
+		// Execute query 
+		
+		var_dump("get product sql");
+		var_dump($sql);
+
+		$result = Db::getInstance()->executeS($sql); // If no result found, return empty array 
+		if (empty($result)) { 
+			
+			return array(); 
+		} 
+		
+		// Return the first result (since it should be only one) 
+		
+		return $result; 
+
+	}
+
+	
+	
 }

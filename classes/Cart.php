@@ -547,7 +547,9 @@ class CartCore extends ObjectModel
 				p.`upc` AS upc, product_shop.`minimal_quantity` AS minimal_quantity, product_shop.`wholesale_price` wholesale_price'
 			);
 
+		// var_dump("cart get product sql");
 		// var_dump($sql);
+		// die;
 
 		$result = Db::getInstance()->executeS($sql);
 		// var_dump("cart resutls");

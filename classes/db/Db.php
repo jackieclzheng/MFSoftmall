@@ -328,6 +328,7 @@ abstract class DbCore
 		if ($sql instanceof DbQuery)
 			$sql = $sql->build();
 
+		// var_dump("query sql");
 		// var_dump($sql);
 
 		$this->result = $this->_query($sql);

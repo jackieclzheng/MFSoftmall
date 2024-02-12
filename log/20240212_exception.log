@@ -1,0 +1,10 @@
+*ERROR* 	2024/02/12 - 01:17:11: Property OrderDetail->product_price is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 01:21:47: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 01:27:13: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 01:37:14: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 02:01:14: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 02:11:04: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 02:19:31: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 02:22:07: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 02:39:23: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
+*ERROR* 	2024/02/12 - 02:52:12: Property OrderDetail->product_name is empty at line 927 in file classes/ObjectModel.php
