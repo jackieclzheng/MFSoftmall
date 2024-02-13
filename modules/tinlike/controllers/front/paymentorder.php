@@ -610,6 +610,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				throw new PrestaShopException('Can\'t save Order');
 			}
 
+			// die;
+
 			//  Insert new Order detail list using cart for the current order
 			$order_detail = new OrderDetail(null, null, $this->context);
 			var_dump("order detail00");
@@ -668,10 +670,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// $product_list = $order->getProducts();
 			// $product_list = Cart::getProducts();
 			// $id_product = 10; 
-			$id_product = 12; 
-			$product_list = $cart->getProducts($id_product);
+			$id_product = 15; 
+			// $product_list = $cart->getProducts($id_product);
 
-			// $product_list = $this->getProductById($id_product);
+			$product_list = $this->getProductById($id_product);
 			// $product_list = $cart->getProducts();
 			// $product_list = Cart::getProducts($id_product);
 			// $product_list = $cart->getPackageList();
@@ -691,7 +693,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 			var_dump("order detail");
 			var_dump($order_detail_list);
-			die;
+			// die;
 
 
 			// 根据需要添加其他逻辑，例如处理订单详情、运输信息等
@@ -1305,7 +1307,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				}
 			} // End foreach $order_detail_list
 
-			var_dump("validate order2");
+			var_dump("validate order22");
 			// Update Order Details Tax in case cart rules have free shipping
 			foreach ($order->getOrderDetailList() as $detail)
 			{
@@ -1336,24 +1338,35 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// die;
 	}
 
-	public function getProductList() {
-		static $cache = array();
+	// public function getProductList() {
+	// 	static $cache = array();
 	
-		// 如果缓存存在并且未刷新，则直接返回缓存结果
-		if (isset($cache[$this->id]) && !$flush) {
-			return $cache[$this->id];
-		}
+	// 	// 如果缓存存在并且未刷新，则直接返回缓存结果
+	// 	if (isset($cache[$this->id]) && !$flush) {
+	// 		return $cache[$this->id];
+	// 	}
 	
-		// 获取购物车中的产品列表
-		$product_list = $this->getProducts();
+	// 	// 获取购物车中的产品列表
+	// 	$product_list = $this->getProducts();
 	
-		// 将产品列表保存到缓存中并返回
-		$cache[$this->id] = $product_list;
-		return $product_list;
-	}
+	// 	// 将产品列表保存到缓存中并返回
+	// 	$cache[$this->id] = $product_list;
+	// 	return $product_list;
+	// }
 
 	public function getProductById($id_product)
 	{
+		
+		$this->context = Context::getContext();
+
+		var_dump("this context");
+		var_dump($this->context);
+		// $id_lang = $this->context->id_lang;
+		// $id_lang = $this->context->language->id;
+		$id_lang = 1;
+		var_dump("id lang");
+		var_dump($id_lang);
+		// die;
 		// Build query
 		$sql = new DbQuery();
 
@@ -1370,13 +1383,17 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// Build FROM
 		$sql->from('cart_product', 'cp');
 
+		
+
 		// Build JOIN
 		$sql->leftJoin('product', 'p', 'p.`id_product` = cp.`id_product`');
 		$sql->innerJoin('product_shop', 'product_shop', '(product_shop.`id_shop` = cp.`id_shop` AND product_shop.`id_product` = p.`id_product`)');
 		$sql->leftJoin('product_lang', 'pl', '
 			p.`id_product` = pl.`id_product`
-			AND pl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('pl', 'cp.id_shop')
+			AND pl.`id_lang` = '.(int)$id_lang
 		);
+
+		// AND pl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('pl', 'cp.id_shop')
 
 		$sql->leftJoin('category_lang', 'cl', '
 			product_shop.`id_category_default` = cl.`id_category`
@@ -1392,11 +1409,12 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$sql->groupBy('unique_id'); 
 		// Build ORDER BY 
 		$sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC LIMIT 1'); 
+		// $sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC');
 
 		// Execute query 
 		
-		var_dump("get product sql");
-		var_dump($sql);
+		// var_dump("get product sql");
+		// var_dump($sql);
 
 		$result = Db::getInstance()->executeS($sql); // If no result found, return empty array 
 		if (empty($result)) { 

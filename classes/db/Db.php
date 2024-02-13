@@ -408,14 +408,24 @@ abstract class DbCore
 			
 			$data[0]["invoice_date"] = "1000-01-01 00:00:00";
 			$data[0]["delivery_date"] = "1000-01-01 00:00:00";
-			$data[0]["reference"] = "orders";
+			// $data[0]["reference"] = "orders";
 
 			// var_dump("order creation data");
 			// var_dump($data);
 			// die;
 
+		}
+		else if ($table == "ps_order_detail") {
+
+			$data[0]["download_deadline"] = "1008-01-01 00:00:00";
 
 		}
+
+		// if ($orig_path && !$file = PrestaShopAutoload::getInstance()->getClassPath($classname))
+		// 	return true;
+		// else if (!$orig_path && Module::getModuleIdByName($classname))
+		// 	$path = 'modules'.DIRECTORY_SEPARATOR.$classname.DIRECTORY_SEPARATOR.$classname.'.php';
+
 		
 
 		// var_dump($data[0]["invoice_date"]);

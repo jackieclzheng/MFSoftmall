@@ -634,18 +634,45 @@ class OrderDetailCore extends ObjectModel
 	public function createList(Order $order, Cart $cart, $id_order_state, $product_list, $id_order_invoice = 0, $use_taxes = true, $id_warehouse = 0)
 	{
 		// var_dump("order detail create list"); 
+		// die;
+		
 		$this->vat_address = new Address((int)$order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
 		$this->customer = new Customer((int)$order->id_customer);
+
+		// var_dump("order detail create list1"); 
+		// die;
 
 		$this->id_order = $order->id;
 		$this->outOfStock = false;
 
+		// var_dump("order detail create list2"); 
+		// die;
+
+		// var_dump("order detail product list");
+		// var_dump($product_list);
+		// die;
+
+
 		foreach ($product_list as $product)
 			$this->create($order, $cart, $product, $id_order_state, $id_order_invoice, $use_taxes, $id_warehouse);
 
+		// var_dump("order detail create list3"); 
+		// die;
+		
 		unset($this->vat_address);
+
+		// var_dump("order detail create list4"); 
+		// die;
+
 		unset($products);
+
+		// var_dump("order detail create list5"); 
+		// die;
+
 		unset($this->customer);
+
+		// var_dump("order detail create list6"); 
+		// die;
 	}
 
 	/**

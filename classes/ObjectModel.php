@@ -453,6 +453,11 @@ abstract class ObjectModelCore
 	 */
 	public function save($null_values = false, $autodate = true)
 	{
+		// var_dump("object model save");
+		// var_dump("this id");
+		// var_dump((int)$this->id);
+
+		// die;
 		return (int)$this->id > 0 ? $this->update($null_values) : $this->add($autodate, $null_values);
 	}
 
@@ -512,6 +517,7 @@ abstract class ObjectModelCore
 			// var_dump($result);
 			return false;
 
+		// var_dump("object model order6-2");
 		// var_dump($result);	
 		// var_dump("object model order7");
 
@@ -520,6 +526,7 @@ abstract class ObjectModelCore
 
 		// var_dump("object model order8");
 		// var_dump($this->def['table']);
+		// die;
 
 		// Database insertion for multishop fields related to the object
 		if (Shop::isTableAssociated($this->def['table']))
