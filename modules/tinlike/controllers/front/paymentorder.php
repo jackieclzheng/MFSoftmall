@@ -670,10 +670,28 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// $product_list = $order->getProducts();
 			// $product_list = Cart::getProducts();
 			// $id_product = 10; 
-			$id_product = 15; 
+			// $id_product = 15; 
+			// $id_product = Tools::get();
+
+			var_dump("tools product id");
+			var_dump(Tools::getValue('productId'));
+			// die;
+
+			var_dump("tools quantity");
+			var_dump(Tools::getValue('quantity'));
+
+			// die;
+
+			$id_product = Tools::getValue('productId');
+
+
 			// $product_list = $cart->getProducts($id_product);
 
 			$product_list = $this->getProductById($id_product);
+
+			$cart_quantity = Tools::getValue('quantity');
+			$product_list[0]["cart_quantity"] = $cart_quantity;
+
 			// $product_list = $cart->getProducts();
 			// $product_list = Cart::getProducts($id_product);
 			// $product_list = $cart->getPackageList();
@@ -919,393 +937,403 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 
 			// Make sure CarRule caches are empty
-			CartRule::cleanCache();
-			foreach ($order_detail_list as $key => $order_detail)
-			{
-				// var_dump("validate order3");
-				// die;
-				$order = $order_list[$key];
-				if (!$order_creation_failed && isset($order->id))
-				{
-					if (!$secure_key)
-						$message .= '<br />'.Tools::displayError('Warning: the secure key is empty, check your payment account before validation');
-					// Optional message to attach to this order
-					if (isset($message) & !empty($message))
-					{
-						$msg = new Message();
-						$message = strip_tags($message, '<br>');
-						if (Validate::isCleanHtml($message))
-						{
-							if (self::DEBUG_MODE)
-								PrestaShopLogger::addLog('PaymentModule::validateOrder - Message is about to be added', 1, null, 'Cart', (int)$id_cart, true);
-							$msg->message = $message;
-							$msg->id_order = intval($order->id);
-							$msg->private = 1;
-							$msg->add();
-						}
-					}
+			// CartRule::cleanCache();
+			// foreach ($order_detail_list as $key => $order_detail)
+			// {
+			// 	// var_dump("validate order3");
+			// 	// die;
+			// 	$order = $order_list[$key];
+			// 	var_dump("order detail list for each");
+			// 	var_dump("order detail list for each order");
+			// 	var_dump($order);
+			// 	var_dump("order detail list for each order list");
+			// 	var_dump($order_list);
+			// 	var_dump("order detail list for each order id");
+			// 	var_dump($order->id);
+			// 	var_dump("order detail list for each order creation failed");
+			// 	var_dump($order_creation_failed);
+			// 	// die;
+			// 	if (!$order_creation_failed && isset($order->id))
+			// 	{
+			// 		if (!$secure_key)
+			// 			$message .= '<br />'.Tools::displayError('Warning: the secure key is empty, check your payment account before validation');
+			// 		// Optional message to attach to this order
+			// 		if (isset($message) & !empty($message))
+			// 		{
+			// 			$msg = new Message();
+			// 			$message = strip_tags($message, '<br>');
+			// 			if (Validate::isCleanHtml($message))
+			// 			{
+			// 				if (self::DEBUG_MODE)
+			// 					PrestaShopLogger::addLog('PaymentModule::validateOrder - Message is about to be added', 1, null, 'Cart', (int)$id_cart, true);
+			// 				$msg->message = $message;
+			// 				$msg->id_order = intval($order->id);
+			// 				$msg->private = 1;
+			// 				$msg->add();
+			// 			}
+			// 		}
 
-					// Insert new Order detail list using cart for the current order
-					//$orderDetail = new OrderDetail(null, null, $this->context);
-					//$orderDetail->createList($order, $this->context->cart, $id_order_state);
+			// 		// Insert new Order detail list using cart for the current order
+			// 		//$orderDetail = new OrderDetail(null, null, $this->context);
+			// 		//$orderDetail->createList($order, $this->context->cart, $id_order_state);
 
-					// Construct order detail table for the email
-					$products_list = '';
-					$virtual_product = true;
+			// 		// Construct order detail table for the email
+			// 		$products_list = '';
+			// 		$virtual_product = true;
 
-					$product_var_tpl_list = array();
-					foreach ($order->product_list as $product)
-					{
-						$price = Product::getPriceStatic((int)$product['id_product'], false, ($product['id_product_attribute'] ? (int)$product['id_product_attribute'] : null), 6, null, false, true, $product['cart_quantity'], false, (int)$order->id_customer, (int)$order->id_cart, (int)$order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
-						$price_wt = Product::getPriceStatic((int)$product['id_product'], true, ($product['id_product_attribute'] ? (int)$product['id_product_attribute'] : null), 2, null, false, true, $product['cart_quantity'], false, (int)$order->id_customer, (int)$order->id_cart, (int)$order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
+			// 		$product_var_tpl_list = array();
+			// 		foreach ($order->product_list as $product)
+			// 		{
+			// 			$price = Product::getPriceStatic((int)$product['id_product'], false, ($product['id_product_attribute'] ? (int)$product['id_product_attribute'] : null), 6, null, false, true, $product['cart_quantity'], false, (int)$order->id_customer, (int)$order->id_cart, (int)$order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
+			// 			$price_wt = Product::getPriceStatic((int)$product['id_product'], true, ($product['id_product_attribute'] ? (int)$product['id_product_attribute'] : null), 2, null, false, true, $product['cart_quantity'], false, (int)$order->id_customer, (int)$order->id_cart, (int)$order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
 
-						$product_price = Product::getTaxCalculationMethod() == PS_TAX_EXC ? Tools::ps_round($price, 2) : $price_wt;
+			// 			$product_price = Product::getTaxCalculationMethod() == PS_TAX_EXC ? Tools::ps_round($price, 2) : $price_wt;
 
-						$product_var_tpl = array(
-							'reference' => $product['reference'],
-							'name' => $product['name'].(isset($product['attributes']) ? ' - '.$product['attributes'] : ''),
-							'unit_price' => Tools::displayPrice($product_price, $this->context->currency, false),
-							'price' => Tools::displayPrice($product_price * $product['quantity'], $this->context->currency, false),
-							'quantity' => $product['quantity'],
-							'customization' => array()
-						);
+			// 			$product_var_tpl = array(
+			// 				'reference' => $product['reference'],
+			// 				'name' => $product['name'].(isset($product['attributes']) ? ' - '.$product['attributes'] : ''),
+			// 				'unit_price' => Tools::displayPrice($product_price, $this->context->currency, false),
+			// 				'price' => Tools::displayPrice($product_price * $product['quantity'], $this->context->currency, false),
+			// 				'quantity' => $product['quantity'],
+			// 				'customization' => array()
+			// 			);
 
-						$customized_datas = Product::getAllCustomizedDatas((int)$order->id_cart);
-						if (isset($customized_datas[$product['id_product']][$product['id_product_attribute']]))
-						{
-							$product_var_tpl['customization'] = array();
-							foreach ($customized_datas[$product['id_product']][$product['id_product_attribute']][$order->id_address_delivery] as $customization)
-							{
-								$customization_text = '';
-								if (isset($customization['datas'][Product::CUSTOMIZE_TEXTFIELD]))
-									foreach ($customization['datas'][Product::CUSTOMIZE_TEXTFIELD] as $text)
-										$customization_text .= $text['name'].': '.$text['value'].'<br />';
+			// 			$customized_datas = Product::getAllCustomizedDatas((int)$order->id_cart);
+			// 			if (isset($customized_datas[$product['id_product']][$product['id_product_attribute']]))
+			// 			{
+			// 				$product_var_tpl['customization'] = array();
+			// 				foreach ($customized_datas[$product['id_product']][$product['id_product_attribute']][$order->id_address_delivery] as $customization)
+			// 				{
+			// 					$customization_text = '';
+			// 					if (isset($customization['datas'][Product::CUSTOMIZE_TEXTFIELD]))
+			// 						foreach ($customization['datas'][Product::CUSTOMIZE_TEXTFIELD] as $text)
+			// 							$customization_text .= $text['name'].': '.$text['value'].'<br />';
 
-								if (isset($customization['datas'][Product::CUSTOMIZE_FILE]))
-									$customization_text .= sprintf(Tools::displayError('%d image(s)'), count($customization['datas'][Product::CUSTOMIZE_FILE])).'<br />';
+			// 					if (isset($customization['datas'][Product::CUSTOMIZE_FILE]))
+			// 						$customization_text .= sprintf(Tools::displayError('%d image(s)'), count($customization['datas'][Product::CUSTOMIZE_FILE])).'<br />';
 
-								$customization_quantity = (int)$product['customization_quantity'];
+			// 					$customization_quantity = (int)$product['customization_quantity'];
 
-								$product_var_tpl['customization'][] = array(
-									'customization_text' => $customization_text,
-									'customization_quantity' => $customization_quantity,
-									'quantity' => Tools::displayPrice($customization_quantity * $product_price, $this->context->currency, false)
-								);
-							}
-						}
+			// 					$product_var_tpl['customization'][] = array(
+			// 						'customization_text' => $customization_text,
+			// 						'customization_quantity' => $customization_quantity,
+			// 						'quantity' => Tools::displayPrice($customization_quantity * $product_price, $this->context->currency, false)
+			// 					);
+			// 				}
+			// 			}
 
-						$product_var_tpl_list[] = $product_var_tpl;
-						// Check if is not a virutal product for the displaying of shipping
-						if (!$product['is_virtual'])
-							$virtual_product &= false;
+			// 			$product_var_tpl_list[] = $product_var_tpl;
+			// 			// Check if is not a virutal product for the displaying of shipping
+			// 			if (!$product['is_virtual'])
+			// 				$virtual_product &= false;
 
-					} // end foreach ($products)
+			// 		} // end foreach ($products)
 
-					$product_list_txt = '';
-					$product_list_html = '';
-					if (count($product_var_tpl_list) > 0)
-					{
-						$product_list_txt = $this->getEmailTemplateContent('order_conf_product_list.txt', Mail::TYPE_TEXT, $product_var_tpl_list);
-						$product_list_html = $this->getEmailTemplateContent('order_conf_product_list.tpl', Mail::TYPE_HTML, $product_var_tpl_list);
-					}
+			// 		$product_list_txt = '';
+			// 		$product_list_html = '';
+			// 		if (count($product_var_tpl_list) > 0)
+			// 		{
+			// 			$product_list_txt = $this->getEmailTemplateContent('order_conf_product_list.txt', Mail::TYPE_TEXT, $product_var_tpl_list);
+			// 			$product_list_html = $this->getEmailTemplateContent('order_conf_product_list.tpl', Mail::TYPE_HTML, $product_var_tpl_list);
+			// 		}
 
-					$cart_rules_list = array();
-					$total_reduction_value_ti = 0;
-					$total_reduction_value_tex = 0;
-					foreach ($cart_rules as $cart_rule)
-					{
-						$package = array('id_carrier' => $order->id_carrier, 'id_address' => $order->id_address_delivery, 'products' => $order->product_list);
-						$values = array(
-							'tax_incl' => $cart_rule['obj']->getContextualValue(true, $this->context, CartRule::FILTER_ACTION_ALL_NOCAP, $package),
-							'tax_excl' => $cart_rule['obj']->getContextualValue(false, $this->context, CartRule::FILTER_ACTION_ALL_NOCAP, $package)
-						);
+			// 		$cart_rules_list = array();
+			// 		$total_reduction_value_ti = 0;
+			// 		$total_reduction_value_tex = 0;
+			// 		foreach ($cart_rules as $cart_rule)
+			// 		{
+			// 			$package = array('id_carrier' => $order->id_carrier, 'id_address' => $order->id_address_delivery, 'products' => $order->product_list);
+			// 			$values = array(
+			// 				'tax_incl' => $cart_rule['obj']->getContextualValue(true, $this->context, CartRule::FILTER_ACTION_ALL_NOCAP, $package),
+			// 				'tax_excl' => $cart_rule['obj']->getContextualValue(false, $this->context, CartRule::FILTER_ACTION_ALL_NOCAP, $package)
+			// 			);
 
-						// If the reduction is not applicable to this order, then continue with the next one
-						if (!$values['tax_excl'])
-							continue;
+			// 			// If the reduction is not applicable to this order, then continue with the next one
+			// 			if (!$values['tax_excl'])
+			// 				continue;
 
-						// IF
-						//     This is not multi-shipping
-						//     The value of the voucher is greater than the total of the order
-						//     Partial use is allowed
-						//     This is an "amount" reduction, not a reduction in % or a gift
-						// THEN
-						//     The voucher is cloned with a new value corresponding to the remainder
-						if (count($order_list) == 1 && $values['tax_incl'] > ($order->total_products_wt - $total_reduction_value_ti) && $cart_rule['obj']->partial_use == 1 && $cart_rule['obj']->reduction_amount > 0)
-						{
-							// Create a new voucher from the original
-							$voucher = new CartRule($cart_rule['obj']->id); // We need to instantiate the CartRule without lang parameter to allow saving it
-							unset($voucher->id);
+			// 			// IF
+			// 			//     This is not multi-shipping
+			// 			//     The value of the voucher is greater than the total of the order
+			// 			//     Partial use is allowed
+			// 			//     This is an "amount" reduction, not a reduction in % or a gift
+			// 			// THEN
+			// 			//     The voucher is cloned with a new value corresponding to the remainder
+			// 			if (count($order_list) == 1 && $values['tax_incl'] > ($order->total_products_wt - $total_reduction_value_ti) && $cart_rule['obj']->partial_use == 1 && $cart_rule['obj']->reduction_amount > 0)
+			// 			{
+			// 				// Create a new voucher from the original
+			// 				$voucher = new CartRule($cart_rule['obj']->id); // We need to instantiate the CartRule without lang parameter to allow saving it
+			// 				unset($voucher->id);
 
-							// Set a new voucher code
-							$voucher->code = empty($voucher->code) ? substr(md5($order->id.'-'.$order->id_customer.'-'.$cart_rule['obj']->id), 0, 16) : $voucher->code.'-2';
-							if (preg_match('/\-([0-9]{1,2})\-([0-9]{1,2})$/', $voucher->code, $matches) && $matches[1] == $matches[2])
-								$voucher->code = preg_replace('/'.$matches[0].'$/', '-'.(intval($matches[1]) + 1), $voucher->code);
+			// 				// Set a new voucher code
+			// 				$voucher->code = empty($voucher->code) ? substr(md5($order->id.'-'.$order->id_customer.'-'.$cart_rule['obj']->id), 0, 16) : $voucher->code.'-2';
+			// 				if (preg_match('/\-([0-9]{1,2})\-([0-9]{1,2})$/', $voucher->code, $matches) && $matches[1] == $matches[2])
+			// 					$voucher->code = preg_replace('/'.$matches[0].'$/', '-'.(intval($matches[1]) + 1), $voucher->code);
 
-							// Set the new voucher value
-							if ($voucher->reduction_tax)
-							{
-								$voucher->reduction_amount = ($total_reduction_value_ti + $values['tax_incl']) - $order->total_products_wt;
+			// 				// Set the new voucher value
+			// 				if ($voucher->reduction_tax)
+			// 				{
+			// 					$voucher->reduction_amount = ($total_reduction_value_ti + $values['tax_incl']) - $order->total_products_wt;
 
-								// Add total shipping amout only if reduction amount > total shipping
-								if ($voucher->free_shipping == 1 && $voucher->reduction_amount >= $order->total_shipping_tax_incl)
-									$voucher->reduction_amount -= $order->total_shipping_tax_incl;
-							}
-							else
-							{
-								$voucher->reduction_amount =  ($total_reduction_value_tex + $values['tax_excl']) - $order->total_products;
+			// 					// Add total shipping amout only if reduction amount > total shipping
+			// 					if ($voucher->free_shipping == 1 && $voucher->reduction_amount >= $order->total_shipping_tax_incl)
+			// 						$voucher->reduction_amount -= $order->total_shipping_tax_incl;
+			// 				}
+			// 				else
+			// 				{
+			// 					$voucher->reduction_amount =  ($total_reduction_value_tex + $values['tax_excl']) - $order->total_products;
 
-								// Add total shipping amout only if reduction amount > total shipping
-								if ($voucher->free_shipping == 1 && $voucher->reduction_amount >= $order->total_shipping_tax_excl)
-									$voucher->reduction_amount -= $order->total_shipping_tax_excl;
-							}
-							if ($voucher->reduction_amount <= 0)
-								continue;
+			// 					// Add total shipping amout only if reduction amount > total shipping
+			// 					if ($voucher->free_shipping == 1 && $voucher->reduction_amount >= $order->total_shipping_tax_excl)
+			// 						$voucher->reduction_amount -= $order->total_shipping_tax_excl;
+			// 				}
+			// 				if ($voucher->reduction_amount <= 0)
+			// 					continue;
 
-							$voucher->id_customer = $order->id_customer;
-							$voucher->quantity = 1;
-							$voucher->quantity_per_user = 1;
-							$voucher->free_shipping = 0;
-							if ($voucher->add())
-							{
-								// If the voucher has conditions, they are now copied to the new voucher
-								CartRule::copyConditions($cart_rule['obj']->id, $voucher->id);
+			// 				$voucher->id_customer = $order->id_customer;
+			// 				$voucher->quantity = 1;
+			// 				$voucher->quantity_per_user = 1;
+			// 				$voucher->free_shipping = 0;
+			// 				if ($voucher->add())
+			// 				{
+			// 					// If the voucher has conditions, they are now copied to the new voucher
+			// 					CartRule::copyConditions($cart_rule['obj']->id, $voucher->id);
 
-								$params = array(
-									'{voucher_amount}' => Tools::displayPrice($voucher->reduction_amount, $this->context->currency, false),
-									'{voucher_num}' => $voucher->code,
-									'{firstname}' => $this->context->customer->firstname,
-									'{lastname}' => $this->context->customer->lastname,
-									'{id_order}' => $order->reference,
-									'{order_name}' => $order->getUniqReference()
-								);
-								Mail::Send(
-									(int)$order->id_lang,
-									'voucher',
-									sprintf(Mail::l('New voucher for your order %s', (int)$order->id_lang), $order->reference),
-									$params,
-									$this->context->customer->email,
-									$this->context->customer->firstname.' '.$this->context->customer->lastname,
-									null, null, null, null, _PS_MAIL_DIR_, false, (int)$order->id_shop
-								);
-							}
+			// 					$params = array(
+			// 						'{voucher_amount}' => Tools::displayPrice($voucher->reduction_amount, $this->context->currency, false),
+			// 						'{voucher_num}' => $voucher->code,
+			// 						'{firstname}' => $this->context->customer->firstname,
+			// 						'{lastname}' => $this->context->customer->lastname,
+			// 						'{id_order}' => $order->reference,
+			// 						'{order_name}' => $order->getUniqReference()
+			// 					);
+			// 					Mail::Send(
+			// 						(int)$order->id_lang,
+			// 						'voucher',
+			// 						sprintf(Mail::l('New voucher for your order %s', (int)$order->id_lang), $order->reference),
+			// 						$params,
+			// 						$this->context->customer->email,
+			// 						$this->context->customer->firstname.' '.$this->context->customer->lastname,
+			// 						null, null, null, null, _PS_MAIL_DIR_, false, (int)$order->id_shop
+			// 					);
+			// 				}
 
-							$values['tax_incl'] = $order->total_products_wt - $total_reduction_value_ti;
-							$values['tax_excl'] = $order->total_products - $total_reduction_value_tex;
+			// 				$values['tax_incl'] = $order->total_products_wt - $total_reduction_value_ti;
+			// 				$values['tax_excl'] = $order->total_products - $total_reduction_value_tex;
 
-						}
-						$total_reduction_value_ti += $values['tax_incl'];
-						$total_reduction_value_tex += $values['tax_excl'];
+			// 			}
+			// 			$total_reduction_value_ti += $values['tax_incl'];
+			// 			$total_reduction_value_tex += $values['tax_excl'];
 
-						$order->addCartRule($cart_rule['obj']->id, $cart_rule['obj']->name, $values, 0, $cart_rule['obj']->free_shipping);
+			// 			$order->addCartRule($cart_rule['obj']->id, $cart_rule['obj']->name, $values, 0, $cart_rule['obj']->free_shipping);
 
-						if ($id_order_state != Configuration::get('PS_OS_ERROR') && $id_order_state != Configuration::get('PS_OS_CANCELED') && !in_array($cart_rule['obj']->id, $cart_rule_used))
-						{
-							$cart_rule_used[] = $cart_rule['obj']->id;
+			// 			if ($id_order_state != Configuration::get('PS_OS_ERROR') && $id_order_state != Configuration::get('PS_OS_CANCELED') && !in_array($cart_rule['obj']->id, $cart_rule_used))
+			// 			{
+			// 				$cart_rule_used[] = $cart_rule['obj']->id;
 
-							// Create a new instance of Cart Rule without id_lang, in order to update its quantity
-							$cart_rule_to_update = new CartRule($cart_rule['obj']->id);
-							$cart_rule_to_update->quantity = max(0, $cart_rule_to_update->quantity - 1);
-							$cart_rule_to_update->update();
-						}
+			// 				// Create a new instance of Cart Rule without id_lang, in order to update its quantity
+			// 				$cart_rule_to_update = new CartRule($cart_rule['obj']->id);
+			// 				$cart_rule_to_update->quantity = max(0, $cart_rule_to_update->quantity - 1);
+			// 				$cart_rule_to_update->update();
+			// 			}
 
-						$cart_rules_list[] = array(
-							'voucher_name' => $cart_rule['obj']->name,
-							'voucher_reduction' => ($values['tax_incl'] != 0.00 ? '-' : '').Tools::displayPrice($values['tax_incl'], $this->context->currency, false)
-						);
-					}
+			// 			$cart_rules_list[] = array(
+			// 				'voucher_name' => $cart_rule['obj']->name,
+			// 				'voucher_reduction' => ($values['tax_incl'] != 0.00 ? '-' : '').Tools::displayPrice($values['tax_incl'], $this->context->currency, false)
+			// 			);
+			// 		}
 
-					$cart_rules_list_txt = '';
-					$cart_rules_list_html = '';
-					if (count($cart_rules_list) > 0)
-					{
-						$cart_rules_list_txt = $this->getEmailTemplateContent('order_conf_cart_rules.txt', Mail::TYPE_TEXT, $cart_rules_list);
-						$cart_rules_list_html = $this->getEmailTemplateContent('order_conf_cart_rules.tpl', Mail::TYPE_HTML, $cart_rules_list);
-					}
+			// 		$cart_rules_list_txt = '';
+			// 		$cart_rules_list_html = '';
+			// 		if (count($cart_rules_list) > 0)
+			// 		{
+			// 			$cart_rules_list_txt = $this->getEmailTemplateContent('order_conf_cart_rules.txt', Mail::TYPE_TEXT, $cart_rules_list);
+			// 			$cart_rules_list_html = $this->getEmailTemplateContent('order_conf_cart_rules.tpl', Mail::TYPE_HTML, $cart_rules_list);
+			// 		}
 
-					// Specify order id for message
-					$old_message = Message::getMessageByCartId((int)$this->context->cart->id);
-					if ($old_message)
-					{
-						$update_message = new Message((int)$old_message['id_message']);
-						$update_message->id_order = (int)$order->id;
-						$update_message->update();
+			// 		// Specify order id for message
+			// 		$old_message = Message::getMessageByCartId((int)$this->context->cart->id);
+			// 		if ($old_message)
+			// 		{
+			// 			$update_message = new Message((int)$old_message['id_message']);
+			// 			$update_message->id_order = (int)$order->id;
+			// 			$update_message->update();
 
-						// Add this message in the customer thread
-						$customer_thread = new CustomerThread();
-						$customer_thread->id_contact = 0;
-						$customer_thread->id_customer = (int)$order->id_customer;
-						$customer_thread->id_shop = (int)$this->context->shop->id;
-						$customer_thread->id_order = (int)$order->id;
-						$customer_thread->id_lang = (int)$this->context->language->id;
-						$customer_thread->email = $this->context->customer->email;
-						$customer_thread->status = 'open';
-						$customer_thread->token = Tools::passwdGen(12);
-						$customer_thread->add();
+			// 			// Add this message in the customer thread
+			// 			$customer_thread = new CustomerThread();
+			// 			$customer_thread->id_contact = 0;
+			// 			$customer_thread->id_customer = (int)$order->id_customer;
+			// 			$customer_thread->id_shop = (int)$this->context->shop->id;
+			// 			$customer_thread->id_order = (int)$order->id;
+			// 			$customer_thread->id_lang = (int)$this->context->language->id;
+			// 			$customer_thread->email = $this->context->customer->email;
+			// 			$customer_thread->status = 'open';
+			// 			$customer_thread->token = Tools::passwdGen(12);
+			// 			$customer_thread->add();
 
-						$customer_message = new CustomerMessage();
-						$customer_message->id_customer_thread = $customer_thread->id;
-						$customer_message->id_employee = 0;
-						$customer_message->message = $update_message->message;
-						$customer_message->private = 0;
+			// 			$customer_message = new CustomerMessage();
+			// 			$customer_message->id_customer_thread = $customer_thread->id;
+			// 			$customer_message->id_employee = 0;
+			// 			$customer_message->message = $update_message->message;
+			// 			$customer_message->private = 0;
 
-						if (!$customer_message->add())
-							$this->errors[] = Tools::displayError('An error occurred while saving message');
-					}
+			// 			if (!$customer_message->add())
+			// 				$this->errors[] = Tools::displayError('An error occurred while saving message');
+			// 		}
 
-					if (self::DEBUG_MODE)
-						PrestaShopLogger::addLog('PaymentModule::validateOrder - Hook validateOrder is about to be called', 1, null, 'Cart', (int)$id_cart, true);
+			// 		if (self::DEBUG_MODE)
+			// 			PrestaShopLogger::addLog('PaymentModule::validateOrder - Hook validateOrder is about to be called', 1, null, 'Cart', (int)$id_cart, true);
 
-					// Hook validate order
-					Hook::exec('actionValidateOrder', array(
-						'cart' => $this->context->cart,
-						'order' => $order,
-						'customer' => $this->context->customer,
-						'currency' => $this->context->currency,
-						'orderStatus' => $order_status
-					));
+			// 		// Hook validate order
+			// 		Hook::exec('actionValidateOrder', array(
+			// 			'cart' => $this->context->cart,
+			// 			'order' => $order,
+			// 			'customer' => $this->context->customer,
+			// 			'currency' => $this->context->currency,
+			// 			'orderStatus' => $order_status
+			// 		));
 
-					foreach ($this->context->cart->getProducts() as $product)
-						if ($order_status->logable)
-							ProductSale::addProductSale((int)$product['id_product'], (int)$product['cart_quantity']);
+			// 		foreach ($this->context->cart->getProducts() as $product)
+			// 			if ($order_status->logable)
+			// 				ProductSale::addProductSale((int)$product['id_product'], (int)$product['cart_quantity']);
 
-					if (self::DEBUG_MODE)
-						PrestaShopLogger::addLog('PaymentModule::validateOrder - Order Status is about to be added', 1, null, 'Cart', (int)$id_cart, true);
+			// 		if (self::DEBUG_MODE)
+			// 			PrestaShopLogger::addLog('PaymentModule::validateOrder - Order Status is about to be added', 1, null, 'Cart', (int)$id_cart, true);
 
-					// Set the order status
-					$new_history = new OrderHistory();
-					$new_history->id_order = (int)$order->id;
-					$new_history->changeIdOrderState((int)$id_order_state, $order, true);
-					$new_history->addWithemail(true, $extra_vars);
+			// 		// Set the order status
+			// 		$new_history = new OrderHistory();
+			// 		$new_history->id_order = (int)$order->id;
+			// 		$new_history->changeIdOrderState((int)$id_order_state, $order, true);
+			// 		$new_history->addWithemail(true, $extra_vars);
 
-					// Switch to back order if needed
-					if (Configuration::get('PS_STOCK_MANAGEMENT') && $order_detail->getStockState())
-					{
-						$history = new OrderHistory();
-						$history->id_order = (int)$order->id;
-						$history->changeIdOrderState(Configuration::get($order->valid ? 'PS_OS_OUTOFSTOCK_PAID' : 'PS_OS_OUTOFSTOCK_UNPAID'), $order, true);
-						$history->addWithemail();
-					}
+			// 		// Switch to back order if needed
+			// 		if (Configuration::get('PS_STOCK_MANAGEMENT') && $order_detail->getStockState())
+			// 		{
+			// 			$history = new OrderHistory();
+			// 			$history->id_order = (int)$order->id;
+			// 			$history->changeIdOrderState(Configuration::get($order->valid ? 'PS_OS_OUTOFSTOCK_PAID' : 'PS_OS_OUTOFSTOCK_UNPAID'), $order, true);
+			// 			$history->addWithemail();
+			// 		}
 
-					unset($order_detail);
+			// 		unset($order_detail);
 
-					// Order is reloaded because the status just changed
-					$order = new Order($order->id);
+			// 		// Order is reloaded because the status just changed
+			// 		$order = new Order($order->id);
 
-					// Send an e-mail to customer (one order = one email)
-					if ($id_order_state != Configuration::get('PS_OS_ERROR') && $id_order_state != Configuration::get('PS_OS_CANCELED') && $this->context->customer->id)
-					{
-						$invoice = new Address($order->id_address_invoice);
-						$delivery = new Address($order->id_address_delivery);
-						$delivery_state = $delivery->id_state ? new State($delivery->id_state) : false;
-						$invoice_state = $invoice->id_state ? new State($invoice->id_state) : false;
+			// 		// Send an e-mail to customer (one order = one email)
+			// 		if ($id_order_state != Configuration::get('PS_OS_ERROR') && $id_order_state != Configuration::get('PS_OS_CANCELED') && $this->context->customer->id)
+			// 		{
+			// 			$invoice = new Address($order->id_address_invoice);
+			// 			$delivery = new Address($order->id_address_delivery);
+			// 			$delivery_state = $delivery->id_state ? new State($delivery->id_state) : false;
+			// 			$invoice_state = $invoice->id_state ? new State($invoice->id_state) : false;
 
-						$data = array(
-						'{firstname}' => $this->context->customer->firstname,
-						'{lastname}' => $this->context->customer->lastname,
-						'{email}' => $this->context->customer->email,
-						'{delivery_block_txt}' => $this->_getFormatedAddress($delivery, "\n"),
-						'{invoice_block_txt}' => $this->_getFormatedAddress($invoice, "\n"),
-						'{delivery_block_html}' => $this->_getFormatedAddress($delivery, '<br />', array(
-							'firstname'	=> '<span style="font-weight:bold;">%s</span>',
-							'lastname'	=> '<span style="font-weight:bold;">%s</span>'
-						)),
-						'{invoice_block_html}' => $this->_getFormatedAddress($invoice, '<br />', array(
-								'firstname'	=> '<span style="font-weight:bold;">%s</span>',
-								'lastname'	=> '<span style="font-weight:bold;">%s</span>'
-						)),
-						'{delivery_company}' => $delivery->company,
-						'{delivery_firstname}' => $delivery->firstname,
-						'{delivery_lastname}' => $delivery->lastname,
-						'{delivery_address1}' => $delivery->address1,
-						'{delivery_address2}' => $delivery->address2,
-						'{delivery_city}' => $delivery->city,
-						'{delivery_postal_code}' => $delivery->postcode,
-						'{delivery_country}' => $delivery->country,
-						'{delivery_state}' => $delivery->id_state ? $delivery_state->name : '',
-						'{delivery_phone}' => ($delivery->phone) ? $delivery->phone : $delivery->phone_mobile,
-						'{delivery_other}' => $delivery->other,
-						'{invoice_company}' => $invoice->company,
-						'{invoice_vat_number}' => $invoice->vat_number,
-						'{invoice_firstname}' => $invoice->firstname,
-						'{invoice_lastname}' => $invoice->lastname,
-						'{invoice_address2}' => $invoice->address2,
-						'{invoice_address1}' => $invoice->address1,
-						'{invoice_city}' => $invoice->city,
-						'{invoice_postal_code}' => $invoice->postcode,
-						'{invoice_country}' => $invoice->country,
-						'{invoice_state}' => $invoice->id_state ? $invoice_state->name : '',
-						'{invoice_phone}' => ($invoice->phone) ? $invoice->phone : $invoice->phone_mobile,
-						'{invoice_other}' => $invoice->other,
-						'{order_name}' => $order->getUniqReference(),
-						'{date}' => Tools::displayDate(date('Y-m-d H:i:s'), null, 1),
-						'{carrier}' => ($virtual_product || !isset($carrier->name)) ? Tools::displayError('No carrier') : $carrier->name,
-						'{payment}' => Tools::substr($order->payment, 0, 32),
-						'{products}' => $product_list_html,
-						'{products_txt}' => $product_list_txt,
-						'{discounts}' => $cart_rules_list_html,
-						'{discounts_txt}' => $cart_rules_list_txt,
-						'{total_paid}' => Tools::displayPrice($order->total_paid, $this->context->currency, false),
-						'{total_products}' => Tools::displayPrice($order->total_paid - $order->total_shipping - $order->total_wrapping + $order->total_discounts, $this->context->currency, false),
-						'{total_discounts}' => Tools::displayPrice($order->total_discounts, $this->context->currency, false),
-						'{total_shipping}' => Tools::displayPrice($order->total_shipping, $this->context->currency, false),
-						'{total_wrapping}' => Tools::displayPrice($order->total_wrapping, $this->context->currency, false),
-						'{total_tax_paid}' => Tools::displayPrice(($order->total_products_wt - $order->total_products) + ($order->total_shipping_tax_incl - $order->total_shipping_tax_excl), $this->context->currency, false));
+			// 			$data = array(
+			// 			'{firstname}' => $this->context->customer->firstname,
+			// 			'{lastname}' => $this->context->customer->lastname,
+			// 			'{email}' => $this->context->customer->email,
+			// 			'{delivery_block_txt}' => $this->_getFormatedAddress($delivery, "\n"),
+			// 			'{invoice_block_txt}' => $this->_getFormatedAddress($invoice, "\n"),
+			// 			'{delivery_block_html}' => $this->_getFormatedAddress($delivery, '<br />', array(
+			// 				'firstname'	=> '<span style="font-weight:bold;">%s</span>',
+			// 				'lastname'	=> '<span style="font-weight:bold;">%s</span>'
+			// 			)),
+			// 			'{invoice_block_html}' => $this->_getFormatedAddress($invoice, '<br />', array(
+			// 					'firstname'	=> '<span style="font-weight:bold;">%s</span>',
+			// 					'lastname'	=> '<span style="font-weight:bold;">%s</span>'
+			// 			)),
+			// 			'{delivery_company}' => $delivery->company,
+			// 			'{delivery_firstname}' => $delivery->firstname,
+			// 			'{delivery_lastname}' => $delivery->lastname,
+			// 			'{delivery_address1}' => $delivery->address1,
+			// 			'{delivery_address2}' => $delivery->address2,
+			// 			'{delivery_city}' => $delivery->city,
+			// 			'{delivery_postal_code}' => $delivery->postcode,
+			// 			'{delivery_country}' => $delivery->country,
+			// 			'{delivery_state}' => $delivery->id_state ? $delivery_state->name : '',
+			// 			'{delivery_phone}' => ($delivery->phone) ? $delivery->phone : $delivery->phone_mobile,
+			// 			'{delivery_other}' => $delivery->other,
+			// 			'{invoice_company}' => $invoice->company,
+			// 			'{invoice_vat_number}' => $invoice->vat_number,
+			// 			'{invoice_firstname}' => $invoice->firstname,
+			// 			'{invoice_lastname}' => $invoice->lastname,
+			// 			'{invoice_address2}' => $invoice->address2,
+			// 			'{invoice_address1}' => $invoice->address1,
+			// 			'{invoice_city}' => $invoice->city,
+			// 			'{invoice_postal_code}' => $invoice->postcode,
+			// 			'{invoice_country}' => $invoice->country,
+			// 			'{invoice_state}' => $invoice->id_state ? $invoice_state->name : '',
+			// 			'{invoice_phone}' => ($invoice->phone) ? $invoice->phone : $invoice->phone_mobile,
+			// 			'{invoice_other}' => $invoice->other,
+			// 			'{order_name}' => $order->getUniqReference(),
+			// 			'{date}' => Tools::displayDate(date('Y-m-d H:i:s'), null, 1),
+			// 			'{carrier}' => ($virtual_product || !isset($carrier->name)) ? Tools::displayError('No carrier') : $carrier->name,
+			// 			'{payment}' => Tools::substr($order->payment, 0, 32),
+			// 			'{products}' => $product_list_html,
+			// 			'{products_txt}' => $product_list_txt,
+			// 			'{discounts}' => $cart_rules_list_html,
+			// 			'{discounts_txt}' => $cart_rules_list_txt,
+			// 			'{total_paid}' => Tools::displayPrice($order->total_paid, $this->context->currency, false),
+			// 			'{total_products}' => Tools::displayPrice($order->total_paid - $order->total_shipping - $order->total_wrapping + $order->total_discounts, $this->context->currency, false),
+			// 			'{total_discounts}' => Tools::displayPrice($order->total_discounts, $this->context->currency, false),
+			// 			'{total_shipping}' => Tools::displayPrice($order->total_shipping, $this->context->currency, false),
+			// 			'{total_wrapping}' => Tools::displayPrice($order->total_wrapping, $this->context->currency, false),
+			// 			'{total_tax_paid}' => Tools::displayPrice(($order->total_products_wt - $order->total_products) + ($order->total_shipping_tax_incl - $order->total_shipping_tax_excl), $this->context->currency, false));
 
-						if (is_array($extra_vars))
-							$data = array_merge($data, $extra_vars);
+			// 			if (is_array($extra_vars))
+			// 				$data = array_merge($data, $extra_vars);
 
-						// Join PDF invoice
-						if ((int)Configuration::get('PS_INVOICE') && $order_status->invoice && $order->invoice_number)
-						{
-							$pdf = new PDF($order->getInvoicesCollection(), PDF::TEMPLATE_INVOICE, $this->context->smarty);
-							$file_attachement['content'] = $pdf->render(false);
-							$file_attachement['name'] = Configuration::get('PS_INVOICE_PREFIX', (int)$order->id_lang, null, $order->id_shop).sprintf('%06d', $order->invoice_number).'.pdf';
-							$file_attachement['mime'] = 'application/pdf';
-						}
-						else
-							$file_attachement = null;
+			// 			// Join PDF invoice
+			// 			if ((int)Configuration::get('PS_INVOICE') && $order_status->invoice && $order->invoice_number)
+			// 			{
+			// 				$pdf = new PDF($order->getInvoicesCollection(), PDF::TEMPLATE_INVOICE, $this->context->smarty);
+			// 				$file_attachement['content'] = $pdf->render(false);
+			// 				$file_attachement['name'] = Configuration::get('PS_INVOICE_PREFIX', (int)$order->id_lang, null, $order->id_shop).sprintf('%06d', $order->invoice_number).'.pdf';
+			// 				$file_attachement['mime'] = 'application/pdf';
+			// 			}
+			// 			else
+			// 				$file_attachement = null;
 
-						if (self::DEBUG_MODE)
-							PrestaShopLogger::addLog('PaymentModule::validateOrder - Mail is about to be sent', 1, null, 'Cart', (int)$id_cart, true);
+			// 			if (self::DEBUG_MODE)
+			// 				PrestaShopLogger::addLog('PaymentModule::validateOrder - Mail is about to be sent', 1, null, 'Cart', (int)$id_cart, true);
 
-						if (Validate::isEmail($this->context->customer->email))
-							Mail::Send(
-								(int)$order->id_lang,
-								'order_conf',
-								Mail::l('Order confirmation', (int)$order->id_lang),
-								$data,
-								$this->context->customer->email,
-								$this->context->customer->firstname.' '.$this->context->customer->lastname,
-								null,
-								null,
-								$file_attachement,
-								null, _PS_MAIL_DIR_, false, (int)$order->id_shop
-							);
-					}
+			// 			if (Validate::isEmail($this->context->customer->email))
+			// 				Mail::Send(
+			// 					(int)$order->id_lang,
+			// 					'order_conf',
+			// 					Mail::l('Order confirmation', (int)$order->id_lang),
+			// 					$data,
+			// 					$this->context->customer->email,
+			// 					$this->context->customer->firstname.' '.$this->context->customer->lastname,
+			// 					null,
+			// 					null,
+			// 					$file_attachement,
+			// 					null, _PS_MAIL_DIR_, false, (int)$order->id_shop
+			// 				);
+			// 		}
 
-					// updates stock in shops
-					if (Configuration::get('PS_ADVANCED_STOCK_MANAGEMENT'))
-					{
-						$product_list = $order->getProducts();
-						foreach ($product_list as $product)
-						{
-							// if the available quantities depends on the physical stock
-							if (StockAvailable::dependsOnStock($product['product_id']))
-							{
-								// synchronizes
-								StockAvailable::synchronize($product['product_id'], $order->id_shop);
-							}
-						}
-					}
-				}
-				else
-				{
-					$error = Tools::displayError('Order creation failed');
-					PrestaShopLogger::addLog($error, 4, '0000002', 'Cart', intval($order->id_cart));
-					die($error);
-				}
-			} // End foreach $order_detail_list
+			// 		// updates stock in shops
+			// 		if (Configuration::get('PS_ADVANCED_STOCK_MANAGEMENT'))
+			// 		{
+			// 			$product_list = $order->getProducts();
+			// 			foreach ($product_list as $product)
+			// 			{
+			// 				// if the available quantities depends on the physical stock
+			// 				if (StockAvailable::dependsOnStock($product['product_id']))
+			// 				{
+			// 					// synchronizes
+			// 					StockAvailable::synchronize($product['product_id'], $order->id_shop);
+			// 				}
+			// 			}
+			// 		}
+			// 	}
+			// 	else
+			// 	{
+			// 		$error = Tools::displayError('Order creation failed');
+			// 		PrestaShopLogger::addLog($error, 4, '0000002', 'Cart', intval($order->id_cart));
+			// 		die($error);
+			// 	}
+			// } // End foreach $order_detail_list
 
 			var_dump("validate order22");
 			// Update Order Details Tax in case cart rules have free shipping
@@ -1354,23 +1382,92 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 	// 	return $product_list;
 	// }
 
+	// public function getProductById($id_product)
+	// {
+		
+	// 	$this->context = Context::getContext();
+
+	// 	var_dump("this context");
+	// 	var_dump($this->context);
+	// 	// $id_lang = $this->context->id_lang;
+	// 	// $id_lang = $this->context->language->id;
+	// 	$id_lang = 1;
+	// 	var_dump("id lang");
+	// 	var_dump($id_lang);
+	// 	// die;
+	// 	// Build query
+	// 	$sql = new DbQuery();
+
+	// 	// Build SELECT
+	// 	$sql->select('cp.`id_product_attribute`, cp.`id_product`, cp.`quantity` AS cart_quantity, cp.id_shop, pl.`name`, p.`is_virtual`, p.`quantity` AS product_quantity,
+	// 						pl.`description_short`, pl.`available_now`, pl.`available_later`, product_shop.`id_category_default`, p.`id_supplier`,
+	// 						p.`id_manufacturer`, product_shop.`on_sale`, product_shop.`ecotax`, product_shop.`additional_shipping_cost`,
+	// 						product_shop.`available_for_order`, product_shop.`price`, product_shop.`active`, product_shop.`unity`, product_shop.`unit_price_ratio`,
+	// 						stock.`quantity` AS quantity_available, p.`width`, p.`height`, p.`depth`, stock.`out_of_stock`, p.`weight`,
+	// 						p.`date_add`, p.`date_upd`, IFNULL(stock.quantity, 0) as quantity, pl.`link_rewrite`, cl.`link_rewrite` AS category,
+	// 						CONCAT(LPAD(cp.`id_product`, 10, 0), LPAD(IFNULL(cp.`id_product_attribute`, 0), 10, 0), IFNULL(cp.`id_address_delivery`, 0)) AS unique_id, cp.id_address_delivery,
+	// 						product_shop.advanced_stock_management, ps.product_supplier_reference supplier_reference, IFNULL(sp.`reduction_type`, 0) AS reduction_type');
+		
+	// 	// Build FROM
+	// 	$sql->from('cart_product', 'cp');
+
+		
+
+	// 	// Build JOIN
+	// 	$sql->leftJoin('product', 'p', 'p.`id_product` = cp.`id_product`');
+	// 	$sql->innerJoin('product_shop', 'product_shop', '(product_shop.`id_shop` = cp.`id_shop` AND product_shop.`id_product` = p.`id_product`)');
+	// 	$sql->leftJoin('product_lang', 'pl', '
+	// 		p.`id_product` = pl.`id_product`
+	// 		AND pl.`id_lang` = '.(int)$id_lang
+	// 	);
+
+	// 	// AND pl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('pl', 'cp.id_shop')
+
+	// 	$sql->leftJoin('category_lang', 'cl', '
+	// 		product_shop.`id_category_default` = cl.`id_category`
+	// 		AND cl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('cl', 'cp.id_shop') );
+			
+	// 	$sql->leftJoin('product_supplier', 'ps', 'ps.`id_product` = cp.`id_product` AND ps.`id_product_attribute` = cp.`id_product_attribute` AND ps.`id_supplier` = p.`id_supplier`'); 
+	// 	$sql->leftJoin('specific_price', 'sp', 'sp.`id_product` = cp.`id_product`'); 
+	// 	// AND 'sp.`id_shop` = cp.`id_shop` 
+	// 	// @todo test if everything is ok, then refactorise call of this method 
+	// 	$sql->join(Product::sqlStock('cp', 'cp')); // Build WHERE clauses 
+	// 	$sql->where('cp.`id_product` = '.(int)$id_product); $sql->where('p.`id_product` IS NOT NULL'); 
+	// 	// Build GROUP BY 
+	// 	$sql->groupBy('unique_id'); 
+	// 	// Build ORDER BY 
+	// 	$sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC LIMIT 1'); 
+	// 	// $sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC');
+
+	// 	// Execute query 
+		
+	// 	// var_dump("get product sql");
+	// 	// var_dump($sql);
+
+	// 	$result = Db::getInstance()->executeS($sql); // If no result found, return empty array 
+	// 	if (empty($result)) { 
+			
+	// 		return array(); 
+	// 	} 
+		
+	// 	// Return the first result (since it should be only one) 
+		
+	// 	return $result; 
+
+	// }
+
 	public function getProductById($id_product)
 	{
-		
 		$this->context = Context::getContext();
 
-		var_dump("this context");
-		var_dump($this->context);
-		// $id_lang = $this->context->id_lang;
-		// $id_lang = $this->context->language->id;
-		$id_lang = 1;
-		var_dump("id lang");
-		var_dump($id_lang);
-		// die;
-		// Build query
+		// 设置语言ID
+		$id_lang = 1; // 或者根据需要从 $this->context 或其他位置获取
+
+		// 构建查询
 		$sql = new DbQuery();
 
-		// Build SELECT
+		// 构建 SELECT
+		// $sql->select('cp.`id_product_attribute`, cp.`id_product`, SUM(cp.`quantity`) AS cart_quantity, cp.id_shop, pl.`name`, p.`is_virtual`, p.`quantity` AS product_quantity,
 		$sql->select('cp.`id_product_attribute`, cp.`id_product`, cp.`quantity` AS cart_quantity, cp.id_shop, pl.`name`, p.`is_virtual`, p.`quantity` AS product_quantity,
 							pl.`description_short`, pl.`available_now`, pl.`available_later`, product_shop.`id_category_default`, p.`id_supplier`,
 							p.`id_manufacturer`, product_shop.`on_sale`, product_shop.`ecotax`, product_shop.`additional_shipping_cost`,
@@ -1379,54 +1476,36 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 							p.`date_add`, p.`date_upd`, IFNULL(stock.quantity, 0) as quantity, pl.`link_rewrite`, cl.`link_rewrite` AS category,
 							CONCAT(LPAD(cp.`id_product`, 10, 0), LPAD(IFNULL(cp.`id_product_attribute`, 0), 10, 0), IFNULL(cp.`id_address_delivery`, 0)) AS unique_id, cp.id_address_delivery,
 							product_shop.advanced_stock_management, ps.product_supplier_reference supplier_reference, IFNULL(sp.`reduction_type`, 0) AS reduction_type');
-		
-		// Build FROM
+
+		// 构建 FROM
 		$sql->from('cart_product', 'cp');
 
-		
-
-		// Build JOIN
+		// 构建 JOIN
 		$sql->leftJoin('product', 'p', 'p.`id_product` = cp.`id_product`');
 		$sql->innerJoin('product_shop', 'product_shop', '(product_shop.`id_shop` = cp.`id_shop` AND product_shop.`id_product` = p.`id_product`)');
-		$sql->leftJoin('product_lang', 'pl', '
-			p.`id_product` = pl.`id_product`
-			AND pl.`id_lang` = '.(int)$id_lang
-		);
+		$sql->leftJoin('product_lang', 'pl', 'p.`id_product` = pl.`id_product` AND pl.`id_lang` = ' . (int)$id_lang);
+		$sql->leftJoin('category_lang', 'cl', 'product_shop.`id_category_default` = cl.`id_category` AND cl.`id_lang` = ' . (int)$id_lang);
+		$sql->leftJoin('product_supplier', 'ps', 'ps.`id_product` = cp.`id_product` AND ps.`id_product_attribute` = cp.`id_product_attribute` AND ps.`id_supplier` = p.`id_supplier`');
+		$sql->leftJoin('specific_price', 'sp', 'sp.`id_product` = cp.`id_product`');
+		$sql->join(Product::sqlStock('cp', 'cp')); // 构建 WHERE 子句
+		$sql->where('cp.`id_product` = ' . (int)$id_product);
+		$sql->where('p.`id_product` IS NOT NULL'); // 构建 GROUP BY
+		$sql->groupBy('cp.`id_product`, cp.`id_product_attribute`, cp.`id_shop`, cp.`id_address_delivery`, pl.`name`, p.`is_virtual`, p.`quantity`, pl.`description_short`, pl.`available_now`, pl.`available_later`, product_shop.`id_category_default`, p.`id_supplier`, p.`id_manufacturer`, product_shop.`on_sale`, product_shop.`ecotax`, product_shop.`additional_shipping_cost`, product_shop.`available_for_order`, product_shop.`price`, product_shop.`active`, product_shop.`unity`, product_shop.`unit_price_ratio`, stock.`quantity`, p.`width`, p.`height`, p.`depth`, stock.`out_of_stock`, p.`weight`, p.`date_add`, p.`date_upd`, pl.`link_rewrite`, cl.`link_rewrite`, cp.id_address_delivery, product_shop.advanced_stock_management, ps.product_supplier_reference, sp.`reduction_type`'); // 构建 ORDER BY
+		$sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC LIMIT 1');
 
-		// AND pl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('pl', 'cp.id_shop')
+		// 执行查询
+		$result = Db::getInstance()->executeS($sql);
+		// die;
 
-		$sql->leftJoin('category_lang', 'cl', '
-			product_shop.`id_category_default` = cl.`id_category`
-			AND cl.`id_lang` = '.(int)$this->id_lang.Shop::addSqlRestrictionOnLang('cl', 'cp.id_shop') );
-			
-		$sql->leftJoin('product_supplier', 'ps', 'ps.`id_product` = cp.`id_product` AND ps.`id_product_attribute` = cp.`id_product_attribute` AND ps.`id_supplier` = p.`id_supplier`'); 
-		$sql->leftJoin('specific_price', 'sp', 'sp.`id_product` = cp.`id_product`'); 
-		// AND 'sp.`id_shop` = cp.`id_shop` 
-		// @todo test if everything is ok, then refactorise call of this method 
-		$sql->join(Product::sqlStock('cp', 'cp')); // Build WHERE clauses 
-		$sql->where('cp.`id_product` = '.(int)$id_product); $sql->where('p.`id_product` IS NOT NULL'); 
-		// Build GROUP BY 
-		$sql->groupBy('unique_id'); 
-		// Build ORDER BY 
-		$sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC LIMIT 1'); 
-		// $sql->orderBy('cp.`date_add`, p.`id_product`, cp.`id_product_attribute` ASC');
+		// 如果没有结果，则返回空数组
+		if (empty($result)) {
+			return array();
+		}
 
-		// Execute query 
-		
-		// var_dump("get product sql");
-		// var_dump($sql);
-
-		$result = Db::getInstance()->executeS($sql); // If no result found, return empty array 
-		if (empty($result)) { 
-			
-			return array(); 
-		} 
-		
-		// Return the first result (since it should be only one) 
-		
-		return $result; 
-
+		// 返回第一个结果（因为应该只有一个）
+		return $result;
 	}
+
 
 	
 	
