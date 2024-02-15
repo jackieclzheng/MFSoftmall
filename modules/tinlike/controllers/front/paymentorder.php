@@ -33,6 +33,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		
 		// Inside your postProcess method
 		$orderAmountFromUrl = Tools::getValue('orderAmount');
+		$cart_quantity = Tools::getValue('quantity');
+		$id_product = Tools::getValue('productId');
+		// $dont_touch_amount = false; 
+		// $amount_paid = !$dont_touch_amount ? Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
+		// $amount_paid = Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
 		// var_dump("order amount from url0");
 		// var_dump($orderAmountFromUrl);
 		// die;
@@ -224,7 +229,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// $this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
 
-		$this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
+		$this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		
 		// die;
 		var_dump("validation end1");
@@ -248,8 +253,26 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 	public function validateOrder($id_cart, $id_order_state, $amount_paid, $payment_method = 'Unknown',
 		$message = null, $extra_vars = array(), $currency_special = null, $dont_touch_amount = false,
-		$secure_key = false, Shop $shop = null)
+		$secure_key = false, Shop $shop = null, $cart_quantity, $id_product)
 	{
+		
+		
+		$this->qty = 1;
+		$this->id_product = 10;
+		$this->id_product_attribute = 142;
+		$this->customization_id = 1;
+		$this->id_address_delivery = 1; 
+		
+		var_dump("cart add");
+		// Cart::add();
+		var_dump("cart add end");
+
+		var_dump("cart update qyt");
+		// Cart::updateQty($this->qty, $this->id_product, $this->id_product_attribute, $this->customization_id, Tools::getValue('op', 'up'), $this->id_address_delivery);
+		var_dump("cart update qyt end");
+		// die;
+
+
 		var_dump("amount_paid");
 		var_dump($amount_paid);
 		// die;
@@ -257,7 +280,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump("validate order function");
 		// die;
 
-		$id_cart = 1;
+		// $id_cart = 1;
 		
 		// if (self::DEBUG_MODE)
 		// 	PrestaShopLogger::addLog('PaymentModule::validateOrder - Function called', 1, null, 'Cart', (int)$id_cart, true);
@@ -266,10 +289,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$this->context = Context::getContext();
 
 		var_dump("validate order function0");
-		$this->context->cart = new Cart($id_cart);
-		$this->context->customer = new Customer($this->context->cart->id_customer);
+		// $this->context->cart = new Cart($id_cart);
+		// $this->context->customer = new Customer($this->context->cart->id_customer);
 		// The tax cart is loaded before the customer so re-cache the tax calculation method
-		$this->context->cart->setTaxCalculationMethod();
+		// $this->context->cart->setTaxCalculationMethod();
 
 		var_dump("validate order function01");
 
@@ -324,7 +347,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		if (!$this->active)
 		{
 			var_dump("validate order function091");
-			$id_cart = 1;
+			// $id_cart = 1;
 			PrestaShopLogger::addLog('PaymentModule::validateOrder - Module is not active', 3, null, 'Cart', (int)$id_cart, true);
 			die(Tools::displayError());
 		}
@@ -387,30 +410,30 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 						$package_list[$id_address][$id_package]['id_carrier'] = $id_carrier;
 					}
 			// Make sure CartRule caches are empty
-			CartRule::cleanCache();
-			$cart_rules = $this->context->cart->getCartRules();
-			foreach ($cart_rules as $cart_rule)
-			{
-				if (($rule = new CartRule((int)$cart_rule['obj']->id)) && Validate::isLoadedObject($rule))
-				{
-					if ($error = $rule->checkValidity($this->context, true, true))
-					{
-						$this->context->cart->removeCartRule((int)$rule->id);
-						if (isset($this->context->cookie) && isset($this->context->cookie->id_customer) && $this->context->cookie->id_customer && !empty($rule->code))
-						{
-							if (Configuration::get('PS_ORDER_PROCESS_TYPE') == 1)
-								Tools::redirect('index.php?controller=order-opc&submitAddDiscount=1&discount_name='.urlencode($rule->code));
-							Tools::redirect('index.php?controller=order&submitAddDiscount=1&discount_name='.urlencode($rule->code));
-						}
-						else
-						{
-							$rule_name = isset($rule->name[(int)$this->context->cart->id_lang]) ? $rule->name[(int)$this->context->cart->id_lang] : $rule->code;
-							$error = Tools::displayError(sprintf('CartRule ID %1s (%2s) used in this cart is not valid and has been withdrawn from cart', (int)$rule->id, $rule_name));
-							PrestaShopLogger::addLog($error, 3, '0000002', 'Cart', (int)$this->context->cart->id);
-						}
-					}
-				}
-			}
+			// CartRule::cleanCache();
+			// $cart_rules = $this->context->cart->getCartRules();
+			// foreach ($cart_rules as $cart_rule)
+			// {
+			// 	if (($rule = new CartRule((int)$cart_rule['obj']->id)) && Validate::isLoadedObject($rule))
+			// 	{
+			// 		if ($error = $rule->checkValidity($this->context, true, true))
+			// 		{
+			// 			$this->context->cart->removeCartRule((int)$rule->id);
+			// 			if (isset($this->context->cookie) && isset($this->context->cookie->id_customer) && $this->context->cookie->id_customer && !empty($rule->code))
+			// 			{
+			// 				if (Configuration::get('PS_ORDER_PROCESS_TYPE') == 1)
+			// 					Tools::redirect('index.php?controller=order-opc&submitAddDiscount=1&discount_name='.urlencode($rule->code));
+			// 				Tools::redirect('index.php?controller=order&submitAddDiscount=1&discount_name='.urlencode($rule->code));
+			// 			}
+			// 			else
+			// 			{
+			// 				$rule_name = isset($rule->name[(int)$this->context->cart->id_lang]) ? $rule->name[(int)$this->context->cart->id_lang] : $rule->code;
+			// 				$error = Tools::displayError(sprintf('CartRule ID %1s (%2s) used in this cart is not valid and has been withdrawn from cart', (int)$rule->id, $rule_name));
+			// 				PrestaShopLogger::addLog($error, 3, '0000002', 'Cart', (int)$this->context->cart->id);
+			// 			}
+			// 		}
+			// 	}
+			// }
 
 			$order = new Order();
 			// 假设你已经有了产品列表、用户ID、发票地址、送货地址等信息
@@ -473,12 +496,18 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// 查询订单表中最大的购物车 ID
 			$maxCartIdInOrders = $db->getValue('SELECT MAX(id_cart) FROM ' . _DB_PREFIX_ . 'orders');
 
+			// if(!$maxCartIdInOrders){
+
+			// 	$this->context->cart->updateQty($this->qty, $this->id_product, $this->id_product_attribute, $this->customization_id, Tools::getValue('op', 'up'), $this->id_address_delivery);
+			// }
+
 			// 如果找到了最大的购物车 ID，则设置新的购物车 ID 为最大值加 1
 			if ($maxCartIdInOrders) {
 				$newCartId = $maxCartIdInOrders + 1;
 			} else {
 				// 如果订单表中没有记录，则从 1 开始
 				$newCartId = 1;
+				// Cart::updateQty($this->qty, $this->id_product, $this->id_product_attribute, $this->customization_id, Tools::getValue('op', 'up'), $this->id_address_delivery);
 			}
 
 			// 创建新的购物车对象
@@ -674,22 +703,25 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// $id_product = Tools::get();
 
 			var_dump("tools product id");
-			var_dump(Tools::getValue('productId'));
+			// var_dump(Tools::getValue('productId'));
+			var_dump($id_product);
 			// die;
 
 			var_dump("tools quantity");
-			var_dump(Tools::getValue('quantity'));
+			var_dump($cart_quantity);
+
+			// var_dump(Tools::getValue('quantity'));
 
 			// die;
 
-			$id_product = Tools::getValue('productId');
+			// $id_product = Tools::getValue('productId');
 
 
 			// $product_list = $cart->getProducts($id_product);
 
 			$product_list = $this->getProductById($id_product);
 
-			$cart_quantity = Tools::getValue('quantity');
+			// $cart_quantity = Tools::getValue('quantity');
 			$product_list[0]["cart_quantity"] = $cart_quantity;
 
 			// $product_list = $cart->getProducts();
