@@ -508,6 +508,9 @@ abstract class ObjectModelCore
 
 		// var_dump("object model order6");
 		// var_dump($this->def['table']);
+		// var_dump(Shop::checkIdShopDefault($this->def['table']));
+		// var_dump(ObjectModel::$db->insert($this->def['table'], $this->getFields(), $null_values));
+		// die;
 
 		// Database insertion
 		if (Shop::checkIdShopDefault($this->def['table']))

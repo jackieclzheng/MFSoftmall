@@ -184,6 +184,9 @@ class CartCore extends ObjectModel
 
 	public function add($autodate = true, $null_values = false)
 	{
+		// var_dump("cart add begin");
+		// die;
+
 		if (!$this->id_lang)
 			$this->id_lang = Configuration::get('PS_LANG_DEFAULT');
 		if (!$this->id_shop)

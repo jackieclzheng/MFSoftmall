@@ -262,15 +262,23 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$this->id_product_attribute = 142;
 		$this->customization_id = 1;
 		$this->id_address_delivery = 1; 
+
+		// $id_cart = 173;
+		$id_cart = 1999;
+		$cart = new Cart($id_cart);
+		$this->cart = $cart; 
+
+		$cart->id_currency = 1; 
 		
 		var_dump("cart add");
 		// Cart::add();
+		$cart->add();
 		var_dump("cart add end");
 
 		var_dump("cart update qyt");
 		// Cart::updateQty($this->qty, $this->id_product, $this->id_product_attribute, $this->customization_id, Tools::getValue('op', 'up'), $this->id_address_delivery);
 		var_dump("cart update qyt end");
-		// die;
+		die;
 
 
 		var_dump("amount_paid");
