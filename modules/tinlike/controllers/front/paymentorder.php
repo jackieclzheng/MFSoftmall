@@ -171,6 +171,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// die;
 
 		$cart = $this->context->cart;
+		// var_dump($cart->id);
+		// die;
 		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
 			Tools::redirect('index.php?controller=order&step=1');
 
@@ -235,9 +237,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump("validation end1");
 		// die;
 		
-		$cart->id = "20240115";
-		var_dump("cart id");
-		var_dump($cart->id);
+		// $cart->id = "20240115";
+		// var_dump("cart id");
+		// var_dump($cart->id);
 		// die;
 
 		Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
@@ -255,30 +257,6 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$message = null, $extra_vars = array(), $currency_special = null, $dont_touch_amount = false,
 		$secure_key = false, Shop $shop = null, $cart_quantity, $id_product)
 	{
-		
-		
-		// $this->qty = 1;
-		// $this->id_product = 10;
-		// $this->id_product_attribute = 142;
-		// $this->customization_id = 1;
-		// $this->id_address_delivery = 1; 
-
-		// // $id_cart = 173;
-		// $id_cart = 1;
-		// $cart = new Cart($id_cart);
-		// $this->cart = $cart; 
-
-		// $cart->id_currency = 1; 
-		
-		// var_dump("cart add");
-		// // Cart::add();
-		// $cart->add();
-		// var_dump("cart add end");
-
-		// var_dump("cart update qyt");
-		// // Cart::updateQty($this->qty, $this->id_product, $this->id_product_attribute, $this->customization_id, Tools::getValue('op', 'up'), $this->id_address_delivery);
-		// var_dump("cart update qyt end");
-		// die;
 
 
 		var_dump("amount_paid");
@@ -682,8 +660,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump($order);
 		var_dump("order detail cart");
 		// $id_cart = 170;
-		$id_cart = 173;
-		$cart = new Cart($id_cart);
+		// $id_cart = 173;
+		// $cart = new Cart($id_cart);
+		$cart = new Cart();
 		$this->cart = $cart; 
 		var_dump("this cart");
 		var_dump($this->cart);
