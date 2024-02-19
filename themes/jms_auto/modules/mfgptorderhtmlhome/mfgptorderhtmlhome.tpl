@@ -434,6 +434,23 @@
                                             alert(aliPayUrl);
                                             window.location.href = aliPayUrl;
                                         }
+
+                                        // function getLanguageFromUrl() {
+                                        //     var matches = window.location.pathname.match(/\/([a-zA-Z]{2})\//);
+                                        //     return matches ? matches[1] : 'en'; // 默认为英语，如果URL中没有找到语言代码
+                                        // }
+
+                                        // // 获取当前页面的协议和主机名（例如 'http://mamppro.com'）
+                                        // var baseUrl = window.location.protocol + '//' + window.location.host;
+
+                                        // // 获取当前页面的语言代码
+                                        // var languageCode = getLanguageFromUrl();
+
+                                        // // 动态构建wechatPayUrl，包括域名、语言代码、订单金额、产品ID和数量
+                                        // var wechatPayUrl = baseUrl + '/' + languageCode + '/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+
+                                        // // 打印或使用wechatPayUrl
+                                        // console.log(wechatPayUrl);
                                         
                                         // 当购买数量改变时更新合计金额
                                         quantity.addEventListener('input', function() {

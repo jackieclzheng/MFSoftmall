@@ -275,6 +275,12 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$this->context = Context::getContext();
 
 		var_dump("validate order function0");
+		var_dump($this->context);
+		var_dump("this context id lang");
+		// var_dump($this->context->cart->id_lang);
+		var_dump($this->context->language->id);
+		die;
+
 		// $this->context->cart = new Cart($id_cart);
 		// $this->context->customer = new Customer($this->context->cart->id_customer);
 		// The tax cart is loaded before the customer so re-cache the tax calculation method
@@ -457,6 +463,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$id_address_delivery = 1; // 送货地址ID
 		$id_currency = 1; // 货币ID
 		$id_lang = 1; // 语言ID
+
+		// var_dump("payment order context");
+
 		
 		// $id_shop = 1; // 商店ID
 		$id_shop_group = 1; // 商店组ID

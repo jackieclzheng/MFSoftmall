@@ -197,7 +197,13 @@ class MfGptorderhtmlHome extends Module
 	{
 		$this->context = Context::getContext();
 		$id_shop = $this->context->shop->id;
-		$id_lang = $this->context->language->id;	
+		$id_lang = $this->context->language->id;
+		// $languageId = $context->language->id;
+		// // 获取完整的店铺URL，包括协议和域名
+		$shopUrl = $context->shop->getBaseURL();
+		// var_dump($shopUrl);
+		// die;
+
 		$sql = 'SELECT hsl.`html`
 			FROM '._DB_PREFIX_.'mfhtml_home hs
 			LEFT JOIN '._DB_PREFIX_.'mfhtml_home_lang hsl ON (hs.html_id = hsl.html_id)
@@ -305,9 +311,27 @@ class MfGptorderhtmlHome extends Module
 
 		$this->smarty->assign(array(			
 			'products' => $products,
-			'html_home' => $html
+			'html_home' => $html,
 			// 'products' => $products
+			'shopUrl' => $shopUrl,
+			// 'languageId' => $languageId
+			'id_lang' => $languageId
 		));
+
+		// // 获取当前上下文
+		// $context = Context::getContext();
+
+		// // 获取当前语言ID
+		// $languageId = $context->language->id;
+
+		// // 获取完整的店铺URL，包括协议和域名
+		// $shopUrl = $context->shop->getBaseURL();
+
+		// // 传递变量到Smarty
+		// $this->context->smarty->assign(array(
+		// 	'shopUrl' => $shopUrl,
+		// 	'languageId' => $languageId,
+		// ));
 		
 		// var_dump("order module before return");
 
