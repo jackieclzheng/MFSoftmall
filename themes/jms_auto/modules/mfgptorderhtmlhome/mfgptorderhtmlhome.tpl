@@ -73,6 +73,10 @@
 
 {* <script src="./layui/layui.js"></script>  *}
 <script>
+    
+    var baseUrl = '{$shopUrl}';
+    var languageCode = '{$languageCode}';
+
     layui.use(function(){
     var $ = layui.$;
     var layer = layui.layer;
@@ -399,7 +403,8 @@
                                             // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
                                             // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
                                             // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
-                                            var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                            // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                            var wechatPayUrl = baseUrl + '/' + languageCode + '/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
                                             // 使用 window.location.href 跳转到微信支付链接
                                             console.log(wechatPayUrl);
                                             alert(wechatPayUrl); 
@@ -426,7 +431,8 @@
                                             // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
                                             // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
                                             // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
-                                            var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                            // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                            var aliPayUrl = baseUrl + '/' + languageCode + '/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
                                             // 使用 window.location.href 跳转到微信支付链接
                                             console.log("aliPayUrl");
                                             console.log(aliPayUrl);
@@ -475,6 +481,43 @@
 
                                             // document.getElementById('hiddenTotalPrice').value = total; // 更新隐藏域的值
                                             document.getElementById('hiddenTotalPrice').value = formattedTotal;
+
+                                            // var quantity = $(this).val(); // 获取当前输入的购买数量
+                                            // var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从某个元素获取的
+
+                                            // // 发起 AJAX 请求，向后端发送当前的数量和产品价格
+                                            // $.ajax({
+                                            //     type: 'POST',
+                                            //     url: '/modules/mfgptorderhtmlhome/mfgptorderhtmllink.php', // 后端处理文件的路径
+                                            //     url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+
+                                            //     data: { 
+                                            //         action: 'updatePaymentLink', // 可用于后端判断具体执行哪个操作
+                                            //         quantity: quantity, 
+                                            //         productPrice: productPrice
+                                            //     },
+                                            //     success: function(response) {
+                                            //         // 假设后端返回的response是一个包含aliPayUrl、wechatPayUrl和totalPrice的JSON对象
+                                            //         var data = JSON.parse(response);
+
+                                            //         // 更新订单总金额显示
+                                            //         $('#totalPrice').text("￥" + data.totalPrice);
+
+                                            //         // 更新隐藏的总价格字段，用于支付时提交
+                                            //         $('#hiddenTotalPrice').val(data.totalPrice);
+
+                                            //         // 更新支付宝和微信支付的按钮点击事件，以使用新的支付链接
+                                            //         $('#aliPayButton').off('click').on('click', function() {
+                                            //             window.location.href = data.aliPayUrl;
+                                            //         });
+                                            //         $('#wechatPayButton').off('click').on('click', function() {
+                                            //             window.location.href = data.wechatPayUrl;
+                                            //         });
+                                            //     },
+                                            //     error: function(xhr, status, error) {
+                                            //         // 错误处理
+                                            //         console.error("AJAX Error: " + error);
+                                            //     }
                                         });
 
                                         layero.find('#wechatPayButton').on('click', handleWechatPay);

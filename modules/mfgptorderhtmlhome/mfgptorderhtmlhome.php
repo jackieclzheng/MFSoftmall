@@ -198,9 +198,32 @@ class MfGptorderhtmlHome extends Module
 		$this->context = Context::getContext();
 		$id_shop = $this->context->shop->id;
 		$id_lang = $this->context->language->id;
+		
+		// // 获取Context和Link对象
+		// $context = Context::getContext();
+		// $link = $context->link;
+
+		// // 生成支付页面的URL
+		// $aliPayUrl = $link->getModuleLink('tinlike', 'paymentorder', array(
+		// 	'orderAmount' => $orderAmountFloat,
+		// 	'productId' => $productId,
+		// 	'quantity' => $quantity
+		// ), true); // true表示使用SSL，如果您的网站支持的话
+
+		// // 现在您可以将$aliPayUrl传递给前端
+
+		
+		
 		// $languageId = $context->language->id;
 		// // 获取完整的店铺URL，包括协议和域名
-		$shopUrl = $context->shop->getBaseURL();
+		// $shopUrl = $context->shop->getBaseURL();
+
+		// 获取Link对象
+		$link = Context::getContext()->link;
+
+		// 使用Link对象获取店铺的主页URL
+		$shopUrl = $link->getPageLink('index', true);
+
 		// var_dump($shopUrl);
 		// die;
 
@@ -315,7 +338,7 @@ class MfGptorderhtmlHome extends Module
 			// 'products' => $products
 			'shopUrl' => $shopUrl,
 			// 'languageId' => $languageId
-			'id_lang' => $languageId
+			'languageCode' => $id_lang
 		));
 
 		// // 获取当前上下文
