@@ -8,6 +8,12 @@ class MfgptorderhtmlhomeMfgptorderhtmllinkModuleFrontController extends ModuleFr
 {
     public function postProcess()
     {
+        
+        // $jsonResponse = "testing"; 
+        // $this->ajaxDie($jsonResponse);
+        // var_dump("debug link");
+        // die;
+
         // 检查是否是AJAX请求
         if ($this->ajax) {
             // 获取POST数据

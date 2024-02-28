@@ -459,66 +459,108 @@
                                         // console.log(wechatPayUrl);
                                         
                                         // 当购买数量改变时更新合计金额
-                                        quantity.addEventListener('input', function() {
+                                        // quantity.addEventListener('input', function() {
                                             
                                             
-                                            document.getElementById('hiddenQuantity').value = this.value;
+                                        //     document.getElementById('hiddenQuantity').value = this.value;
 
-                                            // alert(document.getElementById('hiddenQuantity').value);
+                                        //     // alert(document.getElementById('hiddenQuantity').value);
 
-                                            var productPriceValue = parseFloat(productPrice.getAttribute('value'));
-                                            // var total = productPrice.value * quantity.value;
-                                            // var total = productPrice.getAttribute('value') * quantity.value;
-                                            var total = productPriceValue * this.value;
-                                            // var total = priceNumber * quantity.value;
+                                        //     var productPriceValue = parseFloat(productPrice.getAttribute('value'));
+                                        //     // var total = productPrice.value * quantity.value;
+                                        //     // var total = productPrice.getAttribute('value') * quantity.value;
+                                        //     var total = productPriceValue * this.value;
+                                        //     // var total = priceNumber * quantity.value;
 
-                                           var formattedTotal = total.toFixed(2);
+                                        //    var formattedTotal = total.toFixed(2);
 
-                                            // totalPrice.textContent = "订单金额：   ¥" + total;
-                                            // totalPrice.textContent = "¥" + total;
-                                            // totalPrice.textContent = total;
-                                            totalPrice.textContent = "￥" + formattedTotal;
+                                        //     // totalPrice.textContent = "订单金额：   ¥" + total;
+                                        //     // totalPrice.textContent = "¥" + total;
+                                        //     // totalPrice.textContent = total;
+                                        //     totalPrice.textContent = "￥" + formattedTotal;
 
-                                            // document.getElementById('hiddenTotalPrice').value = total; // 更新隐藏域的值
-                                            document.getElementById('hiddenTotalPrice').value = formattedTotal;
+                                        //     // document.getElementById('hiddenTotalPrice').value = total; // 更新隐藏域的值
+                                        //     document.getElementById('hiddenTotalPrice').value = formattedTotal;
 
-                                            // var quantity = $(this).val(); // 获取当前输入的购买数量
-                                            // var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从某个元素获取的
+                                        //     // var quantity = $(this).val(); // 获取当前输入的购买数量
+                                        //     // var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从某个元素获取的
 
-                                            // // 发起 AJAX 请求，向后端发送当前的数量和产品价格
-                                            // $.ajax({
-                                            //     type: 'POST',
-                                            //     url: '/modules/mfgptorderhtmlhome/mfgptorderhtmllink.php', // 后端处理文件的路径
-                                            //     url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                        //     // // 发起 AJAX 请求，向后端发送当前的数量和产品价格
+                                        //     // $.ajax({
+                                        //     //     type: 'POST',
+                                        //     //     // url: '/modules/mfgptorderhtmlhome/mfgptorderhtmllink.php', // 后端处理文件的路径
+                                        //     //     url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
 
-                                            //     data: { 
-                                            //         action: 'updatePaymentLink', // 可用于后端判断具体执行哪个操作
-                                            //         quantity: quantity, 
-                                            //         productPrice: productPrice
-                                            //     },
-                                            //     success: function(response) {
-                                            //         // 假设后端返回的response是一个包含aliPayUrl、wechatPayUrl和totalPrice的JSON对象
-                                            //         var data = JSON.parse(response);
+                                        //     //     data: { 
+                                        //     //         action: 'updatePaymentLink', // 可用于后端判断具体执行哪个操作
+                                        //     //         quantity: quantity, 
+                                        //     //         productPrice: productPrice
+                                        //     //     },
+                                        //     //     success: function(response) {
+                                        //     //         // 假设后端返回的response是一个包含aliPayUrl、wechatPayUrl和totalPrice的JSON对象
+                                        //     //         var data = JSON.parse(response);
 
-                                            //         // 更新订单总金额显示
-                                            //         $('#totalPrice').text("￥" + data.totalPrice);
+                                        //     //         // 更新订单总金额显示
+                                        //     //         $('#totalPrice').text("￥" + data.totalPrice);
 
-                                            //         // 更新隐藏的总价格字段，用于支付时提交
-                                            //         $('#hiddenTotalPrice').val(data.totalPrice);
+                                        //     //         // 更新隐藏的总价格字段，用于支付时提交
+                                        //     //         $('#hiddenTotalPrice').val(data.totalPrice);
 
-                                            //         // 更新支付宝和微信支付的按钮点击事件，以使用新的支付链接
-                                            //         $('#aliPayButton').off('click').on('click', function() {
-                                            //             window.location.href = data.aliPayUrl;
-                                            //         });
-                                            //         $('#wechatPayButton').off('click').on('click', function() {
-                                            //             window.location.href = data.wechatPayUrl;
-                                            //         });
-                                            //     },
-                                            //     error: function(xhr, status, error) {
-                                            //         // 错误处理
-                                            //         console.error("AJAX Error: " + error);
-                                            //     }
+                                        //     //         // 更新支付宝和微信支付的按钮点击事件，以使用新的支付链接
+                                        //     //         $('#aliPayButton').off('click').on('click', function() {
+                                        //     //             window.location.href = data.aliPayUrl;
+                                        //     //         });
+                                        //     //         $('#wechatPayButton').off('click').on('click', function() {
+                                        //     //             window.location.href = data.wechatPayUrl;
+                                        //     //         });
+                                        //     //     },
+                                        //     //     error: function(xhr, status, error) {
+                                        //     //         // 错误处理
+                                        //     //         console.error("AJAX Error: " + error);
+                                        //     //     }
+                                        //     // });
+                                        // });
+
+                                        $(document).ready(function() {
+                                            // 当购买数量改变时更新合计金额并发起 AJAX 请求
+                                            $('#quantity').on('input', function() {
+                                                var quantity = $(this).val(); // 获取当前输入的购买数量
+                                                var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
+
+                                                // AJAX 请求获取更新的支付链接
+                                                $.ajax({
+                                                    type: 'POST',
+                                                    url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                                    data: { 
+                                                        action: 'updatePaymentLink',
+                                                        quantity: quantity,
+                                                        productPrice: productPrice
+                                                    },
+                                                    success: function(response) {
+                                                        var data = JSON.parse(response);
+
+                                                        // 更新订单总金额显示
+                                                        $('#totalPrice').text("￥" + data.totalPrice);
+                                                        $('#hiddenTotalPrice').val(data.totalPrice); // 更新隐藏的总价格字段，用于支付时提交
+
+                                                        // 更新支付链接
+                                                        // 注意：根据您的需求更新链接，以下代码为示例
+                                                        $('#wechatPayButton').off('click').on('click', function() {
+                                                            window.location.href = data.wechatPayUrl;
+                                                        });
+                                                        $('#aliPayButton').off('click').on('click', function() {
+                                                            window.location.href = data.aliPayUrl;
+                                                        });
+                                                    },
+                                                    error: function(xhr, status, error) {
+                                                        console.error("AJAX Error: " + error);
+                                                    }
+                                                });
+                                            });
+
+                                            // 其他代码 ...
                                         });
+
 
                                         layero.find('#wechatPayButton').on('click', handleWechatPay);
                                         // aliPayButton
