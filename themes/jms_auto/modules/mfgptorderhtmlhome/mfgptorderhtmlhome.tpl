@@ -530,7 +530,10 @@
                                                 // AJAX 请求获取更新的支付链接
                                                 $.ajax({
                                                     type: 'POST',
-                                                    url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                                    // url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                                    // url: '/index.php?module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                                    url: 'http://mamppro.com/en/module/tinlike/mfgptorderhtmllink',
+                                                    // http://mamppro.com/en/module/tinlike/validation
                                                     data: { 
                                                         action: 'updatePaymentLink',
                                                         quantity: quantity,
