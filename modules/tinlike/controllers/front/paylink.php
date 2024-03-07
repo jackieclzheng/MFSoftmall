@@ -4,11 +4,11 @@ include_once('../../config/config.inc.php');
 include_once('../../init.php');
 include_once('mfgptorderhtmlhome.php'); // 替换为你的模块类文件的路径
 
-class MfgptorderhtmlhomeMfgptorderhtmllinkModuleFrontController extends ModuleFrontController
+class TinlikePaylinkModuleFrontController extends ModuleFrontController
 {
     public function postProcess()
     {
-        
+        // var_dump("debug link0");
         // $jsonResponse = "testing"; 
         // $this->ajaxDie($jsonResponse);
         // var_dump("debug link");
@@ -16,6 +16,9 @@ class MfgptorderhtmlhomeMfgptorderhtmllinkModuleFrontController extends ModuleFr
 
         // 检查是否是AJAX请求
         if ($this->ajax) {
+
+            // var_dump("debug link0ajax");
+            // die;
             // 获取POST数据
             $quantity = Tools::getValue('quantity', 1);
             $productPrice = Tools::getValue('productPrice', 0.0);
