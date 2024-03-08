@@ -14,11 +14,36 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
         // var_dump("debug link");
         // die;
 
+        // $jsonData = array(
+		// 	'productName' => $productName,
+		// 	'stockQuantity' => $stockQuantity,
+		// 	'productPrice' => $productPrice,
+		// );
+
+		// var_dump($jsonData);
+		// die;
+
+        $jsonData = "testing";
+        
+
+		// 将数组转换为 JSON 格式
+		$jsonResponse = Tools::jsonEncode($jsonData);
+	
+		// 设置 JSON 响应头
+		header('Content-Type: application/json');
+	
+		// 输出 JSON 数据
+		// echo $jsonResponse;
+
+		$this->ajaxDie($jsonResponse);
+
+        die;
+
         // 检查是否是AJAX请求
         if ($this->ajax) {
 
-            // var_dump("debug link0ajax");
-            // die;
+            var_dump("debug link0ajax");
+            die;
             // 获取POST数据
             $quantity = Tools::getValue('quantity', 1);
             $productPrice = Tools::getValue('productPrice', 0.0);

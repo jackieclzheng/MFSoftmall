@@ -537,7 +537,9 @@
                                                     data: { 
                                                         action: 'updatePaymentLink',
                                                         quantity: quantity,
-                                                        productPrice: productPrice
+                                                        productPrice: productPrice,
+                                                        // formData.append("ajax", "true");
+                                                        ajax: 'true'
                                                     },
                                                     success: function(response) {
                                                         var data = JSON.parse(response);
