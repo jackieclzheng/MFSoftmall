@@ -77,6 +77,9 @@
     var baseUrl = '{$shopUrl}';
     var languageCode = '{$languageCode}';
 
+    console.log("baseurl");
+    console.log(baseUrl);
+
     layui.use(function(){
     var $ = layui.$;
     var layer = layui.layer;
@@ -280,6 +283,9 @@
                     console.log(data.stockQuantity);
                     console.log(data.productPrice);
                     console.log("end");
+
+                    console.log("baseurl");
+                    console.log(baseUrl);
                     // console.log(data.products);
                     // var popUnitPrice = data.products[0].unitPrice; 
                     // var popUnitPrice = data.productPrice; 
@@ -527,12 +533,26 @@
                                                 var quantity = $(this).val(); // 获取当前输入的购买数量
                                                 var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
 
+                                                var controllerLink = '{$controllerLink|escape:'javascript'}';
+
+                                                console.log("controllerLink");
+                                                console.log(controllerLink);
+
+                                                // var fullUrl = baseUrl + 'module/' + moduleName + '/' + controllerName; // 构建完整的 URL
+                                                var fullUrl = baseUrl + controllerLink; // 构建完整的 URL
+
+                                                console.log("fullUrl");
+                                                console.log(fullUrl);
+
+
                                                 // AJAX 请求获取更新的支付链接
                                                 $.ajax({
                                                     type: 'POST',
                                                     // url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
                                                     // url: '/index.php?module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
-                                                    url: 'http://mamppro.com/en/module/tinlike/mfgptorderhtmllink',
+                                                    // url: 'http://mamppro.com/en/module/tinlike/mfgptorderhtmllink',
+                                                    // url: 'http://mamppro.com/en/module/tinlike/paylink',
+                                                    url: fullUrl,
                                                     // http://mamppro.com/en/module/tinlike/validation
                                                     data: { 
                                                         action: 'updatePaymentLink',

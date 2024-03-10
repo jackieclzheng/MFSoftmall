@@ -6,6 +6,24 @@ include_once('mfgptorderhtmlhome.php'); // 替换为你的模块类文件的路�
 
 class TinlikePaylinkModuleFrontController extends ModuleFrontController
 {
+    
+    // public function initContent()
+    // {
+    //     parent::initContent();
+
+    //     // 获取当前店铺的基础URL
+    //     $baseUrl = Tools::getShopDomainSsl(true, true).__PS_BASE_URI__;
+
+    //     // 传递到前端的变量中
+    //     $this->context->smarty->assign(array(
+    //         'base_url' => $baseUrl,
+    //     ));
+
+    //     // 加载相应的模板文件
+    //     $this->setTemplate('module:yourmodule/views/templates/front/yourtemplate.tpl');
+    // }
+
+    
     public function postProcess()
     {
         // var_dump("debug link0");
@@ -37,13 +55,13 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
 
 		$this->ajaxDie($jsonResponse);
 
-        die;
+        // die;
 
         // 检查是否是AJAX请求
         if ($this->ajax) {
 
             var_dump("debug link0ajax");
-            die;
+            // die;
             // 获取POST数据
             $quantity = Tools::getValue('quantity', 1);
             $productPrice = Tools::getValue('productPrice', 0.0);
