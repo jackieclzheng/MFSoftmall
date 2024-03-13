@@ -53,14 +53,9 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
 		// 输出 JSON 数据
 		// echo $jsonResponse;
 
-		$this->ajaxDie($jsonResponse);
-
-        // die;
-
-        // 检查是否是AJAX请求
         if ($this->ajax) {
 
-            var_dump("debug link0ajax");
+            // var_dump("debug link0ajax");
             // die;
             // 获取POST数据
             $quantity = Tools::getValue('quantity', 1);
@@ -78,5 +73,31 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
                 'wechatPayUrl' => $wechatPayUrl
             ]));
         }
+
+		// $this->ajaxDie($jsonResponse);
+
+        // die;
+
+        // 检查是否是AJAX请求
+        // if ($this->ajax) {
+
+        //     var_dump("debug link0ajax");
+        //     // die;
+        //     // 获取POST数据
+        //     $quantity = Tools::getValue('quantity', 1);
+        //     $productPrice = Tools::getValue('productPrice', 0.0);
+        //     $totalPrice = $quantity * $productPrice;
+
+        //     // 根据实际情况生成支付链接
+        //     $aliPayUrl = "http://example.com/alipay?amount=" . $totalPrice . "&quantity=" . $quantity;
+        //     $wechatPayUrl = "http://example.com/wechatpay?amount=" . $totalPrice . "&quantity=" . $quantity;
+
+        //     // 返回JSON响应
+        //     $this->ajaxDie(json_encode([
+        //         'totalPrice' => $totalPrice,
+        //         'aliPayUrl' => $aliPayUrl,
+        //         'wechatPayUrl' => $wechatPayUrl
+        //     ]));
+        // }
     }
 }
