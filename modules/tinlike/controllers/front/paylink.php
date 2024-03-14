@@ -26,6 +26,13 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
     
     public function postProcess()
     {
+        // 首先，确保您已经获取到了 Context 对象，通常在模块或控制器的上下文中已经有了
+        $context = Context::getContext();
+
+        // 获取 Link 对象
+        $link = $context->link;
+
+        
         // var_dump("debug link0");
         // $jsonResponse = "testing"; 
         // $this->ajaxDie($jsonResponse);
@@ -63,8 +70,19 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
             $totalPrice = $quantity * $productPrice;
 
             // 根据实际情况生成支付链接
-            $aliPayUrl = "http://example.com/alipay?amount=" . $totalPrice . "&quantity=" . $quantity;
-            $wechatPayUrl = "http://example.com/wechatpay?amount=" . $totalPrice . "&quantity=" . $quantity;
+            // $aliPayUrl = "http://example.com/alipay?amount=" . $totalPrice . "&quantity=" . $quantity;
+            // $wechatPayUrl = "http://example.com/wechatpay?amount=" . $totalPrice . "&quantity=" . $quantity;
+            
+            // 生成支付链接
+            // 注意：这里的 'my_params' 是一个假设的参数数组，您应根据实际情况来定义这些参数
+            // $aliPayUrl = $link->getModuleLink($moduleName, "module/tinlike/paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
+            // $wechatPayUrl = $link->getModuleLink($moduleName, "module/tinlike/paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
+
+            $moduleName = "tinlinke";
+
+            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
+            $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
+
 
             // 返回JSON响应
             $this->ajaxDie(json_encode([
