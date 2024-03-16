@@ -393,59 +393,59 @@
                                         console.log(productPrice.value);
                                         console.log(totalPrice.textContent);
 
-                                        function handleWechatPay() {
+                                        // function handleWechatPay() {
                                             
                                         
-                                            var quantity = document.getElementById('hiddenQuantity').value;
+                                        //     var quantity = document.getElementById('hiddenQuantity').value;
                                             
-                                            orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
-                                            // console.log(layero.find('#productPrice')[0].value);
-                                            console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                            console.log(orderAmountValue);
-                                            // orderAmountFloat = parseFloat(orderAmountValue);
-                                            var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
-                                            console.log(orderAmountFloat);
+                                        //     orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                                        //     // console.log(layero.find('#productPrice')[0].value);
+                                        //     console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                        //     console.log(orderAmountValue);
+                                        //     // orderAmountFloat = parseFloat(orderAmountValue);
+                                        //     var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
+                                        //     console.log(orderAmountFloat);
 
-                                            // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
-                                            // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
-                                            // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
-                                            // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
-                                            var wechatPayUrl = baseUrl + '/' + languageCode + '/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
-                                            // 使用 window.location.href 跳转到微信支付链接
-                                            console.log(wechatPayUrl);
-                                            alert(wechatPayUrl); 
-                                            window.location.href = wechatPayUrl;
-                                        }
+                                        //     // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                                        //     // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                        //     // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
+                                        //     // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                        //     var wechatPayUrl = baseUrl + '/' + languageCode + '/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                        //     // 使用 window.location.href 跳转到微信支付链接
+                                        //     console.log(wechatPayUrl);
+                                        //     alert(wechatPayUrl); 
+                                        //     window.location.href = wechatPayUrl;
+                                        // }
 
-                                        function handleAliPay() {
+                                        // function handleAliPay() {
                         
-                                            var quantity = document.getElementById('hiddenQuantity').value;
+                                        //     var quantity = document.getElementById('hiddenQuantity').value;
 
-                                            // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
-                                            // console.log("order amount");
-                                            // console.log(orderAmount);
-                                            orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
+                                        //     // var orderAmount = parseFloat($("#totalPrice").text().replace("¥", "")); // 获取订单金额
+                                        //     // console.log("order amount");
+                                        //     // console.log(orderAmount);
+                                        //     orderAmountValue = layero.find('#productPrice')[0].getAttribute('value');
                                             
 
-                                            // console.log(layero.find('#productPrice')[0].value);
-                                            console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                            console.log(orderAmountValue);
-                                            // orderAmountFloat = parseFloat(orderAmountValue);
-                                            var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
-                                            console.log(orderAmountFloat);
+                                        //     // console.log(layero.find('#productPrice')[0].value);
+                                        //     console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                        //     console.log(orderAmountValue);
+                                        //     // orderAmountFloat = parseFloat(orderAmountValue);
+                                        //     var orderAmountFloat = parseFloat(document.getElementById('hiddenTotalPrice').value);
+                                        //     console.log(orderAmountFloat);
 
-                                            // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
-                                            // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
-                                            // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
-                                            // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
-                                            var aliPayUrl = baseUrl + '/' + languageCode + '/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
-                                            // 使用 window.location.href 跳转到微信支付链接
-                                            console.log("aliPayUrl");
-                                            console.log(aliPayUrl);
-                                            alert("aliPayUrl");
-                                            alert(aliPayUrl);
-                                            window.location.href = aliPayUrl;
-                                        }
+                                        //     // var wechatPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmount;
+                                        //     // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/validation?order_amount=' + orderAmountFloat;
+                                        //     // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat;
+                                        //     // var aliPayUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                        //     var aliPayUrl = baseUrl + '/' + languageCode + '/module/tinlike/paymentorder?orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
+                                        //     // 使用 window.location.href 跳转到微信支付链接
+                                        //     console.log("aliPayUrl");
+                                        //     console.log(aliPayUrl);
+                                        //     alert("aliPayUrl");
+                                        //     alert(aliPayUrl);
+                                        //     window.location.href = aliPayUrl;
+                                        // }
 
                                         // function getLanguageFromUrl() {
                                         //     var matches = window.location.pathname.match(/\/([a-zA-Z]{2})\//);
@@ -562,7 +562,9 @@
                                                         ajax: 'true'
                                                     },
                                                     success: function(response) {
-                                                        var data = JSON.parse(response);
+                                                        // var data = JSON.parse(response);
+
+                                                        data = response; 
 
                                                         // 更新订单总金额显示
                                                         $('#totalPrice').text("￥" + data.totalPrice);
@@ -587,9 +589,9 @@
                                         });
 
 
-                                        layero.find('#wechatPayButton').on('click', handleWechatPay);
-                                        // aliPayButton
-                                        layero.find('#aliPayButton').on('click', handleAliPay);
+                                        // layero.find('#wechatPayButton').on('click', handleWechatPay);
+                                        // // aliPayButton
+                                        // layero.find('#aliPayButton').on('click', handleAliPay);
                             },
                             move: '#ID-test-layer-move',
                             offset: '10px'
