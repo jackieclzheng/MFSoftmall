@@ -573,10 +573,13 @@
                                                         // 更新支付链接
                                                         // 注意：根据您的需求更新链接，以下代码为示例
                                                         $('#wechatPayButton').off('click').on('click', function() {
-                                                            window.location.href = data.wechatPayUrl;
+
+                                                            wechatPayUrlUpdate = data.wechatPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                                            window.location.href = wechatPayUrlUpdate;
                                                         });
                                                         $('#aliPayButton').off('click').on('click', function() {
-                                                            window.location.href = data.aliPayUrl;
+                                                            aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                                            window.location.href = aliPayUrlUpdate;
                                                         });
                                                     },
                                                     error: function(xhr, status, error) {
