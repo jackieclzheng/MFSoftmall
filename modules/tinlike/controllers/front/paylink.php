@@ -67,6 +67,7 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
             // 获取POST数据
             $quantity = Tools::getValue('quantity', 1);
             $productPrice = Tools::getValue('productPrice', 0.0);
+            $productId = 10;
             $totalPrice = $quantity * $productPrice;
 
             // 根据实际情况生成支付链接
@@ -78,10 +79,11 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
             // $aliPayUrl = $link->getModuleLink($moduleName, "module/tinlike/paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "module/tinlike/paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
 
-            $moduleName = "tinlinke";
+            $moduleName = "tinlike";
 
-            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
-            $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
+            // $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('amount' => $totalPrice, 'quantity' => $quantity));
+            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
+            $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
 
 
             // 返回JSON响应

@@ -35,6 +35,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$orderAmountFromUrl = Tools::getValue('orderAmount');
 		$cart_quantity = Tools::getValue('quantity');
 		$id_product = Tools::getValue('productId');
+		// var_dump("order payment");
+		// die;
+
 		// $dont_touch_amount = false; 
 		// $amount_paid = !$dont_touch_amount ? Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
 		// $amount_paid = Tools::ps_round((float)$amount_paid, 2) : $amount_paid;
