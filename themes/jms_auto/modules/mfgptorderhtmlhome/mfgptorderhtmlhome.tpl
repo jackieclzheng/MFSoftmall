@@ -558,6 +558,7 @@
                                                         action: 'updatePaymentLink',
                                                         quantity: quantity,
                                                         productPrice: productPrice,
+                                                        productId: productId,
                                                         // formData.append("ajax", "true");
                                                         ajax: 'true'
                                                     },

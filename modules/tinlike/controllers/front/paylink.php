@@ -67,7 +67,8 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
             // 获取POST数据
             $quantity = Tools::getValue('quantity', 1);
             $productPrice = Tools::getValue('productPrice', 0.0);
-            $productId = 10;
+            $productId = Tools::getValue('productId');
+            // $productId = 10;
             $totalPrice = $quantity * $productPrice;
 
             // 根据实际情况生成支付链接
