@@ -571,7 +571,7 @@
                                                         $('#totalPrice').text("￥" + data.totalPrice);
                                                         $('#hiddenTotalPrice').val(data.totalPrice); // 更新隐藏的总价格字段，用于支付时提交
 
-                                                        var orderAmountFloat = 20;
+                                                        // var orderAmountFloat = 20;
                                                         console.log("paylink");
                                                         // console.log(data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity);
                                                         console.log(data.wechatPayUrl);
@@ -580,16 +580,17 @@
                                                         // 注意：根据您的需求更新链接，以下代码为示例
                                                         $('#wechatPayButton').off('click').on('click', function() {
 
-                                                            
                                                             // wechatPayUrlUpdate = data.wechatPayUrl + '&productId=' + productId + '&quantity=' + quantity;
-                                                            wechatPayUrlUpdate = data.wechatPayUrl;
-                                                            // wechatPayUrlUpdate = data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;
-                                                            
-                                                            window.location.href = wechatPayUrlUpdate;
+                                                            // wechatPayUrlUpdate = data.wechatPayUrl;
+                                                            // wechatPayUrlUpdate = data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;     
+                                                            // window.location.href = wechatPayUrlUpdate;
+                                                            window.location.href = data.wechatPayUrl;
+
                                                         });
                                                         $('#aliPayButton').off('click').on('click', function() {
-                                                            aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
-                                                            window.location.href = aliPayUrlUpdate;
+                                                            // aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                                            window.location.href = data.wechatPayUrl;
+                                                            // window.location.href = aliPayUrlUpdate;
                                                         });
                                                     },
                                                     error: function(xhr, status, error) {
