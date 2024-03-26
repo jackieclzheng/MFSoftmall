@@ -235,7 +235,10 @@
                             success: function(layero, index) {
                                         
                                         // 设置默认链接
-                                        var defaultLink = "http://mamppro.com/zh/module/tinlike/paymentorder?orderAmount=15&productId=11&quantity=1";
+                                        // var defaultLink = "http://mamppro.com/zh/module/tinlike/paymentorder?orderAmount=15&productId=11&quantity=1";
+                                        var defaultLink = baseUrl + "module/tinlike/paymentorder?orderAmount=15&productId=11&quantity=1";
+                                        console.log("defaultlink");
+                                        console.log(defaultLink);
 
                                         // 微信支付按钮点击事件
                                         layero.find('#wechatPayButton').on('click', function() {
