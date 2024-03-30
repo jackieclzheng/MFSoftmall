@@ -333,7 +333,9 @@ class MfGptorderhtmlHome extends Module
 		// die;
 
 		$controllerLink = "module/tinlike/paylink";
-		$paymentLink = "module/tinlike/paymentorder";
+		// $controllerLink = "module/tinlike/validation";
+		// $paymentLink = "module/tinlike/paymentorder";
+		$paymentLink = "module/tinlike/validation";
 		// 'http://mamppro.com/en/module/tinlike/paylink',
 
 		$this->smarty->assign(array(			
