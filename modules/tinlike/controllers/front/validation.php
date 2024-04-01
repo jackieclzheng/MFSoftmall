@@ -14,15 +14,23 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 	public function postProcess()
 	{
 		
-		$orderAmount = Tools::getValue('order_amount');
+		$context = Context::getContext();
+		$link = $context->link;
+		$quantity = Tools::getValue('quantity', 1);
+		$productPrice = Tools::getValue('productPrice', 0.0);
+		$productId = Tools::getValue('productId');
+		// $totalPrice = $quantity * $productPrice;
+		$orderAmount = $quantity * $productPrice;
+		
+		// $orderAmount = Tools::getValue('order_amount');
 
 		// var_dump($orderAmount);
 		// die;
 
-		if ($orderAmount === false) {
-			// 处理错误或分配一个默认值
-			$orderAmount = '0.01'; // 这里可以设置一个默认值或进行错误处理
-		}
+		// if ($orderAmount === false) {
+		// 	// 处理错误或分配一个默认值
+		// 	$orderAmount = '0.01'; // 这里可以设置一个默认值或进行错误处理
+		// }
 
 		// var_dump("alipay process");
 		$aop = new AopCertClient;
@@ -154,7 +162,12 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = 'http://mamppro.com/index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key;
 
 		// $returnUrl = 'http://mamppro.com/en/module/tinlike/paymentorder';
-		$returnUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' . $orderAmount;
+		
+		// $returnUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' . $orderAmount;
+		// $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
+		
+		
+		$returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
 
 		// http://mamppro.com/en/module/tinlike/paidorder
 		// var_dump($returnUrl);
@@ -173,6 +186,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		$result = $aop->pageExecute($request); 
 
 		// var_dump($result);
+		// die;
 
 		// echo($result);
 

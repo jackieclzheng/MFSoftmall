@@ -48,7 +48,7 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
 		// var_dump($jsonData);
 		// die;
 
-        $jsonData = "testing";
+        // $jsonData = "testing";
         
 
 		// 将数组转换为 JSON 格式
