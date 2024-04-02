@@ -17,10 +17,25 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		$context = Context::getContext();
 		$link = $context->link;
 		$quantity = Tools::getValue('quantity', 1);
-		$productPrice = Tools::getValue('productPrice', 0.0);
+		// $productPrice = Tools::getValue('productPrice', 0.0);
 		$productId = Tools::getValue('productId');
+		// $orderAmount = Tools::getValue('order_amount');
+		$orderAmount = Tools::getValue('orderAmount');
 		// $totalPrice = $quantity * $productPrice;
-		$orderAmount = $quantity * $productPrice;
+		// $orderAmount = $quantity * $productPrice;
+		// $orderAmount = 10;
+
+		var_dump("quantity");
+		var_dump($quantity);
+		var_dump("productPrice");
+		var_dump($productPrice);
+		var_dump("productId");
+		var_dump($productId);
+		var_dump("orderAmount");
+		var_dump($orderAmount);
+
+		// die;
+
 		
 		// $orderAmount = Tools::getValue('order_amount');
 
