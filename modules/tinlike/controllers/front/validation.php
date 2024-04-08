@@ -25,14 +25,14 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $orderAmount = $quantity * $productPrice;
 		// $orderAmount = 10;
 
-		var_dump("quantity");
-		var_dump($quantity);
-		var_dump("productPrice");
-		var_dump($productPrice);
-		var_dump("productId");
-		var_dump($productId);
-		var_dump("orderAmount");
-		var_dump($orderAmount);
+		// var_dump("quantity");
+		// var_dump($quantity);
+		// var_dump("productPrice");
+		// var_dump($productPrice);
+		// var_dump("productId");
+		// var_dump($productId);
+		// var_dump("orderAmount");
+		// var_dump($orderAmount);
 
 		// die;
 
@@ -181,10 +181,17 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = 'http://mamppro.com/en/module/tinlike/paymentorder?orderAmount=' . $orderAmount;
 		// $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
 		
-		
-		$returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
+		// $moduleName = "tinlike";
+		$moduleName = $this->module->name; 
+		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
+		$returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
 
 		// http://mamppro.com/en/module/tinlike/paidorder
+		// var_dump("module name1");
+		// var_dump($this->module->name);
+		// var_dump("module name2"); 
+		// var_dump($this->name);
+		// var_dump("return url");
 		// var_dump($returnUrl);
 		// die;
 		$request->setReturnUrl($returnUrl);
