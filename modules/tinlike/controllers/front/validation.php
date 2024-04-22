@@ -20,10 +20,25 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $productPrice = Tools::getValue('productPrice', 0.0);
 		$productId = Tools::getValue('productId');
 		// $orderAmount = Tools::getValue('order_amount');
-		$orderAmount = Tools::getValue('orderAmount');
+		// $orderAmount = Tools::getValue('orderAmount');
 		// $totalPrice = $quantity * $productPrice;
 		// $orderAmount = $quantity * $productPrice;
 		// $orderAmount = 10;
+		$product = ProductController::getProductInfoById($productId);
+		var_dump("product");
+		var_dump($product);
+		$price = $product["price"];
+		// $formatPrice = (float)number_format($price, 2);
+		// $price = 5000.01;
+		$formatPrice = round($price, 2);
+		var_dump("price");
+		var_dump($price);
+		var_dump("formatPrice");
+		var_dump($formatPrice);
+		// die;
+		$orderAmount = $quantity * $formatPrice;
+		var_dump($orderAmount);
+		// die;
 
 		// var_dump("quantity");
 		// var_dump($quantity);
@@ -51,40 +66,40 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		$aop = new AopCertClient;
 		
 		// /** 支付宝网关 **/
-		// $aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
-		$aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
+		$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
+		// $aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
 
 		// /** 应用id,如何获取请参考：https://opensupport.alipay.com/support/helpcenter/190/201602493024 **/
 		//沙箱环境appid
-		$aop->appId = "9021000131683276";
+		// $aop->appId = "9021000131683276";
 		//正式环境appid
-		// $aop->appId = "2021004124650959";
+		$aop->appId = "2021004124650959";
 
 		// var_dump($aop->appId);
 
 		// /** 密钥格式为pkcs1，如何获取私钥请参考：https://opensupport.alipay.com/support/helpcenter/207/201602469554  **/
 		// sandbox环境
-		$aop->rsaPrivateKey = 'MIIEogIBAAKCAQEAlynnwONKjqYA7jLWBJ18yM7Nv0+Y09Zyj6p/+oBa9GbYum6T+5Belg/ZjjITifX7jRDe9BpIh/IauB1FGki1N0eDLMh7htLbmHYt3Lbccm2rjisaaWOGMwWWjH3+0C3GEn1pvS5FNmPg/98sdTb9p5CpE51K5SpZLVwAVPaUL048DZK9EnXggzdwhPk/Wa4i4/vC9sYWBsIe7tcsDclVJhfa23A3COtoqHCYkLXoTFADBjrgv5j2IoJTzYGsREXDUJiAjqOj1Kbhlc1vkHthCiw3Nyz/TlxeC63iJQZV1vNK12MqW6OnBBv/P4AFlk2qi/guziM146W3QHPcTYnk5wIDAQABAoIBACaTri4+kydmW/RuCsowusiwZjd9g74EC0Z4t6JhIVUf7g1d7OwVQt4++0FbrDrYCLNOa+eV0Y7IDWORLLJxfbW2zVYfb87PfvUgq8GY9RdKv65Pd7UPjg71TR9bhCzykYrkcJiz9zvTL3d9J+Zd+0vJEi0MRjHHpex6fycvqk+L215ZYT7pE3xfjEhK3sF76kwKu7PWFwP5wh0YaXzQnLpRbpliwGlcPLUo6dtOQAMtuTLGtR4HY2R2T/kB0dkCCXPsaoXqIXEh+Y5tnGXjjS3tJYEEPE6LpU/9b3QjGcfgTp+32KOeqMO8LBPA6CcH988DwjEcIkTl6Ap/SAR5wukCgYEA+g2WGB8AqsK5yr94eWvP3tSwnL5DFvE1juUBvFQ28BpR45m9ExxF1QhaIRW9bFjP8pTTCvjx2aDRL02mQTKwTAWM5x/AlHuhm6+K3YvWDXVa+RdiQfoan18715HiVxMGCOQsDFKkMduaeF2flS8YzQybA8S90NiIw0iogv9qrMsCgYEAmsI+nwnM4Q34r5XaDghG35Ld/N6PGye4pM+84EEX62//Uf71V/7CeWJRGvryMDlFX6VnKcgdTRdsiFK00VF5gmf95KyrQzeZrHJD73Dg2iXq1BQpvdpXg0J3tpRjIqywtonqSfUcOlRgCg8+xiaUt25CCr392zF347Dnw9d0YNUCgYBY++C/8LhyDB3F0uFyhDVTHOlEvkhtr6TZlxFJDccHJrahgiJQ3KzVJMW+JFhmaCyILQH1U6XtRldqt/1EEl++jfMYhKoprN1T4+JM+OhRncOkBPhIdlJnCKLpEdc0GWb6Xwh10irwOy/7SYXytvHidmvrqWXLHmN86yxcgbxahQKBgDOeJErhdu99vHu8LJ3PjuwVTWuBRBQXnJOEIohdzb+efHd55ZUzCOR5sXmhR9Rj1crAHXenInbLIE0b4OmMFk4zp1B1cy4ZRm1pM1WSvbylNv0DuKR1Rgkmy00fky1Gki5gM7/1PDQMXngce6CVz7aa1PZGRnystENChxsgKtX9AoGAaPaxyAvJo2HeW4qZVParvLCKovjX/7okFRtZhCsXb6EQnaWlT8dwNN/l7SgmPA7rCkc86oakKTWj6NJLZtDxrGyuuAqfcYICkWjx/3wvR1XLmbWg/HDM3sXHXpwGWmm+EAyDtuJ39sOHRGR7Tw/KDH4H7lNbcqtkfly2ICDOskU=';
+		// $aop->rsaPrivateKey = 'MIIEogIBAAKCAQEAlynnwONKjqYA7jLWBJ18yM7Nv0+Y09Zyj6p/+oBa9GbYum6T+5Belg/ZjjITifX7jRDe9BpIh/IauB1FGki1N0eDLMh7htLbmHYt3Lbccm2rjisaaWOGMwWWjH3+0C3GEn1pvS5FNmPg/98sdTb9p5CpE51K5SpZLVwAVPaUL048DZK9EnXggzdwhPk/Wa4i4/vC9sYWBsIe7tcsDclVJhfa23A3COtoqHCYkLXoTFADBjrgv5j2IoJTzYGsREXDUJiAjqOj1Kbhlc1vkHthCiw3Nyz/TlxeC63iJQZV1vNK12MqW6OnBBv/P4AFlk2qi/guziM146W3QHPcTYnk5wIDAQABAoIBACaTri4+kydmW/RuCsowusiwZjd9g74EC0Z4t6JhIVUf7g1d7OwVQt4++0FbrDrYCLNOa+eV0Y7IDWORLLJxfbW2zVYfb87PfvUgq8GY9RdKv65Pd7UPjg71TR9bhCzykYrkcJiz9zvTL3d9J+Zd+0vJEi0MRjHHpex6fycvqk+L215ZYT7pE3xfjEhK3sF76kwKu7PWFwP5wh0YaXzQnLpRbpliwGlcPLUo6dtOQAMtuTLGtR4HY2R2T/kB0dkCCXPsaoXqIXEh+Y5tnGXjjS3tJYEEPE6LpU/9b3QjGcfgTp+32KOeqMO8LBPA6CcH988DwjEcIkTl6Ap/SAR5wukCgYEA+g2WGB8AqsK5yr94eWvP3tSwnL5DFvE1juUBvFQ28BpR45m9ExxF1QhaIRW9bFjP8pTTCvjx2aDRL02mQTKwTAWM5x/AlHuhm6+K3YvWDXVa+RdiQfoan18715HiVxMGCOQsDFKkMduaeF2flS8YzQybA8S90NiIw0iogv9qrMsCgYEAmsI+nwnM4Q34r5XaDghG35Ld/N6PGye4pM+84EEX62//Uf71V/7CeWJRGvryMDlFX6VnKcgdTRdsiFK00VF5gmf95KyrQzeZrHJD73Dg2iXq1BQpvdpXg0J3tpRjIqywtonqSfUcOlRgCg8+xiaUt25CCr392zF347Dnw9d0YNUCgYBY++C/8LhyDB3F0uFyhDVTHOlEvkhtr6TZlxFJDccHJrahgiJQ3KzVJMW+JFhmaCyILQH1U6XtRldqt/1EEl++jfMYhKoprN1T4+JM+OhRncOkBPhIdlJnCKLpEdc0GWb6Xwh10irwOy/7SYXytvHidmvrqWXLHmN86yxcgbxahQKBgDOeJErhdu99vHu8LJ3PjuwVTWuBRBQXnJOEIohdzb+efHd55ZUzCOR5sXmhR9Rj1crAHXenInbLIE0b4OmMFk4zp1B1cy4ZRm1pM1WSvbylNv0DuKR1Rgkmy00fky1Gki5gM7/1PDQMXngce6CVz7aa1PZGRnystENChxsgKtX9AoGAaPaxyAvJo2HeW4qZVParvLCKovjX/7okFRtZhCsXb6EQnaWlT8dwNN/l7SgmPA7rCkc86oakKTWj6NJLZtDxrGyuuAqfcYICkWjx/3wvR1XLmbWg/HDM3sXHXpwGWmm+EAyDtuJ39sOHRGR7Tw/KDH4H7lNbcqtkfly2ICDOskU=';
 		// live私钥
-		// $aop->rsaPrivateKey = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCEb0ksx0kOu0cjfry6+l6rs8ADAs1/cOMGyD9EAEuu5nSN0FI5VAkgAeqos5ef4Ql4tRoS6tb/MSuYOsUsEC9oQ36P7toqOPVbbeS3T1oT+By8NAqUMJymMkLwTGeQxkNXQrs5rmquuYHeirR6VCe54rzrOweYR2kIdotersH2twxStum3ERzlwTcYIMrY9z56U1/N5VXso+Zt/v6P6QkcbLRQxxKTskSFO5pwjL/kn0lNMn7lUid5BaTMrM9nHa35MDALXcsrdAVLT5hh4+64IoK71Trt5PNiTqIGzyoK1bqncPvLznPGedow+1SVSlq9bKkFrVyOJEprK8ZDHCwXAgMBAAECggEAQzHDyviCVPsoqRXQ5H3MMwpMzjpJ0fOQ/Qv1LaeIvwEm+h1M2tGMn7TZPyeAMxqXF6urwxVsaKamG+MVz7mWlCxKtvTVtL6Znv4vIeMdLSyiR8uP4oiXsqul0w6xLX+rA0dUf3vDnUt6XVO7JqY0Udh9Skz1GYqB/E1JgYzh1S9f1xPCtVl9OMDviY9lxfEbnUgLgFBJOMk0z7EPo1KEEF1a63ZmU5QevXd0shBHByrtZfvm9MX8E2L/YhV1WIT4ilNUT7NeJw7SGu79gA+5WDBmzsBus0qQLFvp3RGvyplSSNfVW6S5WgtRexo/FQCnv3s0rfnV+xR+kBvSg8+4oQKBgQD4E054aBNrKcD0noqxm87Fd8kyyWlllkDKSqclUvVQtDFgn9fys43DqcxoY1uriGSGOYaEpHRoQtVJRZMfnNs7E4qaL1Khu4lU03WFY+ESWCQ1mtkOZXYOUilKYc6nF8AIMlejRHXVocEnnec3bp5BnTmnmgNgEhQVXJGm8xivJQKBgQCIqk0NTuWnfj16aRacoaa4hZtC2Tf2Ta8pX4CgYyb32pAsTEEuBq3ktq3JDye1m58mWnW1kzSFZg060KH1piZbAWTtFC+EQ6A3vNr2wqjV+GKT9tUVcE+UisV9o1+RymVTl3saewMXjCBbj0MXJtvqzw/l2Y1wg38mRU6AAxnXiwKBgQDgIyl6Fqa84yvImNo9IMZQmir6LQqCU6BUZeDhEzQ8Z6JZZ/KIAXzrtSXPhz4THJeewqjsfV4DuabVnfwQyvs1RDGtn2YsZLHvJ2N+UsDPfz2wBSlqHXft9oQCBZ7eT9IcVcfi5v8ENzK6pat75QEtzW2DJd841Py6VDnxOqEp1QKBgE9dbu+6kL2rHzK2Uo5VhgeEd3zjvo8H4CALuRvrWNb5E17WTcfX0yaOO/AWH/5kSJEyWUdAHHEXqbktLdEFUyLodV8EqO+LgkC8KQDCXOAdpcm9v1L67QwbZsMmnDqDKkLYJoJjS5FiK+xgDxsj0vTSmK3noC7l/nIQL51Br8EvAoGAaXQmRs0I98De3RsUwbUvc1jI++qoxzgAMlTki2aADrCAaz/L8n21Oau4xPlEhUxBGcvzjitDSfmxYmakwxVAT4goIaWOBESDK1P88Uof/nIJraHprSVTHPo0tMMhWlK2ylHb2AdU5guONITVKlEpEGUyOgBfnv83G7ceWXGcCpw=';
+		$aop->rsaPrivateKey = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCEb0ksx0kOu0cjfry6+l6rs8ADAs1/cOMGyD9EAEuu5nSN0FI5VAkgAeqos5ef4Ql4tRoS6tb/MSuYOsUsEC9oQ36P7toqOPVbbeS3T1oT+By8NAqUMJymMkLwTGeQxkNXQrs5rmquuYHeirR6VCe54rzrOweYR2kIdotersH2twxStum3ERzlwTcYIMrY9z56U1/N5VXso+Zt/v6P6QkcbLRQxxKTskSFO5pwjL/kn0lNMn7lUid5BaTMrM9nHa35MDALXcsrdAVLT5hh4+64IoK71Trt5PNiTqIGzyoK1bqncPvLznPGedow+1SVSlq9bKkFrVyOJEprK8ZDHCwXAgMBAAECggEAQzHDyviCVPsoqRXQ5H3MMwpMzjpJ0fOQ/Qv1LaeIvwEm+h1M2tGMn7TZPyeAMxqXF6urwxVsaKamG+MVz7mWlCxKtvTVtL6Znv4vIeMdLSyiR8uP4oiXsqul0w6xLX+rA0dUf3vDnUt6XVO7JqY0Udh9Skz1GYqB/E1JgYzh1S9f1xPCtVl9OMDviY9lxfEbnUgLgFBJOMk0z7EPo1KEEF1a63ZmU5QevXd0shBHByrtZfvm9MX8E2L/YhV1WIT4ilNUT7NeJw7SGu79gA+5WDBmzsBus0qQLFvp3RGvyplSSNfVW6S5WgtRexo/FQCnv3s0rfnV+xR+kBvSg8+4oQKBgQD4E054aBNrKcD0noqxm87Fd8kyyWlllkDKSqclUvVQtDFgn9fys43DqcxoY1uriGSGOYaEpHRoQtVJRZMfnNs7E4qaL1Khu4lU03WFY+ESWCQ1mtkOZXYOUilKYc6nF8AIMlejRHXVocEnnec3bp5BnTmnmgNgEhQVXJGm8xivJQKBgQCIqk0NTuWnfj16aRacoaa4hZtC2Tf2Ta8pX4CgYyb32pAsTEEuBq3ktq3JDye1m58mWnW1kzSFZg060KH1piZbAWTtFC+EQ6A3vNr2wqjV+GKT9tUVcE+UisV9o1+RymVTl3saewMXjCBbj0MXJtvqzw/l2Y1wg38mRU6AAxnXiwKBgQDgIyl6Fqa84yvImNo9IMZQmir6LQqCU6BUZeDhEzQ8Z6JZZ/KIAXzrtSXPhz4THJeewqjsfV4DuabVnfwQyvs1RDGtn2YsZLHvJ2N+UsDPfz2wBSlqHXft9oQCBZ7eT9IcVcfi5v8ENzK6pat75QEtzW2DJd841Py6VDnxOqEp1QKBgE9dbu+6kL2rHzK2Uo5VhgeEd3zjvo8H4CALuRvrWNb5E17WTcfX0yaOO/AWH/5kSJEyWUdAHHEXqbktLdEFUyLodV8EqO+LgkC8KQDCXOAdpcm9v1L67QwbZsMmnDqDKkLYJoJjS5FiK+xgDxsj0vTSmK3noC7l/nIQL51Br8EvAoGAaXQmRs0I98De3RsUwbUvc1jI++qoxzgAMlTki2aADrCAaz/L8n21Oau4xPlEhUxBGcvzjitDSfmxYmakwxVAT4goIaWOBESDK1P88Uof/nIJraHprSVTHPo0tMMhWlK2ylHb2AdU5guONITVKlEpEGUyOgBfnv83G7ceWXGcCpw=';
 
 		// /** 应用公钥证书路径，下载后保存位置的绝对路径  **/
 		// sandbox环境
-		$appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/appPublicCert.crt";
+		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/appPublicCert.crt";
 		// live应用公钥
-		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/appCertPublicKey_2021004124650959.crt";
+		$appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/appCertPublicKey_2021004124650959.crt";
 
 		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
 		// sandbox环境
-		$alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayPublicCert.crt";
+		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayPublicCert.crt";
 		// live支付宝公钥
-		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayCertPublicKey_RSA2.crt";
+		$alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayCertPublicKey_RSA2.crt";
 
 		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
 		// sandbox环境
-		$rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayRootCert.crt";
+		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/alipayRootCert.crt";
 		// live支付宝根证书
-		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayRootCert.crt";
+		$rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayRootCert.crt";
 
 		// /** 设置签名类型 **/
 		$aop->signType= "RSA2";

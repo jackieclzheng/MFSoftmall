@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <module>
 	<name>tinlike</name>
-	<displayName><![CDATA[Tinlike Aipay Module]]></displayName>
-	<!-- <displayName><![CDATA[支付宝]]></displayName> -->
+	<displayName><![CDATA[支付宝]]></displayName>
 	<version><![CDATA[0.1]]></version>
 	<description><![CDATA[Accepts payments by Alipay.]]></description>
-	<author><![CDATA[www.tinlike.com]]></author>
+	<author><![CDATA[www.mfmooc.com]]></author>
 	<tab><![CDATA[payments_gateways]]></tab>
 	<confirmUninstall><![CDATA[Are you sure you want to delete your details ?]]></confirmUninstall>
 	<is_configurable>1</is_configurable>
