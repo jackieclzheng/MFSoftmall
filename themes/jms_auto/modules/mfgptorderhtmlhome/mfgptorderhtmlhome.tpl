@@ -331,12 +331,14 @@
                                                             // wechatPayUrlUpdate = data.wechatPayUrl;
                                                             // wechatPayUrlUpdate = data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;     
                                                             // window.location.href = wechatPayUrlUpdate;
+                                                            alert(data.wechatPayUrl);
                                                             window.location.href = data.wechatPayUrl;
 
                                                         });
                                                         $('#aliPayButton').off('click').on('click', function() {
                                                             // aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
-                                                            window.location.href = data.wechatPayUrl;
+                                                            alert(data.aliPayUrl);
+                                                            window.location.href = data.aliPayUrl;
                                                             // window.location.href = aliPayUrlUpdate;
                                                         });
                                                     },

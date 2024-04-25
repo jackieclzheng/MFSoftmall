@@ -32,9 +32,19 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 	{
 		
 		// Inside your postProcess method
-		$orderAmountFromUrl = Tools::getValue('orderAmount');
+		// $orderAmountFromUrl = Tools::getValue('orderAmount');
 		$cart_quantity = Tools::getValue('quantity');
 		$id_product = Tools::getValue('productId');
+
+		$product = ProductController::getProductInfoById($id_product);
+		$price = $product["price"];
+		$formatPrice = round($price, 2);
+		$orderAmountFromUrl = $cart_quantity * $formatPrice;
+		var_dump("formatPrice");
+		var_dump($formatPrice);
+		var_dump('orderAmount');
+		var_dump($orderAmountFromUrl);
+		// var_dump($orderAmount);
 		// var_dump("order payment");
 		// die;
 
