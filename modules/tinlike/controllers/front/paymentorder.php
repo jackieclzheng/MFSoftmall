@@ -40,10 +40,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$price = $product["price"];
 		$formatPrice = round($price, 2);
 		$orderAmountFromUrl = $cart_quantity * $formatPrice;
-		var_dump("formatPrice");
-		var_dump($formatPrice);
-		var_dump('orderAmount');
-		var_dump($orderAmountFromUrl);
+		// var_dump("formatPrice");
+		// var_dump($formatPrice);
+		// var_dump('orderAmount');
+		// var_dump($orderAmountFromUrl);
 		// var_dump($orderAmount);
 		// var_dump("order payment");
 		// die;
