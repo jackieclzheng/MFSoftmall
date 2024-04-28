@@ -248,17 +248,20 @@
                                         console.log("roundedPopUnitPrice");
                                         console.log(roundedPopUnitPrice);
 
-                                        var defaultLink = baseUrl + paymentLink + "?orderAmount=" + roundedPopUnitPrice + "&productId=" + productId + "&quantity=1";
+                                        // var defaultLink = baseUrl + paymentLink + "?orderAmount=" + roundedPopUnitPrice + "&productId=" + productId + "&quantity=1";
+                                        var defaultLink = baseUrl + paymentLink + "?productId=" + productId + "&quantity=1";
                                         console.log("defaultlink");
                                         console.log(defaultLink);
 
                                         // 微信支付按钮点击事件
                                         layero.find('#wechatPayButton').on('click', function() {
+                                            alert(defaultLink);
                                             window.location.href = defaultLink;
                                         });
 
                                         // 支付宝支付按钮点击事件
                                         layero.find('#aliPayButton').on('click', function() {
+                                            alert(defaultLink);
                                             window.location.href = defaultLink;
                                         });
                             
