@@ -66,8 +66,10 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		$aop = new AopCertClient;
 		
 		// /** 支付宝网关 **/
-		// $aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
-		$aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
+		//live环境网关
+		$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
+		//沙箱环境网关
+		// $aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
 
 		// /** 应用id,如何获取请参考：https://opensupport.alipay.com/support/helpcenter/190/201602493024 **/
 		//沙箱环境appid
