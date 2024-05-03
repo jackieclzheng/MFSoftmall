@@ -1,0 +1,55 @@
+<?php
+require_once(dirname(__FILE__).'/../../config/config.inc.php');
+require_once(dirname(__FILE__).'/../../init.php');
+require_once(__DIR__ . '/vendor/autoload.php'); // 确保路径指向正确的autoload.php文件
+
+use WeChatPay\Builder;
+use WeChatPay\Util\PemUtil;
+
+// 配置参数
+$config = [
+    'mchid'      => 'your_merchant_id',
+    'serial'     => 'your_certificate_serial',
+    'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
+    'certs'      => [
+        'your_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
+    ],
+    'secret'     => 'APIv3_key', // APIv3密钥
+    'merchant' => [
+        // 可选，设置商户证书序列号
+        'serial' => 'your_certificate_serial',
+        'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
+    ],
+    'wechatpay' => [
+        // 可选，设置微信支付平台证书序列号
+        'serial' => 'wechat_certificate_serial',
+        'certs' => [
+            'wechat_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
+        ],
+    ]
+];
+
+// 创建支付实例
+$app = Builder::factory($config);
+
+// 例如，创建一个支付订单
+$response = $app->v3->pay->transactions->jsapi->post([
+    'json' => [
+        'appid' => 'wx1234567890abcdef', // 公众号ID
+        'mchid' => $config['mchid'],
+        'description' => '商品描述',
+        'out_trade_no' => '12345678901234567890',
+        'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+        'amount' => [
+            'total' => 100,
+            'currency' => 'CNY'
+        ],
+        'payer' => [
+            'openid' => '用户的openid'
+        ],
+    ]
+]);
+
+// 输出结果
+echo json_encode($response->toArray());
+?>
