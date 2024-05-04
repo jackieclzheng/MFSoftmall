@@ -192,8 +192,14 @@ class BlockCart extends Module
 			'static_token' => Tools::getToken(false),
 			'free_shipping' => $total_free_shipping
 		));
-		if (count($errors))
+		// if (count($errors))
+		// 	$this->smarty->assign('errors', $errors);
+
+		// 确保 $errors 已设置并且是一个数组
+		if (isset($errors) && is_array($errors) && count($errors) > 0) {
 			$this->smarty->assign('errors', $errors);
+		}
+
 		if (isset($this->context->cookie->ajax_blockcart_display))
 			$this->smarty->assign('colapseExpandStatus', $this->context->cookie->ajax_blockcart_display);
 	}

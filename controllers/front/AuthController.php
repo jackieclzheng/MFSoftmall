@@ -235,6 +235,8 @@ class AuthControllerCore extends FrontController
 	 */
 	public function postProcess()
 	{
+		// var_dump("login");
+		// die;
 		if (Tools::isSubmit('SubmitCreate'))
 			$this->processSubmitCreate();
 

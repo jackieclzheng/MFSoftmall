@@ -124,10 +124,15 @@ class JmsNewProducts extends Module
 		$this->_clearCache();
 	}
 
-	public function _clearCache()
-	{
-		parent::_clearCache('jmsnewproducts.tpl');		
+	// public function _clearCache()
+	// {
+	// 	parent::_clearCache('jmsnewproducts.tpl');		
+	// }
+
+	public function _clearCache($template, $cache_id = NULL, $compile_id = NULL) {
+		parent::_clearCache($template, $cache_id, $compile_id);
 	}
+	
 
 	public function renderForm()
 	{

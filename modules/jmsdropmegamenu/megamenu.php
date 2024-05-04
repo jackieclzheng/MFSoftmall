@@ -238,8 +238,16 @@ class JmsMegamenu {
 			if ($item['show_title'])
 			{
 				$this->menu .= '<a id="item-'.$item['mitem_id'].'" href="'.$item['link'].'" target="'.$item['target'].'">';
-				if ($item['menu_icon'] == 1)
-					$this->menu .= '<span class="'.$item->icon_class.'"></span>';
+				if ($item['menu_icon'] == 1){
+					// if (is_object($variable) && isset($variable->icon_class)) {
+					if (is_object($item) && isset($item->icon_class)) {
+						// 安全地访问 $variable->icon_class
+						$this->menu .= '<span class="'.$item->icon_class.'"></span>';
+					}
+				}
+				
+				
+					// $this->menu .= '<span class="'.$item->icon_class.'"></span>';
 				$this->menu .=	$item['name'];
 				if ($item['level'] == 0 && isset($this->children[$item['mitem_id']]))
 					$this->menu .= '<span class="mega-child-icon"></span>';
