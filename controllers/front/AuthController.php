@@ -267,12 +267,18 @@ class AuthControllerCore extends FrontController
 		{
 			$customer = new Customer();
 			$authentication = $customer->getByEmail(trim($email), trim($passwd));
+
+			// var_dump("submit login");
+			// var_dump($authentication);
+			// die;
+
 			if (isset($authentication->active) && !$authentication->active)
 				$this->errors[] = Tools::displayError('Your account isn\'t available at this time, please contact us');
 			elseif (!$authentication || !$customer->id)
 				$this->errors[] = Tools::displayError('Authentication failed.');
 			else
 			{
+				// var_dump("submit login2");
 				$this->context->cookie->id_compare = isset($this->context->cookie->id_compare) ? $this->context->cookie->id_compare: CompareProduct::getIdCompareByIdCustomer($customer->id);
 				$this->context->cookie->id_customer = (int)($customer->id);
 				$this->context->cookie->customer_lastname = $customer->lastname;
@@ -283,8 +289,12 @@ class AuthControllerCore extends FrontController
 				$this->context->cookie->passwd = $customer->passwd;
 				$this->context->cookie->email = $customer->email;
 
+				// var_dump("submit login3");
+
 				// Add customer to the context
 				$this->context->customer = $customer;
+
+				// var_dump("submit login4");
 
 				if (Configuration::get('PS_CART_FOLLOWING') && (empty($this->context->cookie->id_cart) || Cart::getNbProducts($this->context->cookie->id_cart) == 0) && $id_cart = (int)Cart::lastNoneOrderedCart($this->context->customer->id))
 					$this->context->cart = new Cart($id_cart);
@@ -305,6 +315,8 @@ class AuthControllerCore extends FrontController
 					$this->context->cart->setDeliveryOption($delivery_option);
 				}
 
+				// var_dump("submit login5");
+
 				$this->context->cart->save();
 				$this->context->cookie->id_cart = (int)$this->context->cart->id;
 				$this->context->cookie->write();
@@ -312,20 +324,40 @@ class AuthControllerCore extends FrontController
 
 				Hook::exec('actionAuthentication');
 
+				// var_dump("submit login6");
+
 				// Login information have changed, so we check if the cart rules still apply
 				CartRule::autoRemoveFromCart($this->context);
 				CartRule::autoAddToCart($this->context);
 
+				// var_dump("submit login7");
+				// Tools::redirect('index.php?controller=history');
+				// Tools::redirect('index.php');
+
 				if (!$this->ajax && $back = Tools::getValue('back'))
 				{
+					// var_dump("submit login8");
+					
 					if ($back == Tools::secureReferrer(Tools::getValue('back')))
 						Tools::redirect(html_entity_decode($back));
 
 					$back = $back ? $back : 'my-account';
+					// var_dump("submit login end");
+					// var_dump("back");
+					// var_dump($back);
+					// var_dump("tools redirect");
+					// var_dump((($this->authRedirection !== false) ? urlencode($this->authRedirection) : $back));
+					// Tools::redirect('index.php');
+					// die;
 					Tools::redirect('index.php?controller='.(($this->authRedirection !== false) ? urlencode($this->authRedirection) : $back));
 				}
 			}
 		}
+
+		// var_dump("login errors2");
+		// var_dump($this->errors);
+		// die;
+
 		if ($this->ajax)
 		{
 			$return = array(
@@ -651,6 +683,9 @@ class AuthControllerCore extends FrontController
 				);
 				$this->ajaxDie(Tools::jsonEncode($return));
 			}
+			// var_dump("login errors");
+			// var_dump($this->errors);
+			// die;
 			$this->context->smarty->assign('account_error', $this->errors);
 		}
 	}
