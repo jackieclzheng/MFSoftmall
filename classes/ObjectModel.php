@@ -678,6 +678,8 @@ abstract class ObjectModelCore
 				$this->update_fields['date_upd'] = true;
 		}
 
+		// $this->id_shop_list = (array) $this->id_shop_list;
+
 		$id_shop_list = Shop::getContextListShopID();
 		if (count($this->id_shop_list) > 0)
 			$id_shop_list = $this->id_shop_list;
@@ -691,6 +693,29 @@ abstract class ObjectModelCore
 			// die;
 			return false;
 		}
+
+		/* 
+			upgrade to PHP 7.3
+			to fix login issue
+		*/		
+		
+		// $id_shop_list = Shop::getContextListShopID();
+
+		// if (is_array($this->id_shop_list) || $this->id_shop_list instanceof Countable) {
+		// 	if (count($this->id_shop_list) > 0) {
+		// 		$id_shop_list = $this->id_shop_list;
+		// 	}
+		// }
+
+		// if (Shop::checkIdShopDefault($this->def['table']) && !$this->id_shop_default) {
+		// 	$this->id_shop_default = min($id_shop_list);
+		// }
+
+		// // Database update
+		// if (!$result = ObjectModel::$db->update($this->def['table'], $this->getFields(), '`' . pSQL($this->def['primary']) . '` = ' . (int)$this->id, 0, $null_values)) {
+		// 	return false;
+		// }
+
 			
 
 		// Database insertion for multishop fields related to the object
