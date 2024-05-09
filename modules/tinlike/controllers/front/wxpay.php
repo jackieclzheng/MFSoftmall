@@ -7,14 +7,15 @@ $prestashopRootDir = dirname(__DIR__, 4); // 从 wxpay.php 文件的目录向上
 
 // 加载 PrestaShop 配置文件
 require_once $prestashopRootDir . '/config/config.inc.php';
+require_once $prestashopRootDir . '/init.php';
+// require_once $prestashopRootDir . '/vendor/autoload.php'; // 确保路径指向正确的autoload.php文件
+// require_once $prestashopRootDir . '/config/autoload.php'; // 确保路径指向正确的autoload.php文件
+require_once $prestashopRootDir . '/config/vendor/autoload.php'; // 确保路径指向正确的autoload.php文件
+// require_once $prestashopRootDir . '/vendor/autoload.php'; // 确保路径指向正确的autoload.php文件
 
 // require_once(dirname(__FILE__).'/../../config/config.inc.php');
-require_once(dirname(__FILE__).'/../../init.php');
-require_once(__DIR__ . '/vendor/autoload.php'); // 确保路径指向正确的autoload.php文件
-
-
-
-// 其他代码...
+// require_once(dirname(__FILE__).'/../../init.php');
+// require_once(__DIR__ . '/vendor/autoload.php'); // 确保路径指向正确的autoload.php文件
 
 
 use WeChatPay\Builder;
