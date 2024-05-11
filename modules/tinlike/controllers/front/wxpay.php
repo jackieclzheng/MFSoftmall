@@ -25,9 +25,11 @@ use WeChatPay\Util\PemUtil;
 $config = [
     'mchid'      => 'your_merchant_id',
     'serial'     => 'your_certificate_serial',
-    'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
+    // 'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
+    'privateKey' => PemUtil::loadPrivateKey('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
     'certs'      => [
-        'your_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
+        // 'your_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
+        'your_certificate_serial' => PemUtil::loadCertificate('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
     ],
     'secret'     => 'APIv3_key', // APIv3密钥
     'merchant' => [
