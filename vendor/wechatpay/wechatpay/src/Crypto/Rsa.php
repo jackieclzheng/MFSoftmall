@@ -40,7 +40,7 @@ use UnexpectedValueException;
 class Rsa
 {
     /** @var string - Type string of the asymmetric key */
-    public const KEY_TYPE_PUBLIC = 'public';
+    // public const KEY_TYPE_PUBLIC = 'public';
     /** @var string - Type string of the asymmetric key */
     public const KEY_TYPE_PRIVATE = 'private';
 
