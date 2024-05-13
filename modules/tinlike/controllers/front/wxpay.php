@@ -25,7 +25,8 @@ use WeChatPay\Util\PemUtil;
 $config = [
     // 'mchid'      => 'your_merchant_id',
     'mchid'      => '1596921721',
-    'serial'     => 'your_certificate_serial',
+    // 'serial'     => 'your_certificate_serial',
+    'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
     // 'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
     'privateKey' => PemUtil::loadPrivateKey('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
     'certs'      => [
@@ -36,13 +37,14 @@ $config = [
     'merchant' => [
         // 可选，设置商户证书序列号
         // 'serial' => 'your_certificate_serial',
+        'serial' => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
         // 'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
         'privateKey' => PemUtil::loadPrivateKey('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
     ],
     'wechatpay' => [
         // 可选，设置微信支付平台证书序列号
         // 'serial' => 'wechat_certificate_serial',
-        'serial' => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
+        'serial' => '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28',
         'certs' => [
             // 'wechat_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
             'wechat_certificate_serial' => PemUtil::loadCertificate('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
@@ -56,7 +58,8 @@ $app = Builder::factory($config);
 // 例如，创建一个支付订单
 $response = $app->v3->pay->transactions->jsapi->post([
     'json' => [
-        'appid' => 'wx1234567890abcdef', // 公众号ID
+        // 'appid' => 'wx1234567890abcdef', // 公众号ID
+        'appid' => 'wxc89a623029f611e1', // 公众号ID
         'mchid' => $config['mchid'],
         'description' => '商品描述',
         'out_trade_no' => '12345678901234567890',
