@@ -22,44 +22,73 @@ use WeChatPay\Builder;
 use WeChatPay\Util\PemUtil;
 
 // 配置参数
+// $config = [
+//     // 'mchid'      => 'your_merchant_id',
+//     'mchid'      => '1596921721',
+//     // 'serial'     => 'your_certificate_serial',
+//     'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
+//     // 'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
+//     'privateKey' => PemUtil::loadPrivateKey('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
+//     'certs'      => [
+//         // 'your_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
+//         'your_certificate_serial' => PemUtil::loadCertificate('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+//     ],
+//     'secret'     => 'APIv3_key', // APIv3密钥
+//     'merchant' => [
+//         // 可选，设置商户证书序列号
+//         // 'serial' => 'your_certificate_serial',
+//         'serial' => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
+//         // 'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
+//         'privateKey' => PemUtil::loadPrivateKey('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
+//     ],
+//     'wechatpay' => [
+//         // 可选，设置微信支付平台证书序列号
+//         // 'serial' => 'wechat_certificate_serial',
+//         'serial' => '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28',
+//         'certs' => [
+//             // 'wechat_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
+//             'wechat_certificate_serial' => PemUtil::loadCertificate('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+//         ],
+//     ]
+// ];
+
+// 配置参数
 $config = [
-    // 'mchid'      => 'your_merchant_id',
     'mchid'      => '1596921721',
-    // 'serial'     => 'your_certificate_serial',
     'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
-    // 'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
-    'privateKey' => PemUtil::loadPrivateKey('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
+    'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
     'certs'      => [
-        // 'your_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
-        'your_certificate_serial' => PemUtil::loadCertificate('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+        '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
     ],
-    'secret'     => 'APIv3_key', // APIv3密钥
-    'merchant' => [
-        // 可选，设置商户证书序列号
-        // 'serial' => 'your_certificate_serial',
-        'serial' => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
-        // 'privateKey' => PemUtil::loadPrivateKey('/path/to/merchant/private/key.pem'),
-        'privateKey' => PemUtil::loadPrivateKey('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
-    ],
-    'wechatpay' => [
-        // 可选，设置微信支付平台证书序列号
-        // 'serial' => 'wechat_certificate_serial',
-        'serial' => '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28',
-        'certs' => [
-            // 'wechat_certificate_serial' => PemUtil::loadCertificate('/path/to/wechatpay/certificate.pem')
-            'wechat_certificate_serial' => PemUtil::loadCertificate('/Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
-        ],
-    ]
+    'secret'     => 'APIv3_key',
 ];
+
 
 // 创建支付实例
 $app = Builder::factory($config);
 
 // 例如，创建一个支付订单
-$response = $app->v3->pay->transactions->jsapi->post([
+// $response = $app->v3->pay->transactions->jsapi->post([
+//     'json' => [
+//         // 'appid' => 'wx1234567890abcdef', // 公众号ID
+//         'appid' => 'wxc89a623029f611e1', // 公众号ID
+//         'mchid' => $config['mchid'],
+//         'description' => '商品描述',
+//         'out_trade_no' => '12345678901234567890',
+//         'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+//         'amount' => [
+//             'total' => 100,
+//             'currency' => 'CNY'
+//         ],
+//         'payer' => [
+//             'openid' => '用户的openid'
+//         ],
+//     ]
+// ]);
+
+$response = $app->v3->pay->transactions->native->post([
     'json' => [
-        // 'appid' => 'wx1234567890abcdef', // 公众号ID
-        'appid' => 'wxc89a623029f611e1', // 公众号ID
+        'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
         'mchid' => $config['mchid'],
         'description' => '商品描述',
         'out_trade_no' => '12345678901234567890',
@@ -67,12 +96,10 @@ $response = $app->v3->pay->transactions->jsapi->post([
         'amount' => [
             'total' => 100,
             'currency' => 'CNY'
-        ],
-        'payer' => [
-            'openid' => '用户的openid'
-        ],
+        ]
     ]
 ]);
+
 
 // 输出结果
 echo json_encode($response->toArray());
