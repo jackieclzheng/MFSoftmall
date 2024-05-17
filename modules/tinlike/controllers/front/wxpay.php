@@ -53,26 +53,43 @@ use WeChatPay\Util\PemUtil;
 // ];
 
 // 配置参数
-$config = [
-    'mchid'      => '1596921721',
-    'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
-    'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
-    'certs'      => [
-        // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
-        '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
-    ],
-    'secret'     => 'APIv3_key',
-];
+// $config = [
+//     'mchid'      => '1596921721',
+//     'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
+//     'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
+//     'certs'      => [
+//         // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+//         '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+//     ],
+//     'secret'     => 'APIv3_key',
+// ];
 
 
-// 创建支付实例
-$app = Builder::factory($config);
+// // 创建支付实例
+// $app = Builder::factory($config);
 
-// 例如，创建一个支付订单
-// $response = $app->v3->pay->transactions->jsapi->post([
+// // 例如，创建一个支付订单
+// // $response = $app->v3->pay->transactions->jsapi->post([
+// //     'json' => [
+// //         // 'appid' => 'wx1234567890abcdef', // 公众号ID
+// //         'appid' => 'wxc89a623029f611e1', // 公众号ID
+// //         'mchid' => $config['mchid'],
+// //         'description' => '商品描述',
+// //         'out_trade_no' => '12345678901234567890',
+// //         'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+// //         'amount' => [
+// //             'total' => 100,
+// //             'currency' => 'CNY'
+// //         ],
+// //         'payer' => [
+// //             'openid' => '用户的openid'
+// //         ],
+// //     ]
+// // ]);
+
+// $response = $app->v3->pay->transactions->native->post([
 //     'json' => [
-//         // 'appid' => 'wx1234567890abcdef', // 公众号ID
-//         'appid' => 'wxc89a623029f611e1', // 公众号ID
+//         'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
 //         'mchid' => $config['mchid'],
 //         'description' => '商品描述',
 //         'out_trade_no' => '12345678901234567890',
@@ -80,28 +97,85 @@ $app = Builder::factory($config);
 //         'amount' => [
 //             'total' => 100,
 //             'currency' => 'CNY'
-//         ],
-//         'payer' => [
-//             'openid' => '用户的openid'
-//         ],
+//         ]
 //     ]
 // ]);
 
-$response = $app->v3->pay->transactions->native->post([
-    'json' => [
-        'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
-        'mchid' => $config['mchid'],
-        'description' => '商品描述',
-        'out_trade_no' => '12345678901234567890',
-        'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-        'amount' => [
-            'total' => 100,
-            'currency' => 'CNY'
-        ]
-    ]
-]);
+
+// // 输出结果
+// echo json_encode($response->toArray());
+
+// $moduleName = $this->module->name; 
+// // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
+// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
 
 
-// 输出结果
-echo json_encode($response->toArray());
+class TinlikeWxpayModuleFrontController extends ModuleFrontController{
+
+    public function postProcess(){
+
+        // 配置参数
+        $config = [
+            'mchid'      => '1596921721',
+            'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
+            'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
+            'certs'      => [
+                // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+                '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+            ],
+            'secret'     => 'APIv3_key',
+        ];
+    
+    
+        // 创建支付实例
+        $app = Builder::factory($config);
+    
+        // 例如，创建一个支付订单
+        // $response = $app->v3->pay->transactions->jsapi->post([
+        //     'json' => [
+        //         // 'appid' => 'wx1234567890abcdef', // 公众号ID
+        //         'appid' => 'wxc89a623029f611e1', // 公众号ID
+        //         'mchid' => $config['mchid'],
+        //         'description' => '商品描述',
+        //         'out_trade_no' => '12345678901234567890',
+        //         'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+        //         'amount' => [
+        //             'total' => 100,
+        //             'currency' => 'CNY'
+        //         ],
+        //         'payer' => [
+        //             'openid' => '用户的openid'
+        //         ],
+        //     ]
+        // ]);
+    
+        $response = $app->v3->pay->transactions->native->post([
+            'json' => [
+                'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
+                'mchid' => $config['mchid'],
+                'description' => '商品描述',
+                'out_trade_no' => '12345678901234567890',
+                'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+                'amount' => [
+                    'total' => 100,
+                    'currency' => 'CNY'
+                ]
+            ]
+        ]);
+    
+    
+        // 输出结果
+        echo json_encode($response->toArray());
+    
+        $moduleName = $this->module->name; 
+        // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
+        $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
+    
+    
+    }
+
+}
+
+
+
 ?>
