@@ -112,6 +112,16 @@ use WeChatPay\Util\PemUtil;
 
 class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 
+    // public function init() {
+    //     parent::init();
+    //     // 检查用户是否登录
+    //     if (!$this->context->customer->isLogged()) {
+    //         // 如果用户未登录，重定向到登录页面
+    //         Tools::redirect('index.php?controller=authentication&back=' . urlencode($this->context->link->getModuleLink($this->module->name, $this->controller_name)));
+    //     }
+    // }
+    
+    
     public function postProcess(){
 
         // 配置参数
@@ -148,28 +158,37 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         //         ],
         //     ]
         // ]);
+
+        
     
-        $response = $app->v3->pay->transactions->native->post([
-            'json' => [
-                'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
-                'mchid' => $config['mchid'],
-                'description' => '商品描述',
-                'out_trade_no' => '12345678901234567890',
-                'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-                'amount' => [
-                    'total' => 100,
-                    'currency' => 'CNY'
-                ]
-            ]
-        ]);
-    
-    
-        // 输出结果
-        echo json_encode($response->toArray());
-    
+        // $response = $app->v3->pay->transactions->native->post([
+        //     'json' => [
+        //         'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
+        //         'mchid' => $config['mchid'],
+        //         'description' => '商品描述',
+        //         'out_trade_no' => '12345678901234567890',
+        //         'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+        //         'return_url' => $returnUrl,
+        //         'amount' => [
+        //             'total' => 100,
+        //             'currency' => 'CNY'
+        //         ]
+        //     ]
+        // ]);
+
         $moduleName = $this->module->name; 
         // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
-        $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
+        // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
+        
+        // 同步跳转地址示例
+        // $returnUrl = 'https://yourdomain.com/path/to/return.php';
+        $returnUrl = 'http://mamppro.com/zh/order-history';
+        echo "<script>window.location.href='{$returnUrl}';</script>";
+    
+        // 输出结果
+        // echo json_encode($response->toArray());
+    
+       
     
     
     }
