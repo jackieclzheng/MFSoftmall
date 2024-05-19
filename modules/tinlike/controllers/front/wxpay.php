@@ -124,6 +124,30 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
     
     public function postProcess(){
 
+        $context = Context::getContext();
+		$link = $context->link;
+		$quantity = Tools::getValue('quantity', 1);
+		// $productPrice = Tools::getValue('productPrice', 0.0);
+		$productId = Tools::getValue('productId');
+		// $orderAmount = Tools::getValue('order_amount');
+		// $orderAmount = Tools::getValue('orderAmount');
+		// $totalPrice = $quantity * $productPrice;
+		// $orderAmount = $quantity * $productPrice;
+		// $orderAmount = 10;
+		$product = ProductController::getProductInfoById($productId);
+		// var_dump("product");
+		// var_dump($product);
+		$price = $product["price"];
+		// $formatPrice = (float)number_format($price, 2);
+		// $price = 5000.01;
+		$formatPrice = round($price, 2);
+		// var_dump("price");
+		// var_dump($price);
+		// var_dump("formatPrice");
+		// var_dump($formatPrice);
+		// die;
+		$orderAmount = $quantity * $formatPrice;
+        
         // 配置参数
         $config = [
             'mchid'      => '1596921721',
