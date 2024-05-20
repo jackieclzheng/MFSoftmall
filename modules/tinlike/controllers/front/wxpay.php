@@ -183,22 +183,24 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         //     ]
         // ]);
 
-        
+        $orderNumber = date('YmdHis') . rand(1000, 9999);
     
-        // $response = $app->v3->pay->transactions->native->post([
-        //     'json' => [
-        //         'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
-        //         'mchid' => $config['mchid'],
-        //         'description' => '商品描述',
-        //         'out_trade_no' => '12345678901234567890',
-        //         'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-        //         'return_url' => $returnUrl,
-        //         'amount' => [
-        //             'total' => 100,
-        //             'currency' => 'CNY'
-        //         ]
-        //     ]
-        // ]);
+        $response = $app->v3->pay->transactions->native->post([
+            'json' => [
+                'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
+                'mchid' => $config['mchid'],
+                'description' => '商品描述',
+                // 'out_trade_no' => '12345678901234567891',
+                'out_trade_no' => $orderNumber,
+                'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+                // 'return_url' => $returnUrl,
+                'amount' => [
+                    // 'total' => 100,
+                    'total' => $orderAmount,
+                    'currency' => 'CNY'
+                ]
+            ]
+        ]);
 
         $moduleName = $this->module->name; 
         // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
