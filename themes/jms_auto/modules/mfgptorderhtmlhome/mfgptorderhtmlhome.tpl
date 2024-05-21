@@ -235,9 +235,17 @@
                             success: function(layero, index) {
                                         
             
-                                        var paymentLink = '{$paymentLink|escape:'javascript'}';
-                                        console.log("paymentLink");
-                                        console.log(paymentLink);
+                                        // var paymentLink = '{$paymentLink|escape:'javascript'}';
+                                        // console.log("paymentLink");
+                                        // console.log(paymentLink);
+
+                                        var alipaymentLink = '{$alipaymentLink|escape:'javascript'}';
+                                        console.log("alipaymentLink");
+                                        console.log(alipaymentLink);
+
+                                        var wxpaymentLink = '{$wxpaymentLink|escape:'javascript'}';
+                                        console.log("wxpaymentLink");
+                                        console.log(wxpaymentLink);
 
                                         // 设置默认链接
                                         // var defaultLink = "http://mamppro.com/zh/module/tinlike/paymentorder?orderAmount=15&productId=11&quantity=1";
@@ -249,20 +257,28 @@
                                         console.log(roundedPopUnitPrice);
 
                                         // var defaultLink = baseUrl + paymentLink + "?orderAmount=" + roundedPopUnitPrice + "&productId=" + productId + "&quantity=1";
-                                        var defaultLink = baseUrl + paymentLink + "?productId=" + productId + "&quantity=1";
-                                        console.log("defaultlink");
-                                        console.log(defaultLink);
+                                        // var defaultLink = baseUrl + paymentLink + "?productId=" + productId + "&quantity=1";
+                                        var aliDefaultLink = baseUrl + alipaymentLink + "?productId=" + productId + "&quantity=1";
+                                        var wxDefaultLink = baseUrl + wxpaymentLink + "?productId=" + productId + "&quantity=1";
+                                        // console.log("defaultlink");
+                                        // console.log(defaultLink);
+
+                                        console.log("aliDefaultLink");
+                                        console.log(aliDefaultLink);
+
+                                        console.log("wxDefaultLink");
+                                        console.log(wxDefaultLink);
 
                                         // 微信支付按钮点击事件
                                         layero.find('#wechatPayButton').on('click', function() {
-                                            alert(defaultLink);
-                                            window.location.href = defaultLink;
+                                            alert(wxDefaultLink);
+                                            window.location.href = wxDefaultLink;
                                         });
 
                                         // 支付宝支付按钮点击事件
                                         layero.find('#aliPayButton').on('click', function() {
-                                            alert(defaultLink);
-                                            window.location.href = defaultLink;
+                                            alert(aliDefaultLink);
+                                            window.location.href = aliDefaultLink;
                                         });
                             
                                         var productPrice = layero.find('#productPrice')[0];

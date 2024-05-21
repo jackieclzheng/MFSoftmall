@@ -134,13 +134,26 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 		// $totalPrice = $quantity * $productPrice;
 		// $orderAmount = $quantity * $productPrice;
 		// $orderAmount = 10;
-		$product = ProductController::getProductInfoById($productId);
+
+        $productController = new ProductController();
+        $product = $productController->getProductInfoById($productId);
+		// $product = ProductController::getProductInfoById($productId);
 		// var_dump("product");
 		// var_dump($product);
-		$price = $product["price"];
+        // 检查产品信息是否正确获取
+        if ($product) {
+            $price = $product['price'];
+            $formatPrice = round($price, 2);
+
+            // 其他代码处理...
+        } else {
+            // 处理未找到产品的情况
+            $this->errors[] = $this->trans('Product not found.', [], 'Modules.TinlikeWxpay.Shop');
+        }
+		// $price = $product["price"];
 		// $formatPrice = (float)number_format($price, 2);
 		// $price = 5000.01;
-		$formatPrice = round($price, 2);
+		// $formatPrice = round($price, 2);
 		// var_dump("price");
 		// var_dump($price);
 		// var_dump("formatPrice");
@@ -185,22 +198,22 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 
         $orderNumber = date('YmdHis') . rand(1000, 9999);
     
-        $response = $app->v3->pay->transactions->native->post([
-            'json' => [
-                'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
-                'mchid' => $config['mchid'],
-                'description' => '商品描述',
-                // 'out_trade_no' => '12345678901234567891',
-                'out_trade_no' => $orderNumber,
-                'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-                // 'return_url' => $returnUrl,
-                'amount' => [
-                    // 'total' => 100,
-                    'total' => $orderAmount,
-                    'currency' => 'CNY'
-                ]
-            ]
-        ]);
+        // $response = $app->v3->pay->transactions->native->post([
+        //     'json' => [
+        //         'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
+        //         'mchid' => $config['mchid'],
+        //         'description' => '商品描述',
+        //         // 'out_trade_no' => '12345678901234567891',
+        //         'out_trade_no' => $orderNumber,
+        //         'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+        //         // 'return_url' => $returnUrl,
+        //         'amount' => [
+        //             // 'total' => 100,
+        //             'total' => $orderAmount,
+        //             'currency' => 'CNY'
+        //         ]
+        //     ]
+        // ]);
 
         $moduleName = $this->module->name; 
         // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));

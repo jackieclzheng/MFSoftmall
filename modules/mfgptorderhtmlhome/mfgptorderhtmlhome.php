@@ -335,7 +335,9 @@ class MfGptorderhtmlHome extends Module
 		$controllerLink = "module/tinlike/paylink";
 		// $controllerLink = "module/tinlike/validation";
 		// $paymentLink = "module/tinlike/paymentorder";
-		$paymentLink = "module/tinlike/validation";
+		// $paymentLink = "module/tinlike/validation";
+		$alipaymentLink = "module/tinlike/validation";
+		$wxpaymentLink = "module/tinlike/wxpay";
 		// 'http://mamppro.com/en/module/tinlike/paylink',
 
 		$this->smarty->assign(array(			
@@ -346,7 +348,9 @@ class MfGptorderhtmlHome extends Module
 			// 'languageId' => $languageId
 			'languageCode' => $id_lang,
 			'controllerLink' => $controllerLink,
-			'paymentLink' => $paymentLink
+			// 'paymentLink' => $paymentLink
+			'alipaymentLink' => $alipaymentLink,
+			'wxpaymentLink' => $wxpaymentLink
 		));
 
 		// // 获取当前上下文
