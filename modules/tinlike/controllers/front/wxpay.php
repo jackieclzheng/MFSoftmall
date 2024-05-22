@@ -217,11 +217,11 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 
         $moduleName = $this->module->name; 
         // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
-        // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
+        $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
         
         // 同步跳转地址示例
         // $returnUrl = 'https://yourdomain.com/path/to/return.php';
-        $returnUrl = 'http://mamppro.com/zh/order-history';
+        // $returnUrl = 'http://mamppro.com/zh/order-history';
         echo "<script>window.location.href='{$returnUrl}';</script>";
     
         // 输出结果
