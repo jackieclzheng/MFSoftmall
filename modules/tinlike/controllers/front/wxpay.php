@@ -20,6 +20,8 @@ require_once $prestashopRootDir . '/config/vendor/autoload.php'; // 确保路径
 
 use WeChatPay\Builder;
 use WeChatPay\Util\PemUtil;
+use Endroid\QrCode\QrCode;
+use Endroid\QrCode\Writer\PngWriter;
 
 // 配置参数
 // $config = [
@@ -166,10 +168,10 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
             'mchid'      => '1596921721',
             // 'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
             'serial'     => '3DBEE08E648E4FB09450A307C06AFA7218B6D531',            
-            'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_key.pem'),
+            'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/apiclient_key.pem'),
             'certs'      => [
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
-                '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
+                '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
             ],
             // 'secret'     => 'APIv3_key',
             'secret'     => 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX',
@@ -200,22 +202,71 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 
         $orderNumber = date('YmdHis') . rand(1000, 9999);
     
-        // $response = $app->v3->pay->transactions->native->post([
-        //     'json' => [
-        //         'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
-        //         'mchid' => $config['mchid'],
-        //         'description' => '商品描述',
-        //         // 'out_trade_no' => '12345678901234567891',
-        //         'out_trade_no' => $orderNumber,
-        //         'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-        //         // 'return_url' => $returnUrl,
-        //         'amount' => [
-        //             // 'total' => 100,
-        //             'total' => $orderAmount,
-        //             'currency' => 'CNY'
-        //         ]
-        //     ]
-        // ]);
+        $response = $app->v3->pay->transactions->native->post([
+            'json' => [
+                'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
+                'mchid' => $config['mchid'],
+                'description' => '商品描述',
+                // 'out_trade_no' => '12345678901234567891',
+                'out_trade_no' => $orderNumber,
+                'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+                // 'return_url' => $returnUrl,
+                'amount' => [
+                    // 'total' => 100,
+                    'total' => $orderAmount,
+                    'currency' => 'CNY'
+                ]
+            ]
+        ]);
+
+        // var_dump($response);
+        // die;
+
+        if ($response->getStatusCode() === 200) {
+            // $responseBody = json_decode($response->getBody(), true);
+            // if (isset($responseBody['code_url'])) {
+            //     $codeUrl = $responseBody['code_url'];
+            //     // 生成二维码并显示
+            //     // 你可以使用类似 PHP QR Code 库生成二维码并在页面上显示
+            //     echo '<img src="生成二维码的URL">';
+            // } else {
+            //     $this->errors[] = $this->trans('Failed to get payment code URL.', [], 'Modules.TinlikeWxpay.Shop');
+            // }
+            $responseArray = json_decode($response->getBody()->getContents(), true);
+
+            if (isset($responseArray['code_url'])) {
+                $codeUrl = $responseArray['code_url'];
+
+                // var_dump("code url");
+                // var_dump($codeUrl);
+                // die; 
+                // 生成二维码并显示
+                // use Endroid\QrCode\QrCode;
+                // use Endroid\QrCode\Writer\PngWriter;
+
+                $qrCode = QrCode::create($codeUrl);
+                $writer = new PngWriter();
+                $result = $writer->write($qrCode);
+                $qrCodeImage = $result->getString();
+
+                // 输出二维码图像
+                header('Content-Type: image/png');
+                echo $qrCodeImage;
+                exit;
+            } else {
+                // 处理没有 code_url 的情况
+                var_dump($responseArray);
+                die('未能获取到支付二维码URL');
+            }
+
+        } else {
+            $this->errors[] = $this->trans('Payment request failed.', [], 'Modules.TinlikeWxpay.Shop');
+        }
+
+        
+
+
+        // die;
 
         $moduleName = $this->module->name; 
         // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
