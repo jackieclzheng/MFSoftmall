@@ -22,6 +22,13 @@ use WeChatPay\Builder;
 use WeChatPay\Util\PemUtil;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\PngWriter;
+// use Endroid\QrCode\QrCode;
+// use Endroid\QrCode\Writer\PngWriter;
+// use Endroid\QrCode\Encoding\Encoding;
+use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelLow;
+use Endroid\QrCode\Label\Label;
+use Endroid\QrCode\Logo\Logo;
+use Endroid\QrCode\RoundBlockSizeMode\RoundBlockSizeModeMargin;
 
 // 配置参数
 // $config = [
@@ -244,15 +251,40 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // use Endroid\QrCode\QrCode;
                 // use Endroid\QrCode\Writer\PngWriter;
 
-                $qrCode = QrCode::create($codeUrl);
+                // $qrCode = QrCode::create($codeUrl);
+                // $writer = new PngWriter();
+                // $result = $writer->write($qrCode);
+                // $qrCodeImage = $result->getString();
+
+                // // 输出二维码图像
+                // header('Content-Type: image/png');
+                // echo $qrCodeImage;
+                // exit;
+
+                // 创建二维码对象
+                // $qrCode = QrCode::create($codeUrl)->setEncoding(new Encoding('UTF-8'))
+                // ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
+                // ->setSize(300)
+                // ->setMargin(10)
+                // ->setRoundBlockSizeMode(new RoundBlockSizeModeMargin())
+                // ->setLogoPath(__DIR__.'/path/to/logo.png')
+                // ->setLabel(Label::create('Scan the code')->setTextColor(new Color(255, 0, 0)));
+
+                $qrCode = new QrCode($codeUrl);
+                $qrCode->setEncoding(new Encoding('UTF-8'))
+                ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
+                ->setSize(300)
+                ->setMargin(10);
+
+                // 生成二维码图片
                 $writer = new PngWriter();
                 $result = $writer->write($qrCode);
-                $qrCodeImage = $result->getString();
 
-                // 输出二维码图像
-                header('Content-Type: image/png');
-                echo $qrCodeImage;
+                // 输出二维码图片
+                header('Content-Type: '.$result->getMimeType());
+                echo $result->getString();
                 exit;
+
             } else {
                 // 处理没有 code_url 的情况
                 var_dump($responseArray);

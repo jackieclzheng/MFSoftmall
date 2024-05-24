@@ -135,23 +135,34 @@ class AdminLoginControllerCore extends AdminController
 		return true;
 	}
 
+	// /**
+	//  * All BO users can access the login page
+	//  *
+	//  * @return bool
+	//  */
+	// public function viewAccess()
+	// {
+	// 	return true;
+	// }
+	
+	// public function postProcess()
+	// {
+	// 	if (Tools::isSubmit('submitLogin'))
+	// 		$this->processLogin();
+	// 	elseif (Tools::isSubmit('submitForgot'))
+	// 		$this->processForgot();
+	// }
+
 	/**
 	 * All BO users can access the login page
 	 *
 	 * @return bool
 	 */
-	public function viewAccess()
+	public function viewAccess($disable = false)
 	{
 		return true;
 	}
-	
-	public function postProcess()
-	{
-		if (Tools::isSubmit('submitLogin'))
-			$this->processLogin();
-		elseif (Tools::isSubmit('submitForgot'))
-			$this->processForgot();
-	}
+
 	
 	public function processLogin()
 	{
