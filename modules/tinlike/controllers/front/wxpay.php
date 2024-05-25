@@ -22,13 +22,20 @@ use WeChatPay\Builder;
 use WeChatPay\Util\PemUtil;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\PngWriter;
+use Endroid\QrCode\ErrorCorrectionLevel;
 // use Endroid\QrCode\QrCode;
 // use Endroid\QrCode\Writer\PngWriter;
 // use Endroid\QrCode\Encoding\Encoding;
-use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelLow;
+// use Endroid\QrCode\Encoding;
+// use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelLow;
 use Endroid\QrCode\Label\Label;
 use Endroid\QrCode\Logo\Logo;
 use Endroid\QrCode\RoundBlockSizeMode\RoundBlockSizeModeMargin;
+// use Endroid\QrCode\Encoding;
+
+ 
+// 接下来可以这样使用Encoding类
+// $encoding = new Encoding();
 
 // 配置参数
 // $config = [
@@ -270,19 +277,35 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // ->setLogoPath(__DIR__.'/path/to/logo.png')
                 // ->setLabel(Label::create('Scan the code')->setTextColor(new Color(255, 0, 0)));
 
+                // $qrCode = new QrCode($codeUrl);
+                // $qrCode->setEncoding(new Encoding('UTF-8'))
+                // ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
+                // ->setSize(300)
+                // ->setMargin(10);
+
+                // $qrCode = QrCode::create($codeUrl)
+                // ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
+                // ->setRoundBlockSizeMode(new RoundBlockSizeModeMargin());
+
                 $qrCode = new QrCode($codeUrl);
-                $qrCode->setEncoding(new Encoding('UTF-8'))
-                ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
-                ->setSize(300)
-                ->setMargin(10);
+                $qrCode->setSize(300);
+                $qrCode->setMargin(10);
+                // $qrCode->setErrorCorrectionLevel(new ErrorCorrectionLevelLow());
 
                 // 生成二维码图片
+                // $writer = new PngWriter();
+                // $result = $writer->write($qrCode);
+
                 $writer = new PngWriter();
-                $result = $writer->write($qrCode);
+                $qrCodeImage = $writer->writeString($qrCode);
 
                 // 输出二维码图片
-                header('Content-Type: '.$result->getMimeType());
-                echo $result->getString();
+                // header('Content-Type: '.$result->getMimeType());
+                // echo $result->getString();
+                // exit;
+
+                header('Content-Type: image/png');
+                echo $qrCodeImage;
                 exit;
 
             } else {
