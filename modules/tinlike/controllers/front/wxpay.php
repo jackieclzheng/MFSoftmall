@@ -214,6 +214,10 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         //     ]
         // ]);
 
+        $moduleName = $this->module->name; 
+        // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
+        $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
+
         $orderNumber = date('YmdHis') . rand(1000, 9999);
     
         $response = $app->v3->pay->transactions->native->post([
@@ -224,6 +228,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // 'out_trade_no' => '12345678901234567891',
                 'out_trade_no' => $orderNumber,
                 'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+                // 'notify_url' => $returnUrl,
                 // 'return_url' => $returnUrl,
                 'amount' => [
                     // 'total' => 100,
