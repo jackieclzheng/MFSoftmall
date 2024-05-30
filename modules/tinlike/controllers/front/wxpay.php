@@ -309,18 +309,34 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // echo $result->getString();
                 // exit;
 
-                header('Content-Type: image/png');
-                echo $qrCodeImage;
-                exit;
+                $qrCodeBase64 = base64_encode($qrCodeImage);
+                $qrCodeDataUri = 'data:image/png;base64,' . $qrCodeBase64;
+
+                $returnUrl = $link->getModuleLink($this->module->name, 'paymentorder', array(
+                    'orderAmount' => $orderAmount,
+                    'productId' => $productId,
+                    'quantity' => $quantity
+                ));
+
+                die(json_encode([
+                    'qrCodeUrl' => $qrCodeDataUri,
+                    'returnUrl' => $returnUrl
+                ]));
+
+                // header('Content-Type: image/png');
+                // echo $qrCodeImage;
+                // exit;
 
             } else {
                 // 处理没有 code_url 的情况
-                var_dump($responseArray);
-                die('未能获取到支付二维码URL');
+                die(json_encode(['error' => 'Failed to get QR code URL.']));
+                // var_dump($responseArray);
+                // die('未能获取到支付二维码URL');
             }
 
         } else {
-            $this->errors[] = $this->trans('Payment request failed.', [], 'Modules.TinlikeWxpay.Shop');
+            die(json_encode(['error' => 'Payment request failed.']));
+            // $this->errors[] = $this->trans('Payment request failed.', [], 'Modules.TinlikeWxpay.Shop');
         }
 
         
