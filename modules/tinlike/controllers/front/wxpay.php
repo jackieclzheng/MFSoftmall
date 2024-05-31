@@ -312,31 +312,49 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 $qrCodeBase64 = base64_encode($qrCodeImage);
                 $qrCodeDataUri = 'data:image/png;base64,' . $qrCodeBase64;
 
-                $returnUrl = $link->getModuleLink($this->module->name, 'paymentorder', array(
-                    'orderAmount' => $orderAmount,
-                    'productId' => $productId,
-                    'quantity' => $quantity
-                ));
+                
+                
+                // $returnUrl = $link->getModuleLink($this->module->name, 'paymentorder', array(
+                //     'orderAmount' => $orderAmount,
+                //     'productId' => $productId,
+                //     'quantity' => $quantity
+                // ));
 
-                die(json_encode([
-                    'qrCodeUrl' => $qrCodeDataUri,
-                    'returnUrl' => $returnUrl
-                ]));
+                // die(json_encode([
+                //     'qrCodeUrl' => $qrCodeDataUri,
+                //     'returnUrl' => $returnUrl
+                // ]));
 
                 // header('Content-Type: image/png');
                 // echo $qrCodeImage;
                 // exit;
 
+                // 将二维码数据 URI 和返回 URL 分配给模板
+                $this->context->smarty->assign([
+                    'qrCodeUrl' => $qrCodeDataUri,
+                    'returnUrl' => $link->getModuleLink($this->module->name, 'paymentorder', [
+                        'orderAmount' => $orderAmount,
+                        'productId' => $productId,
+                        'quantity' => $quantity
+                    ])
+                ]);
+                $this->setTemplate('module:tinlike/views/templates/front/wxpay.tpl');
+                return;
+
+
             } else {
                 // 处理没有 code_url 的情况
-                die(json_encode(['error' => 'Failed to get QR code URL.']));
+                // die(json_encode(['error' => 'Failed to get QR code URL.']));
                 // var_dump($responseArray);
                 // die('未能获取到支付二维码URL');
+
+                $this->errors[] = $this->trans('Failed to get QR code URL.', [], 'Modules.TinlikeWxpay.Shop');
             }
 
         } else {
-            die(json_encode(['error' => 'Payment request failed.']));
+            // die(json_encode(['error' => 'Payment request failed.']));
             // $this->errors[] = $this->trans('Payment request failed.', [], 'Modules.TinlikeWxpay.Shop');
+            $this->errors[] = $this->trans('Payment request failed.', [], 'Modules.TinlikeWxpay.Shop');
         }
 
         
