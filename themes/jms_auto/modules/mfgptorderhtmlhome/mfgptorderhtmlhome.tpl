@@ -86,6 +86,8 @@
     var util = layui.util;
     var form = layui.form;
 
+    var isRequestPending = false; 
+
         // 事件
         util.on('lay-on', {
             'test-page-move': function(){
@@ -515,27 +517,27 @@
         });
 
         // 定时检查订单状态
-        setInterval(function() {
-            if(!isRequestPending) {
-                isRequestPending = true;
-                $.ajax({
-                    url: '/path/to/check_order_status.php',
-                    method: 'POST',
-                    data: { orderNumber: 'your_order_number' },
-                    success: function(response) {
-                        if (response.status === 'paid') {
-                            // 跳转到指定页面
-                            window.location.href = '/path/to/success_page';
-                        }
-                        isRequestPending = false;
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("Order status check failed: " + error);
-                        isRequestPending = false;
-                    }
-                });
-            }
-        }, 5000); // 每5秒检查一次订单状态
+        // setInterval(function() {
+        //     if(!isRequestPending) {
+        //         isRequestPending = true;
+        //         $.ajax({
+        //             url: '/path/to/check_order_status.php',
+        //             method: 'POST',
+        //             data: { orderNumber: 'your_order_number' },
+        //             success: function(response) {
+        //                 if (response.status === 'paid') {
+        //                     // 跳转到指定页面
+        //                     window.location.href = '/path/to/success_page';
+        //                 }
+        //                 isRequestPending = false;
+        //             },
+        //             error: function(xhr, status, error) {
+        //                 console.error("Order status check failed: " + error);
+        //                 isRequestPending = false;
+        //             }
+        //         });
+        //     }
+        // }, 5000); // 每5秒检查一次订单状态
     });
     // });
 

@@ -312,6 +312,9 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 $qrCodeBase64 = base64_encode($qrCodeImage);
                 $qrCodeDataUri = 'data:image/png;base64,' . $qrCodeBase64;
 
+                // var_dump($qrCodeDataUri);
+                // die;
+
                 
                 
                 // $returnUrl = $link->getModuleLink($this->module->name, 'paymentorder', array(
@@ -338,7 +341,11 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                         'quantity' => $quantity
                     ])
                 ]);
-                $this->setTemplate('module:tinlike/views/templates/front/wxpay.tpl');
+
+                // $this->setTemplate('module:tinlike/views/templates/front/wxpay.tpl');
+                $this->setTemplate('wxpay.tpl');
+
+                // die;
                 return;
 
 

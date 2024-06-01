@@ -67,27 +67,27 @@
         var baseUrl = '{$shopUrl}';
 
         // 定时检查订单状态
-        setInterval(function() {
-            if(!isRequestPending) {
-                isRequestPending = true;
-                $.ajax({
-                    url: baseUrl + 'module/tinlike/checkOrderStatus',
-                    method: 'POST',
-                    data: { orderNumber: orderNumber },
-                    success: function(response) {
-                        if (response.status === 'paid') {
-                            // 跳转到指定页面
-                            window.location.href = baseUrl + 'path/to/success_page';
-                        }
-                        isRequestPending = false;
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("Order status check failed: " + error);
-                        isRequestPending = false;
-                    }
-                });
-            }
-        }, 5000); // 每5秒检查一次订单状态
+        // setInterval(function() {
+        //     if(!isRequestPending) {
+        //         isRequestPending = true;
+        //         $.ajax({
+        //             url: baseUrl + 'module/tinlike/checkOrderStatus',
+        //             method: 'POST',
+        //             data: { orderNumber: orderNumber },
+        //             success: function(response) {
+        //                 if (response.status === 'paid') {
+        //                     // 跳转到指定页面
+        //                     window.location.href = baseUrl + 'path/to/success_page';
+        //                 }
+        //                 isRequestPending = false;
+        //             },
+        //             error: function(xhr, status, error) {
+        //                 console.error("Order status check failed: " + error);
+        //                 isRequestPending = false;
+        //             }
+        //         });
+        //     }
+        // }, 5000); // 每5秒检查一次订单状态
 </script>
 {* <script>
     var baseUrl = '{$shopUrl}';
