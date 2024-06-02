@@ -6,7 +6,7 @@
  * @Website: http://www.joommasters.com
 *}
 
-<div class="home-banner" style="-webkit-font-smoothing: auto;">
+{* <div class="home-banner" style="-webkit-font-smoothing: auto;">
     <div class="card">
         <div class="card-header" style="font-size:16px; text-align: left;font-weight: 300;height: 45px; padding-left: 24px;border-bottom: 30;padding-bottom: 0px;border-bottom-width: 0px; padding-right: 24px;">
             <p class="card-title"> OpenAI ChatGPT成品账号自动发货</p>
@@ -25,8 +25,8 @@
                             <i class="fa" aria-hidden="true"></i> 库存
                         </th>
                         <th style="width:60px; border-top-color: transparent; border-left-color: transparent; border-bottom-color: transparent; border-right-color: transparent"></th>
-                    </tr>
-                    {foreach $products as $product}
+                    </tr> *}
+                    {* {foreach $products as $product}
                     <tr class="itemgpt" style="height: 51px">
                         <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent;">{$product.name}</td>
                         <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price|string_format:"%.2f"}</td>
@@ -45,24 +45,27 @@
                             </form>
                         </td>
                     </tr>
-                    {/foreach}
-                </tbody>
+                    {/foreach} *}
+                {* </tbody>
             </table>
         </div>
     </div>
-</div>
+</div> *}
 
 {* <div id="qrCodeContainer" style="display: none; text-align: center; padding: 20px;">
     <img id="qrCodeImage" src="" alt="支付二维码">
 </div> *}
 
 <div id="qrCodeContainer" style="text-align:center;padding:20px;">
-        <img id="qrCodeImage" src="{$qrCodeUrl}" alt="支付二维码">
+        {* <img id="qrCodeImage" src="{$qrCodeUrl}" alt="支付二维码"> *}
 </div>
 
-{* <script src="./layui/layui.js"></script> *}
+<script src="./layui/layui.js"></script>
 <script src="{$smarty.const._THEME_JS_DIR_}jquery.js"></script>
 <script src="{$smarty.const._THEME_JS_DIR_}layui.js"></script>
+<script src="path/to/jquery.min.js"></script>
+<script src="path/to/jquery.viewportchecker.min.js"></script>
+
 <script>
         var baseUrl = '{$shopUrl}';
 
