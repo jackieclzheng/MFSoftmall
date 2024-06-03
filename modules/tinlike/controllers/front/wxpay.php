@@ -343,7 +343,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 ]);
 
                 // $this->setTemplate('module:tinlike/views/templates/front/wxpay.tpl');
-                $this->setTemplate('wxpay.tpl');
+                // $this->setTemplate('wxpay.tpl');
+                $this->setTemplate('themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl');
 
                 // die;
                 return;
