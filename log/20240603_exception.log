@@ -2,3 +2,9 @@
 *ERROR* 	2024/06/03 - 05:00:40: Template 'themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
 *ERROR* 	2024/06/03 - 05:16:36: Template 'themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
 *ERROR* 	2024/06/03 - 05:38:23: Template 'themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2024/06/03 - 20:44:07: Template 'themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2024/06/03 - 20:45:01: Template 'themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2024/06/03 - 20:46:24: Template '/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2024/06/03 - 21:21:58: Template '/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2024/06/03 - 21:42:33: Template '/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 66 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2024/06/03 - 21:57:28: Template '/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl' not found at line 70 in file classes/controller/ModuleFrontController.php

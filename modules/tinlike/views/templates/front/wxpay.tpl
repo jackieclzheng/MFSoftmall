@@ -10,13 +10,23 @@
     <img id="qrCodeImage" src="{$qrCodeUrl}" alt="支付二维码">
 </div>
 
-<script src="{$smarty.const._THEME_JS_DIR_}jquery.js"></script>
+{* <script src="{$smarty.const._THEME_JS_DIR_}jquery.js"></script> *}
 <script src="./layui/layui.js"></script>
 {* <script src="https://cdn.bootcdn.net/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
 {* <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
 {* <script src="https://cdn.bootcdn.net/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
 <!-- 引入本地的 viewportChecker 插件 -->
-<script src="{$smarty.const._THEME_JS_DIR_}jquery.viewportchecker.js"></script>
+{* <script src="{$smarty.const._THEME_JS_DIR_}jquery.viewportchecker.js"></script> *}
+{* <script src="themes/jms_auto/js/jquery.min.js"></script> *}
+{* <script src="/Users/jackiezheng/mamppro/themes/jms_auto/js/jquery.min.js"></script> *}
+{* <script src="themes/jms_auto/js/jquery.viewportchecker.js"></script> *}
+{* /Users/jackiezheng/mamppro/themes/jms_auto/js/jquery.viewportchecker.js *}
+{* <script src="/Users/jackiezheng/mamppro/themes/jms_auto/js/jquery.viewportchecker.js"></script>
+<script src="/themes/jms_auto/js/jquery.viewportchecker.js"></script> *}
+{* <script src="/Users/jackiezheng/mamppro/themes/jms_auto/js/jquery.viewportchecker.js"></script> *}
+<script src="./jquery.min.js"></script>
+<script src="./jquery.viewportchecker.js"></script>
+
 
 <script>
     $(document).ready(function() {

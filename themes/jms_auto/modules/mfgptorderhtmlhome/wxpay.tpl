@@ -7,6 +7,11 @@
 *}
 
 <div id="qrCodeContainer" style="text-align:center;padding:20px;">
+    test aaaaaaaaaaaaaa
+    aaaaaaaaaaaaaaaaaaa
+    aaaaaaaaaaaaaaaaa
+    sdfafsadfasdfsafsafads
+    sdfasfdfaaaaaddddddddddd
     <img id="qrCodeImage" src="{$qrCodeUrl}" alt="支付二维码">
 </div>
 

@@ -62,8 +62,16 @@ class ModuleFrontControllerCore extends FrontController
 	 */
 	public function setTemplate($template)
 	{
+		// var_dump("template");
+		// var_dump($template);
+		// die;	
+		
 		if (!$path = $this->getTemplatePath($template))
 			throw new PrestaShopException("Template '$template' not found");
+
+		// var_dump("template");
+		// var_dump($template);
+		// die;	
 
 		$this->template = $path;
 	}
@@ -75,6 +83,21 @@ class ModuleFrontControllerCore extends FrontController
 	 */
 	public function getTemplatePath($template)
 	{
+		// var_dump("getTemplatePath");
+		// $template = "wxpay.tpl";
+		// var_dump($template);
+		// die;
+		// modules/mfgptorderhtmlhome/mfgptorderhtmlhome.php
+		// $this->module->name = "mfgptorderhtmlhome";
+
+		// var_dump("getTemplatePath11");
+		// var_dump(_PS_THEME_DIR_.'modules/'.$this->module->name.'/'.$template);
+		// die; 
+		// var_dump("getTemplatePath12");
+		// var_dump(PS_THEME_DIR_.'modules/'.$this->module->name.'/views/templates/front/'.$template);
+		// var_dump("getTemplatePath13");
+		// var_dump(_PS_MODULE_DIR_.$this->module->name.'/views/templates/front/'.$template);
+		// die;
 		if (Tools::file_exists_cache(_PS_THEME_DIR_.'modules/'.$this->module->name.'/'.$template))
 			return _PS_THEME_DIR_.'modules/'.$this->module->name.'/'.$template;
 		elseif (Tools::file_exists_cache(_PS_THEME_DIR_.'modules/'.$this->module->name.'/views/templates/front/'.$template))
@@ -82,6 +105,8 @@ class ModuleFrontControllerCore extends FrontController
 		elseif (Tools::file_exists_cache(_PS_MODULE_DIR_.$this->module->name.'/views/templates/front/'.$template))
 			return _PS_MODULE_DIR_.$this->module->name.'/views/templates/front/'.$template;
 
+		// var_dump("getTemplatePath2");
+		// die;
 		return false;
 	}
 }

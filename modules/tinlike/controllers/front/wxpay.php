@@ -342,9 +342,21 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                     ])
                 ]);
 
+                // die;
+                // var_dump("smarty_THEME_JS_DIR_");
+                // var_dump($smarty._THEME_JS_DIR_);
+
+                // if (!file_exists('/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl')) {
+                //     die('模板文件不存在。');
+                // }
+
+                // die;
+                
+
                 // $this->setTemplate('module:tinlike/views/templates/front/wxpay.tpl');
-                // $this->setTemplate('wxpay.tpl');
-                $this->setTemplate('themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl');
+                $this->setTemplate('wxpay.tpl');
+                // $this->setTemplate('themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl');
+                // $this->setTemplate('/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl');
 
                 // die;
                 return;
