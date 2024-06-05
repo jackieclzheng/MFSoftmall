@@ -11,7 +11,7 @@
 </div>
 
 {* <script src="{$smarty.const._THEME_JS_DIR_}jquery.js"></script> *}
-<script src="./layui/layui.js"></script>
+{* <script src="./layui/layui.js"></script> *}
 {* <script src="https://cdn.bootcdn.net/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
 {* <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
 {* <script src="https://cdn.bootcdn.net/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
@@ -24,8 +24,11 @@
 {* <script src="/Users/jackiezheng/mamppro/themes/jms_auto/js/jquery.viewportchecker.js"></script>
 <script src="/themes/jms_auto/js/jquery.viewportchecker.js"></script> *}
 {* <script src="/Users/jackiezheng/mamppro/themes/jms_auto/js/jquery.viewportchecker.js"></script> *}
-<script src="./jquery.min.js"></script>
-<script src="./jquery.viewportchecker.js"></script>
+<script src="/modules/tinlike/layui/layui.js"></script>
+{* <script src="./jquery.min.js"></script> *}
+<script src="/modules/tinlike/jquery.min.js"></script>
+{* <script src="./jquery.viewportchecker.js"></script> *}
+<script src="/modules/tinlike/jquery.viewportchecker.js"></script>
 
 
 <script>
