@@ -909,6 +909,7 @@ class FrontControllerCore extends Controller
 		$this->addjquery();
 		$this->addjqueryPlugin('easing');
 		$this->addJS(_PS_JS_DIR_.'tools.js');
+		$this->addJS(_THEME_JS_DIR_.'jquery.viewportchecker.js');
 		$this->addJS(_THEME_JS_DIR_.'global.js');
 
 		// Automatically add js files from js/autoload directory in the template

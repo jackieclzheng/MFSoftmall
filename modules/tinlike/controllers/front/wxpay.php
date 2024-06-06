@@ -136,6 +136,11 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
     //         Tools::redirect('index.php?controller=authentication&back=' . urlencode($this->context->link->getModuleLink($this->module->name, $this->controller_name)));
     //     }
     // }
+
+    // public function init() {
+    //     parent::init();
+    //     $this->context->smarty->assign('page_name', 'wxpay');
+    // }
     
     
     public function postProcess(){
@@ -340,6 +345,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                         'productId' => $productId,
                         'quantity' => $quantity
                     ])
+                    // 'page_name' => "wxpay",
                 ]);
 
                 // die;

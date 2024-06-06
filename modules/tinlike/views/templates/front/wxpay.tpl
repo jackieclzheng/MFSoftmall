@@ -29,6 +29,7 @@
 <script src="/modules/tinlike/jquery.min.js"></script>
 {* <script src="./jquery.viewportchecker.js"></script> *}
 <script src="/modules/tinlike/jquery.viewportchecker.js"></script>
+<script src="/modules/tinlike/global.js"></script>
 
 
 <script>
@@ -48,6 +49,7 @@
         }
 
         var baseUrl = '{$shopUrl}';
+        isRequestPending = false;
 
         // 定时检查订单状态
         setInterval(function() {
