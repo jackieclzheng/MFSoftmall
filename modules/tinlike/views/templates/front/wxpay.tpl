@@ -50,6 +50,10 @@
 
         var baseUrl = '{$shopUrl}';
         isRequestPending = false;
+        // orderNumber = 1;
+        orderNumber = '{$orderNumber}';
+        console.log("orderNumber");
+        console.log(orderNumber);
 
         // 定时检查订单状态
         setInterval(function() {
