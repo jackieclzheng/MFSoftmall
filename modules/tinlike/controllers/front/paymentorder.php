@@ -256,16 +256,25 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// die;
 
 		// Tools::redirect('index.php?controller=order-confirmation&id_cart='.$cart->id.'&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
+		
+		// 首先，确保您已经获取到了 Context 对象，通常在模块或控制器的上下文中已经有了
+        $context = Context::getContext();
+
+        // 获取 Link 对象
+        $link = $context->link;
+		
 		// 生成要跳转的 URL
-        // $redirectUrl = $link->getModuleLink('tinlike', 'wxpay', array(
-        //     // 'productId' => $productId,
-		// 	'productId' => $id_product,
-        //     // 'quantity' => $quantity,
-		// 	'quantity' => $cart_quantity
-        // ));
+        $redirectUrl = $link->getModuleLink('tinlike', 'wxpay', array(
+            // 'productId' => $productId,
+			'productId' => $id_product,
+            // 'quantity' => $quantity,
+			'quantity' => $cart_quantity
+        ));
+		// var_dump($redirectUrl);
+		// die;
 
         // 跳转到生成的 URL
-		$redirectUrl = "http://mamppro.com/en/module/tinlike/wxpay?productId=$id_product&quantity=$cart_quantity";
+		// $redirectUrl = "http://mamppro.com/en/module/tinlike/wxpay?productId=$id_product&quantity=$cart_quantity";
         Tools::redirect($redirectUrl);
 		// Tools::redirect("http://mamppro.com/en/module/tinlike/wxpay?productId=12&quantity=1");
 		// Tools::redirect('index.php?controller=order-confirmation&id_module='.$this->module->id.'&id_order='.$this->module->currentOrder.'&key='.$customer->secure_key);
