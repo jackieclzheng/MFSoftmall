@@ -87,7 +87,8 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
             // $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
 
             // $aliPayUrl = $link->getModuleLink($moduleName, "validation", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
-            $aliPayUrl = $link->getModuleLink($moduleName, "validation", array('productId' => $productId, 'quantity' => $quantity));
+            // $aliPayUrl = $link->getModuleLink($moduleName, "validation", array('productId' => $productId, 'quantity' => $quantity));
+            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "validation", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "validation", array('productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "wxpay", array('productId' => $productId, 'quantity' => $quantity));
