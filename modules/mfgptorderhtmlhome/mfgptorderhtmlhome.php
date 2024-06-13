@@ -332,13 +332,38 @@ class MfGptorderhtmlHome extends Module
 		// var_dump($products);
 		// die;
 
-		$controllerLink = "module/tinlike/paylink";
+		// $controllerLink = "module/tinlike/paylink";
+		// $controllerLink = $link->getModuleLink('tinlike', 'validation');
 		// $controllerLink = "module/tinlike/validation";
 		// $paymentLink = "module/tinlike/paymentorder";
 		// $paymentLink = "module/tinlike/validation";
-		$alipaymentLink = "module/tinlike/validation";
-		$wxpaymentLink = "module/tinlike/wxpay";
+		// $alipaymentLink = "module/tinlike/validation";
+		// $wxpaymentLink = "module/tinlike/wxpay";
 		// 'http://mamppro.com/en/module/tinlike/paylink',
+
+		// 首先，确保您已经获取到了 Context 对象，通常在模块或控制器的上下文中已经有了
+        $context = Context::getContext();
+
+        // 获取 Link 对象
+        $link = $context->link;
+
+		$controllerLink = $link->getModuleLink('tinlike', 'paylink');
+		// $alipaymentLink = $link->getModuleLink('tinlike', 'paymentorder');
+		// $wxpaymentLink = $link->getModuleLink('tinlike', 'paymentorder');
+		$defaultPaymentLink = $link->getModuleLink('tinlike', 'paymentorder');
+
+
+
+		// $alipaymentLink = "module/tinlike/validation";
+		// $wxpaymentLink = "module/tinlike/wxpay";
+		
+		// 生成要跳转的 URL
+        // $redirectUrl = $link->getModuleLink('tinlike', 'wxpay', array(
+        //     // 'productId' => $productId,
+		// 	'productId' => $id_product,
+        //     // 'quantity' => $quantity,
+		// 	'quantity' => $cart_quantity
+        // ));
 
 		$this->smarty->assign(array(			
 			'products' => $products,
@@ -349,8 +374,9 @@ class MfGptorderhtmlHome extends Module
 			'languageCode' => $id_lang,
 			'controllerLink' => $controllerLink,
 			// 'paymentLink' => $paymentLink
-			'alipaymentLink' => $alipaymentLink,
-			'wxpaymentLink' => $wxpaymentLink
+			// 'alipaymentLink' => $alipaymentLink,
+			// 'wxpaymentLink' => $wxpaymentLink
+			'defaultPaymentLink' => $defaultPaymentLink
 		));
 
 		// // 获取当前上下文

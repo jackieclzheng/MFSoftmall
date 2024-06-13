@@ -241,13 +241,17 @@
                                         // console.log("paymentLink");
                                         // console.log(paymentLink);
 
-                                        var alipaymentLink = '{$alipaymentLink|escape:'javascript'}';
-                                        console.log("alipaymentLink");
-                                        console.log(alipaymentLink);
+                                        // var alipaymentLink = '{$alipaymentLink|escape:'javascript'}';
+                                        // console.log("alipaymentLink");
+                                        // console.log(alipaymentLink);
 
-                                        var wxpaymentLink = '{$wxpaymentLink|escape:'javascript'}';
-                                        console.log("wxpaymentLink");
-                                        console.log(wxpaymentLink);
+                                        // var wxpaymentLink = '{$wxpaymentLink|escape:'javascript'}';
+                                        // console.log("wxpaymentLink");
+                                        // console.log(wxpaymentLink);
+
+                                        var defaultPaymentLink = '{$defaultPaymentLink|escape:'javascript'}';
+                                        console.log("defaultPaymentLink");
+                                        console.log(defaultPaymentLink);
 
                                         // 设置默认链接
                                         // var defaultLink = "http://mamppro.com/zh/module/tinlike/paymentorder?orderAmount=15&productId=11&quantity=1";
@@ -260,27 +264,35 @@
 
                                         // var defaultLink = baseUrl + paymentLink + "?orderAmount=" + roundedPopUnitPrice + "&productId=" + productId + "&quantity=1";
                                         // var defaultLink = baseUrl + paymentLink + "?productId=" + productId + "&quantity=1";
-                                        var aliDefaultLink = baseUrl + alipaymentLink + "?productId=" + productId + "&quantity=1";
-                                        var wxDefaultLink = baseUrl + wxpaymentLink + "?productId=" + productId + "&quantity=1";
+                                        // var aliDefaultLink = baseUrl + alipaymentLink + "?productId=" + productId + "&quantity=1";
+                                        // var wxDefaultLink = baseUrl + wxpaymentLink + "?productId=" + productId + "&quantity=1";
                                         // console.log("defaultlink");
                                         // console.log(defaultLink);
+                                        var absolutePaymentLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1";
 
-                                        console.log("aliDefaultLink");
-                                        console.log(aliDefaultLink);
+                                        // console.log("aliDefaultLink");
+                                        // console.log(aliDefaultLink);
 
-                                        console.log("wxDefaultLink");
-                                        console.log(wxDefaultLink);
+                                        // console.log("wxDefaultLink");
+                                        // console.log(wxDefaultLink);
+
+                                        console.log("absolutePaymentLink");
+                                        console.log(absolutePaymentLink);
 
                                         // 微信支付按钮点击事件
                                         layero.find('#wechatPayButton').on('click', function() {
-                                            alert(wxDefaultLink);
-                                            window.location.href = wxDefaultLink;
+                                            // alert(wxDefaultLink);
+                                            // window.location.href = wxDefaultLink;
+                                            alert(absolutePaymentLink);
+                                            window.location.href = absolutePaymentLink;
                                         });
 
                                         // 支付宝支付按钮点击事件
                                         layero.find('#aliPayButton').on('click', function() {
-                                            alert(aliDefaultLink);
-                                            window.location.href = aliDefaultLink;
+                                            // alert(aliDefaultLink);
+                                            // window.location.href = aliDefaultLink;
+                                            alert(absolutePaymentLink);
+                                            window.location.href = absolutePaymentLink;
                                         });
                             
                                         var productPrice = layero.find('#productPrice')[0];
