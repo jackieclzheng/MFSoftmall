@@ -364,7 +364,8 @@
                                                     console.log(controllerLink);
 
                                                     // var fullUrl = baseUrl + 'module/' + moduleName + '/' + controllerName; // 构建完整的 URL
-                                                    var fullUrl = baseUrl + controllerLink; // 构建完整的 URL
+                                                    // var fullUrl = baseUrl + controllerLink; // 构建完整的 URL
+                                                    var fullUrl = controllerLink; // 构建完整的 URL
 
                                                     console.log("fullUrl");
                                                     console.log(fullUrl);
