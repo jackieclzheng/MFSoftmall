@@ -88,12 +88,17 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
 
             // $aliPayUrl = $link->getModuleLink($moduleName, "validation", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
             // $aliPayUrl = $link->getModuleLink($moduleName, "validation", array('productId' => $productId, 'quantity' => $quantity));
-            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity));
+            // $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity));
+            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'alipay'));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "validation", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "validation", array('productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "wxpay", array('productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
-            $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity));
+            // $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity));
+            $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'wxpay'));
+            // var_dump("wechatpayurl");
+            // var_dump($wechatPayUrl);
+            // die;
             // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
 
             // 返回JSON响应

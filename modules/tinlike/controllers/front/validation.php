@@ -242,10 +242,15 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
 		
 		// $moduleName = "tinlike";
-		$moduleName = $this->module->name; 
+		// $moduleName = $this->module->name; 
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
-		$returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
-
+		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
+		// $returnUrl = $link->getModuleLink($moduleName, "order-history");
+		// $returnUrl = $link->getModuleLink("order-history");
+		$returnUrl = $link->getPageLink('history', true);
+		// var_dump("returnUrl");
+		// var_dump($returnUrl);
+		// die;
 		// http://mamppro.com/en/module/tinlike/paidorder
 		// var_dump("module name1");
 		// var_dump($this->module->name);

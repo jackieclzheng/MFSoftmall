@@ -312,29 +312,6 @@
 
                                             var isRequestPending = false;  // 用于检查是否有正在进行的请求
                                             
-                                             // 定时检查订单状态
-                                            // setInterval(function() {
-                                            //     if(!isRequestPending) {
-                                            //         isRequestPending = true;
-                                            //         $.ajax({
-                                            //             url: '/path/to/check_order_status.php',
-                                            //             method: 'POST',
-                                            //             data: { orderNumber: 'your_order_number' },
-                                            //             success: function(response) {
-                                            //                 if (response.status === 'paid') {
-                                            //                     // 跳转到指定页面
-                                            //                     window.location.href = '/path/to/success_page';
-                                            //                 }
-                                            //                 isRequestPending = false;
-                                            //             },
-                                            //             error: function(xhr, status, error) {
-                                            //                 console.error("Order status check failed: " + error);
-                                            //                 isRequestPending = false;
-                                            //             }
-                                            //         });
-                                            //     }
-                                            // }, 5000); // 每5秒检查一次订单状态
-                                            
                                             // 当购买数量改变时更新合计金额并发起 AJAX 请求
                                             $('#quantity').on('input', function() {
                                                 
