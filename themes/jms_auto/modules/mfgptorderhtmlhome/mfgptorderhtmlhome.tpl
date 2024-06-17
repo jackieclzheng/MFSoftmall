@@ -268,7 +268,9 @@
                                         // var wxDefaultLink = baseUrl + wxpaymentLink + "?productId=" + productId + "&quantity=1";
                                         // console.log("defaultlink");
                                         // console.log(defaultLink);
-                                        var absolutePaymentLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1";
+                                        // var absolutePaymentLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1";
+                                        var wxDefaultLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1" + "&paymentMethod=wxpay" ;
+                                        var aliDefaultLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1" + "&paymentMethod=alipay";
 
                                         // console.log("aliDefaultLink");
                                         // console.log(aliDefaultLink);
@@ -276,23 +278,23 @@
                                         // console.log("wxDefaultLink");
                                         // console.log(wxDefaultLink);
 
-                                        console.log("absolutePaymentLink");
-                                        console.log(absolutePaymentLink);
+                                        console.log("wxDefaultLink");
+                                        console.log(wxDefaultLink);
 
                                         // 微信支付按钮点击事件
                                         layero.find('#wechatPayButton').on('click', function() {
                                             // alert(wxDefaultLink);
                                             // window.location.href = wxDefaultLink;
-                                            alert(absolutePaymentLink);
-                                            window.location.href = absolutePaymentLink;
+                                            alert(wxDefaultLink);
+                                            window.location.href = wxDefaultLink;
                                         });
 
                                         // 支付宝支付按钮点击事件
                                         layero.find('#aliPayButton').on('click', function() {
                                             // alert(aliDefaultLink);
                                             // window.location.href = aliDefaultLink;
-                                            alert(absolutePaymentLink);
-                                            window.location.href = absolutePaymentLink;
+                                            alert(aliDefaultLink);
+                                            window.location.href = aliDefaultLink;
                                         });
                             
                                         var productPrice = layero.find('#productPrice')[0];
