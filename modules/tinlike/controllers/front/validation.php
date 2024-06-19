@@ -16,6 +16,11 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		
 		$context = Context::getContext();
 		$link = $context->link;
+
+		if (!$this->context->customer->isLogged()) {
+			Tools::redirect('index.php?controller=authentication&back=' . urlencode($this->context->link->getModuleLink($this->module->name, $this->controller_name)));
+		}
+		
 		$quantity = Tools::getValue('quantity', 1);
 		// $productPrice = Tools::getValue('productPrice', 0.0);
 		$productId = Tools::getValue('productId');
@@ -247,7 +252,8 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
 		// $returnUrl = $link->getModuleLink($moduleName, "order-history");
 		// $returnUrl = $link->getModuleLink("order-history");
-		$returnUrl = $link->getPageLink('history', true);
+		// $returnUrl = $link->getPageLink('history', true);
+		$returnUrl = "http://mamppro.com/en/order-history";
 		// var_dump("returnUrl");
 		// var_dump($returnUrl);
 		// die;
