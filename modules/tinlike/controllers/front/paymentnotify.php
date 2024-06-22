@@ -6,7 +6,10 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
     public function postProcess()
     {
         var_dump("payment notify");
-        die;
+        $orderNumber = Tools::getValue('orderNumber');
+        var_dump("order number");
+        var_dump($orderNumber);
+        // die;
 
         $aop = new AopCertClient;
         $aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";

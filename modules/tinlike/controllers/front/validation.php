@@ -29,6 +29,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $totalPrice = $quantity * $productPrice;
 		// $orderAmount = $quantity * $productPrice;
 		// $orderAmount = 10;
+		$orderNumber = Tools::getValue('orderNumber');
 
 		$productController = new ProductController();
         $product = $productController->getProductInfoById($productId);
@@ -176,7 +177,7 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		$request = new  AlipayTradePagePayRequest();
 
-		$orderNumber = date('YmdHis') . rand(1000, 9999);
+		// $orderNumber = date('YmdHis') . rand(1000, 9999);
 
 		// /** 设置业务参数 **/
 		$request->setBizContent("{" .
@@ -247,14 +248,15 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
 		
 		// $moduleName = "tinlike";
-		// $moduleName = $this->module->name; 
+		$moduleName = $this->module->name; 
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
 		// $returnUrl = $link->getModuleLink($moduleName, "order-history");
 		// $returnUrl = $link->getModuleLink("order-history");
 		// $returnUrl = $link->getPageLink('history', true);
 		// $returnUrl = "http://mamppro.com/en/order-history";
-		$returnUrl = "http://mamppro.com/en/module/tinlike/paymentnotify";
+		// $returnUrl = "http://mamppro.com/en/module/tinlike/paymentnotify";
+		$returnUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
 		// var_dump("returnUrl");
 		// var_dump($returnUrl);
 		// die;

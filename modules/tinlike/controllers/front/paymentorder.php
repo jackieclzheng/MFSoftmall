@@ -107,8 +107,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// $this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
 
-		$this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
-		
+		// $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
+		$orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
+		var_dump("order reference");
+		var_dump($orderNumber);
 		// die;
 		var_dump("validation end1");
 		// die;
@@ -137,13 +139,15 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
             // 'productId' => $productId,
 			'productId' => $id_product,
             // 'quantity' => $quantity,
-			'quantity' => $cart_quantity
+			'quantity' => $cart_quantity,
+			'orderNumber' => $orderNumber
         ));
 		$redirectAliUrl = $link->getModuleLink('tinlike', 'validation', array(
             // 'productId' => $productId,
 			'productId' => $id_product,
             // 'quantity' => $quantity,
-			'quantity' => $cart_quantity
+			'quantity' => $cart_quantity,
+			'orderNumber' => $orderNumber
         ));
 		// var_dump($redirectUrl);
 		// die;
@@ -1319,7 +1323,14 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// die;
 
-		return true;
+		// return true;
+		if($result){
+						
+			return $reference;
+		}
+		else {
+			return false;
+		}
 		// }
 		// else
 		// {
