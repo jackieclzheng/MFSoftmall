@@ -22781,7 +22781,7 @@ CREATE TABLE `ps_order_state_lang` (
 
 INSERT INTO `ps_order_state_lang` VALUES
 ('1','1','Awaiting check payment','cheque'),
-('2','1','付款成功','payment'),
+('2','1','Payment accepted','payment'),
 ('3','1','Processing in progress','preparation'),
 ('4','1','Shipped','shipped'),
 ('5','1','Delivered',''),
@@ -22810,7 +22810,7 @@ INSERT INTO `ps_order_state_lang` VALUES
 ('14','2','Awaiting cod validation','cashondelivery'),
 ('1','3','Awaiting check payment','cheque'),
 ('2','3','付款成功','payment'),
-('3','3','Processing in progress','preparation'),
+('3','3','处理中','preparation'),
 ('4','3','Shipped','shipped'),
 ('5','3','Delivered',''),
 ('6','3','Canceled','order_canceled'),

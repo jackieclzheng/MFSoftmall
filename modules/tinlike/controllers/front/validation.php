@@ -256,6 +256,8 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = $link->getPageLink('history', true);
 		// $returnUrl = "http://mamppro.com/en/order-history";
 		// $returnUrl = "http://mamppro.com/en/module/tinlike/paymentnotify";
+		// $returnUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
+		// $notifyUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
 		$returnUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
 		// var_dump("returnUrl");
 		// var_dump($returnUrl);
@@ -274,7 +276,8 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 
 		// /** 异步通知地址，以http或者https开头的，商户外网可以post访问的异步地址，用于接收支付宝返回的支付结果，如果未收到该通知可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602475759 **/
-		$request->setNotifyUrl("");
+		// $request->setNotifyUrl("");
+		$request->setNotifyUrl($notifyUrl);
 
 		// var_dump($request);
 

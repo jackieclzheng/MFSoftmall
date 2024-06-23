@@ -77,7 +77,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		
 		// $status = Configuration::get('PS_OS_ERROR');
 
-		$status = Configuration::get('PS_OS_PAYMENT');
+		// $status = Configuration::get('PS_OS_PAYMENT');
+		$status = Configuration::get('PS_OS_PREPARATION');
 		
 		var_dump("order status init");
 		var_dump($status);
