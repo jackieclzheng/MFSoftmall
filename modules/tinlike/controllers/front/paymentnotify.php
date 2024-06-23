@@ -9,6 +9,26 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
     public function postProcess()
     {
         var_dump("payment notify");
+        $notifyParams = $_POST;
+        $params = $_REQUEST;
+        var_dump("post参数");
+        var_dump($notifyParams);
+        var_dump("REQUEST参数");
+        var_dump($params);
+        // 记录post参数到日志
+        PrestaShopLogger::addLog('post参数: ' . print_r($notifyParams, true), 1);
+        // 记录request参数到日志
+        PrestaShopLogger::addLog('REQUEST参数: ' . print_r($params, true), 1);
+
+        // 检查请求方法
+        // if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        //     $notifyParams = $_POST;
+        // } elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        //     $notifyParams = $_GET;
+        // } else {
+        //     die(json_encode(['success' => false, 'message' => 'Invalid request method']));
+        // }
+
         $orderNumber = Tools::getValue('orderNumber');
         var_dump("order number");
         var_dump($orderNumber);
@@ -44,16 +64,30 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
         var_dump($notifyParams);
         var_dump("REQUEST参数");
         var_dump($params);
+        // 记录post参数到日志
+        PrestaShopLogger::addLog('post参数: ' . print_r($notifyParams, true), 1);
+        // 记录request参数到日志
+        PrestaShopLogger::addLog('REQUEST参数: ' . print_r($params, true), 1);
+
         var_dump("支付宝支付后验证");
         // var_dump($aop->rsaCheckV1($notifyParams, $aop->alipayrsaPublicKey, $aop->signType));
         // var_dump($aop->rsaCheckV1($params, $aop->alipayrsaPublicKey, $aop->signType));
-        var_dump($aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType));
+        // var_dump($aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType));
+        // var_dump($aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType));
         $orderNumber = Tools::getValue('out_trade_no');
         $tradeStatus = Tools::getValue('trade_status');
         $tradeStatus = "TRADE_SUCCESS";
         var_dump("trade status");
         var_dump($tradeStatus);
         $result = $this->updateOrderStatus($orderNumber, $tradeStatus);
+
+        // 签名验证
+        $rsaCheck = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
+        var_dump($rsaCheck);
+
+        // 记录签名验证结果到日志
+        PrestaShopLogger::addLog('支付宝支付后验证: ' . ($rsaCheck ? '验证成功' : '验证失败'), 1);
+
         die(json_encode($result));
         die;
         if ($aop->rsaCheckV1($notifyParams, $aop->alipayrsaPublicKey, $aop->signType)) {
