@@ -254,8 +254,8 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = $link->getModuleLink($moduleName, "order-history");
 		// $returnUrl = $link->getModuleLink("order-history");
 		$returnUrl = $link->getPageLink('history', true);
-		var_dump("return url");
-		var_dump($returnUrl);
+		// var_dump("return url");
+		// var_dump($returnUrl);
 		// $returnUrl = "http://mamppro.com/en/order-history";
 		// $returnUrl = "http://mamppro.com/en/module/tinlike/paymentnotify";
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));

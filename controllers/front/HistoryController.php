@@ -1,4 +1,9 @@
 <?php
+
+include_once(dirname(__FILE__).'/../../alipay.php');
+include_once(dirname(__FILE__).'/../../aop/AopCertClient.php');
+include_once(dirname(__FILE__).'/../../aop/AlipayTradePagePayRequest.php');
+
 /*
 * 2007-2015 PrestaShop
 *
@@ -72,4 +77,53 @@ class HistoryControllerCore extends FrontController
 
 		$this->setTemplate(_PS_THEME_DIR_.'history.tpl');
 	}
+
+	public function postProcess()
+    {
+        // 获取URL参数
+        $orderAmount = Tools::getValue('orderAmount');
+        $orderNumber = Tools::getValue('orderNumber');
+        $charset = Tools::getValue('charset');
+        $out_trade_no = Tools::getValue('out_trade_no');
+        $method = Tools::getValue('method');
+        $total_amount = Tools::getValue('total_amount');
+        $sign = Tools::getValue('sign');
+        $trade_no = Tools::getValue('trade_no');
+        $auth_app_id = Tools::getValue('auth_app_id');
+        $version = Tools::getValue('version');
+        $app_id = Tools::getValue('app_id');
+        $sign_type = Tools::getValue('sign_type');
+        $seller_id = Tools::getValue('seller_id');
+        $timestamp = Tools::getValue('timestamp');
+
+        // 调用支付宝SDK进行签名验证
+        $aop = new AopCertClient;
+        $aop->alipayrsaPublicKey = $aop->getPublicKey('/path/to/alipayPublicCert.crt');
+        $aop->isCheckAlipayPublicCert = true;
+        $aop->appCertSN = $aop->getCertSN('/path/to/appPublicCert.crt');
+        $aop->alipayRootCertSN = $aop->getRootCertSN('/path/to/alipayRootCert.crt');
+        $aop->signType = 'RSA2';
+        $aop->charset = 'utf-8';
+
+        $params = $_GET;
+        $valid = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
+
+        // 记录日志
+        PrestaShopLogger::addLog('Alipay Verification: ' . ($valid ? 'Valid' : 'Invalid'), 1);
+        PrestaShopLogger::addLog('Alipay Parameters: ' . json_encode($params), 1);
+
+        // 验证签名是否成功
+        if ($valid) {
+            // 签名验证成功后的处理逻辑
+            $orderId = Order::getOrderByCartId((int)$out_trade_no);
+            $order = new Order($orderId);
+            // 根据业务需求更新订单状态等
+            $order->setCurrentState(Configuration::get('PS_OS_PAYMENT'));
+        } else {
+            // 签名验证失败的处理逻辑
+            die('Authentication error');
+        }
+
+        parent::postProcess();
+    }
 }
