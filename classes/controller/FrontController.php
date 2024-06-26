@@ -508,6 +508,8 @@ class FrontControllerCore extends Controller
 
 	public function postProcess()
 	{
+		// var_dump("front controller process");
+		// die;
 	}
 
 	public function initContent()

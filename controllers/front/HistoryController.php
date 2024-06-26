@@ -1,8 +1,12 @@
 <?php
 
-include_once(dirname(__FILE__).'/../../alipay.php');
-include_once(dirname(__FILE__).'/../../aop/AopCertClient.php');
-include_once(dirname(__FILE__).'/../../aop/AlipayTradePagePayRequest.php');
+// include_once(dirname(__FILE__).'/../../alipay.php');
+// include_once(dirname(__FILE__).'/../../aop/AopCertClient.php');
+// include_once(dirname(__FILE__).'/../../aop/AlipayTradePagePayRequest.php');
+
+include_once(dirname(__FILE__).'/../../modules/tinlike/alipay.php');
+include_once(dirname(__FILE__).'/../../modules/tinlike/aop/AopCertClient.php');
+include_once(dirname(__FILE__).'/../../modules/tinlike/aop/AlipayTradePagePayRequest.php');
 
 /*
 * 2007-2015 PrestaShop
@@ -81,7 +85,7 @@ class HistoryControllerCore extends FrontController
 	public function postProcess()
     {
         // 获取URL参数
-        var_dump("history post process begin");
+        // var_dump("history post process begin");
         
 
         $orderAmount = Tools::getValue('orderAmount');
@@ -118,26 +122,27 @@ class HistoryControllerCore extends FrontController
         $aop->charset = 'utf-8';
 
         $params = $_GET;
-        var_dump("history post process");
-        var_dump($params);
+        // var_dump("history post process");
+        // var_dump($params);
+        
+        // $valid = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
+        
+        // // 记录日志
+        // PrestaShopLogger::addLog('Alipay Verification: ' . ($valid ? 'Valid' : 'Invalid'), 1);
+        // PrestaShopLogger::addLog('Alipay Parameters: ' . json_encode($params), 1);
+
+        // // 验证签名是否成功
+        // if ($valid) {
+        //     // 签名验证成功后的处理逻辑
+        //     $orderId = Order::getOrderByCartId((int)$out_trade_no);
+        //     $order = new Order($orderId);
+        //     // 根据业务需求更新订单状态等
+        //     $order->setCurrentState(Configuration::get('PS_OS_PAYMENT'));
+        // } else {
+        //     // 签名验证失败的处理逻辑
+        //     die('Authentication error');
+        // }
         // die;
-        $valid = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
-
-        // 记录日志
-        PrestaShopLogger::addLog('Alipay Verification: ' . ($valid ? 'Valid' : 'Invalid'), 1);
-        PrestaShopLogger::addLog('Alipay Parameters: ' . json_encode($params), 1);
-
-        // 验证签名是否成功
-        if ($valid) {
-            // 签名验证成功后的处理逻辑
-            $orderId = Order::getOrderByCartId((int)$out_trade_no);
-            $order = new Order($orderId);
-            // 根据业务需求更新订单状态等
-            $order->setCurrentState(Configuration::get('PS_OS_PAYMENT'));
-        } else {
-            // 签名验证失败的处理逻辑
-            die('Authentication error');
-        }
 
         parent::postProcess();
     }

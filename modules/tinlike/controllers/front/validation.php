@@ -253,13 +253,30 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
 		// $returnUrl = $link->getModuleLink($moduleName, "order-history");
 		// $returnUrl = $link->getModuleLink("order-history");
-		$returnUrl = $link->getPageLink('history', true);
+		// $returnUrl = $link->getPageLink('history', true);
+		// 获取 token
+		$static_token = Tools::getToken(false);
+		$token = Tools::getToken();
+
+		// var_dump("static_token");
+		// var_dump($static_token);
+		// var_dump($token);
+		$static_token = "5ihWloQki81K32oA9UTIur0rakUjmdzcxn9DJP6Y";
+		// die;
+
+		$returnUrl = $link->getPageLink('history', true) . '?auth_key=' . $static_token;
+		// die; 
 		// var_dump("return url");
 		// var_dump($returnUrl);
 		// $returnUrl = "http://mamppro.com/en/order-history";
 		// $returnUrl = "http://mamppro.com/en/module/tinlike/paymentnotify";
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
-		$notifyUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
+		// $notifyUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
+		$notifyUrl = $link->getModuleLink($moduleName, 'paymentnotify', array(
+			'orderAmount' => $orderAmount,
+			'orderNumber' => $orderNumber,
+			'auth_key' => $static_token // 添加 static_token 参数
+		));
 		// var_dump("notify url");
 		// var_dump($notifyUrl);
 		// die;
