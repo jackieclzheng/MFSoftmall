@@ -88,62 +88,94 @@ class HistoryControllerCore extends FrontController
         // var_dump("history post process begin");
         
 
-        $orderAmount = Tools::getValue('orderAmount');
-        $orderNumber = Tools::getValue('orderNumber');
-        $charset = Tools::getValue('charset');
-        $out_trade_no = Tools::getValue('out_trade_no');
-        $method = Tools::getValue('method');
-        $total_amount = Tools::getValue('total_amount');
-        $sign = Tools::getValue('sign');
-        $trade_no = Tools::getValue('trade_no');
-        $auth_app_id = Tools::getValue('auth_app_id');
-        $version = Tools::getValue('version');
-        $app_id = Tools::getValue('app_id');
-        $sign_type = Tools::getValue('sign_type');
-        $seller_id = Tools::getValue('seller_id');
-        $timestamp = Tools::getValue('timestamp');
-
-        // die;
-        // 调用支付宝SDK进行签名验证
-        $aop = new AopCertClient;
-        $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/appPublicCert.crt";
-        $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayPublicCert.crt";
-        $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayRootCert.crt";
-        $aop->rsaPrivateKey = 'MIIEpQIBAAKCAQEAqpOOdUVLG+GI3j3hg9cmCaRyb1QG9x/G7C8iMl1qGItfUwnQt69cADfyTb/UXGpiakEQ/YzLrH+Ka9/4ucoSIGxMU3n7830yZsFLbzmkbkkb25SRacZN8E4b7SF54fdUZ4OtdymfoGVM4Hk5FumWxS3zcRuXY2pu5AuLWhpck6ujI68koHIFbkNAPfjvD03qjMt5Sszyi5aT02GiMdIN3FaI8GnoPTV1x5fgQyvq8flzWpyXhAFuUGNtTV3hdQLJvCwiBFDSzcLuHJQFZ2dfpl9+8HPzgiwoKxlPR86wpUwIN0qTGo25OfO/mLRw9ElDDPSvb3NYTDwHVnX8WWsKbQIDAQABAoIBAQCRG8Xs7W3f4hVVOr9GMRkiysqu+oSSZm4LLm2g+ubuymHlekwcdwmFBhMTIUW++KGQUpnpmIUL0dQnwPkO1GBnRLoJqZQ0pyThVT6e+CJxz6/rNJAfs5tJ+qi3KetN1+HtzY8b+ETbZlHoBDgUzdJ9G4IljptS75A2X7vEgviOheN1qE0N5KqY60T3GXB6LTs5pJmoT/W4MzAYG2dd29PeWHSn8uk3sA1pIEVppcQg2Cd1kjvBNCGNbfEWT5mzBXiMwKFlZfEcUIPwR3jZXqTU0bRdyVKODBjLU6CZMtxCFSnBpRRUJ6ZbWClfPGlaHGfv4A9IY8rFgSzgB02rtIYBAoGBAPp8DdFrvQnZot4WIJRVLWSnBSpWdwt+efdTaYogMnZ/fdiXk7ukx06ZzLByi3FLBboxYdKozpWpu8DPV6JW0iLtPKiyUTvfoQzKCyi+NpxTbmNi9jnjYPJ4r5WfITidWRGqDPyL8W8BK+q8crLu2QL9GUM6BHk1UAbRF2dK5w/dAoGBAK5VEkUbuElblpXK/RcoC8e68YeAnZ3W41dstFJu/KF9xu64PLGZAx+IZAHjdPSbi3hyLPzSwBOHUrbxJVw8bRAT/XplB5q9fSnLjs7Fg8pTBaL0+1FC9vckMeh5BIDvS0EXOB/A2DEU+L1actpjArMhV7KzDLQRZMXZ4B4GPYPRAoGBAPj9e9bi3AUAnE9be4M3sGnPROkzDh8U2DSsa8rr+n2kefplomryf1R4uenj0w0JYGYXVIBNYR2QnZwp/5jV6Qji/ltK9kkoITVPWgxkGHEI1kBhTRV6GxKsOQ3oIuPeNX3DpikdCyAm7/rk3LdVic7YvNYAxBWgky5ThoodANbZAoGAe2/5E73g6vBS25VzRyYv0ShpRIypDc3OA2UQ+R1k++PXK8iAETBKqdUlGsE3WsuYIZyWhh2jqzAyPR7aWUjf4HaHEFbg34w0R5e+cmIgQu4uG4hjOtKzk6KpQ/YMXk8RdfE+6Bzf90DmLw0QLdnVW4jMU9e7svRt6jmvGxNIE0ECgYEAq5m53Xqr1Wx+W/W6sPskxwG+f8faH6aiHx+HoLylop1hocJWn0u37UrOiYx+Ov13Q1qjjoWTepLZp6dezlc9qEBxPSz5lVH1HWd8sEUF8yDqrU0W5uaKuoRc6FQoWsEDnXSe6YMwegdepkc07UTXA7s912e9wUEaJuGR/6D0c8A=';
-        // $aop->alipayrsaPublicKey = $aop->getPublicKey('/path/to/alipayPublicCert.crt');
-        $aop->alipayrsaPublicKey = $aop->getPublicKey($alipayCertPath);
-        
-        $aop->isCheckAlipayPublicCert = true;
-        // $aop->appCertSN = $aop->getCertSN('/path/to/appPublicCert.crt');
-        $aop->appCertSN = $aop->getCertSN($appCertPath);
-        // $aop->alipayRootCertSN = $aop->getRootCertSN('/path/to/alipayRootCert.crt');
-        $aop->alipayRootCertSN = $aop->getRootCertSN($rootCertPath);
-        $aop->signType = 'RSA2';
-        $aop->charset = 'utf-8';
-
+        // 获取 URL 参数
         $params = $_GET;
-        // var_dump("history post process");
+        // var_dump("history controller");
         // var_dump($params);
-        
-        // $valid = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
-        
-        // // 记录日志
-        // PrestaShopLogger::addLog('Alipay Verification: ' . ($valid ? 'Valid' : 'Invalid'), 1);
-        // PrestaShopLogger::addLog('Alipay Parameters: ' . json_encode($params), 1);
-
-        // // 验证签名是否成功
-        // if ($valid) {
-        //     // 签名验证成功后的处理逻辑
-        //     $orderId = Order::getOrderByCartId((int)$out_trade_no);
-        //     $order = new Order($orderId);
-        //     // 根据业务需求更新订单状态等
-        //     $order->setCurrentState(Configuration::get('PS_OS_PAYMENT'));
-        // } else {
-        //     // 签名验证失败的处理逻辑
-        //     die('Authentication error');
-        // }
         // die;
 
-        parent::postProcess();
+        // 移除 method 参数
+
+        if (isset($params['method'])){
+
+            unset($params['method']);
+
+            // var_dump("history1");
+
+
+            // 获取静态 token
+            $static_token = Tools::getToken(false);
+
+            // 构建新的 URL
+            $baseUrl = $this->context->link->getPageLink('history', true);
+            $queryString = http_build_query($params);
+            $newUrl = $baseUrl . '?' . $queryString . '&static_token=' . $static_token;
+
+            Tools::redirect($newUrl);
+
+            // var_dump("history new url");
+            // var_dump($newUrl);
+            // die;
+
+            $orderAmount = Tools::getValue('orderAmount');
+            $orderNumber = Tools::getValue('orderNumber');
+            $charset = Tools::getValue('charset');
+            $out_trade_no = Tools::getValue('out_trade_no');
+            $method = Tools::getValue('method');
+            $total_amount = Tools::getValue('total_amount');
+            $sign = Tools::getValue('sign');
+            $trade_no = Tools::getValue('trade_no');
+            $auth_app_id = Tools::getValue('auth_app_id');
+            $version = Tools::getValue('version');
+            $app_id = Tools::getValue('app_id');
+            $sign_type = Tools::getValue('sign_type');
+            $seller_id = Tools::getValue('seller_id');
+            $timestamp = Tools::getValue('timestamp');
+
+            // die;
+            // 调用支付宝SDK进行签名验证
+            $aop = new AopCertClient;
+            $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/appPublicCert.crt";
+            $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayPublicCert.crt";
+            $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayRootCert.crt";
+            $aop->rsaPrivateKey = 'MIIEpQIBAAKCAQEAqpOOdUVLG+GI3j3hg9cmCaRyb1QG9x/G7C8iMl1qGItfUwnQt69cADfyTb/UXGpiakEQ/YzLrH+Ka9/4ucoSIGxMU3n7830yZsFLbzmkbkkb25SRacZN8E4b7SF54fdUZ4OtdymfoGVM4Hk5FumWxS3zcRuXY2pu5AuLWhpck6ujI68koHIFbkNAPfjvD03qjMt5Sszyi5aT02GiMdIN3FaI8GnoPTV1x5fgQyvq8flzWpyXhAFuUGNtTV3hdQLJvCwiBFDSzcLuHJQFZ2dfpl9+8HPzgiwoKxlPR86wpUwIN0qTGo25OfO/mLRw9ElDDPSvb3NYTDwHVnX8WWsKbQIDAQABAoIBAQCRG8Xs7W3f4hVVOr9GMRkiysqu+oSSZm4LLm2g+ubuymHlekwcdwmFBhMTIUW++KGQUpnpmIUL0dQnwPkO1GBnRLoJqZQ0pyThVT6e+CJxz6/rNJAfs5tJ+qi3KetN1+HtzY8b+ETbZlHoBDgUzdJ9G4IljptS75A2X7vEgviOheN1qE0N5KqY60T3GXB6LTs5pJmoT/W4MzAYG2dd29PeWHSn8uk3sA1pIEVppcQg2Cd1kjvBNCGNbfEWT5mzBXiMwKFlZfEcUIPwR3jZXqTU0bRdyVKODBjLU6CZMtxCFSnBpRRUJ6ZbWClfPGlaHGfv4A9IY8rFgSzgB02rtIYBAoGBAPp8DdFrvQnZot4WIJRVLWSnBSpWdwt+efdTaYogMnZ/fdiXk7ukx06ZzLByi3FLBboxYdKozpWpu8DPV6JW0iLtPKiyUTvfoQzKCyi+NpxTbmNi9jnjYPJ4r5WfITidWRGqDPyL8W8BK+q8crLu2QL9GUM6BHk1UAbRF2dK5w/dAoGBAK5VEkUbuElblpXK/RcoC8e68YeAnZ3W41dstFJu/KF9xu64PLGZAx+IZAHjdPSbi3hyLPzSwBOHUrbxJVw8bRAT/XplB5q9fSnLjs7Fg8pTBaL0+1FC9vckMeh5BIDvS0EXOB/A2DEU+L1actpjArMhV7KzDLQRZMXZ4B4GPYPRAoGBAPj9e9bi3AUAnE9be4M3sGnPROkzDh8U2DSsa8rr+n2kefplomryf1R4uenj0w0JYGYXVIBNYR2QnZwp/5jV6Qji/ltK9kkoITVPWgxkGHEI1kBhTRV6GxKsOQ3oIuPeNX3DpikdCyAm7/rk3LdVic7YvNYAxBWgky5ThoodANbZAoGAe2/5E73g6vBS25VzRyYv0ShpRIypDc3OA2UQ+R1k++PXK8iAETBKqdUlGsE3WsuYIZyWhh2jqzAyPR7aWUjf4HaHEFbg34w0R5e+cmIgQu4uG4hjOtKzk6KpQ/YMXk8RdfE+6Bzf90DmLw0QLdnVW4jMU9e7svRt6jmvGxNIE0ECgYEAq5m53Xqr1Wx+W/W6sPskxwG+f8faH6aiHx+HoLylop1hocJWn0u37UrOiYx+Ov13Q1qjjoWTepLZp6dezlc9qEBxPSz5lVH1HWd8sEUF8yDqrU0W5uaKuoRc6FQoWsEDnXSe6YMwegdepkc07UTXA7s912e9wUEaJuGR/6D0c8A=';
+            // $aop->alipayrsaPublicKey = $aop->getPublicKey('/path/to/alipayPublicCert.crt');
+            $aop->alipayrsaPublicKey = $aop->getPublicKey($alipayCertPath);
+            
+            $aop->isCheckAlipayPublicCert = true;
+            // $aop->appCertSN = $aop->getCertSN('/path/to/appPublicCert.crt');
+            $aop->appCertSN = $aop->getCertSN($appCertPath);
+            // $aop->alipayRootCertSN = $aop->getRootCertSN('/path/to/alipayRootCert.crt');
+            $aop->alipayRootCertSN = $aop->getRootCertSN($rootCertPath);
+            $aop->signType = 'RSA2';
+            $aop->charset = 'utf-8';
+
+            // $params = $_GET;
+            // var_dump("history post process");
+            // var_dump($params);
+            
+            // $valid = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
+            
+            // // 记录日志
+            // PrestaShopLogger::addLog('Alipay Verification: ' . ($valid ? 'Valid' : 'Invalid'), 1);
+            // PrestaShopLogger::addLog('Alipay Parameters: ' . json_encode($params), 1);
+
+            // // 验证签名是否成功
+            // if ($valid) {
+            //     // 签名验证成功后的处理逻辑
+            //     $orderId = Order::getOrderByCartId((int)$out_trade_no);
+            //     $order = new Order($orderId);
+            //     // 根据业务需求更新订单状态等
+            //     $order->setCurrentState(Configuration::get('PS_OS_PAYMENT'));
+            // } else {
+            //     // 签名验证失败的处理逻辑
+            //     die('Authentication error');
+            // }
+            // die;
+
+            parent::postProcess();
+
+        }
+        
     }
 }
