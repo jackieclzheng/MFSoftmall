@@ -253,18 +253,18 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
 		// $returnUrl = $link->getModuleLink($moduleName, "order-history");
 		// $returnUrl = $link->getModuleLink("order-history");
-		// $returnUrl = $link->getPageLink('history', true);
+		$returnUrl = $link->getPageLink('history', true);
 		// 获取 token
-		$static_token = Tools::getToken(false);
-		$token = Tools::getToken();
+		// $static_token = Tools::getToken(false);
+		// $token = Tools::getToken();
 
 		// var_dump("static_token");
 		// var_dump($static_token);
 		// var_dump($token);
-		$static_token = "5ihWloQki81K32oA9UTIur0rakUjmdzcxn9DJP6Y";
+		// $static_token = "5ihWloQki81K32oA9UTIur0rakUjmdzcxn9DJP6Y";
 		// die;
 
-		$returnUrl = $link->getPageLink('history', true) . '?auth_key=' . $static_token;
+		// $returnUrl = $link->getPageLink('history', true) . '?auth_key=' . $static_token;
 		// die; 
 		// var_dump("return url");
 		// var_dump($returnUrl);
