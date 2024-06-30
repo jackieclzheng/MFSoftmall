@@ -65,8 +65,21 @@
                     data: { orderNumber: orderNumber },
                     success: function(response) {
                         if (response.status === 'paid') {
+                            // 异步通知
+                            $.ajax({
+                                url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
+                                method: 'POST',
+                                data: { orderNumber: orderNumber },
+                                success: function(notifyResponse) {
+                                    console.log("Asynchronous notification successful.");
+                                },
+                                error: function(xhr, status, error) {
+                                    console.error("Asynchronous notification failed: " + error);
+                                }
+                            });
                             // 跳转到指定页面
-                            window.location.href = baseUrl + 'path/to/success_page';
+                            // window.location.href = baseUrl + 'path/to/success_page';
+                            window.location.href = baseUrl + 'controllers/front/HistoryController.php';
                         }
                         isRequestPending = false;
                     },

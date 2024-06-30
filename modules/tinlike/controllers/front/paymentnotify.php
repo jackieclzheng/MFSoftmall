@@ -82,15 +82,21 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
         $result = $this->updateOrderStatus($orderNumber, $tradeStatus);
 
         // 签名验证
-        $rsaCheck = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
+        // $rsaCheck = $aop->rsaCheckV2($params, $aop->alipayrsaPublicKey, $aop->signType);
+        $rsaCheck = $aop->rsaCheckV1($params, $aop->alipayrsaPublicKey, $aop->signType);
+        //RSA2密钥验签
+        // $flag = $aop->rsaCheckV1("异步通知", "支付宝公钥数据", $sign_type);
+        //公钥证书验签
+        // $flag = $aop->rsaCheckV1("异步通知", "支付宝公钥证书路径", $sign_type);
         var_dump($rsaCheck);
 
         // 记录签名验证结果到日志
         PrestaShopLogger::addLog('支付宝支付后验证: ' . ($rsaCheck ? '验证成功' : '验证失败'), 1);
 
         die(json_encode($result));
-        die;
+        // die;
         if ($aop->rsaCheckV1($notifyParams, $aop->alipayrsaPublicKey, $aop->signType)) {
+        // if ($aop->rsaCheckV2($notifyParams, $aop->alipayrsaPublicKey, $aop->signType)) {
             $orderNumber = Tools::getValue('out_trade_no');
             $tradeStatus = Tools::getValue('trade_status');
             // 根据交易状态更新订单
