@@ -174,7 +174,7 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
                     $order->setCurrentState($status);
                 } elseif ($tradeStatus == 'WAIT_BUYER_PAY') {
                     // 等待付款
-                    // updateOrderStatus($out_trade_no, 'pending');
+                    // updateOrderStatus($out_trade_no, 'pending tesitng');
                     $status = Configuration::get('PS_OS_PREPARATION');
                     // updateOrderStatus($out_trade_no, $status);
                     $order->setCurrentState($status);
@@ -183,6 +183,7 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
                     // $order->setCurrentState(Configuration::get('PS_OS_ERROR'));
                     $status = Configuration::get('PS_OS_ERROR');
                     $order->setCurrentState($status);
+
                 }
                 $order->save();
                 return ['success' => true, 'message' => 'Order status updated successfully'];
