@@ -8,13 +8,6 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 {
     public function postProcess()
     {
-        queryOrderStatus($orderNumber);
-        
-    }
-
-
-    function queryOrderStatus($orderNumber) {
-		
         // 初始化AopCertClient
 		$aop = new AopCertClient();
 		$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
@@ -39,7 +32,13 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		// 执行请求并获取响应
 		$response = $aop->execute($request);
 		$responseArray = json_decode($response->getBody(), true);
-		
+		queryOrderStatus($orderNumber, $responseArray);
+        
+    }
+
+
+    function queryOrderStatus($orderNumber, $responseArray) 
+	{
         // 处理响应
 		if(isset($responseArray['alipay_trade_query_response'])){
 			$result = $responseArray['alipay_trade_query_response'];
