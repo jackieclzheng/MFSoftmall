@@ -8,7 +8,10 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 {
     public function postProcess()
     {
-        // 初始化AopCertClient
+        // var_dump("query order");
+		// die;
+
+		// 初始化AopCertClient
 		$aop = new AopCertClient();
 		$aop->gatewayUrl = "https://openapi.alipay.com/gateway.do";
 		// $aop->appId = "你的应用ID";

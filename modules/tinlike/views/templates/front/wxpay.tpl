@@ -49,6 +49,7 @@
         }
 
         var baseUrl = '{$shopUrl}';
+        console.log("baseUrl : " + baseUrl);
         isRequestPending = false;
         // orderNumber = 1;
         orderNumber = '{$orderNumber}';
@@ -60,14 +61,19 @@
             if(!isRequestPending) {
                 isRequestPending = true;
                 $.ajax({
-                    url: baseUrl + 'module/tinlike/checkOrderStatus',
+                    // url: baseUrl + 'module/tinlike/checkOrderStatus',
+                    // url: baseUrl + 'modules/tinlike/queryorderstatus',
+                    url: baseUrl ,
+                    // modules/tinlike/controllers/front/queryorderstatus.php
                     method: 'POST',
                     data: { orderNumber: orderNumber },
                     success: function(response) {
                         if (response.status === 'paid') {
                             // 异步通知
                             $.ajax({
-                                url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
+                                // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
+                                url: baseUrl + 'modules/tinlike/paymentnotify',
+                                // url: baseUrl,
                                 method: 'POST',
                                 data: { orderNumber: orderNumber },
                                 success: function(notifyResponse) {

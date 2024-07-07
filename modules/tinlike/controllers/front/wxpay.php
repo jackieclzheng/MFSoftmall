@@ -339,6 +339,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 
                 $orderNumber = 2;
 
+                $shopUrl = $link->getModuleLink($this->module->name, 'queryorderstatus');
+
                 // 将二维码数据 URI 和返回 URL 分配给模板
                 $this->context->smarty->assign([
                     'qrCodeUrl' => $qrCodeDataUri,
@@ -349,7 +351,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                         // 'orderNumber' => $orderNumber
                     ]),
                     // 'page_name' => "wxpay",
-                    'orderNumber' => $orderNumber
+                    'orderNumber' => $orderNumber,
+                    'shopUrl' => $shopUrl
                 ]);
 
                 // die;
