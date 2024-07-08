@@ -4,6 +4,7 @@ include_once(dirname(__FILE__).'/../../alipay.php');
 include_once(dirname(__FILE__).'/../../aop/AopCertClient.php');
 include_once(dirname(__FILE__).'/../../aop/AlipayTradePagePayRequest.php');
 
+
 class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 {
     public function postProcess()
@@ -49,7 +50,21 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 	{
         // 处理响应
 		if(isset($responseArray['alipay_trade_query_response'])){
+			
 			$result = $responseArray['alipay_trade_query_response'];
+			
+			// 连接数据库
+			$db = Db::getInstance();
+
+			// 查询订单信息
+			$sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($reference) . '\'';
+			$order = $db->getRow($sql);
+	
+			if (!$order) {
+				// 如果未找到订单
+				return $this->l('未找到订单');
+			}
+			
 			
 			if($result['code'] == '10000' && $result['trade_status'] == 'TRADE_SUCCESS'){
 				// 订单支付成功
