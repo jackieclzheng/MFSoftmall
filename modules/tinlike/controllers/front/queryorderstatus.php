@@ -64,14 +64,44 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 				// 如果未找到订单
 				return $this->l('未找到订单');
 			}
+
+			// 获取订单支付状态
+			$orderPaymentState = (int)$order['current_state'];
+
+			// 定义支付状态常量
+			$paymentSuccessState = Configuration::get('PS_OS_PAYMENT'); // 支付成功状态
+			$paymentPendingState = Configuration::get('PS_OS_PENDING'); // 支付待处理状态
+			$paymentFailedState = Configuration::get('PS_OS_ERROR');    // 支付失败状态
+		
 			
 			
 			if($result['code'] == '10000' && $result['trade_status'] == 'TRADE_SUCCESS'){
 				// 订单支付成功
-				return "订单支付成功，交易状态：" . $result['trade_status'];
+
+				// 订单支付成功
+				if ($orderPaymentState != $paymentSuccessState) {
+					// 更新订单状态为支付成功
+					$history = new OrderHistory();
+					$history->id_order = (int)$order['id_order'];
+					$history->changeIdOrderState($paymentSuccessState, (int)$order['id_order']);
+					$history->add();
+				}
+				return $this->l('订单支付成功，交易状态：') . $result['trade_status'];
+
+				// return "订单支付成功，交易状态：" . $result['trade_status'];
 			} else {
 				// 处理其他状态
-				return "查询失败或订单未支付，错误信息：" . $result['sub_msg'];
+
+				// 处理其他状态
+				if ($orderPaymentState == $paymentPendingState) {
+					// 更新订单状态为支付失败
+					$history = new OrderHistory();
+					$history->id_order = (int)$order['id_order'];
+					$history->changeIdOrderState($paymentFailedState, (int)$order['id_order']);
+					$history->add();
+				}
+				return $this->l('查询失败或订单未支付，错误信息：') . $result['sub_msg'];
+				// return "查询失败或订单未支付，错误信息：" . $result['sub_msg'];
 			}
 		} else {
 			// 处理响应失败
