@@ -49,10 +49,70 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
     function queryOrderStatus($orderNumber, $responseArray) 
 	{
         // 处理响应
-		if(isset($responseArray['alipay_trade_query_response'])){
+		// if(isset($responseArray['alipay_trade_query_response'])){
 			
-			$result = $responseArray['alipay_trade_query_response'];
+		// 	$result = $responseArray['alipay_trade_query_response'];
 			
+		// 	// 连接数据库
+		// 	$db = Db::getInstance();
+
+		// 	// 查询订单信息
+		// 	$sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($reference) . '\'';
+		// 	$order = $db->getRow($sql);
+	
+		// 	if (!$order) {
+		// 		// 如果未找到订单
+		// 		return $this->l('未找到订单');
+		// 	}
+
+		// 	// 获取订单支付状态
+		// 	$orderPaymentState = (int)$order['current_state'];
+
+		// 	// 定义支付状态常量
+		// 	$paymentSuccessState = Configuration::get('PS_OS_PAYMENT'); // 支付成功状态
+		// 	$paymentPendingState = Configuration::get('PS_OS_PENDING'); // 支付待处理状态
+		// 	$paymentFailedState = Configuration::get('PS_OS_ERROR');    // 支付失败状态
+		
+			
+			
+		// 	if($result['code'] == '10000' && $result['trade_status'] == 'TRADE_SUCCESS'){
+		// 		// 订单支付成功
+
+		// 		// 订单支付成功
+		// 		if ($orderPaymentState != $paymentSuccessState) {
+		// 			// 更新订单状态为支付成功
+		// 			$history = new OrderHistory();
+		// 			$history->id_order = (int)$order['id_order'];
+		// 			$history->changeIdOrderState($paymentSuccessState, (int)$order['id_order']);
+		// 			$history->add();
+		// 		}
+		// 		return $this->l('订单支付成功，交易状态：') . $result['trade_status'];
+
+		// 		// return "订单支付成功，交易状态：" . $result['trade_status'];
+		// 	} else {
+		// 		// 处理其他状态
+
+		// 		// 处理其他状态
+		// 		if ($orderPaymentState == $paymentPendingState) {
+		// 			// 更新订单状态为支付失败
+		// 			$history = new OrderHistory();
+		// 			$history->id_order = (int)$order['id_order'];
+		// 			$history->changeIdOrderState($paymentFailedState, (int)$order['id_order']);
+		// 			$history->add();
+		// 		}
+		// 		return $this->l('查询失败或订单未支付，错误信息：') . $result['sub_msg'];
+		// 		// return "查询失败或订单未支付，错误信息：" . $result['sub_msg'];
+		// 	}
+		// } else {
+		// 	// 处理响应失败
+		// 	return "API请求失败";
+		// }
+
+		// 处理响应
+        if (isset($responseArray['alipay_trade_query_response'])) {
+            $result = $responseArray['alipay_trade_query_response'];
+            
+
 			// 连接数据库
 			$db = Db::getInstance();
 
@@ -64,49 +124,31 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 				// 如果未找到订单
 				return $this->l('未找到订单');
 			}
-
-			// 获取订单支付状态
-			$orderPaymentState = (int)$order['current_state'];
-
-			// 定义支付状态常量
-			$paymentSuccessState = Configuration::get('PS_OS_PAYMENT'); // 支付成功状态
-			$paymentPendingState = Configuration::get('PS_OS_PENDING'); // 支付待处理状态
-			$paymentFailedState = Configuration::get('PS_OS_ERROR');    // 支付失败状态
-		
 			
-			
-			if($result['code'] == '10000' && $result['trade_status'] == 'TRADE_SUCCESS'){
-				// 订单支付成功
+            if ($result['code'] == '10000' && $result['trade_status'] == 'TRADE_SUCCESS') {
+                // 订单支付成功
+                return json_encode([
+                    'status' => 'success',
+                    'message' => $this->l('订单支付成功，交易状态：') . $result['trade_status'],
+                    'trade_status' => $result['trade_status']
+                ]);
+            } else {
+                // 处理其他状态
+                return json_encode([
+                    'status' => 'failure',
+                    'message' => $this->l('查询失败或订单未支付，错误信息：') . $result['sub_msg'],
+                    'trade_status' => isset($result['trade_status']) ? $result['trade_status'] : 'UNKNOWN'
+                ]);
+            }
+        } else {
+            // 处理响应失败
+            return json_encode([
+                'status' => 'error',
+                'message' => $this->l('API请求失败'),
+                'trade_status' => 'API_FAILED'
+            ]);
+        }
 
-				// 订单支付成功
-				if ($orderPaymentState != $paymentSuccessState) {
-					// 更新订单状态为支付成功
-					$history = new OrderHistory();
-					$history->id_order = (int)$order['id_order'];
-					$history->changeIdOrderState($paymentSuccessState, (int)$order['id_order']);
-					$history->add();
-				}
-				return $this->l('订单支付成功，交易状态：') . $result['trade_status'];
-
-				// return "订单支付成功，交易状态：" . $result['trade_status'];
-			} else {
-				// 处理其他状态
-
-				// 处理其他状态
-				if ($orderPaymentState == $paymentPendingState) {
-					// 更新订单状态为支付失败
-					$history = new OrderHistory();
-					$history->id_order = (int)$order['id_order'];
-					$history->changeIdOrderState($paymentFailedState, (int)$order['id_order']);
-					$history->add();
-				}
-				return $this->l('查询失败或订单未支付，错误信息：') . $result['sub_msg'];
-				// return "查询失败或订单未支付，错误信息：" . $result['sub_msg'];
-			}
-		} else {
-			// 处理响应失败
-			return "API请求失败";
-		}
 	}
-    
+
 }
