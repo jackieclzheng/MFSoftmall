@@ -13,6 +13,7 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		$orderNumber = Tools::getValue('orderNumber');
 
 		var_dump("query order");
+		var_dump($orderNumber);
 		// die;
 
 		// 初始化AopCertClient
@@ -36,7 +37,8 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		$aop->charset = 'utf-8';
 		
 		// 创建订单查询请求
-		$request = new AlipayTradeQueryRequest();
+		// $request = new AlipayTradeQueryRequest();
+		$request = new  AlipayTradePagePayRequest();
 		$request->setBizContent(json_encode([
 			"out_trade_no" => $orderNumber,
 		]));
@@ -44,7 +46,16 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		// die;
 		// 执行请求并获取响应
 		$response = $aop->execute($request);
-		$responseArray = json_decode($response->getBody(), true);
+		// $responseArray = json_decode($response->getBody(), true);
+		$responseArray = json_decode($responseBody, true);
+		// $responseArray = True;		
+
+		if (json_last_error() !== JSON_ERROR_NONE) {
+            // 处理JSON解析错误
+            var_dump("JSON解析错误");
+            return "API请求失败";
+        }
+
 		queryOrderStatus($orderNumber, $responseArray);
         
     }
