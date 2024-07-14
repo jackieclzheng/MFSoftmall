@@ -9,7 +9,8 @@ class AlipayTradeQueryRequest
 {
 	/** 
 	 * 统一收单线下交易查询
-修改路由策略到R
+	 * 修改路由策略到R
+
 	 **/
 	private $bizContent;
 
