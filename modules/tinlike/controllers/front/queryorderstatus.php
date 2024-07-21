@@ -37,6 +37,13 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 
 		var_dump("query order");
 		var_dump($orderNumber);
+
+		// 获取当前用户的 ID
+		$userId = Context::getContext()->customer->id;
+
+		var_dump("user id");
+		var_dump($userId);
+
 		// die;
 
 		// 初始化AopCertClient
@@ -113,13 +120,13 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		// }
 
 		// $this->queryOrderStatus($orderNumber, $responseArray);
-		$this->queryOrderStatus($orderNumber);
+		$this->queryOrderStatus($orderNumber, $userId);
         
     }
 
 
     // function queryOrderStatus($orderNumber, $responseArray)
-	function queryOrderStatus($orderNumber)  
+	function queryOrderStatus($orderNumber, $userId)  
 	{
         
 		var_dump("queryOrderStatus");
@@ -190,7 +197,8 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 
 		// 查询订单信息
 		// $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($reference) . '\'';
-		$sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
+		// $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
+		$sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\' AND id_customer = ' . (int)$userId;
 		
 		var_dump($sql);
 

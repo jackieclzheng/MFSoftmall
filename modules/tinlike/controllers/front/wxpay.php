@@ -337,7 +337,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // echo $qrCodeImage;
                 // exit;
 
-                $orderNumber = 2;
+                // $orderNumber = 2;
 
                 $shopUrl = $link->getModuleLink($this->module->name, 'queryorderstatus');
 
