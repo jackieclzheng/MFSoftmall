@@ -204,6 +204,9 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 
 		$order = $db->getRow($sql);
 
+		var_dump("order");
+		var_dump($order);
+
 		if (!$order) {
 			// 如果未找到订单
 			return $this->l('未找到订单');
