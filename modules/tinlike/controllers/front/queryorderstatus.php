@@ -209,24 +209,51 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 
 		if (!$order) {
 			// 如果未找到订单
-			return $this->l('未找到订单');
-		}
-		
-		if ($result['code'] == '10000' && $result['trade_status'] == 'TRADE_SUCCESS') {
-			// 订单支付成功
-			return json_encode([
-				'status' => 'success',
-				'message' => $this->l('订单支付成功，交易状态：') . $result['trade_status'],
-				'trade_status' => $result['trade_status']
-			]);
-		} else {
-			// 处理其他状态
-			return json_encode([
+			echo json_encode([
 				'status' => 'failure',
-				'message' => $this->l('查询失败或订单未支付，错误信息：') . $result['sub_msg'],
-				'trade_status' => isset($result['trade_status']) ? $result['trade_status'] : 'UNKNOWN'
+				'message' => $this->l('未找到订单')
 			]);
+			return;
 		}
+	
+		// 定义订单状态映射
+		$orderStatusMapping = [
+			1 => '等待付款',
+			2 => '处理中',
+			3 => '支付成功',
+			4 => '已发货',
+			// 添加其他订单状态映射
+		];
+	
+		$orderPaymentState = isset($orderStatusMapping[(int)$order['current_state']]) ? $orderStatusMapping[(int)$order['current_state']] : '未知状态';
+	
+		// 返回订单支付状态
+		echo json_encode([
+			'status' => 'success',
+			'order_status' => $orderPaymentState,
+			'message' => $this->l('订单支付状态：') . $orderPaymentState
+		]);
+
+		// if (!$order) {
+		// 	// 如果未找到订单
+		// 	return $this->l('未找到订单');
+		// }
+		
+		// if ($result['code'] == '10000' && $result['trade_status'] == 'TRADE_SUCCESS') {
+		// 	// 订单支付成功
+		// 	return json_encode([
+		// 		'status' => 'success',
+		// 		'message' => $this->l('订单支付成功，交易状态：') . $result['trade_status'],
+		// 		'trade_status' => $result['trade_status']
+		// 	]);
+		// } else {
+		// 	// 处理其他状态
+		// 	return json_encode([
+		// 		'status' => 'failure',
+		// 		'message' => $this->l('查询失败或订单未支付，错误信息：') . $result['sub_msg'],
+		// 		'trade_status' => isset($result['trade_status']) ? $result['trade_status'] : 'UNKNOWN'
+		// 	]);
+		// }
 
 		// 处理响应
         // if (isset($responseArray['alipay_trade_query_response'])) {
