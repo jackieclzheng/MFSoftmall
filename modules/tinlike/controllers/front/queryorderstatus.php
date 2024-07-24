@@ -217,12 +217,27 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		}
 	
 		// 定义订单状态映射
-		$orderStatusMapping = [
-			1 => '等待付款',
-			2 => '处理中',
-			3 => '支付成功',
-			4 => '已发货',
-			// 添加其他订单状态映射
+		// $orderStatusMapping = [
+		// 	1 => '等待付款',
+		// 	2 => '处理中',
+		// 	3 => '支付成功',
+		// 	4 => '已发货',
+		// 	// 添加其他订单状态映射
+		// ];
+
+		// 获取订单状态映射
+		$orderStatuses = [
+			Configuration::get('PS_OS_CHEQUE') => '等待付款',
+			Configuration::get('PS_OS_PAYMENT') => '支付成功',
+			Configuration::get('PS_OS_PREPARATION') => '处理中',
+			Configuration::get('PS_OS_SHIPPING') => '已发货',
+			Configuration::get('PS_OS_DELIVERED') => '已送达',
+			Configuration::get('PS_OS_CANCELED') => '已取消',
+			Configuration::get('PS_OS_REFUND') => '已退款',
+			Configuration::get('PS_OS_ERROR') => '支付错误',
+			Configuration::get('PS_OS_OUTOFSTOCK') => '缺货等待',
+			Configuration::get('PS_OS_OUTOFSTOCK_PAID') => '缺货已付款',
+			Configuration::get('PS_OS_OUTOFSTOCK_UNPAID') => '缺货未付款',
 		];
 	
 		$orderPaymentState = isset($orderStatusMapping[(int)$order['current_state']]) ? $orderStatusMapping[(int)$order['current_state']] : '未知状态';
