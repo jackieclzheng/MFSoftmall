@@ -35,14 +35,14 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
         
 		$orderNumber = Tools::getValue('orderNumber');
 
-		var_dump("query order");
-		var_dump($orderNumber);
+		// var_dump("query order");
+		// var_dump($orderNumber);
 
 		// 获取当前用户的 ID
 		$userId = Context::getContext()->customer->id;
 
-		var_dump("user id");
-		var_dump($userId);
+		// var_dump("user id");
+		// var_dump($userId);
 
 		// die;
 
@@ -129,7 +129,7 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 	function queryOrderStatus($orderNumber, $userId)  
 	{
         
-		var_dump("queryOrderStatus");
+		// var_dump("queryOrderStatus");
 		// die;
 		// 处理响应
 		// if(isset($responseArray['alipay_trade_query_response'])){
@@ -193,22 +193,23 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 
 		$db = Db::getInstance();
 
-		var_dump("db init");
+		// var_dump("db init");
 
 		// 查询订单信息
 		// $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($reference) . '\'';
 		// $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
 		$sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\' AND id_customer = ' . (int)$userId;
 		
-		var_dump($sql);
+		// var_dump($sql);
 
 		$order = $db->getRow($sql);
 
-		var_dump("order");
-		var_dump($order);
+		// var_dump("order");
+		// var_dump($order);
 
 		if (!$order) {
 			// 如果未找到订单
+			var_dump("query order testing");
 			echo json_encode([
 				'status' => 'failure',
 				'message' => $this->l('未找到订单')
@@ -225,6 +226,8 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		// 	// 添加其他订单状态映射
 		// ];
 
+		// var_dump("order status");
+
 		// 获取订单状态映射
 		$orderStatuses = [
 			Configuration::get('PS_OS_CHEQUE') => '等待付款',
@@ -239,15 +242,33 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 			Configuration::get('PS_OS_OUTOFSTOCK_PAID') => '缺货已付款',
 			Configuration::get('PS_OS_OUTOFSTOCK_UNPAID') => '缺货未付款',
 		];
+
+		// var_dump("order status1");
 	
 		$orderPaymentState = isset($orderStatusMapping[(int)$order['current_state']]) ? $orderStatusMapping[(int)$order['current_state']] : '未知状态';
-	
+		
+		// var_dump("order status2");
+		// var_dump($orderPaymentState);
 		// 返回订单支付状态
-		echo json_encode([
-			'status' => 'success',
-			'order_status' => $orderPaymentState,
-			'message' => $this->l('订单支付状态：') . $orderPaymentState
-		]);
+		// echo json_encode([
+		// 	'status' => 'success'
+		// 	,
+		// 	'order_status' => $orderPaymentState
+		// 	,
+		// 	'message' => Tools::displayError('订单支付状态：') . $orderPaymentState
+		// 	// 'message' => $this->l('订单支付状态：') . $orderPaymentState
+		// ]);
+
+		$this->ajaxDie(json_encode([
+			
+			'status' => 'success'
+			,
+			'order_status' => $orderPaymentState
+			,
+			'message' => Tools::displayError('订单支付状态：') . $orderPaymentState
+		]));
+
+		// var_dump("order status3");
 
 		// if (!$order) {
 		// 	// 如果未找到订单
