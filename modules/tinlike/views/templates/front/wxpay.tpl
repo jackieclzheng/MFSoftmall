@@ -68,7 +68,8 @@
                     method: 'POST',
                     data: { orderNumber: orderNumber },
                     success: function(response) {
-                        if (response.status === 'paid') {
+                        // if (response.status === 'paid') {
+                        if (response.status === 'success' && response.order_status === '支付成功') {
                             // 异步通知
                             $.ajax({
                                 // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
@@ -77,15 +78,20 @@
                                 method: 'POST',
                                 data: { orderNumber: orderNumber },
                                 success: function(notifyResponse) {
-                                    console.log("Asynchronous notification successful.");
+                                    // if (notifyResponse.status === 'success' && notifyResponse.order_status === '支付成功') {
+
+                                        // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
+                                        console.log("Asynchronous notification successful.");
+
+                                    // }
                                 },
                                 error: function(xhr, status, error) {
                                     console.error("Asynchronous notification failed: " + error);
                                 }
                             });
                             // 跳转到指定页面
-                            // window.location.href = baseUrl + 'path/to/success_page';
-                            window.location.href = baseUrl + 'controllers/front/HistoryController.php';
+                            window.location.href = baseUrl + 'path/to/success_page';
+                            // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
                         }
                         isRequestPending = false;
                     },
