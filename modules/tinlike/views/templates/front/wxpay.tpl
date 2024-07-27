@@ -69,7 +69,8 @@
                     data: { orderNumber: orderNumber },
                     success: function(response) {
                         // if (response.status === 'paid') {
-                        if (response.status === 'success' && response.order_status === '支付成功') {
+                        // if (response.status === 'success' && response.order_status === '支付成功') {
+                        if (response.status === 'success' && response.orderStatus !== 'preparation') {
                             // 异步通知
                             $.ajax({
                                 // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
@@ -90,8 +91,8 @@
                                 }
                             });
                             // 跳转到指定页面
-                            window.location.href = baseUrl + 'path/to/success_page';
-                            // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
+                            // window.location.href = baseUrl + 'path/to/success_page';
+                            window.location.href = baseUrl + 'controllers/front/HistoryController.php';
                         }
                         isRequestPending = false;
                     },

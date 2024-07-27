@@ -198,7 +198,26 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		// 查询订单信息
 		// $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($reference) . '\'';
 		// $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
-		$sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\' AND id_customer = ' . (int)$userId;
+		// $sql = 'SELECT * FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\' AND id_customer = ' . (int)$userId;
+
+		// 编写SQL查询语句
+		// $sql = '
+		// SELECT o.*, c.value AS state_name
+		// FROM ' . _DB_PREFIX_ . 'orders o
+		// LEFT JOIN ' . _DB_PREFIX_ . 'configuration c ON o.current_state = c.id_configuration
+		// WHERE o.reference = \'' . pSQL($orderNumber) . '\'
+		// AND o.id_customer = ' . (int)$userId;
+
+
+		// 编写SQL查询语句
+		$sql = '
+		SELECT osl.template AS state_template
+		FROM ' . _DB_PREFIX_ . 'orders o
+		LEFT JOIN ' . _DB_PREFIX_ . 'order_state os ON o.current_state = os.id_order_state
+		LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl ON os.id_order_state = osl.id_order_state
+		WHERE o.reference = \'' . pSQL($orderNumber) . '\'
+		AND o.id_customer = ' . (int)$userId . '
+		AND osl.id_lang = ' . (int)$this->context->language->id;
 		
 		// var_dump($sql);
 
@@ -229,23 +248,63 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 		// var_dump("order status");
 
 		// 获取订单状态映射
-		$orderStatuses = [
-			Configuration::get('PS_OS_CHEQUE') => '等待付款',
-			Configuration::get('PS_OS_PAYMENT') => '支付成功',
-			Configuration::get('PS_OS_PREPARATION') => '处理中',
-			Configuration::get('PS_OS_SHIPPING') => '已发货',
-			Configuration::get('PS_OS_DELIVERED') => '已送达',
-			Configuration::get('PS_OS_CANCELED') => '已取消',
-			Configuration::get('PS_OS_REFUND') => '已退款',
-			Configuration::get('PS_OS_ERROR') => '支付错误',
-			Configuration::get('PS_OS_OUTOFSTOCK') => '缺货等待',
-			Configuration::get('PS_OS_OUTOFSTOCK_PAID') => '缺货已付款',
-			Configuration::get('PS_OS_OUTOFSTOCK_UNPAID') => '缺货未付款',
-		];
+		// $orderStatuses = [
+		// 	Configuration::get('PS_OS_CHEQUE') => '等待付款',
+		// 	Configuration::get('PS_OS_PAYMENT') => '支付成功',
+		// 	Configuration::get('PS_OS_PREPARATION') => '处理中',
+		// 	Configuration::get('PS_OS_SHIPPING') => '已发货',
+		// 	Configuration::get('PS_OS_DELIVERED') => '已送达',
+		// 	Configuration::get('PS_OS_CANCELED') => '已取消',
+		// 	Configuration::get('PS_OS_REFUND') => '已退款',
+		// 	Configuration::get('PS_OS_ERROR') => '支付错误',
+		// 	Configuration::get('PS_OS_OUTOFSTOCK') => '缺货等待',
+		// 	Configuration::get('PS_OS_OUTOFSTOCK_PAID') => '缺货已付款',
+		// 	Configuration::get('PS_OS_OUTOFSTOCK_UNPAID') => '缺货未付款',
+		// ];
+
+		// $orderStatusMapping = [
+		// 	Configuration::get('PS_OS_CHEQUE') => '等待付款',
+		// 	Configuration::get('PS_OS_PAYMENT') => '支付成功',
+		// 	// Configuration::get('PS_OS_PREPARATION') => '处理中',
+		// 	Configuration::get('PS_OS_PREPARATION') => 'Preparationg',
+		// 	Configuration::get('PS_OS_SHIPPING') => '已发货',
+		// 	Configuration::get('PS_OS_DELIVERED') => '已送达',
+		// 	Configuration::get('PS_OS_CANCELED') => '已取消',
+		// 	Configuration::get('PS_OS_REFUND') => '已退款',
+		// 	Configuration::get('PS_OS_ERROR') => '支付错误',
+		// 	Configuration::get('PS_OS_OUTOFSTOCK') => '缺货等待',
+		// 	Configuration::get('PS_OS_OUTOFSTOCK_PAID') => '缺货已付款',
+		// 	Configuration::get('PS_OS_OUTOFSTOCK_UNPAID') => '缺货未付款',
+		// ];
+
+		// ('1','3','Awaiting check payment','cheque'),
+		// ('2','3','付款成功','payment'),
+		// ('3','3','处理中','preparation'),
+		// ('4','3','Shipped','shipped'),
+		// ('5','3','Delivered',''),
+		// ('6','3','Canceled','order_canceled'),
+		// ('7','3','Refund','refund'),
+		// ('8','3','支付失败','payment_error'),
+		// ('9','3','后台支付(成功)','outofstock'),
+		// ('10','3','等待电子汇票支付','bankwire'),
+		// ('11','3','Awaiting PayPal payment',''),
+		// ('12','3','Remote payment accepted','payment'),
+		// ('13','3','后台支付(未付款)','outofstock'),
+		// ('14','3','Awaiting cod validation','cashondelivery'),
 
 		// var_dump("order status1");
+		// var_dump((int)$order['current_state']);
+		// var_dump((int)$order['state_name']);
 	
-		$orderPaymentState = isset($orderStatusMapping[(int)$order['current_state']]) ? $orderStatusMapping[(int)$order['current_state']] : '未知状态';
+		// $orderPaymentState = isset($orderStatusMapping[(int)$order['current_state']]) ? $orderStatusMapping[(int)$order['current_state']] : '未知状态';
+		// 获取订单状态
+		// $orderPaymentState = $order['state_name'] ? $order['state_name'] : '未知状态';
+
+		// 获取订单状态模板
+		$orderStateTemplate = $order['state_template'] ? $order['state_template'] : '未知状态';
+		// var_dump("order state template");
+		// var_dump($orderStateTemplate);
+
 		
 		// var_dump("order status2");
 		// var_dump($orderPaymentState);
@@ -263,10 +322,15 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 			
 			'status' => 'success'
 			,
-			'order_status' => $orderPaymentState
-			,
-			'message' => Tools::displayError('订单支付状态：') . $orderPaymentState
+			// 'order_status' => $orderPaymentState
+			// 'order_status' => $orderStateTemplate
+			'orderStatus' => $orderStateTemplate
+			// ,
+			// 'message' => Tools::displayError('订单支付状态：') . $orderPaymentState
+			// 'message' => '订单支付状态模板：' . $orderStateTemplate
 		]));
+
+
 
 		// var_dump("order status3");
 
