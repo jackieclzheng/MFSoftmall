@@ -92,7 +92,8 @@
                             });
                             // 跳转到指定页面
                             // window.location.href = baseUrl + 'path/to/success_page';
-                            window.location.href = baseUrl + 'controllers/front/HistoryController.php';
+                            // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
+                            window.location.href = baseUrl + 'history?orderNumber=' + orderNumber + '&userId=' + userId + '&static_token=' + staticToken;
                         }
                         isRequestPending = false;
                     },
