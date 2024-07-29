@@ -70,7 +70,20 @@
                     success: function(response) {
                         // if (response.status === 'paid') {
                         // if (response.status === 'success' && response.order_status === '支付成功') {
-                        if (response.status === 'success' && response.orderStatus !== 'preparation') {
+                        // if (response.status === 'success' && response.orderStatus !== 'preparation') {
+                        console.log("ajax success before if");
+                        console.log(typeof response);
+                        console.log(response);
+                        console.log(response.status);
+                        console.log(response.orderStatus);
+                        var parsedResponse = typeof response === 'string' ? JSON.parse(response) : response;
+                        console.log(typeof parsedResponse);
+                        console.log(parsedResponse);
+                        console.log(parsedResponse.status);
+                        console.log(parsedResponse.orderStatus);
+                        // if (response.status === 'success' && response.orderStatus !== 'success') {
+                        if (parsedResponse.status === 'success' && parsedResponse.orderStatus !== 'success') {
+                            console.log("ajax success after if");
                             // 异步通知
                             $.ajax({
                                 // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
@@ -93,7 +106,9 @@
                             // 跳转到指定页面
                             // window.location.href = baseUrl + 'path/to/success_page';
                             // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
-                            window.location.href = baseUrl + 'history?orderNumber=' + orderNumber + '&userId=' + userId + '&static_token=' + staticToken;
+                            // window.location.href = baseUrl + 'history?orderNumber=' + orderNumber + '&userId=' + userId + '&static_token=' + staticToken;
+                            console.log("go to order history");
+                            window.location.href = baseUrl + 'order-history';
                         }
                         isRequestPending = false;
                     },
