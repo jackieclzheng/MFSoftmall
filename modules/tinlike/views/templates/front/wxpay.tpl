@@ -49,6 +49,7 @@
         }
 
         var baseUrl = '{$shopUrl}';
+        var returnUrl = '{$returnUrl}';
         console.log("baseUrl : " + baseUrl);
         isRequestPending = false;
         // orderNumber = 1;
@@ -108,7 +109,8 @@
                             // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
                             // window.location.href = baseUrl + 'history?orderNumber=' + orderNumber + '&userId=' + userId + '&static_token=' + staticToken;
                             console.log("go to order history");
-                            window.location.href = baseUrl + 'order-history';
+                            // window.location.href = baseUrl + 'order-history';
+                            window.location.href = returnUrl;
                         }
                         isRequestPending = false;
                     },
