@@ -83,7 +83,8 @@
                         console.log(parsedResponse.status);
                         console.log(parsedResponse.orderStatus);
                         // if (response.status === 'success' && response.orderStatus !== 'success') {
-                        if (parsedResponse.status === 'success' && parsedResponse.orderStatus !== 'success') {
+                        // if (parsedResponse.status === 'success' && parsedResponse.orderStatus !== 'success') {
+                        if (parsedResponse.status === 'success' && parsedResponse.orderStatus !== 'preparation') {
                             console.log("ajax success after if");
                             // 异步通知
                             $.ajax({
