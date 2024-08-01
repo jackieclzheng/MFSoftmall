@@ -50,7 +50,9 @@
 
         var baseUrl = '{$shopUrl}';
         var returnUrl = '{$returnUrl}';
+        // var notifyUrl = '{$notifyUrl}';
         console.log("baseUrl : " + baseUrl);
+        // console.log("notifyUrl : " + notifyUrl);
         isRequestPending = false;
         // orderNumber = 1;
         orderNumber = '{$orderNumber}';

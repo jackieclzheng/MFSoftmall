@@ -55,12 +55,13 @@ class TinlikeUpdateOrderStatusModuleFrontController extends ModuleFrontControlle
 			// 返回订单支付状态
 			$this->ajaxDie(json_encode([
 				'status' => 'success',
-				'orderStatus' => '支付成功'
+				// 'orderStatus' => '支付成功'
+				'orderStatus' => 'payment'
 			]));
 		} else {
 			// 返回订单当前状态
 			$this->ajaxDie(json_encode([
-				'status' => 'success',
+				'status' => 'paid',
 				'orderStatus' => $orderStateTemplate
 			]));
 		}
