@@ -227,11 +227,20 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         // $orderNumber = date('YmdHis') . rand(1000, 9999);
         // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
         // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber), true, null, null, true);
+        // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
+        $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus");
 
         // 强制使用https
         // if (strpos($notifyUrl, '//') === 0) {
         //     $notifyUrl = 'https:' . $notifyUrl;
         // }
+
+        // 强制使用https
+        if (strpos($notifyUrl, 'http://') === 0) {
+            $notifyUrl = 'https://' . substr($notifyUrl, 7);
+        } elseif (strpos($notifyUrl, '//') === 0) {
+            $notifyUrl = 'https:' . $notifyUrl;
+        }
         
         // var_dump("notifyUrl");
         // var_dump($notifyUrl);
@@ -244,8 +253,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 'description' => '商品描述',
                 // 'out_trade_no' => '12345678901234567891',
                 'out_trade_no' => $orderNumber,
-                'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-                // 'notify_url' => $notifyUrl,
+                // 'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+                'notify_url' => $notifyUrl,
                 // 'notify_url' => $returnUrl,
                 // 'return_url' => $returnUrl,
                 'amount' => [
