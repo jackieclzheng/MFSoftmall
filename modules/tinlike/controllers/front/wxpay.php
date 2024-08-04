@@ -227,6 +227,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         // $orderNumber = date('YmdHis') . rand(1000, 9999);
         // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
         // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber), true, null, null, true);
+        // $orderNumber = urlencode($orderNumber); // 对参数进行 URL 编码
         // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
         $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus");
 
