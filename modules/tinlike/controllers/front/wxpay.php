@@ -262,7 +262,14 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                     // 'total' => 100,
                     'total' => $orderAmount,
                     'currency' => 'CNY'
-                ]
+                ],
+                // 使用 attach 字段传递自定义数据
+                'attach' => json_encode([
+                    'productId' => $productId,
+                    'quantity' => $quantity,
+                    'customField' => 'customValue', // 可以添加更多的自定义字段
+                    'orderNumber' => $orderNumber, // 可以添加更多的自定义字段
+                ]),
             ]
         ]);
 
