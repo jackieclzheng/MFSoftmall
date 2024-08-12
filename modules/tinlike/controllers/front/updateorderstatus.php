@@ -17,16 +17,16 @@ class TinlikeUpdateOrderStatusModuleFrontController extends ModuleFrontControlle
 		// 获取当前用户的 ID
 		$userId = Context::getContext()->customer->id;
 
-		$xml = file_get_contents('php://input');
-		$data = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA);
-		$arrayData = json_decode(json_encode($data), true);
+		// $xml = file_get_contents('php://input');
+		// $data = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA);
+		// $arrayData = json_decode(json_encode($data), true);
 
-		if ($arrayData['return_code'] === 'SUCCESS') {
-			$attachData = json_decode($arrayData['attach'], true);
-			$productId = $attachData['productId'];
-			$quantity = $attachData['quantity'];
-			// 处理订单逻辑
-		}
+		// if ($arrayData['return_code'] === 'SUCCESS') {
+		// 	$attachData = json_decode($arrayData['attach'], true);
+		// 	$productId = $attachData['productId'];
+		// 	$quantity = $attachData['quantity'];
+		// 	// 处理订单逻辑
+		// }
 
 
 		// $this->queryOrderStatus($orderNumber, $responseArray);
