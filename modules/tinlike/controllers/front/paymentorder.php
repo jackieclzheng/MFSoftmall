@@ -128,6 +128,14 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
         // 获取 Link 对象
         $link = $context->link;
+
+		session_start(); // 开始会话
+
+		// 存储数据
+		$_SESSION['order_number'] = $orderNumber;
+
+		// 读取数据
+		$orderNumber = isset($_SESSION['order_number']) ? $_SESSION['order_number'] : null;
 		
 		// 生成要跳转的 URL
         // $redirectUrl = $link->getModuleLink('tinlike', 'wxpay', array(

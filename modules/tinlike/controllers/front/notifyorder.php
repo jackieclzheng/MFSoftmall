@@ -19,6 +19,16 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			$orderNumber = $attachData['orderNumber'];
 		}
 
+		//使用session传递
+		session_start(); // 启动会话
+
+		if (isset($_SESSION['order_number'])) {
+			$orderNumber = $_SESSION['order_number'];
+		} else {
+			$orderNumber = null;
+		}
+		
+
 		$updateOrderUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
 
 		if ($payment_method == "wxpay"){
