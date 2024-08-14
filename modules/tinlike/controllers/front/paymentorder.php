@@ -136,7 +136,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// 读取数据
 		$orderNumber = isset($_SESSION['order_number']) ? $_SESSION['order_number'] : null;
-		
+		$notifyUrl = $link->getModuleLink($moduleName, "notifyorder");
 		// 生成要跳转的 URL
         // $redirectUrl = $link->getModuleLink('tinlike', 'wxpay', array(
         //     // 'productId' => $productId,
@@ -165,7 +165,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $redirectUrl = "http://mamppro.com/en/module/tinlike/wxpay?productId=$id_product&quantity=$cart_quantity";
         // Tools::redirect($redirectUrl);
 		if ($payment_method == "wxpay"){
-			Tools::redirect($redirectWxUrl);
+			// Tools::redirect($redirectWxUrl);
+			Tools::redirect($notifyUrl);
 		}
 		if ($payment_method == "alipay"){
 			Tools::redirect($redirectAliUrl);
