@@ -136,6 +136,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// 读取数据
 		$orderNumber = isset($_SESSION['order_number']) ? $_SESSION['order_number'] : null;
+		$moduleName = $this->module->name; 
 		$notifyUrl = $link->getModuleLink($moduleName, "notifyorder");
 		// 生成要跳转的 URL
         // $redirectUrl = $link->getModuleLink('tinlike', 'wxpay', array(
