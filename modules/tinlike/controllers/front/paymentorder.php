@@ -166,8 +166,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $redirectUrl = "http://mamppro.com/en/module/tinlike/wxpay?productId=$id_product&quantity=$cart_quantity";
         // Tools::redirect($redirectUrl);
 		if ($payment_method == "wxpay"){
-			// Tools::redirect($redirectWxUrl);
-			Tools::redirect($notifyUrl);
+			Tools::redirect($redirectWxUrl);
+			// Tools::redirect($notifyUrl);
 		}
 		if ($payment_method == "alipay"){
 			Tools::redirect($redirectAliUrl);
