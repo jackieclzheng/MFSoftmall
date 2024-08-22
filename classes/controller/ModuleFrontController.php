@@ -36,11 +36,16 @@ class ModuleFrontControllerCore extends FrontController
 
 	public function __construct()
 	{
+		// var_dump("module font controller");
+		// die;
+
 		$this->controller_type = 'modulefront';
 
 		$this->module = Module::getInstanceByName(Tools::getValue('module'));
 		if (!$this->module->active)
 			Tools::redirect('index');
+			// // 可以选择返回错误信息而不是重定向
+			// die('Module not active');
 		$this->page_name = 'module-'.$this->module->name.'-'.Dispatcher::getInstance()->getController();
 
 		parent::__construct();

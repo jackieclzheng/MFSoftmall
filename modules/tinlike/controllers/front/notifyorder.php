@@ -12,6 +12,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
         $context = Context::getContext();
 		$link = $context->link;
 		$moduleName = $this->module->name; 
+		// var_dump("wxpay notify order");
+		// die;
 
 		// $payment_method = Tools::getValue('paymentMethod');
 		// var_dump("payment_method");
