@@ -59,6 +59,13 @@ class FrontControllerCore extends Controller
 
 	public function __construct()
 	{
+		
+		// // 获取当前系统日期和时间，格式为 Y-m-d H:i:s
+		// $currentDate = date('Y-m-d H:i:s');
+
+		// // 使用PrestaShopLogger记录信息，将当前日期作为日志信息
+		// PrestaShopLogger::addLog('Current system date and time front controller: ' . $currentDate, 1);
+
 		$this->controller_type = 'front';
 
 		global $useSSL;
@@ -510,6 +517,12 @@ class FrontControllerCore extends Controller
 	{
 		// var_dump("front controller process");
 		// die;
+		// 获取当前系统日期和时间，格式为 Y-m-d H:i:s
+		$currentDate = date('Y-m-d H:i:s');
+
+		// 使用PrestaShopLogger记录信息，将当前日期作为日志信息
+		PrestaShopLogger::addLog('Current system date and time front controller: ' . $currentDate, 1);
+
 	}
 
 	public function initContent()

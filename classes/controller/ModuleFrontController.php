@@ -39,6 +39,7 @@ class ModuleFrontControllerCore extends FrontController
 		// var_dump("module font controller");
 		// die;
 
+
 		$this->controller_type = 'modulefront';
 
 		$this->module = Module::getInstanceByName(Tools::getValue('module'));

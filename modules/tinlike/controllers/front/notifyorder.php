@@ -9,7 +9,13 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 {
     public function postProcess()
     {
-        $context = Context::getContext();
+        // 获取当前系统日期和时间，格式为 Y-m-d H:i:s
+		$currentDate = date('Y-m-d H:i:s');
+
+		// 使用PrestaShopLogger记录信息，将当前日期作为日志信息
+		PrestaShopLogger::addLog('Current system date and time notify order controller: ' . $currentDate, 1);
+
+		$context = Context::getContext();
 		$link = $context->link;
 		$moduleName = $this->module->name; 
 		// var_dump("wxpay notify order");
