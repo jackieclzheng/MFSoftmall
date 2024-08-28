@@ -10,6 +10,17 @@ SetEnv HTTP_MOD_REWRITE On
 RewriteEngine on
 
 
+# ---- 修改部分开始 ----
+# 设置 RewriteBase，确保它适用于你的内网穿透环境
+# 默认情况下是根目录，如果你有特定子路径，可以更改此值
+RewriteBase /
+
+# 如果你使用特定的域名或路径，确保这里是准确的
+# 比如：RewriteBase /your_subdirectory/
+# ---- 修改部分结束 ----
+
+
+
 #Domain: www.minteche.com
 RewriteRule . - [E=REWRITEBASE:/]
 RewriteRule ^api$ api/ [L]
