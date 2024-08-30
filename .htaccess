@@ -96,10 +96,3 @@ ErrorDocument 404 /index.php?controller=404
 
 # ~~end~~ Do not remove this comment, Prestashop will keep automatically the code outside this comment when .htaccess will be generated again
 
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-
-    # 只有访问 /order-history 时，才跳转到你希望的目标页面（例如 /new-order-history）
-    RewriteCond %{REQUEST_URI} ^/order-history$
-    RewriteRule ^(.*)$ /new-order-history [L,R=301]
-</IfModule>
