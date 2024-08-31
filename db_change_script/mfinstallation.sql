@@ -52495,7 +52495,7 @@ CREATE TABLE `ps_shop_url` (
 ) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 
 INSERT INTO `ps_shop_url` VALUES
-('1','1','www.minteche.com','www.minteche.com','/','','1','1');
+('1','1','40e59fb.r12.cpolar.top','www.minteche.com','/','','1','1');
 /* Scheme for table ps_smarty_cache */
 DROP TABLE IF EXISTS `ps_smarty_cache`;
 CREATE TABLE `ps_smarty_cache` (
