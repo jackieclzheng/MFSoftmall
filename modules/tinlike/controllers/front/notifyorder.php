@@ -25,15 +25,38 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// var_dump("payment_method");
 		// var_dump($payment_method);
 
-		$xml = file_get_contents('php://input');
-		$data = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA);
-		$arrayData = json_decode(json_encode($data), true);
+		// $xml = file_get_contents('php://input');
+		// $data = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOCDATA);
+		// $arrayData = json_decode(json_encode($data), true);
 
-		if ($arrayData['return_code'] === 'SUCCESS') {
-			$attachData = json_decode($arrayData['attach'], true);
-			// 处理订单逻辑
-			$orderNumber = $attachData['orderNumber'];
-		}
+		$json = file_get_contents('php://input');
+        $data = json_decode($json, true);
+
+		if ($data === null && json_last_error() !== JSON_ERROR_NONE) {
+            $this->errors[] = '收到的JSON数据无效。';
+            return;
+        }
+
+
+		// if ($arrayData['return_code'] === 'SUCCESS') {
+		// 	$attachData = json_decode($arrayData['attach'], true);
+		// 	// 处理订单逻辑
+		// 	$orderNumber = $attachData['orderNumber'];
+		// }
+
+
+        if (isset($data['return_code']) && $data['return_code'] === 'SUCCESS') {
+            $attachData = isset($data['attach']) ? json_decode($data['attach'], true) : null;
+            // 处理订单逻辑
+            // $orderNumber = $attachData['orderNumber'] ?? null;
+
+			if (isset($attachData['orderNumber'])) {
+				$orderNumber = $attachData['orderNumber'];
+			} else {
+				$orderNumber = null;
+			}
+
+        }
 
 		//使用session传递
 		session_start(); // 启动会话
