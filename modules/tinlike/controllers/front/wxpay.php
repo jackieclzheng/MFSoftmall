@@ -259,7 +259,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // 'notify_url' => $notifyUrl,
                 // 'notify_url' => 'https://9619m667x0.zicp.fun/',
                 // ./cpolar http 192.168.2.11:80
-                'notify_url' => 'https://199160f2.r12.cpolar.top/zh/module/tinlike/notifyorder',
+                'notify_url' => 'https://1f4a493b.r12.cpolar.top/zh/module/tinlike/notifyorder',
                 // 'notify_url' => $returnUrl,
                 // 'return_url' => $returnUrl,
                 'amount' => [

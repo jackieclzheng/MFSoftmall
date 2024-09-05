@@ -82,7 +82,12 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			Tools::redirect($updateOrderUrl);
 		} else {
 			// 处理 orderNumber 或 updateOrderUrl 无效的情况
-			$this->errors[] = $this->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
+			// $this->errors[] = $this->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
+			// $translator = $this->module->getTranslator();
+			$errorMsg = Translate::getModuleTranslation($this->module, 'Invalid order number or URL.', 'notifyorder');
+			$this->errors[] = $errorMsg;
+			// $this->errors[] = $translator->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
+
 			// 可以选择跳转到错误页面或显示错误信息
 			// Tools::redirect('index.php?controller=error');
 		}
