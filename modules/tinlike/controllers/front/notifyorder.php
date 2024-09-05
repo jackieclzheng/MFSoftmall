@@ -9,7 +9,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 {
     public function postProcess()
     {
-        // 获取当前系统日期和时间，格式为 Y-m-d H:i:s
+        
+		// 获取当前系统日期和时间，格式为 Y-m-d H:i:s
 		$currentDate = date('Y-m-d H:i:s');
 
 		// 使用PrestaShopLogger记录信息，将当前日期作为日志信息
@@ -30,12 +31,131 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// $arrayData = json_decode(json_encode($data), true);
 
 		$json = file_get_contents('php://input');
+
+		PrestaShopLogger::addLog('debug wxpay notify order json data original: ' . $json, 1);
+
         $data = json_decode($json, true);
+
+		// 获取加密的 resource 数据
+		if (isset($data['resource'])) {
+			$ciphertext = $data['resource']['ciphertext']; // 加密的文本
+			$associatedData = $data['resource']['associated_data']; // 关联数据
+			$nonce = $data['resource']['nonce']; // 随机数
+
+			// 使用 APIv3 密钥进行解密
+			$apiV3Key = 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX'; // 你的 APIv3 密钥
+
+			try {
+				// 调用 SDK 中的 AesGcm::decrypt 方法来解密
+				$decryptedData = AesGcm::decrypt($ciphertext, $apiV3Key, $nonce, $associatedData);
+				$decryptedArray = json_decode($decryptedData, true);
+
+				// 解析 attach 字段
+				if (isset($decryptedArray['attach'])) {
+					$attachData = json_decode($decryptedArray['attach'], true);
+					if (isset($attachData['orderNumber'])) {
+						$orderNumber = $attachData['orderNumber'];
+					} else {
+						$orderNumber = null;
+					}
+					
+					if (isset($attachData['productId'])) {
+						$productId = $attachData['productId'];
+					} else {
+						$productId = null;
+					}
+					
+					if (isset($attachData['quantity'])) {
+						$quantity = $attachData['quantity'];
+					} else {
+						$quantity = null;
+					}
+					
+
+					// 输出解密后的 attach 数据
+					echo "Order Number: " . $orderNumber . PHP_EOL;
+					echo "Product ID: " . $productId . PHP_EOL;
+					echo "Quantity: " . $quantity . PHP_EOL;
+				} else {
+					echo "Attach field not found." . PHP_EOL;
+				}
+			} catch (Exception $e) {
+				// 解密失败时的处理
+				echo '解密失败: ' . $e->getMessage();
+			}
+		} else {
+			echo 'Resource field not found.' . PHP_EOL;
+		}
+
+		// claude的写法
+
+		$apiV3Key = 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX'; // 您的 APIv3 密钥
+
+		$resource = $data['resource'];
+		$ciphertext = $resource['ciphertext'];
+		$associatedData = $resource['associated_data'];
+		$nonce = $resource['nonce'];
+
+		$decrypted = decryptToString($associatedData, $nonce, $ciphertext, $apiV3Key);
+
+		$data_string1 = var_export($data, true);
+		PrestaShopLogger::addLog('debug wxpay notify order json data1: ' . $data_string1, 1);
+		$data_string2 = json_encode($data, JSON_PRETTY_PRINT);
+		PrestaShopLogger::addLog('debug wxpay notify order json data2: ' . $data_string2, 1);
+		$data_string3 = serialize($data);
+		PrestaShopLogger::addLog('debug wxpay notify order json data3: ' . $data_string3, 1);
+
+		// PrestaShopLogger::addLog('debug wxpay notify order json data: ' . $data, 1);
+
+		// var_dump($data);
+		// die;
 
 		if ($data === null && json_last_error() !== JSON_ERROR_NONE) {
             $this->errors[] = '收到的JSON数据无效。';
             return;
         }
+
+		if ($decrypted !== false) {
+			$decryptedData = json_decode($decrypted, true);
+			if (isset($decryptedData['attach'])) {
+				$attachData = json_decode($decryptedData['attach'], true);
+				
+				// 现在 $attachData 包含了您在支付请求中设置的自定义数据
+				if (isset($attachData['productId'])) {
+					$productId = $attachData['productId'];
+				} else {
+					$productId = null;
+				}
+				
+				if (isset($attachData['quantity'])) {
+					$quantity = $attachData['quantity'];
+				} else {
+					$quantity = null;
+				}
+				
+				if (isset($attachData['customField'])) {
+					$customField = $attachData['customField'];
+				} else {
+					$customField = null;
+				}
+				
+				if (isset($attachData['orderNumber'])) {
+					$orderNumber = $attachData['orderNumber'];
+				} else {
+					$orderNumber = null;
+				}
+				
+				
+				// 使用这些数据进行后续处理
+				// ...
+			} else {
+				// attach 字段不存在
+				error_log('Attach field not found in the decrypted data.');
+			}
+		} else {
+			// 解密失败
+			error_log('Failed to decrypt the data.');
+		}
 
 
 		// if ($arrayData['return_code'] === 'SUCCESS') {
@@ -60,6 +180,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
 		//使用session传递
 		session_start(); // 启动会话
+
+		PrestaShopLogger::addLog('debug wxpay notify order sesson data:' . $_SESSION['order_number'], 1);
 
 		if (isset($_SESSION['order_number'])) {
 			$orderNumber = $_SESSION['order_number'];
@@ -94,6 +216,24 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
 		
     }
+
+	function decryptToString($associatedData, $nonce, $ciphertext, $apiV3Key)
+	{
+		$ciphertext = base64_decode($ciphertext);
+		$authTag = substr($ciphertext, -16);
+		$ciphertext = substr($ciphertext, 0, -16);
+		
+		return openssl_decrypt(
+			$ciphertext,
+			'aes-256-gcm',
+			$apiV3Key,
+			OPENSSL_RAW_DATA,
+			$nonce,
+			$authTag,
+			$associatedData
+		);
+	}
+
 
 
 }
