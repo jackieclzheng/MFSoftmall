@@ -3,6 +3,8 @@
 include_once(dirname(__FILE__).'/../../alipay.php');
 include_once(dirname(__FILE__).'/../../aop/AopCertClient.php');
 include_once(dirname(__FILE__).'/../../aop/request/AlipayTradeQueryRequest.php');
+use WeChatPay\Crypto\AesGcm; // 引入微信支付 SDK 的加密类
+
 
 
 class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
@@ -44,18 +46,22 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
 			// 使用 APIv3 密钥进行解密
 			$apiV3Key = 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX'; // 你的 APIv3 密钥
-
+			PrestaShopLogger::addLog('debug wxpay notify decryptedArray before: ' . $associatedData, 1);
 			try {
 				// 调用 SDK 中的 AesGcm::decrypt 方法来解密
 				$decryptedData = AesGcm::decrypt($ciphertext, $apiV3Key, $nonce, $associatedData);
 				$decryptedArray = json_decode($decryptedData, true);
 
+				PrestaShopLogger::addLog('debug wxpay notify decryptedArray: ' . $decryptedArray, 1);
 				// 解析 attach 字段
 				if (isset($decryptedArray['attach'])) {
 					$attachData = json_decode($decryptedArray['attach'], true);
+					PrestaShopLogger::addLog('debug wxpay notify attach data: ' . $attachData, 1);
 					if (isset($attachData['orderNumber'])) {
 						$orderNumber = $attachData['orderNumber'];
+						PrestaShopLogger::addLog('debug wxpay notify attach data order number: ' . $orderNumber, 1);
 					} else {
+						PrestaShopLogger::addLog('debug wxpay notify attach data no order number: ' . $attachData, 1);
 						$orderNumber = null;
 					}
 					
@@ -89,73 +95,73 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
 		// claude的写法
 
-		$apiV3Key = 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX'; // 您的 APIv3 密钥
+		// $apiV3Key = 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX'; // 您的 APIv3 密钥
 
-		$resource = $data['resource'];
-		$ciphertext = $resource['ciphertext'];
-		$associatedData = $resource['associated_data'];
-		$nonce = $resource['nonce'];
+		// $resource = $data['resource'];
+		// $ciphertext = $resource['ciphertext'];
+		// $associatedData = $resource['associated_data'];
+		// $nonce = $resource['nonce'];
 
-		$decrypted = decryptToString($associatedData, $nonce, $ciphertext, $apiV3Key);
+		// $decrypted = decryptToString($associatedData, $nonce, $ciphertext, $apiV3Key);
 
-		$data_string1 = var_export($data, true);
-		PrestaShopLogger::addLog('debug wxpay notify order json data1: ' . $data_string1, 1);
-		$data_string2 = json_encode($data, JSON_PRETTY_PRINT);
-		PrestaShopLogger::addLog('debug wxpay notify order json data2: ' . $data_string2, 1);
-		$data_string3 = serialize($data);
-		PrestaShopLogger::addLog('debug wxpay notify order json data3: ' . $data_string3, 1);
+		// $data_string1 = var_export($data, true);
+		// PrestaShopLogger::addLog('debug wxpay notify order json data1: ' . $data_string1, 1);
+		// $data_string2 = json_encode($data, JSON_PRETTY_PRINT);
+		// PrestaShopLogger::addLog('debug wxpay notify order json data2: ' . $data_string2, 1);
+		// $data_string3 = serialize($data);
+		// PrestaShopLogger::addLog('debug wxpay notify order json data3: ' . $data_string3, 1);
 
-		// PrestaShopLogger::addLog('debug wxpay notify order json data: ' . $data, 1);
+		// // PrestaShopLogger::addLog('debug wxpay notify order json data: ' . $data, 1);
 
-		// var_dump($data);
-		// die;
+		// // var_dump($data);
+		// // die;
 
-		if ($data === null && json_last_error() !== JSON_ERROR_NONE) {
-            $this->errors[] = '收到的JSON数据无效。';
-            return;
-        }
+		// if ($data === null && json_last_error() !== JSON_ERROR_NONE) {
+        //     $this->errors[] = '收到的JSON数据无效。';
+        //     return;
+        // }
 
-		if ($decrypted !== false) {
-			$decryptedData = json_decode($decrypted, true);
-			if (isset($decryptedData['attach'])) {
-				$attachData = json_decode($decryptedData['attach'], true);
+		// if ($decrypted !== false) {
+		// 	$decryptedData = json_decode($decrypted, true);
+		// 	if (isset($decryptedData['attach'])) {
+		// 		$attachData = json_decode($decryptedData['attach'], true);
 				
-				// 现在 $attachData 包含了您在支付请求中设置的自定义数据
-				if (isset($attachData['productId'])) {
-					$productId = $attachData['productId'];
-				} else {
-					$productId = null;
-				}
+		// 		// 现在 $attachData 包含了您在支付请求中设置的自定义数据
+		// 		if (isset($attachData['productId'])) {
+		// 			$productId = $attachData['productId'];
+		// 		} else {
+		// 			$productId = null;
+		// 		}
 				
-				if (isset($attachData['quantity'])) {
-					$quantity = $attachData['quantity'];
-				} else {
-					$quantity = null;
-				}
+		// 		if (isset($attachData['quantity'])) {
+		// 			$quantity = $attachData['quantity'];
+		// 		} else {
+		// 			$quantity = null;
+		// 		}
 				
-				if (isset($attachData['customField'])) {
-					$customField = $attachData['customField'];
-				} else {
-					$customField = null;
-				}
+		// 		if (isset($attachData['customField'])) {
+		// 			$customField = $attachData['customField'];
+		// 		} else {
+		// 			$customField = null;
+		// 		}
 				
-				if (isset($attachData['orderNumber'])) {
-					$orderNumber = $attachData['orderNumber'];
-				} else {
-					$orderNumber = null;
-				}
+		// 		if (isset($attachData['orderNumber'])) {
+		// 			$orderNumber = $attachData['orderNumber'];
+		// 		} else {
+		// 			$orderNumber = null;
+		// 		}
 				
 				
-				// 使用这些数据进行后续处理
-				// ...
-			} else {
-				// attach 字段不存在
-				error_log('Attach field not found in the decrypted data.');
-			}
-		} else {
-			// 解密失败
-			error_log('Failed to decrypt the data.');
-		}
+		// 		// 使用这些数据进行后续处理
+		// 		// ...
+		// 	} else {
+		// 		// attach 字段不存在
+		// 		error_log('Attach field not found in the decrypted data.');
+		// 	}
+		// } else {
+		// 	// 解密失败
+		// 	error_log('Failed to decrypt the data.');
+		// }
 
 
 		// if ($arrayData['return_code'] === 'SUCCESS') {

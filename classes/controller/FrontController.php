@@ -521,7 +521,7 @@ class FrontControllerCore extends Controller
 		$currentDate = date('Y-m-d H:i:s');
 
 		// 使用PrestaShopLogger记录信息，将当前日期作为日志信息
-		PrestaShopLogger::addLog('Current system date and time front controller: ' . $currentDate, 1);
+		// PrestaShopLogger::addLog('Current system date and time front controller: ' . $currentDate, 1);
 
 	}
 
