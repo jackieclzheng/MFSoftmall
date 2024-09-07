@@ -1,8 +1,12 @@
 <?php
 
+// 获取 PrestaShop 安装根目录
+$prestashopRootDir = dirname(__DIR__, 4); // 从当前代码文件的目录向上四级
+
 include_once(dirname(__FILE__).'/../../alipay.php');
 include_once(dirname(__FILE__).'/../../aop/AopCertClient.php');
 include_once(dirname(__FILE__).'/../../aop/request/AlipayTradeQueryRequest.php');
+require_once $prestashopRootDir . '/config/vendor/autoload.php'; // 确保路径指向正确的autoload.php文件
 use WeChatPay\Crypto\AesGcm; // 引入微信支付 SDK 的加密类
 
 
