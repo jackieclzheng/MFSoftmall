@@ -83,9 +83,9 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 					
 
 					// 输出解密后的 attach 数据
-					echo "Order Number: " . $orderNumber . PHP_EOL;
-					echo "Product ID: " . $productId . PHP_EOL;
-					echo "Quantity: " . $quantity . PHP_EOL;
+					// echo "Order Number: " . $orderNumber . PHP_EOL;
+					// echo "Product ID: " . $productId . PHP_EOL;
+					// echo "Quantity: " . $quantity . PHP_EOL;
 				} else {
 					echo "Attach field not found." . PHP_EOL;
 				}
@@ -175,34 +175,36 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// }
 
 
-        if (isset($data['return_code']) && $data['return_code'] === 'SUCCESS') {
-            $attachData = isset($data['attach']) ? json_decode($data['attach'], true) : null;
-            // 处理订单逻辑
-            // $orderNumber = $attachData['orderNumber'] ?? null;
+        // if (isset($data['return_code']) && $data['return_code'] === 'SUCCESS') {
+        //     $attachData = isset($data['attach']) ? json_decode($data['attach'], true) : null;
+        //     // 处理订单逻辑
+        //     // $orderNumber = $attachData['orderNumber'] ?? null;
 
-			if (isset($attachData['orderNumber'])) {
-				$orderNumber = $attachData['orderNumber'];
-			} else {
-				$orderNumber = null;
-			}
+		// 	if (isset($attachData['orderNumber'])) {
+		// 		$orderNumber = $attachData['orderNumber'];
+		// 	} else {
+		// 		$orderNumber = null;
+		// 	}
 
-        }
+        // }
 
 		//使用session传递
-		session_start(); // 启动会话
+		// session_start(); // 启动会话
 
-		PrestaShopLogger::addLog('debug wxpay notify order sesson data:' . $_SESSION['order_number'], 1);
+		// PrestaShopLogger::addLog('debug wxpay notify order sesson data:' . $_SESSION['order_number'], 1);
 
-		if (isset($_SESSION['order_number'])) {
-			$orderNumber = $_SESSION['order_number'];
-			// var_dump("order number");
-			// var_dump($orderNumber);
-			// die;
-		} else {
-			$orderNumber = null;
-		}
-		
+		// if (isset($_SESSION['order_number'])) {
+		// 	$orderNumber = $_SESSION['order_number'];
+		// 	// var_dump("order number");
+		// 	// var_dump($orderNumber);
+		// 	// die;
+		// } else {
+		// 	$orderNumber = null;
+		// }
+		PrestaShopLogger::addLog('debug wxpay notify update url before order number: ' . $orderNumber, 1);
 		$updateOrderUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
+		PrestaShopLogger::addLog('debug wxpay notify update url after ur l: ' . $updateOrderUrl, 1);
+		
 		// Tools::redirect($updateOrderUrl);
 
 		// if ($payment_method == "wxpay"){
@@ -211,6 +213,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
 		// 确保 orderNumber 和 updateOrderUrl 都有效
 		if (!empty($orderNumber) && !empty($updateOrderUrl)) {
+			PrestaShopLogger::addLog('debug wxpay notify update url if ' . $updateOrderUrl, 1);
+			ob_end_clean(); // 清除可能的输出缓冲，确保 header() 可以工作
 			Tools::redirect($updateOrderUrl);
 		} else {
 			// 处理 orderNumber 或 updateOrderUrl 无效的情况
