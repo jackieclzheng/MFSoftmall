@@ -69,17 +69,17 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 						$orderNumber = null;
 					}
 					
-					if (isset($attachData['productId'])) {
-						$productId = $attachData['productId'];
-					} else {
-						$productId = null;
-					}
+					// if (isset($attachData['productId'])) {
+					// 	$productId = $attachData['productId'];
+					// } else {
+					// 	$productId = null;
+					// }
 					
-					if (isset($attachData['quantity'])) {
-						$quantity = $attachData['quantity'];
-					} else {
-						$quantity = null;
-					}
+					// if (isset($attachData['quantity'])) {
+					// 	$quantity = $attachData['quantity'];
+					// } else {
+					// 	$quantity = null;
+					// }
 					
 
 					// 输出解密后的 attach 数据
@@ -87,14 +87,22 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 					// echo "Product ID: " . $productId . PHP_EOL;
 					// echo "Quantity: " . $quantity . PHP_EOL;
 				} else {
-					echo "Attach field not found." . PHP_EOL;
+					// echo "Attach field not found." . PHP_EOL;
+					PrestaShopLogger::addLog('Attach field not found in decrypted data.', 3);
+                    return;
 				}
 			} catch (Exception $e) {
 				// 解密失败时的处理
-				echo '解密失败: ' . $e->getMessage();
+				// echo '解密失败: ' . $e->getMessage();
+				PrestaShopLogger::addLog('Decryption failed: ' . $e->getMessage(), 3);
+                // echo '解密失败: ' . $e->getMessage();
+                return;
 			}
 		} else {
-			echo 'Resource field not found.' . PHP_EOL;
+			// echo 'Resource field not found.' . PHP_EOL;
+			PrestaShopLogger::addLog('Resource field not found in the request.', 3);
+            // echo 'Resource field not found.';
+            return;
 		}
 
 		// claude的写法
@@ -214,8 +222,14 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// 确保 orderNumber 和 updateOrderUrl 都有效
 		if (!empty($orderNumber) && !empty($updateOrderUrl)) {
 			PrestaShopLogger::addLog('debug wxpay notify update url if ' . $updateOrderUrl, 1);
-			ob_end_clean(); // 清除可能的输出缓冲，确保 header() 可以工作
-			Tools::redirect($updateOrderUrl);
+			// ob_end_clean(); // 清除可能的输出缓冲，确保 header() 可以工作
+			// Tools::redirect($updateOrderUrl);
+
+			while (ob_get_level()) {
+				ob_end_clean();
+			}
+			header('Location: ' . $updateOrderUrl);
+			exit;
 		} else {
 			// 处理 orderNumber 或 updateOrderUrl 无效的情况
 			// $this->errors[] = $this->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
