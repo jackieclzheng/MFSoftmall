@@ -151,6 +151,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 		// $productPrice = Tools::getValue('productPrice', 0.0);
 		$productId = Tools::getValue('productId');
         $orderNumber = Tools::getValue('orderNumber');
+        
 		// $orderAmount = Tools::getValue('order_amount');
 		// $orderAmount = Tools::getValue('orderAmount');
 		// $totalPrice = $quantity * $productPrice;
@@ -259,7 +260,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // 'notify_url' => $notifyUrl,
                 // 'notify_url' => 'https://9619m667x0.zicp.fun/',
                 // ./cpolar http 192.168.2.11:80
-                'notify_url' => 'https://5898ee2b.r12.cpolar.top/zh/module/tinlike/notifyorder',
+                'notify_url' => 'https://1a2cd58a.r12.cpolar.top/zh/module/tinlike/notifyorder',
                 // 'notify_url' => $returnUrl,
                 // 'return_url' => $returnUrl,
                 'amount' => [

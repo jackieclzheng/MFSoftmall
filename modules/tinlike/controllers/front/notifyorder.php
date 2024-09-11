@@ -25,6 +25,9 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		$context = Context::getContext();
 		$link = $context->link;
 		$moduleName = $this->module->name; 
+		// 获取当前用户的 ID
+		$userId = $context->customer->id;
+		PrestaShopLogger::addLog('notify url userId: ' . $userId, 1);
 		// var_dump("wxpay notify order");
 		// die;
 
@@ -210,8 +213,9 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// 	$orderNumber = null;
 		// }
 		PrestaShopLogger::addLog('debug wxpay notify update url before order number: ' . $orderNumber, 1);
-		$updateOrderUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
-		PrestaShopLogger::addLog('debug wxpay notify update url after ur l: ' . $updateOrderUrl, 1);
+		// $updateOrderUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
+		$updateOrderUrl = $link->getModuleLink($moduleName, 'updateorderstatus', array('orderNumber' => $orderNumber, 'userId' => $userId));
+		PrestaShopLogger::addLog('debug wxpay notify update url after url: ' . $updateOrderUrl, 1);
 		
 		// Tools::redirect($updateOrderUrl);
 
@@ -223,13 +227,14 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		if (!empty($orderNumber) && !empty($updateOrderUrl)) {
 			PrestaShopLogger::addLog('debug wxpay notify update url if ' . $updateOrderUrl, 1);
 			// ob_end_clean(); // 清除可能的输出缓冲，确保 header() 可以工作
-			// Tools::redirect($updateOrderUrl);
+			Tools::redirect($updateOrderUrl);
 
-			while (ob_get_level()) {
-				ob_end_clean();
-			}
-			header('Location: ' . $updateOrderUrl);
-			exit;
+			// while (ob_get_level()) {
+			// 	ob_end_clean();
+			// }
+			// PrestaShopLogger::addLog('Current system date and time notify before head updateurl' . $updateOrderUrl, 1);
+			// header('Location: ' . $updateOrderUrl);
+			// exit;
 		} else {
 			// 处理 orderNumber 或 updateOrderUrl 无效的情况
 			// $this->errors[] = $this->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
