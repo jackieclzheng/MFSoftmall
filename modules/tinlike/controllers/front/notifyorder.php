@@ -64,9 +64,11 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				if (isset($decryptedArray['attach'])) {
 					$attachData = json_decode($decryptedArray['attach'], true);
 					PrestaShopLogger::addLog('debug wxpay notify attach data: ' . $attachData, 1);
-					if (isset($attachData['orderNumber'])) {
+					// if (isset($attachData['orderNumber'])) {
+					if (isset($attachData['orderNumber']) && isset($attachData['userId'])) {
 						$orderNumber = $attachData['orderNumber'];
-						PrestaShopLogger::addLog('debug wxpay notify attach data order number: ' . $orderNumber, 1);
+						$userId = $attachData['userId'];  // 提取 userId
+						PrestaShopLogger::addLog('debug wxpay notify attach data order number user id: ' . $orderNumber. $userId, 1);
 					} else {
 						PrestaShopLogger::addLog('debug wxpay notify attach data no order number: ' . $attachData, 1);
 						$orderNumber = null;

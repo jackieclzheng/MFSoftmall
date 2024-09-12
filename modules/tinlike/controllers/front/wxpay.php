@@ -158,6 +158,9 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 		// $orderAmount = $quantity * $productPrice;
 		// $orderAmount = 10;
 
+        // 获取当前用户的 ID
+		$userId = $context->customer->id;
+
         $productController = new ProductController();
         $product = $productController->getProductInfoById($productId);
 		// $product = ProductController::getProductInfoById($productId);
@@ -274,6 +277,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                     'quantity' => $quantity,
                     'customField' => 'customValue', // 可以添加更多的自定义字段
                     'orderNumber' => $orderNumber, // 可以添加更多的自定义字段
+                    'userId' => $userId // 可以添加更多的自定义字段
                 ]),
             ]
         ]);
