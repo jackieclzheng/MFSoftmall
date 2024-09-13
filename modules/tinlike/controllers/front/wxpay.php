@@ -145,6 +145,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
     
     public function postProcess(){
 
+        $moduleDir = dirname(__FILE__);
+
         $context = Context::getContext();
 		$link = $context->link;
 		$quantity = Tools::getValue('quantity', 1);
@@ -192,10 +194,12 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
             'mchid'      => '1596921721',
             // 'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
             'serial'     => '3DBEE08E648E4FB09450A307C06AFA7218B6D531',            
-            'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/apiclient_key.pem'),
+            // 'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/apiclient_key.pem'),
+            'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/mf/latest/apiclient_key.pem'),
             'certs'      => [
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
-                '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
+                // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
+                '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate($moduleDir . '/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
             ],
             // 'secret'     => 'APIv3_key',
             'secret'     => 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX',
@@ -263,7 +267,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // 'notify_url' => $notifyUrl,
                 // 'notify_url' => 'https://9619m667x0.zicp.fun/',
                 // ./cpolar http 192.168.2.11:80
-                'notify_url' => 'https://1a2cd58a.r12.cpolar.top/zh/module/tinlike/notifyorder',
+                'notify_url' => 'https://337eb237.r12.cpolar.top/zh/module/tinlike/notifyorder',
                 // 'notify_url' => $returnUrl,
                 // 'return_url' => $returnUrl,
                 'amount' => [
