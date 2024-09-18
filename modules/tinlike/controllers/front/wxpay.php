@@ -145,7 +145,11 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
     
     public function postProcess(){
 
-        $moduleDir = dirname(__FILE__);
+        // $moduleDir = dirname(__FILE__);
+        $moduleDir = dirname(__DIR__, 2); // 从 controllers/front 回退两级，回到 modules/tinlike 目录
+
+
+        PrestaShopLogger::addLog('debug wxpay module dir: ' . $moduleDir, 1);
 
         $context = Context::getContext();
 		$link = $context->link;
@@ -267,7 +271,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // 'notify_url' => $notifyUrl,
                 // 'notify_url' => 'https://9619m667x0.zicp.fun/',
                 // ./cpolar http 192.168.2.11:80
-                'notify_url' => 'https://337eb237.r12.cpolar.top/zh/module/tinlike/notifyorder',
+                'notify_url' => 'https://6ab33bdb.r12.cpolar.top/zh/module/tinlike/notifyorder',
                 // 'notify_url' => $returnUrl,
                 // 'return_url' => $returnUrl,
                 'amount' => [
