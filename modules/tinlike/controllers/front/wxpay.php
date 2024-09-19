@@ -259,6 +259,20 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         // var_dump("notifyUrl");
         // var_dump($notifyUrl);
         // die;
+
+        // 获取商店的 URL 信息
+        // $shopUrl = Tools::getShopDomainSsl(true);  // 获取带 https 前缀的商店域名
+        // 获取商店的 http 域名
+        $shopUrl = Tools::getShopDomain(true);  // 获取带 http 前缀的商店域名
+
+
+        PrestaShopLogger::addLog('debug wxpay shop url: ' . $shopUrl, 1);
+
+        // 动态构建 notify_url
+        $notifyUrl = $shopUrl . '/zh/module/tinlike/notifyorder';
+
+        PrestaShopLogger::addLog('debug wxpay notify url: ' . $notifyUrl, 1);
+        
     
         $response = $app->v3->pay->transactions->native->post([
             'json' => [
@@ -271,7 +285,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 // 'notify_url' => $notifyUrl,
                 // 'notify_url' => 'https://9619m667x0.zicp.fun/',
                 // ./cpolar http 192.168.2.11:80
-                'notify_url' => 'https://6ab33bdb.r12.cpolar.top/zh/module/tinlike/notifyorder',
+                // 'notify_url' => 'https://da70d0a.r12.cpolar.top/zh/module/tinlike/notifyorder',
+                'notify_url' => $notifyUrl,
                 // 'notify_url' => $returnUrl,
                 // 'return_url' => $returnUrl,
                 'amount' => [
