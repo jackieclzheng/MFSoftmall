@@ -33,6 +33,8 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 
 		$productController = new ProductController();
         $product = $productController->getProductInfoById($productId);
+
+		$moduleDir = dirname(__DIR__, 2); 
 		// $product = ProductController::getProductInfoById($productId);
 		// var_dump("product");
 		// var_dump($product);
@@ -117,7 +119,8 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// 智高诚live环境应用私钥
 		// $aop->rsaPrivateKey = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDZobQ489+rZUHLNgb0FshekHe56DFEfc9clBRc9PVLXQ0j5rk9TZfk5mb8Vc+iyxR4l/46Tr7IW3mUHGQ+ok/Oo6aTqUULUgJYief/+YHo3L57kRoyIGvDAQjd9+NsxEOJZ2nPLLIGwkN+6ifsgOTFgp7s+gY3tMFJ9pYat/94fHtvRwzpSeqDVUatqdGwBvgXGykiWDKr8ONbxHf5LioWEHN+da23Thmcl+VQd2JVuHHuxN74qGc2P3ZL+hGhSXGIQ1CKellVwNoG0LwbI2iAh2S7VGN8dQmNFX4crNRicygMVyW9AthLjyg6+9xBDLeMtf/mbtIMmeigtqFzz1ubAgMBAAECggEAC5N8YKMoPJewPjzrdcRYeB87HxpotHn0s7n0s1UcTxvt/QDizY35DGXtCHMQDlq7BgcfsL5Li6DCAMzZ0DMWB6nQzH3ufEGqekcrngQJkvda8nuvZwcudDrz28q5wClYZlCn4itAdPeUW4XdBcl9Ybwm8/gAqKnmtiZ1qYor/p6XUE+StH5nlleJwA20848Nd00wBiQUcnOmHgJnwDVgARA98TQdD7Ik+Wi0XxrN9s8y2AsjuKzw/tsECXlZQxSbpN37dbLV88quBeardXt/fX2r42Poy1UOKzDDZbv4f/VpJcaIqvqlQfCD+i6K6r6g2E14YQbXboRYbmyV0bxsMQKBgQD75a4i/RJCU6qUd08UFTH1XG1gyeu97MARhhkB5L/fagRs7VrFNO9OEvyBDxVtU+zycgwgx/DrzyWfAwwbtGj7DqCtlL+oiMIVrRRQBdXIo4KRK00oDjC/zak5RIhQ+8u7oJrBC6dXPBWtp/YmNaBC0+TFd2xupmS49e9JdoTAHQKBgQDdLSYhlS/d4xAtwz7oZhqzPqt7buM7uJMJOx7r07lUCiy0W8k6L0xi/yEP9tThWrb2EcyWjFEitMvJJiprGT33wxlu1+RtojVq3LIwJdRh9QVQCHqpM2GzCawdl7YxvqM61mOmO+jHXqfll/pSOSJ2ROlD8aMIrcBaNC1nGAEtFwKBgQDx4XwUhvSIkjSjeemKfEvLsuQo49wmNPe+HAlZYyHH09LKEiVuZsVAMEUdXLGTmNpXeKIivDuhA/m5NkDjPZrtMP+jjsl3eVL9Y4S0ztWZY0FWSsE9LFstYrwTjLZlJVReJ/tSUfFvd/fNGBLqX+YzJatw3ptVqRvg6+/JmDAjFQKBgAfQD3fCOFWjLrAfJHq7GJhaT15l1VsHsxHxZ6825GYGkfuw/lOy1gTtNDLHKk/nj2zzxgFPZZJPRp+NXJQ56Ql2d9CFickhoLdsolK3E2B+cjiYhBSz/vB/F/hXopTxQfzTE+QMW7WnL1EZ5DrBT+lTl9XRlEu7L39ANpZcr7XzAoGAYneCusU2aKbQV1oYb489vJ/XFNNqVPzK2/ZSfPJQeMc8WgtIgCIUs4clpRjZPdq9nnPbGfDXq6tZudzI3qmMd3KugXBtay2lxkas/m69rYWgK93sonfojF/uY02H3iNA40DG8EmrII0TrPl6k6pyxwaAZgPljSlDbErSmoG6X8A=';
 		// $aop->rsaPrivateKey = 'MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCat3Q8TGzgczJlEy97JCTUFJn4OiHawhdQ4ylCgNiWWrlyng+w8C0cNYPwEqXbpN/zqtRIR0TykxrIkLFZ1MKUI/54lzkna27camMuGSCTaKUnBK28KUqD697wBlxBJpMvJZ1h/f+/5UP07XBbqaHMgKVmpNi6SvX5J0ouB+M3YNjuctN0o8FJo10OKF9RjJ5qSP8+5DtGdB6yb1FWbpp0MM6/HKwXqoXmF58VH8M6jyjGqhnCDMLwbQyFf1ZlKKO7D5WiiE2f9BCcdPLzVGjO9ogb93VSgHdoPG1cMSpm/RE/3f5L07ZBLwV+ivm+oXeisJp5XtvQTgFJFMmUl2uxAgMBAAECggEBAJTfE7x1uYobrpEtbdGqzLk5fZIptau+eRr/ChOQ0VeTwr/0MZsK8A0lvWfDOc7ojgn0BcHqugBD5lC5Ub3jiLttCw5UTM2OhaUXxYl06jCNT+UEjnvwq1/XFbSWGi0ihhumsRK6il3GqKZD1oqM5kBWRVFIK7bOLHLrCGjUdCEyyPM2YLgciHcMoSPfsbXF6cW6A/UOSkNiX/blH96I1+AuFdWneMk9KfsF+aowJnqm+F4xDXbpruFPauHR/oTyRfC1JZ+w/pkNAQbz5VX4f90IvvWXV3jc3v2hTEAXzHhS/LiHVqp7lKZE/GTqK/EC6OLL+FVXN2yILl8LN4WqH4UCgYEA+0tVdoOvG5D7fGh41yh/5g195xwEgcjkNcdpD14EpPhLRQJMe1rIOai9cGGqEestoiexxbr1S49he+BF/Ii/b+O/HsfeAXsCr4dXoumEE4qcgbziFGem5x4Zp6CG29G/TZ5K8CHtAPZB7Lp8bll+aA+rOYOaj7xpel6DZsEjO9sCgYEAnZ0kSfgK6WVZYIRtJcZlUFZx7m2RoByGG8/K5EG8HFBG3KWj2JPXjimATpmy0ZvXSiMM2tJPA57nT/akobUUJaQLttmIvnYcgwInEQz8KB5Swh/wm1iHmgfPPkvgfeBZc0D5Dhl1f6eAewDqW7C/NEQMAOCHa8N7hMvYyZDbsmMCgYEAmOtR+YnO4F6Muzsz9fJ+SjeBm0bQc04VmahchW54Mw+pdjgc5J/s4jGN/jpgbQEJRvkS1DmeFboN330t+awZmvQjlI6ZyZramogoy0mBBwc9kDGp/jLJPTFy+S/VgSUVXh1qitCKUiCJI46kM96f7qFCWAB+6OMF6OJk4f27/CsCgYBn67OAne4741oh3E7HCF/Gr6ihJ1dMNWJrNf+1rm3kUT3Xv9MfOqN2lYCG0qpnsBQsSp3wLZhxb7VeMOZtxKILC3W50wZpZiD4dFPj1ybvIMc6Par8EkweUCXiEk9rT6BK8L0GAd1KFNwOvhTH7eq0AGXVsjU35YUskudWR4/DtwKBgQCueujFS20NYlzakXC9NncZSTOeYdV8cVPxqG0RlNNJ5fl8NrsBei6hw8yPz+kmX3pUiY3kLvI7rcITMdP5OPA3bGy3y9OFWBldx2TC0vCHKeYQKfBV5/0yTv4FKep2CROcsTUuizn86SJQayERcZ1xHaNfC6Zf65Nz1wnkpwmc5w==';
-
+		// 构建证书的完整路径
+		
 
 		// /** 应用公钥证书路径，下载后保存位置的绝对路径  **/
 		// 沐风sandbox环境应用公钥
@@ -125,10 +128,14 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// 沐风live环境应用公钥
 		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/appCertPublicKey_2021004124650959.crt";
 		// 智高诚sandbox环境应用公钥
-		   $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/appPublicCert.crt";
+		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/sandbox/appPublicCert.crt";
 		// 智高诚live环境应用公钥
 		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/appCertPublicKey.crt";
 		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/certification/appCertPublicKey_2021004142615678.crt";
+			$appCertPath = $moduleDir . '/zgccertlive/sandbox/appPublicCert.crt';
+
+		// 输出路径以确认路径正确
+			PrestaShopLogger::addLog('debug wxpay app cert path: ' . $appCertPath, 1);
 
 		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
 		// 沐风sandbox环境支付宝公钥
@@ -136,7 +143,9 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// 沐风live环境支付宝公钥
 		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayCertPublicKey_RSA2.crt";
 		// 智高诚sandbox环境支付宝公钥
-		   $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayPublicCert.crt";
+		//    $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/sandbox/alipayPublicCert.crt";
+		   $alipayCertPath = $moduleDir . '/zgccertlive/sandbox/alipayPublicCert.crt';
+		   PrestaShopLogger::addLog('debug wxpay app cert path: ' . $alipayCertPath, 1);
 		// 智高诚live环境支付宝公钥
 		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/alipayPublicKey_RSA2.crt";
 		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/certification/alipayCertPublicKey_RSA2.crt";
@@ -147,7 +156,9 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// 沐风live环境支付宝根证书
 		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayRootCert.crt";
 		// 智高诚sandbox环境支付宝根证书
-		   $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayRootCert.crt";
+		//    $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/sandbox/alipayRootCert.crt";
+		   $rootCertPath = $moduleDir . '/zgccertlive/sandbox/alipayRootCert.crt';
+		   PrestaShopLogger::addLog('debug wxpay app cert path: ' . $rootCertPath, 1);
 		// 智高诚live环境支付宝根证书
 		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/alipayRootCert.crt";
 		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/certification/alipayRootCert.crt";
