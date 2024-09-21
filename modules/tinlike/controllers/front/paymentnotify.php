@@ -34,6 +34,8 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
         var_dump($orderNumber);
         // die;
 
+        $moduleDir = dirname(__DIR__, 2); 
+
         $aop = new AopCertClient;
         $aop->gatewayUrl = "https://openapi-sandbox.dl.alipaydev.com/gateway.do";
         $aop->appId = "9021000136668066";
@@ -42,9 +44,12 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
         $aop->format = "json";
         $aop->charset = "utf-8";
         $aop->signType = "RSA2";
-        $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/appPublicCert.crt";
-        $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayPublicCert.crt";
-        $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayRootCert.crt";
+        // $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/appPublicCert.crt";
+        $appCertPath = $moduleDir . '/zgccertlive/sandbox/appPublicCert.crt';
+        // $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayPublicCert.crt";
+        $alipayCertPath = $moduleDir . '/zgccertlive/sandbox/alipayPublicCert.crt';
+        // $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike//zgccertlive/sandbox/alipayRootCert.crt";
+        $rootCertPath = $moduleDir . '/zgccertlive/sandbox/alipayRootCert.crt';
         // $aop->alipayrsaPublicKey = $aop->getPublicKey('/path/to/alipayPublicCert.crt');
         $aop->alipayrsaPublicKey = $aop->getPublicKey($alipayCertPath);
         $aop->isCheckAlipayPublicCert = true;
