@@ -263,13 +263,13 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         // 获取商店的 URL 信息
         // $shopUrl = Tools::getShopDomainSsl(true);  // 获取带 https 前缀的商店域名
         // 获取商店的 http 域名
-        $shopUrl = Tools::getShopDomain(true);  // 获取带 http 前缀的商店域名
+        // $shopUrl = Tools::getShopDomain(true);  // 获取带 http 前缀的商店域名
 
 
-        PrestaShopLogger::addLog('debug wxpay shop url: ' . $shopUrl, 1);
+        // PrestaShopLogger::addLog('debug wxpay shop url: ' . $shopUrl, 1);
 
         // 动态构建 notify_url
-        $notifyUrl = $shopUrl . '/zh/module/tinlike/notifyorder';
+        // $notifyUrl = $shopUrl . '/zh/module/tinlike/notifyorder';
 
         PrestaShopLogger::addLog('debug wxpay notify url: ' . $notifyUrl, 1);
         
