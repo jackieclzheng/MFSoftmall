@@ -45,8 +45,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$formatPrice = round($price, 2);
 		$orderAmountFromUrl = $cart_quantity * $formatPrice;
 		
-
+		PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id, 1);
 		$cart = $this->context->cart;
+		PrestaShopLogger::addLog('debug payment order cart: ' . $cart->id, 1);
 		// var_dump($cart->id);
 		// die;
 		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
