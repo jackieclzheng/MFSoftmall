@@ -50,6 +50,7 @@
 
         var baseUrl = '{$shopUrl}';
         var returnUrl = '{$returnUrl}';
+        var paymentNotifyUrl = baseUrl.replace('module/tinlike/queryorderstatus', 'module/tinlike/paymentnotify');
         // var notifyUrl = '{$notifyUrl}';
         console.log("baseUrl : " + baseUrl);
         // console.log("notifyUrl : " + notifyUrl);
@@ -91,7 +92,8 @@
                             // 异步通知
                             $.ajax({
                                 // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
-                                url: baseUrl + 'modules/tinlike/paymentnotify',
+                                // url: baseUrl + 'modules/tinlike/paymentnotify',
+                                url:paymentNotifyUrl
                                 // url: baseUrl,
                                 method: 'POST',
                                 data: { orderNumber: orderNumber },

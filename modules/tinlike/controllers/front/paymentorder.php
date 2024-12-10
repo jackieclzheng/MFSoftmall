@@ -44,8 +44,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$price = $product["price"];
 		$formatPrice = round($price, 2);
 		$orderAmountFromUrl = $cart_quantity * $formatPrice;
-		
+
+		// var_dump("cart object");
+		// var_dump($cart);
 		PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id, 1);
+		// PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id_cart, 1);
 		$cart = $this->context->cart;
 		PrestaShopLogger::addLog('debug payment order cart: ' . $cart->id, 1);
 		// var_dump($cart->id);
@@ -108,6 +111,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// die;
 
 		// $this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
+		
+		// PrestaShopLogger::addLog('debug payment validate order cart post process: ' . $cart, 1);
+		PrestaShopLogger::addLog('debug payment validate order cart post process: ' . $cart->id_customer, 1);
+		PrestaShopLogger::addLog('debug payment validate order post process: ' . $customer->secure_key, 1);
 
 		// $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		$orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
@@ -189,7 +196,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$secure_key = false, Shop $shop = null, $cart_quantity, $id_product)
 	{
 
-
+		PrestaShopLogger::addLog('debug payment validate order: ' . $secure_key, 1);
 		var_dump("amount_paid");
 		var_dump($amount_paid);
 		// die;

@@ -243,6 +243,9 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
         // $notifyUrl = $link->getModuleLink($moduleName, "updateorderstatus");
         $notifyUrl = $link->getModuleLink($moduleName, "notifyorder");
+        // var_dump("notifyUrl");
+        // var_dump($notifyUrl);
+        // die;
 
         // 强制使用https
         // if (strpos($notifyUrl, '//') === 0) {
