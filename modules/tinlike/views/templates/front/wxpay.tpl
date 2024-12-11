@@ -67,7 +67,7 @@
                 $.ajax({
                     // url: baseUrl + 'module/tinlike/checkOrderStatus',
                     // url: baseUrl + 'modules/tinlike/queryorderstatus',
-                    url: baseUrl ,
+                    url: baseUrl,
                     // modules/tinlike/controllers/front/queryorderstatus.php
                     method: 'POST',
                     data: { orderNumber: orderNumber },
@@ -93,7 +93,7 @@
                             $.ajax({
                                 // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
                                 // url: baseUrl + 'modules/tinlike/paymentnotify',
-                                url:paymentNotifyUrl
+                                url: paymentNotifyUrl, 
                                 // url: baseUrl,
                                 method: 'POST',
                                 data: { orderNumber: orderNumber },
