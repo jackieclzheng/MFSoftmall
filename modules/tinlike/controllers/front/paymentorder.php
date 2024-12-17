@@ -75,7 +75,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		
 		if (!Validate::isLoadedObject($customer)){
 			// die("customer not loaded");
-			Tools::redirect('index.php?controller=order&step=1');
+			// Tools::redirect('index.php?controller=order&step=1');
+			Tools::redirect('index.php?controller=authentication&back=my-account');
 		}
 			// Tools::redirect('index.php?controller=order&step=1');	
 			
