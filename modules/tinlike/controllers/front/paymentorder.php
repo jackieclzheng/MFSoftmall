@@ -125,7 +125,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		PrestaShopLogger::addLog('debug payment validate order post process: ' . $customer->secure_key, 1);
 
 		// $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
-		$orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
+		// $orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
+		$orderNumber = $this->validateOrder($cart->id, $status, $total,  $payment_method, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		var_dump("order reference");
 		var_dump($orderNumber);
 		// die;
