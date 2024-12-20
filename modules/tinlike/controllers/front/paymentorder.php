@@ -498,8 +498,12 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		if ($payment_method == 'wxpay') {
 			$order->payment = '微信';
 		} else {
-			$order->payment = $payment_method;
+			// $order->payment = $payment_method;
+			$order->payment = "支付宝";
 		}
+		var_dump("order payment");
+		var_dump($order->payment);
+		// die;			
 		// ... 其他需要设置的属性
 
 		// 假设你已经计算了订单的总额、总重量等
