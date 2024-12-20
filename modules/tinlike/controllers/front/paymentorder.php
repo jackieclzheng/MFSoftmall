@@ -126,6 +126,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		// $orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
+
 		$orderNumber = $this->validateOrder($cart->id, $status, $total,  $payment_method, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		var_dump("order reference");
 		var_dump($orderNumber);
@@ -493,7 +494,12 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$order->id_carrier = 0;
 		$order->id_shop_group = (int)$id_shop_group;
 		// $order->secure_key = pSQL($secure_key);
-		$order->payment = $payment_method;
+		// $order->payment = $payment_method;
+		if ($payment_method == 'wxpay') {
+			$order->payment = '微信';
+		} else {
+			$order->payment = $payment_method;
+		}
 		// ... 其他需要设置的属性
 
 		// 假设你已经计算了订单的总额、总重量等
