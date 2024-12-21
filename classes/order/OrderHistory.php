@@ -439,8 +439,27 @@ class OrderHistoryCore extends ObjectModel
 				else
 					$file_attachement = null;
 
-				Mail::Send((int)$order->id_lang, $result['template'], $topic, $data, $result['email'], $result['firstname'].' '.$result['lastname'],
-					null, null, $file_attachement, null, _PS_MAIL_DIR_, false, (int)$order->id_shop);
+				
+				// Mail::Send((int)$order->id_lang, $result['template'], $topic, $data, $result['email'], $result['firstname'].' '.$result['lastname'],
+				// null, null, $file_attachement, null, _PS_MAIL_DIR_, false, (int)$order->id_shop);
+				$id_lang_chinese = Language::getIdByIso('zh');
+				if ($id_lang_chinese) {
+					Mail::Send(
+						$id_lang_chinese,  // 使用中文语言ID
+						$result['template'],
+						$topic,
+						$data,
+						$result['email'],
+						$result['firstname'].' '.$result['lastname'],
+						null,
+						null,
+						$file_attachement,
+						null,
+						_PS_MAIL_DIR_,
+						false,
+						(int)$order->id_shop
+					);
+				}
 			}
 
 			ShopUrl::resetMainDomainCache();
