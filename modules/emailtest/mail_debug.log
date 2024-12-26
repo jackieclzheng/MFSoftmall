@@ -307,3 +307,123 @@
 )
 
 [2024-12-24 21:20:03] 脚本执行完成
+[2024-12-25 10:44:02] 开始执行邮件发送测试...
+[2024-12-25 10:44:02] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-24 21:44:03] 开始执行邮件发送测试...
+[2024-12-24 21:44:03] PrestaShop 环境加载完成
+[2024-12-24 21:44:03] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => Jackie Test
+)
+
+[2024-12-24 21:44:03] PrestaShop 邮件配置已更新
+[2024-12-24 21:44:03] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-24 21:44:03
+)
+
+[2024-12-24 21:44:03] 测试 SMTP 连接...
+[2024-12-24 21:44:03] SMTP 连接测试成功
+[2024-12-24 21:44:03] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-24 21:44:04] Mail::Send 返回结果: 
+[2024-12-24 21:44:04] PHP 邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-24 21:44:04] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-24 21:44:04] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => Jackie Test
+)
+
+[2024-12-24 21:44:04] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-24 21:44:04] 脚本执行完成
+[2024-12-26 08:12:35] 开始执行邮件发送测试...
+[2024-12-26 08:12:35] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-25 19:12:35] 开始执行邮件发送测试...
+[2024-12-25 19:12:35] PrestaShop 环境加载完成
+[2024-12-25 19:12:35] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => Jackie Test
+)
+
+[2024-12-25 19:12:35] PrestaShop 邮件配置已更新
+[2024-12-25 19:12:35] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-25 19:12:35
+)
+
+[2024-12-25 19:12:35] 测试 SMTP 连接...
+[2024-12-25 19:12:35] SMTP 连接测试成功
+[2024-12-25 19:12:35] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-25 19:12:36] Mail::Send 返回结果: 
+[2024-12-25 19:12:36] PHP 邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-25 19:12:36] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-25 19:12:36] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => Jackie Test
+)
+
+[2024-12-25 19:12:36] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-25 19:12:36] 脚本执行完成
