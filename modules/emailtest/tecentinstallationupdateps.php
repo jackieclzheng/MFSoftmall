@@ -34,6 +34,14 @@ debug("PrestaShop 根目录: " . $dir);
 require_once($dir.'/config/config.inc.php');
 require_once($dir.'/init.php');
 
+// 在脚本开始处添加
+require_once(dirname(__FILE__).'/../../config/config.inc.php');
+require_once(dirname(__FILE__).'/../../init.php');
+
+// 确保Context正确初始化
+Context::getContext()->shop = new Shop(Configuration::get('PS_SHOP_DEFAULT'));
+Context::getContext()->language = new Language(Configuration::get('PS_LANG_DEFAULT'));
+
 // 添加调试函数
 // function debug($message, $data = null) {
 //     $log = "[" . date('Y-m-d H:i:s') . "] " . $message;
@@ -76,13 +84,22 @@ try {
     debug("PrestaShop 环境加载完成");
 
     // SMTP 配置
+    // $smtpConfig = array(
+    //     'server' => 'smtp.exmail.qq.com',
+    //     'port' => 465,
+    //     'username' => 'jackie@minteche.com',
+    //     'password' => 'zzgky2KYXtvQsDHV',
+    //     'encryption' => 'ssl',
+    //     'from_name' => 'Jackie Test'
+    // );
+
     $smtpConfig = array(
-        'server' => 'smtp.exmail.qq.com',
-        'port' => 465,
-        'username' => 'jackie@minteche.com',
-        'password' => 'zzgky2KYXtvQsDHV',
-        'encryption' => 'ssl',
-        'from_name' => 'Jackie Test'
+        'server' => Configuration::get('PS_MAIL_SERVER'),
+        'port' => (int)Configuration::get('PS_MAIL_SMTP_PORT'),
+        'username' => Configuration::get('PS_MAIL_USER'),
+        'password' => Configuration::get('PS_MAIL_PASSWD'),
+        'encryption' => Configuration::get('PS_MAIL_SMTP_ENCRYPTION'),
+        'from_name' => Configuration::get('PS_SHOP_NAME')  // 使用商店名称作为发件人名称
     );
     
     debug("SMTP 配置信息", $smtpConfig);
@@ -159,26 +176,185 @@ try {
         mkdir($templatePath, 0755, true);
     }
 
-    $result = Mail::Send(
-        (int)Context::getContext()->language->id,
-        'test_email', // 模板名称
-        $subject,
-        array(
+    $templatePath = _PS_MODULE_DIR_ . 'emailtest/mails/test_email.html';
+    if (file_exists($templatePath)) {
+        debug("邮件模板存在: " . $templatePath);
+    } else {
+        debug("邮件模板不存在: " . $templatePath);
+    }
+
+    $templatePathTxt = _PS_MODULE_DIR_ . 'emailtest/mails/test_email.txt';
+    if (file_exists($templatePathTxt)) {
+        debug("邮件文本模板存在: " . $templatePathTxt);
+    } else {
+        debug("邮件文本模板不存在: " . $templatePathTxt);
+    }
+
+    // 复制一个已知可用的邮件模板
+    // $templateSource = _PS_MAIL_DIR_ . '/zh/preparation.html';
+    // $templateDest = _PS_MODULE_DIR_ . 'emailtest/mails/test_email.html';
+
+    // if (!file_exists($templateDest)) {
+    //     if (!is_dir(dirname($templateDest))) {
+    //         mkdir(dirname($templateDest), 0755, true);
+    //     }
+    //     copy($templateSource, $templateDest);
+    // }
+
+
+    // $result = Mail::Send(
+    //     (int)Context::getContext()->language->id,
+    //     'test_email', // 模板名称
+    //     $subject,
+    //     array(
+    //         '{message}' => $message,
+    //         '{email}' => $to
+    //     ),
+    //     $to,
+    //     null, // 收件人名称
+    //     $smtpConfig['username'], // 发件人邮箱
+    //     $smtpConfig['from_name'], // 发件人名称
+    //     null, // 附件
+    //     null, // mode
+    //     _PS_MODULE_DIR_ . 'emailtest/mails/', // 模板路径
+    //     false, // die
+    //     null, // id_shop
+    //     null, // bcc
+    //     null  // reply_to
+    // );
+
+    // if ($result === false) {
+    //     // $errors = Mail::getErrors(); // 获取 PrestaShop 的邮件错误
+    //     debug("Mail::Send 发送失败", Mail::l('邮件发送失败'));
+    // } else {
+    //     debug("Mail::Send 返回结果", $result);
+    // }
+
+    // try {
+    //     $result = Mail::Send(
+    //         (int)Context::getContext()->language->id,
+    //         'test_email', // 模板名称
+    //         $subject,
+    //         array(
+    //             '{message}' => $message,
+    //             '{email}' => $to
+    //         ),
+    //         $to,
+    //         null, // 收件人名称
+    //         $smtpConfig['username'], // 发件人邮箱
+    //         $smtpConfig['from_name'], // 发件人名称
+    //         null, // 附件
+    //         null, // mode
+    //         _PS_MODULE_DIR_ . 'emailtest/mails/', // 模板路径
+    //         false, // die
+    //         null, // id_shop
+    //         null, // bcc
+    //         null  // reply_to
+    //     );
+    
+    //     if ($result === false) {
+    //         debug("Mail::Send 发送失败", "未知错误");
+    //         $error = error_get_last();
+    //         debug("Mail::Send 发送失败", $error);
+    //     } else {
+    //         debug("Mail::Send 返回结果", $result);
+    //     }
+    // } catch (Exception $e) {
+    //     debug("Mail::Send 异常", array(
+    //         'message' => $e->getMessage(),
+    //         'file' => $e->getFile(),
+    //         'line' => $e->getLine(),
+    //         'trace' => $e->getTraceAsString()
+    //     ));
+    // }
+
+    try {
+        // 1. 确保完整的上下文初始化
+        $context = Context::getContext();
+        if (!isset($context->employee)) {
+            $context->employee = new Employee(1); // 使用ID为1的员工账号
+        }
+        if (!isset($context->shop)) {
+            $context->shop = new Shop(Configuration::get('PS_SHOP_DEFAULT'));
+        }
+        
+        // 2. 确保邮件配置正确加载
+        Mail::$configuration = array(
+            'PS_MAIL_METHOD' => Configuration::get('PS_MAIL_METHOD'),
+            'PS_MAIL_SERVER' => Configuration::get('PS_MAIL_SERVER'),
+            'PS_MAIL_SMTP_PORT' => Configuration::get('PS_MAIL_SMTP_PORT'),
+            'PS_MAIL_USER' => Configuration::get('PS_MAIL_USER'),
+            'PS_MAIL_PASSWD' => Configuration::get('PS_MAIL_PASSWD'),
+            'PS_MAIL_SMTP_ENCRYPTION' => Configuration::get('PS_MAIL_SMTP_ENCRYPTION'),
+            'PS_SHOP_EMAIL' => Configuration::get('PS_SHOP_EMAIL'),
+            'PS_SHOP_NAME' => Configuration::get('PS_SHOP_NAME')
+        );
+    
+        // 3. 准备邮件变量
+        $template_vars = array(
+            '{firstname}' => 'Test',
+            '{lastname}' => 'User',
+            '{email}' => $to,
             '{message}' => $message,
-            '{email}' => $to
-        ),
-        $to,
-        null, // 收件人名称
-        $smtpConfig['username'], // 发件人邮箱
-        $smtpConfig['from_name'], // 发件人名称
-        null, // 附件
-        null, // mode
-        _PS_MODULE_DIR_ . 'emailtest/mails/', // 模板路径
-        false, // die
-        null, // id_shop
-        null, // bcc
-        null  // reply_to
-    );
+            '{shop_name}' => Configuration::get('PS_SHOP_NAME'),
+            '{shop_url}' => $context->shop->getBaseURL(),
+            '{shop_logo}' => _PS_IMG_DIR_ . Configuration::get('PS_LOGO')
+        );
+    
+        // 4. 使用完整参数发送邮件
+        $result = Mail::Send(
+            (int)$context->language->id,  // 语言ID
+            'test_email',                 // 模板名称
+            $subject,                     // 主题
+            $template_vars,               // 模板变量
+            $to,                         // 收件人
+            null,                        // 收件人名称
+            Configuration::get('PS_SHOP_EMAIL'),  // 发件人
+            Configuration::get('PS_SHOP_NAME'),   // 发件人名称
+            null,                        // 附件
+            null,                        // mode
+            _PS_MODULE_DIR_ . 'emailtest/mails/',  // 模板目录
+            false,                       // die on error
+            $context->shop->id,          // shop ID
+            null,                        // BCC
+            null                         // reply to
+        );
+    
+        // 5. 添加详细的错误信息
+        if (!$result) {
+            debug("Mail::Send 发送失败", array(
+                'last_error' => error_get_last(),
+                'mail_errors' => Mail::$error,
+                'smtp_config' => Mail::$configuration,
+                'context' => array(
+                    'shop_id' => $context->shop->id,
+                    'lang_id' => $context->language->id,
+                    'employee_id' => $context->employee->id
+                )
+            ));
+        } else {
+            debug("邮件发送成功");
+        }
+    
+    } catch (Exception $e) {
+        debug("邮件发送异常", array(
+            'message' => $e->getMessage(),
+            'code' => $e->getCode(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+            'trace' => $e->getTraceAsString()
+        ));
+    }
+    
+    // 6. 添加更多系统信息调试
+    debug("系统环境信息", array(
+        'PS_VERSION' => _PS_VERSION_,
+        'PHP_VERSION' => PHP_VERSION,
+        'OPENSSL' => extension_loaded('openssl'),
+        'CURL' => extension_loaded('curl'),
+        'memory_limit' => ini_get('memory_limit'),
+        'max_execution_time' => ini_get('max_execution_time')
+    ));
     
     debug("Mail::Send 返回结果", $result);
 
