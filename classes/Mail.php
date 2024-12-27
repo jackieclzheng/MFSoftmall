@@ -140,6 +140,7 @@ class MailCore extends ObjectModel
 		if (!is_array($to) && !Validate::isEmail($to))
 		{
 			Tools::dieOrLog(Tools::displayError('Error: parameter "to" is corrupted'), $die);
+			var_dump("mail send1");
 			return false;
 		}
 
@@ -160,12 +161,14 @@ class MailCore extends ObjectModel
 		if (!Validate::isTplName($template))
 		{
 			Tools::dieOrLog(Tools::displayError('Error: invalid e-mail template'), $die);
+			var_dump("mail send2");
 			return false;
 		}
 
 		if (!Validate::isMailSubject($subject))
 		{
 			Tools::dieOrLog(Tools::displayError('Error: invalid e-mail subject'), $die);
+			var_dump("mail send3");
 			return false;
 		}
 
@@ -225,14 +228,18 @@ class MailCore extends ObjectModel
 			else
 				$connection = new Swift_Connection_NativeMail();
 
-			if (!$connection)
+			if (!$connection){
+				var_dump("mail send4");
 				return false;
+			}
+				
 			$swift = new Swift($connection, Configuration::get('PS_MAIL_DOMAIN', null, null, $id_shop));
 			/* Get templates content */
 			$iso = Language::getIsoById((int)$id_lang);
 			if (!$iso)
 			{
 				Tools::dieOrLog(Tools::displayError('Error - No ISO code for email'), $die);
+				var_dump("mail send5");
 				return false;
 			}
 			$iso_template = $iso.'/'.$template;
@@ -255,11 +262,13 @@ class MailCore extends ObjectModel
 			if (!file_exists($template_path.$iso_template.'.txt') && ($configuration['PS_MAIL_TYPE'] == Mail::TYPE_BOTH || $configuration['PS_MAIL_TYPE'] == Mail::TYPE_TEXT))
 			{
 				Tools::dieOrLog(Tools::displayError('Error - The following e-mail template is missing:').' '.$template_path.$iso_template.'.txt', $die);
+				var_dump("mail send6");
 				return false;
 			}
 			elseif (!file_exists($template_path.$iso_template.'.html') && ($configuration['PS_MAIL_TYPE'] == Mail::TYPE_BOTH || $configuration['PS_MAIL_TYPE'] == Mail::TYPE_HTML))
 			{
 				Tools::dieOrLog(Tools::displayError('Error - The following e-mail template is missing:').' '.$template_path.$iso_template.'.html', $die);
+				var_dump("mail send7");
 				return false;
 			}
 			$template_html = file_get_contents($template_path.$iso_template.'.html');
@@ -274,6 +283,7 @@ class MailCore extends ObjectModel
 			else
 			{
 				Tools::dieOrLog(Tools::displayError('Error - The language file is missing for:').' '.$iso, $die);
+				var_dump("mail send8");
 				return false;
 			}
 
@@ -348,10 +358,12 @@ class MailCore extends ObjectModel
 					$mail->add();
 				}
 			}
-
+			var_dump("mail send10");
+			die("mail send10");
 			return $send;
 		}
 		catch (Swift_Exception $e) {
+			var_dump("mail send9");
 			return false;
 		}
 	}
