@@ -116,7 +116,8 @@ try {
 
     $to = '274175813@qq.com';
     // $subject = '测试邮件 - ' . date('Y-m-d H:i:s');
-    $subject = '测试邮件 - 1225';
+    // $subject = '测试邮件 - 1225';
+    $subject = '测试邮件 - 1228';
     $message = '这是一封测试邮件 ' . date('Y-m-d H:i:s');
     
     debug("准备发送邮件", array(
@@ -170,20 +171,21 @@ try {
     // ));
 
     // 确保邮件模板目录存在
-    $templatePath = _PS_MODULE_DIR_ . 'emailtest/mails/';
-    if (!is_dir($templatePath)) {
-        debug("创建邮件模板目录");
-        mkdir($templatePath, 0755, true);
-    }
+    // $templatePath = _PS_MODULE_DIR_ . 'emailtest/mails/';
+    // $templatePath = _PS_MODULE_DIR_ . 'emailtest/mails/zh/';
+    // if (!is_dir($templatePath)) {
+    //     debug("创建邮件模板目录");
+    //     mkdir($templatePath, 0755, true);
+    // }
 
-    $templatePath = _PS_MODULE_DIR_ . 'emailtest/mails/test_email.html';
+    $templatePath = _PS_MODULE_DIR_ . 'emailtest/mails/zh/test_email.html';
     if (file_exists($templatePath)) {
         debug("邮件模板存在: " . $templatePath);
     } else {
         debug("邮件模板不存在: " . $templatePath);
     }
 
-    $templatePathTxt = _PS_MODULE_DIR_ . 'emailtest/mails/test_email.txt';
+    $templatePathTxt = _PS_MODULE_DIR_ . 'emailtest/mails/zh/test_email.txt';
     if (file_exists($templatePathTxt)) {
         debug("邮件文本模板存在: " . $templatePathTxt);
     } else {
@@ -232,7 +234,8 @@ try {
 
     try {
         $result = Mail::Send(
-            (int)Context::getContext()->language->id,
+            // (int)Context::getContext()->language->id,
+            3,
             'test_email', // 模板名称
             $subject,
             array(
@@ -246,6 +249,7 @@ try {
             null, // 附件
             null, // mode
             _PS_MODULE_DIR_ . 'emailtest/mails/', // 模板路径
+            // _PS_MODULE_DIR_ . 'emailtest/mails/zh/', // 模板路径
             false, // die
             null, // id_shop
             null, // bcc

@@ -259,6 +259,12 @@ class MailCore extends ObjectModel
 				$template_path = $theme_path.'mails/';
 				$override_mail  = true;
 			}
+			var_dump($template_path.$iso_template.'.txt');
+			var_dump($configuration['PS_MAIL_TYPE']);
+			var_dump(Mail::TYPE_BOTH);
+			var_dump($configuration['PS_MAIL_TYPE']);
+			var_dump(Mail::TYPE_TEXT);
+			
 			if (!file_exists($template_path.$iso_template.'.txt') && ($configuration['PS_MAIL_TYPE'] == Mail::TYPE_BOTH || $configuration['PS_MAIL_TYPE'] == Mail::TYPE_TEXT))
 			{
 				Tools::dieOrLog(Tools::displayError('Error - The following e-mail template is missing:').' '.$template_path.$iso_template.'.txt', $die);
