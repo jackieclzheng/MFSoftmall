@@ -359,7 +359,7 @@ class MailCore extends ObjectModel
 				}
 			}
 			var_dump("mail send10");
-			die("mail send10");
+			// die("mail send10");
 			return $send;
 		}
 		catch (Swift_Exception $e) {

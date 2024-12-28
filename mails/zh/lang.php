@@ -30,6 +30,7 @@ $_LANGMAIL['Stock coverage'] = '库存范围';
 $_LANGMAIL['Referral Program'] = '推荐方案';
 $_LANGMAIL['Congratulations!'] = '恭喜！';
 $_LANGMAIL['%1$s sent you a link to %2$s'] = '%1$s 发给您一个链接到 %2$s';
-
+$_LANGMAIL['Processing in progress'] = '订单正在处理中';
+$_LANGMAIL['Payment accepted'] = '付款已确认';
 
 return $_LANGMAIL;
