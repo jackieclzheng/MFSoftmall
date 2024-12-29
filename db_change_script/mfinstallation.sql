@@ -22788,8 +22788,10 @@ CREATE TABLE `ps_order_state_lang` (
 
 INSERT INTO `ps_order_state_lang` VALUES
 ('1','1','Awaiting check payment','cheque'),
-('2','1','Payment accepted','payment'),
-('3','1','Processing in progress','preparation'),
+-- ('2','1','Payment accepted','payment'),
+('2','1','付款成功','payment'),
+-- ('3','1','Processing in progress','preparation'),
+('3','1','待付款','preparation'),
 ('4','1','Shipped','shipped'),
 ('5','1','Delivered',''),
 ('6','1','Canceled','order_canceled'),

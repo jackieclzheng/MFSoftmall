@@ -117,7 +117,7 @@ try {
     $to = '274175813@qq.com';
     // $subject = '测试邮件 - ' . date('Y-m-d H:i:s');
     // $subject = '测试邮件 - 1225';
-    $subject = '测试邮件 - 1228';
+    $subject = '测试邮件 - 12282 给郑思石演示';
     $message = '这是一封测试邮件 ' . date('Y-m-d H:i:s');
     
     debug("准备发送邮件", array(
