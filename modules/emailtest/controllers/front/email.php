@@ -5,17 +5,16 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
     {
         parent::initContent();
 
-        // 处理表单提交
         if (Tools::isSubmit('submitEmailTest')) {
             $email = Tools::getValue('email');
             $subject = Tools::getValue('subject');
             $message = Tools::getValue('message');
 
             if (Validate::isEmail($email) && !empty($subject) && !empty($message)) {
-                // 发送电子邮件
+                // 修改这里使用 test_email 模板
                 $result = Mail::Send(
                     (int)Configuration::get('PS_LANG_DEFAULT'),
-                    'emailtest_template', // 邮件模板名，无需扩展名
+                    'test_email', // 对应 mails/zh/test_email.html
                     $subject,
                     array(
                         '{message}' => $message,
@@ -26,19 +25,17 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
                     null,
                     null,
                     null,
-                    _PS_MODULE_DIR_ . 'emailtest/mails/'
+                    dirname(__FILE__).'/../../mails/'
                 );
-
+                
                 if ($result) {
-                    $this->context->smarty->assign('confirmation', '邮件发送成功！');
+                    $this->success[] = $this->l('邮件发送成功！');
                 } else {
-                    $this->context->smarty->assign('error', '邮件发送失败，请重试。');
+                    $this->errors[] = $this->l('邮件发送失败。');
                 }
-            } else {
-                $this->context->smarty->assign('error', '请填写所有必填项并确保电子邮件格式正确。');
             }
         }
-
-        $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
+        
+        // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
     }
 }
