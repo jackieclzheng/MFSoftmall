@@ -381,7 +381,14 @@ class OrderHistoryCore extends ObjectModel
 			return false;
 
 		$result = Db::getInstance()->getRow('
-			SELECT osl.`template`, c.`lastname`, c.`firstname`, osl.`name` AS osname, c.`email`, os.`module_name`, os.`id_order_state`, os.`pdf_invoice`, os.`pdf_delivery`
+			SELECT osl.`template`, c.`lastname`, c.`firstname`, 
+			COALESCE(
+				(SELECT name FROM `'._DB_PREFIX_.'order_state_lang` 
+				 WHERE id_order_state = os.`id_order_state` 
+				 AND id_lang = (SELECT id_lang FROM `'._DB_PREFIX_.'lang` WHERE iso_code = "zh")),
+				osl.`name`
+			) AS osname,
+			c.`email`, os.`module_name`, os.`id_order_state`, os.`pdf_invoice`, os.`pdf_delivery`
 			FROM `'._DB_PREFIX_.'order_history` oh
 				LEFT JOIN `'._DB_PREFIX_.'orders` o ON oh.`id_order` = o.`id_order`
 				LEFT JOIN `'._DB_PREFIX_.'customer` c ON o.`id_customer` = c.`id_customer`
