@@ -392,7 +392,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$id_address_invoice = 1; // 发票地址ID
 		$id_address_delivery = 1; // 送货地址ID
 		$id_currency = 1; // 货币ID
-		$id_lang = 1; // 语言ID
+		// $id_lang = 1; // 语言ID
+		$id_lang = $context->language->id ?: Configuration::get('PS_LANG_DEFAULT');
 
 		// var_dump("payment order context");
 
@@ -1450,7 +1451,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// 设置语言ID
 		$id_lang = 1; // 或者根据需要从 $this->context 或其他位置获取
-
+		
 		// 构建查询
 		$sql = new DbQuery();
 
