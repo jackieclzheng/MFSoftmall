@@ -410,7 +410,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$id_address_invoice = 1; // 发票地址ID
 		$id_address_delivery = 1; // 送货地址ID
 		$id_currency = 1; // 货币ID
-		$id_lang = 1; // 语言ID
+		$id_lang = $context->language->id ?: Configuration::get('PS_LANG_DEFAULT');
+		// $id_lang = 1; // 语言ID
 
 		// var_dump("payment order context");
 

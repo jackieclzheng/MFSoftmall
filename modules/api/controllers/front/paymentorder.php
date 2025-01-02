@@ -209,6 +209,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump("this context id lang");
 		// var_dump($this->context->cart->id_lang);
 		var_dump($this->context->language->id);
+
 		// die;
 
 		// $this->context->cart = new Cart($id_cart);
