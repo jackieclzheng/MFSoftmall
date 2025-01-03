@@ -236,7 +236,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		var_dump("validate order function01");
 
-		$this->context->language = new Language($this->context->cart->id_lang);
+		// $this->context->language = new Language($this->context->cart->id_lang);
 		var_dump("validate order function02");
 
 		$host = $_SERVER['HTTP_HOST'];
@@ -410,8 +410,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$id_address_invoice = 1; // 发票地址ID
 		$id_address_delivery = 1; // 送货地址ID
 		$id_currency = 1; // 货币ID
-		$id_lang = $context->language->id ?: Configuration::get('PS_LANG_DEFAULT');
+		// $id_lang = $context->language->id ?: Configuration::get('PS_LANG_DEFAULT');
+		$id_lang = $this->context->language->id;
 		// $id_lang = 1; // 语言ID
+		var_dump($id_lang);
+		// die;
 
 		// var_dump("payment order context");
 
