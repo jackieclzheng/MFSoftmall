@@ -45,7 +45,8 @@ class EmailTest extends Module
     {
         $this->context->smarty->assign(array(
             'module_dir' => $this->_path,
+            'emailtest_link' => $this->context->link->getModuleLink('emailtest', 'email')
         ));
-        return $this->display(__FILE__, 'views/templates/hook/displayHome.tpl');
+        return $this->display(__FILE__, 'views/templates/front/email.tpl');
     }
 }
