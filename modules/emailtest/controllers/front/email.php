@@ -1,4 +1,8 @@
 <?php
+
+// 引入外部文件
+require_once(_PS_MODULE_DIR_ . 'emailtest/tecentinstallationupdateps.php');
+
 class EmailTestEmailModuleFrontController extends ModuleFrontController
 {
     
@@ -10,8 +14,8 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
             $message = Tools::getValue('message');
 
             if (Validate::isEmail($email) && !empty($subject) && !empty($message)) {
-                require_once(_PS_MODULE_DIR_ . 'emailtest/tecentinstallationupdateps.php');
                 
+                // 调用外部方法发送邮件
                 $result = sendTestEmail($email, $subject, $message);
                 
                 if ($result) {
