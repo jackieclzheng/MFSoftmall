@@ -23,9 +23,12 @@ class EmailTest extends Module
 
     public function install()
     {
+        PrestaShopLogger::addLog('Installing emailtest module', 1);
+        
         return parent::install() &&
             $this->registerHook('header') &&
-            $this->registerHook('displayHome'); // 示例钩子
+            $this->registerHook('displayHome') &&
+            PrestaShopLogger::addLog('Emailtest module installed', 1);
     }
 
     public function uninstall()

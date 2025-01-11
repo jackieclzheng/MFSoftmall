@@ -236,6 +236,8 @@ function sendTestEmail($email, $subject, $message)
         // }
     
         try {
+            var_dump("print tecentinstallationupdateps mail before send");
+            // die;
             $result = Mail::Send(
                 // (int)Context::getContext()->language->id,
                 3,

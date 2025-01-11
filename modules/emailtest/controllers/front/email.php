@@ -5,6 +5,22 @@ require_once(_PS_MODULE_DIR_ . 'emailtest/tecentinstallationupdateps.php');
 
 class EmailTestEmailModuleFrontController extends ModuleFrontController
 {
+    public function __construct()
+    {
+        var_dump("email test construct");
+        // die;
+
+        parent::__construct();
+        // 添加构造函数调试
+        PrestaShopLogger::addLog('EmailTest controller constructed', 1);
+    }
+
+    public function init()
+    {
+        parent::init();
+        // 添加初始化调试
+        PrestaShopLogger::addLog('EmailTest init called', 1);
+    }
     
     public function postProcess()
     {
@@ -17,7 +33,9 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
                 
                 // 调用外部方法发送邮件
                 $result = sendTestEmail($email, $subject, $message);
-                
+                var_dump("print send test end");
+                // die;
+
                 if ($result) {
                     $this->success[] = $this->l('邮件发送成功！');
                 } else {
@@ -29,7 +47,16 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
 
     public function initContent()
     {
+        // 添加详细日志
+        PrestaShopLogger::addLog('EmailTest initContent start', 1);
+        
         parent::initContent();
+        
+        // 写入系统日志
+        error_log('EmailTest initContent executed', 0);
+        
         $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
+        
+        PrestaShopLogger::addLog('EmailTest template set', 1);
     }
 }
