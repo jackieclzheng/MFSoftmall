@@ -9,11 +9,11 @@ $module = Module::getInstanceByName('emailtest');
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// 检查模块是否已存在
-if (Module::isInstalled('emailtest')) {
-    echo "Module already installed. Uninstalling first...\n";
-    $module->uninstall();
-}
+// // 检查模块是否已存在
+// if (Module::isInstalled('emailtest')) {
+//     echo "Module already installed. Uninstalling first...\n";
+//     $module->uninstall();
+// }
 
 // 安装模块
 if ($module->install()) {

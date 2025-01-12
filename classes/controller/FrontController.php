@@ -312,6 +312,8 @@ class FrontControllerCore extends Controller
 		// echo("front controller go");
 		// echo("</br>");
 		// echo(_PS_THEME_DIR_);
+		// var_dump("module name");
+		// var_dump($module_name);
 		// die;
 		$this->context->smarty->assign(Meta::getMetaTags($this->context->language->id, $page_name));
 		$this->context->smarty->assign('request_uri', Tools::safeOutput(urldecode($_SERVER['REQUEST_URI'])));
@@ -383,6 +385,8 @@ class FrontControllerCore extends Controller
 		// echo(_THEME_NAME_);
 		// echo($protocol_content.Tools::getHttpHost().__PS_BASE_URI__.(!Configuration::get('PS_REWRITING_SETTINGS') ? 'index.php' : ''));
 		// echo("</br>");
+		// var_dump("_MODULE_DIR_");
+		// var_dump(_MODULE_DIR_);
 		// die;
 		// $this->context->smarty->assign('themename', _THEME_NAME_);
 		$this->context->smarty->assign(array(

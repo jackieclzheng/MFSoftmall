@@ -1,13 +1,15 @@
 <?php
 
 // 引入外部文件
-require_once(_PS_MODULE_DIR_ . 'emailtest/tecentinstallationupdateps.php');
+// require_once(_PS_MODULE_DIR_ . 'emailtest/tecentinstallationupdateps.php');
 
 class EmailTestEmailModuleFrontController extends ModuleFrontController
 {
     public function __construct()
     {
-        var_dump("email test construct");
+        // var_dump("email test construct");
+        // var_dump(get_class($this)); // 输出当前控制器的类名
+
         // die;
 
         parent::__construct();
@@ -55,7 +57,8 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
         // 写入系统日志
         error_log('EmailTest initContent executed', 0);
         
-        $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
+        // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
+        $this->setTemplate('email.tpl');
         
         PrestaShopLogger::addLog('EmailTest template set', 1);
     }
