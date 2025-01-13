@@ -25,6 +25,6 @@
 */
 
 require(dirname(__FILE__).'/config/config.inc.php');
-// echo("index");
+// echo("index1");
 // die;
 Dispatcher::getInstance()->dispatch();

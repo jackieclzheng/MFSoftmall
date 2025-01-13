@@ -257,6 +257,9 @@ class DispatcherCore
 	{
 		$controller_class = '';
 
+		// var_dump("dispatcher dispatch");
+		// die;
+
 		// Get current controller
 		$this->getController();
 		if (!$this->controller)
@@ -284,10 +287,22 @@ class DispatcherCore
 			// Dispatch module controller for front office
 			case self::FC_MODULE :
 				$module_name = Validate::isModuleName(Tools::getValue('module')) ? Tools::getValue('module') : '';
+				// var_dump($module_name);
 				$module = Module::getInstanceByName($module_name);
+				// var_dump("module");
+				// var_dump($module);
+				// var_dump("PageNotFoundController");
+				// die;
 				$controller_class = 'PageNotFoundController';
+				// var_dump(Validate::isLoadedObject($module));
+				// var_dump($module->active);
+				// die;
 				if (Validate::isLoadedObject($module) && $module->active)
+				// if (Validate::isLoadedObject($module))
 				{
+					// var_dump("module if");
+					// var_dump($module);
+					// die;
 					$controllers = Dispatcher::getControllers(_PS_MODULE_DIR_.$module_name.'/controllers/front/');
 					if (isset($controllers[strtolower($this->controller)]))
 					{
@@ -295,6 +310,8 @@ class DispatcherCore
 						$controller_class = $module_name.$this->controller.'ModuleFrontController';
 					}
 				}
+				// var_dump("dispatch before break");
+				// die;
 				$params_hook_action_dispatcher = array('controller_type' => self::FC_FRONT, 'controller_class' => $controller_class, 'is_module' => 1);
 			break;
 

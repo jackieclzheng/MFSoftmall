@@ -111,6 +111,9 @@ class PageNotFoundControllerCore extends FrontController
 
 		parent::initContent();
 
+		// var_dump("page not found");
+		// die;
+
 		$this->setTemplate(_PS_THEME_DIR_.'404.tpl');
 	}
 

@@ -17,6 +17,7 @@ class EmailTest extends Module
 
         $this->displayName = $this->l('Email Test');
         $this->description = $this->l('一个测试发送电子邮件的模块。');
+        $this->active = 1;
 
         $this->ps_versions_compliancy = array('min' => '1.7', 'max' => _PS_VERSION_);
     }
