@@ -289,6 +289,35 @@ class DispatcherCore
 				$module_name = Validate::isModuleName(Tools::getValue('module')) ? Tools::getValue('module') : '';
 				// var_dump($module_name);
 				$module = Module::getInstanceByName($module_name);
+
+
+				// 规范化控制器名称
+				// $this->controller = str_replace('controller', '', strtolower($this->controller));
+				// $this->controller = ucfirst($this->controller);  // 首字母大写
+				
+				// // 获取控制器列表
+				$controllers = Dispatcher::getControllers(_PS_MODULE_DIR_.$module_name.'/controllers/front/');
+
+
+				// 添加调试信息
+				// var_dump([
+				// 	'module_name' => $module_name,
+				// 	'controller' => $this->controller,
+				// 	'controller_lower' => strtolower($this->controller),
+				// 	'controllers_array' => $controllers,
+				// 	'module_dir' => _PS_MODULE_DIR_.$module_name.'/controllers/front/',
+				// 	'file_exists' => file_exists(_PS_MODULE_DIR_.$module_name.'/controllers/front/'.$this->controller.'.php')
+				// ]);
+				
+				// // 检查控制器文件是否存在
+				// PrestaShopLogger::addLog(sprintf(
+				// 	'Controller file check: path=%s, exists=%s',
+				// 	_PS_MODULE_DIR_.$module_name.'/controllers/front/'.$this->controller.'.php',
+				// 	file_exists(_PS_MODULE_DIR_.$module_name.'/controllers/front/'.$this->controller.'.php') ? 'yes' : 'no'
+				// ), 1);
+
+				// die;
+
 				// var_dump("module");
 				// var_dump($module);
 				// var_dump("PageNotFoundController");
@@ -302,13 +331,20 @@ class DispatcherCore
 				{
 					// var_dump("module if");
 					// var_dump($module);
+					// var_dump($controllers[strtolower($this->controller)]);
 					// die;
 					$controllers = Dispatcher::getControllers(_PS_MODULE_DIR_.$module_name.'/controllers/front/');
+					// var_dump($controllers[strtolower($this->controller)]);
+					// die;
 					if (isset($controllers[strtolower($this->controller)]))
 					{
+						// var_dump("module if2");
+						// die;
 						include_once(_PS_MODULE_DIR_.$module_name.'/controllers/front/'.$this->controller.'.php');
 						$controller_class = $module_name.$this->controller.'ModuleFrontController';
 					}
+					// var_dump("dispatch before break break");
+					// die;
 				}
 				// var_dump("dispatch before break");
 				// die;
@@ -816,6 +852,10 @@ class DispatcherCore
 		if (!is_array($dirs))
 			$dirs = array($dirs);
 
+		// var_dump("get controller dirs");
+		// var_dump($dirs);
+		// die;
+
 		$controllers = array();
 		foreach ($dirs as $dir)
 			$controllers = array_merge($controllers, Dispatcher::getControllersInDirectory($dir));
@@ -875,6 +915,8 @@ class DispatcherCore
 
 		$controllers = array();
 		$controller_files = scandir($dir);
+		// var_dump("controller_files");
+		// var_dump($controller_files);
 		foreach ($controller_files as $controller_filename)
 		{
 			if ($controller_filename[0] != '.')
@@ -884,11 +926,14 @@ class DispatcherCore
 				elseif ($controller_filename != 'index.php')
 				{
 					$key = str_replace(array('controller.php', '.php'), '', strtolower($controller_filename));
+					// var_dump("key");
+					// var_dump($key);
 					$controllers[$key] = basename($controller_filename, '.php');
 				}
 			}
 		}
-
+		// var_dump("controllers end");
+		// var_dump($controllers);
 		return $controllers;
 	}
 }

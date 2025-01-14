@@ -3,6 +3,7 @@
 // 引入外部文件
 // require_once(_PS_MODULE_DIR_ . 'emailtest/tecentinstallationupdateps.php');
 
+// class EmailTestEmailControllerModuleFrontController extends ModuleFrontController
 class EmailTestEmailModuleFrontController extends ModuleFrontController
 {
     public function __construct()
