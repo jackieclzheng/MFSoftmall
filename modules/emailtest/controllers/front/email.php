@@ -57,9 +57,12 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
         
         // 写入系统日志
         error_log('EmailTest initContent executed', 0);
-        
+        PrestaShopLogger::addLog('Email template path: ' . _PS_MODULE_DIR_ . 'emailtest/views/templates/front/email.tpl', 1);
+
         // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
-        $this->setTemplate('email.tpl');
+        // $this->setTemplate('email.tpl');
+        $this->setTemplate(_PS_MODULE_DIR_ . '/emailtest/views/templates/front/email.tpl');
+
         
         PrestaShopLogger::addLog('EmailTest template set', 1);
     }
