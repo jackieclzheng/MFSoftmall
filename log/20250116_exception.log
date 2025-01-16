@@ -1,0 +1,5 @@
+*ERROR* 	2025/01/16 - 01:00:31: Template '/Users/jackiezheng/mamppro/modules//emailtest/views/templates/front/email.tpl' not found at line 76 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2025/01/16 - 01:00:31: Template '/Users/jackiezheng/mamppro/modules//emailtest/views/templates/front/email.tpl' not found at line 76 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2025/01/16 - 01:01:33: Template '/Users/jackiezheng/mamppro/modules/emailtest/views/templates/front/email.tpl' not found at line 76 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2025/01/16 - 01:50:57: Template '/Users/jackiezheng/mamppro/modules/emailtest/views/templates/front/email.tpl' not found at line 80 in file classes/controller/ModuleFrontController.php
+*ERROR* 	2025/01/16 - 01:53:02: Template '/Users/jackiezheng/mamppro/modules/emailtest/views/templates/front/email.tpl' not found at line 80 in file classes/controller/ModuleFrontController.php

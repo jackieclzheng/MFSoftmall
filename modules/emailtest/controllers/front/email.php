@@ -18,6 +18,46 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
         PrestaShopLogger::addLog('EmailTest controller constructed', 1);
     }
 
+    // public function getProcess()
+    // {
+    //         // 获取表单数据
+    //         // $formData = array(
+    //         //     'email' => Tools::getValue('email'),
+    //         //     'subject' => Tools::getValue('subject'),
+    //         //     'message' => Tools::getValue('message')
+    //         // );
+            
+    //         // 验证数据
+    //         $errors = array();
+    //         if (!Validate::isEmail($formData['email'])) {
+    //             $errors[] = $this->l('邮箱格式不正确');
+    //         }
+    //         if (empty($formData['subject'])) {
+    //             $errors[] = $this->l('主题不能为空');
+    //         }
+    //         if (empty($formData['message'])) {
+    //             $errors[] = $this->l('消息内容不能为空');
+    //         }
+
+    //         $result = sendTestEmail($email, $subject, $message);
+    //                     var_dump("print send test end");
+    //                     // die;
+
+    //                     if ($result) {
+    //                         $this->success[] = $this->l('邮件发送成功！');
+    //                     } else {
+    //                         $this->errors[] = $this->l('邮件发送失败。');
+    //                     }
+
+    //         $this->setTemplate('email.tpl');
+            
+    //         // return array(
+    //         //     'data' => $formData,
+    //         //     'errors' => $errors,
+    //         //     'isValid' => empty($errors)
+    //         // );
+    // }
+
     public function init()
     {
         parent::init();
@@ -61,9 +101,30 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
 
         // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
         // $this->setTemplate('email.tpl');
-        $this->setTemplate(_PS_MODULE_DIR_ . '/emailtest/views/templates/front/email.tpl');
+        // $this->setTemplate(_PS_MODULE_DIR_ . 'emailtest/views/templates/front/email.tpl');
 
         
         PrestaShopLogger::addLog('EmailTest template set', 1);
+    }
+
+    public function display()
+    {
+        // 设置默认模板
+        // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
+        $this->setTemplate('email.tpl');
+        
+        // 分配模板变量
+        $this->context->smarty->assign([
+            // 'emailtest_title' => $this->l('发送电子邮件'),
+            'errors' => $this->errors,
+            // 'success' => $this->success,
+            'email_link' => $this->context->link->getModuleLink('emailtest', 'email')
+        ]);
+        
+        // 调试日志
+        PrestaShopLogger::addLog('Template display called', 1);
+        
+        // 返回父类渲染
+        return parent::display();
     }
 }

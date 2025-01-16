@@ -70,6 +70,10 @@ class ModuleFrontControllerCore extends FrontController
 	{
 		// var_dump("template");
 		// var_dump($template);
+		// var_dump("path");
+		// var_dump($path);
+		// var_dump("get template");
+		// var_dump($this->getTemplatePath($template));
 		// die;	
 		
 		if (!$path = $this->getTemplatePath($template))
