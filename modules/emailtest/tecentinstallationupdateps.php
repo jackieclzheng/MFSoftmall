@@ -120,8 +120,8 @@ function sendTestEmail($email, $subject, $message)
         $to = '274175813@qq.com';
         // $subject = '测试邮件 - ' . date('Y-m-d H:i:s');
         // $subject = '测试邮件 - 1225';
-        $subject = '测试邮件 - 12282 给郑思石演示';
-        $message = '这是一封测试邮件 ' . date('Y-m-d H:i:s');
+        $subject = '测试邮件 - 250117 自定义模块整体测试';
+        $message = '这是一封自定义模块测试邮件 ' . date('Y-m-d H:i:s');
         
         debug("准备发送邮件", array(
             'to' => $to,
