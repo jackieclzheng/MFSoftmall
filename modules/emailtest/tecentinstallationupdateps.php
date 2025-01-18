@@ -8,13 +8,13 @@
  */
 
 // 首先定义 PrestaShop 根目录
-$dir = dirname(__FILE__);
-while (!file_exists($dir.'/config/config.inc.php')) {
-    if (dirname($dir) == $dir) {
-        die('PrestaShop 配置文件未找到');
-    }
-    $dir = dirname($dir);
-}
+// $dir = dirname(__FILE__);
+// while (!file_exists($dir.'/config/config.inc.php')) {
+//     if (dirname($dir) == $dir) {
+//         die('PrestaShop 配置文件未找到');
+//     }
+//     $dir = dirname($dir);
+// }
 
 // 添加调试函数
 // function debug($message, $data = null) {
@@ -27,20 +27,20 @@ while (!file_exists($dir.'/config/config.inc.php')) {
 //     file_put_contents(dirname(__FILE__) . '/mail_debug.log', $log . "\n", FILE_APPEND);
 // }
 
-debug("开始执行邮件发送测试...");
-debug("PrestaShop 根目录: " . $dir);
+// debug("开始执行邮件发送测试...");
+// debug("PrestaShop 根目录: " . $dir);
 
 // 加载 PrestaShop 环境
-require_once($dir.'/config/config.inc.php');
-require_once($dir.'/init.php');
+// require_once($dir.'/config/config.inc.php');
+// require_once($dir.'/init.php');
 
-// 在脚本开始处添加
-require_once(dirname(__FILE__).'/../../config/config.inc.php');
-require_once(dirname(__FILE__).'/../../init.php');
+// // 在脚本开始处添加
+// require_once(dirname(__FILE__).'/../../config/config.inc.php');
+// require_once(dirname(__FILE__).'/../../init.php');
 
-// 确保Context正确初始化
-Context::getContext()->shop = new Shop(Configuration::get('PS_SHOP_DEFAULT'));
-Context::getContext()->language = new Language(Configuration::get('PS_LANG_DEFAULT'));
+// // 确保Context正确初始化
+// Context::getContext()->shop = new Shop(Configuration::get('PS_SHOP_DEFAULT'));
+// Context::getContext()->language = new Language(Configuration::get('PS_LANG_DEFAULT'));
 
 // 添加调试函数
 // function debug($message, $data = null) {
@@ -77,12 +77,12 @@ function debug($message, $data = null) {
 
 function sendTestEmail($email, $subject, $message) 
 {
-    ob_start();
+    // ob_start();
     try {
-        debug("开始执行邮件发送测试...");
+        // debug("开始执行邮件发送测试...");
         
-        include_once(_PS_CONFIG_DIR_.'config.inc.php');
-        include_once(_PS_ROOT_DIR_.'/init.php');
+        // include_once(_PS_CONFIG_DIR_.'config.inc.php');
+        // include_once(_PS_ROOT_DIR_.'/init.php');
         
         debug("PrestaShop 环境加载完成");
     
@@ -120,8 +120,8 @@ function sendTestEmail($email, $subject, $message)
         $to = '274175813@qq.com';
         // $subject = '测试邮件 - ' . date('Y-m-d H:i:s');
         // $subject = '测试邮件 - 1225';
-        $subject = '测试邮件 - 250117 自定义模块整体测试';
-        $message = '这是一封自定义模块测试邮件 ' . date('Y-m-d H:i:s');
+        $subject = '测试邮件 - 250118 自定义模块整体测试';
+        $message = '这是一封自定义模块测试邮件 Jackie Zheng update' . date('Y-m-d H:i:s');
         
         debug("准备发送邮件", array(
             'to' => $to,

@@ -79,11 +79,17 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
                 var_dump("print send test end");
                 // die;
 
-                if ($result) {
-                    $this->success[] = $this->l('邮件发送成功！');
-                } else {
-                    $this->errors[] = $this->l('邮件发送失败。');
-                }
+                // if ($result) {
+                //     $this->success[] = $this->l('邮件发送成功！');
+                // } else {
+                //     $this->errors[] = $this->l('邮件发送失败。');
+                // }
+
+                // if ($result) {
+                //     $this->success[] = $this->trans('邮件发送成功！', [], 'Modules.Emailtest.Shop');
+                // } else {
+                //     $this->errors[] = $this->trans('邮件发送失败。', [], 'Modules.Emailtest.Shop');
+                // }
             }
         }
     }
@@ -112,6 +118,7 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
         // 设置默认模板
         // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
         $this->setTemplate('email.tpl');
+        // $this->setTemplate('email2.tpl');
         
         // 分配模板变量
         $this->context->smarty->assign([
