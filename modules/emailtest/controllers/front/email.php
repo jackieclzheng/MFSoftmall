@@ -76,7 +76,7 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
                 
                 // 调用外部方法发送邮件
                 $result = sendTestEmail($email, $subject, $message);
-                var_dump("print send test end");
+                // var_dump("print send test end");
                 // die;
 
                 // if ($result) {
@@ -115,10 +115,6 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
 
     public function display()
     {
-        // 设置默认模板
-        // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
-        $this->setTemplate('email.tpl');
-        // $this->setTemplate('email2.tpl');
         
         // 分配模板变量
         $this->context->smarty->assign([
@@ -127,6 +123,14 @@ class EmailTestEmailModuleFrontController extends ModuleFrontController
             // 'success' => $this->success,
             'email_link' => $this->context->link->getModuleLink('emailtest', 'email')
         ]);
+        
+        
+        // 设置默认模板
+        // $this->setTemplate('module:emailtest/views/templates/front/email.tpl');
+        $this->setTemplate('email.tpl');
+        // $this->setTemplate('email2.tpl');
+        
+        
         
         // 调试日志
         PrestaShopLogger::addLog('Template display called', 1);

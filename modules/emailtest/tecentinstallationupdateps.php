@@ -84,7 +84,7 @@ function sendTestEmail($email, $subject, $message)
         // include_once(_PS_CONFIG_DIR_.'config.inc.php');
         // include_once(_PS_ROOT_DIR_.'/init.php');
         
-        debug("PrestaShop 环境加载完成");
+        // debug("PrestaShop 环境加载完成");
     
         // SMTP 配置
         // $smtpConfig = array(
@@ -105,7 +105,7 @@ function sendTestEmail($email, $subject, $message)
             'from_name' => Configuration::get('PS_SHOP_NAME')  // 使用商店名称作为发件人名称
         );
         
-        debug("SMTP 配置信息", $smtpConfig);
+        // debug("SMTP 配置信息", $smtpConfig);
     
         // 设置 PrestaShop 邮件配置
         // Configuration::updateValue('PS_MAIL_METHOD', 2); // 使用 SMTP
@@ -115,22 +115,22 @@ function sendTestEmail($email, $subject, $message)
         // Configuration::updateValue('PS_MAIL_PASSWD', $smtpConfig['password']);
         // Configuration::updateValue('PS_MAIL_SMTP_ENCRYPTION', $smtpConfig['encryption']);
         
-        debug("PrestaShop 邮件配置已更新");
+        // debug("PrestaShop 邮件配置已更新");
     
         $to = '274175813@qq.com';
         // $subject = '测试邮件 - ' . date('Y-m-d H:i:s');
         // $subject = '测试邮件 - 1225';
-        $subject = '测试邮件 - 250118 自定义模块整体测试';
-        $message = '这是一封自定义模块测试邮件 Jackie Zheng update' . date('Y-m-d H:i:s');
+        $subject = '测试邮件 - 250119 自定义模块整体测试';
+        $message = '这是一封自定义模块测试邮件 Jackie Zheng update250119' . date('Y-m-d H:i:s');
         
-        debug("准备发送邮件", array(
-            'to' => $to,
-            'subject' => $subject,
-            'message' => $message
-        ));
+        // debug("准备发送邮件", array(
+        //     'to' => $to,
+        //     'subject' => $subject,
+        //     'message' => $message
+        // ));
     
         // 测试 SMTP 连接
-        debug("测试 SMTP 连接...");
+        // debug("测试 SMTP 连接...");
         $context = stream_context_create([
             'ssl' => [
                 'verify_peer' => false,
@@ -148,15 +148,15 @@ function sendTestEmail($email, $subject, $message)
             $context
         );
         
-        if (!$smtp) {
-            debug("SMTP 连接测试失败", "错误: $errstr ($errno)");
-        } else {
-            debug("SMTP 连接测试成功");
-            fclose($smtp);
-        }
+        // if (!$smtp) {
+        //     debug("SMTP 连接测试失败", "错误: $errstr ($errno)");
+        // } else {
+        //     debug("SMTP 连接测试成功");
+        //     fclose($smtp);
+        // }
     
         // 使用 PrestaShop Mail 类发送
-        debug("使用 PrestaShop Mail 类发送邮件...");
+        // debug("使用 PrestaShop Mail 类发送邮件...");
         // 使用 PrestaShop Mail 类发送邮件
         // 确保使用正确的 SMTP 设置
         // Mail::$configuration['PS_MAIL_METHOD'] = 2;
@@ -182,18 +182,18 @@ function sendTestEmail($email, $subject, $message)
         // }
     
         $templatePath = _PS_MODULE_DIR_ . 'emailtest/mails/zh/test_email.html';
-        if (file_exists($templatePath)) {
-            debug("邮件模板存在: " . $templatePath);
-        } else {
-            debug("邮件模板不存在: " . $templatePath);
-        }
+        // if (file_exists($templatePath)) {
+        //     debug("邮件模板存在: " . $templatePath);
+        // } else {
+        //     debug("邮件模板不存在: " . $templatePath);
+        // }
     
         $templatePathTxt = _PS_MODULE_DIR_ . 'emailtest/mails/zh/test_email.txt';
-        if (file_exists($templatePathTxt)) {
-            debug("邮件文本模板存在: " . $templatePathTxt);
-        } else {
-            debug("邮件文本模板不存在: " . $templatePathTxt);
-        }
+        // if (file_exists($templatePathTxt)) {
+        //     debug("邮件文本模板存在: " . $templatePathTxt);
+        // } else {
+        //     debug("邮件文本模板不存在: " . $templatePathTxt);
+        // }
     
         // 复制一个已知可用的邮件模板
         // $templateSource = _PS_MAIL_DIR_ . '/zh/preparation.html';
@@ -236,7 +236,7 @@ function sendTestEmail($email, $subject, $message)
         // }
     
         try {
-            var_dump("print tecentinstallationupdateps mail before send");
+            // var_dump("print tecentinstallationupdateps mail before send");
             // die;
             $result = Mail::Send(
                 // (int)Context::getContext()->language->id,
@@ -261,14 +261,15 @@ function sendTestEmail($email, $subject, $message)
                 null  // reply_to
             );
         
-            if ($result === false) {
-                debug("Mail::Send 发送失败", "未知错误");
-                $error = error_get_last();
-                debug("Mail::Send 发送失败", $error);
-            } else {
-                debug("Mail::Send 返回结果", $result);
-            }
-        } catch (Exception $e) {
+            // if ($result === false) {
+            //     // debug("Mail::Send 发送失败", "未知错误");
+            //     $error = error_get_last();
+            //     // debug("Mail::Send 发送失败", $error);
+            // } else {
+            //     debug("Mail::Send 返回结果", $result);
+            // }
+        } 
+        catch (Exception $e) {
             debug("Mail::Send 异常", array(
                 'message' => $e->getMessage(),
                 'file' => $e->getFile(),
@@ -392,24 +393,24 @@ function sendTestEmail($email, $subject, $message)
     }
     
     // 显示 PrestaShop 的实际邮件配置
-    debug("PrestaShop 邮件配置", array(
-        'PS_MAIL_METHOD' => Configuration::get('PS_MAIL_METHOD'),
-        'PS_MAIL_SERVER' => Configuration::get('PS_MAIL_SERVER'),
-        'PS_MAIL_SMTP_PORT' => Configuration::get('PS_MAIL_SMTP_PORT'),
-        'PS_MAIL_USER' => Configuration::get('PS_MAIL_USER'),
-        'PS_MAIL_SMTP_ENCRYPTION' => Configuration::get('PS_MAIL_SMTP_ENCRYPTION')
-    ));
+    // debug("PrestaShop 邮件配置", array(
+    //     'PS_MAIL_METHOD' => Configuration::get('PS_MAIL_METHOD'),
+    //     'PS_MAIL_SERVER' => Configuration::get('PS_MAIL_SERVER'),
+    //     'PS_MAIL_SMTP_PORT' => Configuration::get('PS_MAIL_SMTP_PORT'),
+    //     'PS_MAIL_USER' => Configuration::get('PS_MAIL_USER'),
+    //     'PS_MAIL_SMTP_ENCRYPTION' => Configuration::get('PS_MAIL_SMTP_ENCRYPTION')
+    // ));
     
     // 显示当前使用的 SMTP 配置
-    debug("当前 SMTP 配置", $smtpConfig);
+    // debug("当前 SMTP 配置", $smtpConfig);
     
     // 显示 PHP 邮件配置（这个只是系统默认值，实际不会使用）
-    debug("PHP 系统默认邮件配置", array(
-        'SMTP' => ini_get('SMTP'),
-        'smtp_port' => ini_get('smtp_port'),
-        'sendmail_path' => ini_get('sendmail_path')
-    ));
+    // debug("PHP 系统默认邮件配置", array(
+    //     'SMTP' => ini_get('SMTP'),
+    //     'smtp_port' => ini_get('smtp_port'),
+    //     'sendmail_path' => ini_get('sendmail_path')
+    // ));
     
-    debug("脚本执行完成");
+    // debug("脚本执行完成");
 }
 
