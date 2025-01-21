@@ -127,8 +127,8 @@
 	   </div>
 	</div>
 	<nav id="off-canvas-menu">
-		<div id="off-canvas-menu-title">MENU<span id="off-canvas-menu-close" class="fa fa-times-circle"></span></div>
-		{* {if !empty($HOOK_TOPNAV) }
+		{* <div id="off-canvas-menu-title">MENU<span id="off-canvas-menu-close" class="fa fa-times-circle"></span></div>
+		{if !empty($HOOK_TOPNAV) }
 			{$HOOK_TOPNAV}								
 		{/if} *}
 	</nav>
