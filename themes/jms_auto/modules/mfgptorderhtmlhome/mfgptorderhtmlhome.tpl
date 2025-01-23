@@ -707,4 +707,18 @@
         });
     });
 
+    $(document).ready(function() {
+    // 监听联系邮箱输入框失去焦点事件
+    $('.contact').on('blur', function() {
+        var contactValue = $(this).val().trim();  // 获取并清除空格
+        if (contactValue === "") {  // 如果为空
+            alert("联系方式不能为空！");
+            $(this).focus();  // 聚焦回该输入框
+        }
+    });
+
+    // 其他代码...
+});
+
+
 </script>
