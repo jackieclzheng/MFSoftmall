@@ -200,7 +200,7 @@
                                                     '</span></p>',
                                                     '<p class="general" style="margin-bottom: 16px">发货方式：<span class="delivery_way delivery_way_auto">自动发货</span></p>',
                                                     '<p class="general" style="margin-bottom: 16px">联系方式：<input class="acg-input contact" type="text" name="contact" placeholder="请输入您的邮箱"></p>',
-                                                    '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码"></p>',
+                                                    '<p class="password general" style="display: none; margin-bottom: 16px">查询密码：<input class="acg-input" type="text" name="password" placeholder="请设置查询密码" required></p>',
                                                     '<p class="widget general" style="margin-bottom: 16px;"></p>',
                                                     // '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"></p>',
                                                     '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写"></p>',
@@ -671,8 +671,40 @@
     //     // }
     // }
 
+    // 在 layer.open 的 success 回调中更新支付按钮处理
+    $('#wechatPayButton').on('click', function() {
+        var quantity = $('#quantity').val();
+        var email = $('.contact').val();
+        
+        // 验证邮箱
+        if(!email || !/^[\w.-]+@[\w.-]+\.\w+$/.test(email)) {
+            layer.msg('请输入有效的邮箱地址');
+            return;
+        }
 
-
-
+        $.ajax({
+            url: wxDefaultLink,
+            method: 'POST',
+            data: {
+                quantity: quantity,
+                email: email,
+                ajax: 'true'
+            },
+            success: function(response) {
+                if(response.success) {
+                    // 开始检查订单状态
+                    checkOrderStatus(response.orderId);
+                    // 显示支付二维码
+                    layer.open({
+                        type: 1,
+                        title: '微信支付',
+                        content: '<div class="pay-qrcode"><img src="' + response.qrcode + '"></div>'
+                    });
+                } else {
+                    layer.msg(response.message || '创建订单失败');
+                }
+            }
+        });
+    });
 
 </script>

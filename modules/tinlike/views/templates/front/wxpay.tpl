@@ -49,6 +49,7 @@
         }
 
         var baseUrl = '{$shopUrl}';
+        // var baseUrl = '{$shopUrl}' + 'testing';
         var returnUrl = '{$returnUrl}';
         var paymentNotifyUrl = baseUrl.replace('module/tinlike/queryorderstatus', 'module/tinlike/paymentnotify');
         // var notifyUrl = '{$notifyUrl}';
