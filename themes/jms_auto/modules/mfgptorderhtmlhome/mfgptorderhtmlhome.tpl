@@ -409,9 +409,43 @@
                                                             isRequestPending = false;  // 请求完成，无论成功还是失败，重置请求状态
                                                             // 重新启用按钮
                                                             $('#quantity').prop('disabled', false);
-                }
-                                                    });                                     
+                                            }
+
+                                            // 验证邮箱并高亮处理
+                                            function validateEmail() {
+                                                var email = $('.contact').val();
+                                                if (!email) {
+                                                    $('.contact').css({
+                                                        'border': '1px solid #ff0000',
+                                                        'background-color': '#fff2f2'
+                                                    });
+                                                    return false;
                                                 }
+                                                $('.contact').css({
+                                                    'border': '1px solid #ddd',
+                                                    'background-color': '#fff'
+                                                });
+                                                return true;
+                                            }
+                                            
+                                            // 输入框焦点事件 - 清除错误样式
+                                            $('.contact').on('focus', function() {
+                                                $(this).css({
+                                                    'border': '1px solid #ddd',
+                                                    'background-color': '#fff'
+                                                });
+                                            });
+                                            
+                                            // 绑定支付按钮点击事件
+                                            $('#wechatPayButton, #aliPayButton').on('click', function(e) {
+                                                if (!validateEmail()) {
+                                                    layer.msg('请输入联系方式');
+                                                    return false;
+                                                }
+                                                // ...existing code...
+                                            });
+                                        });                                     
+                                    }
                                                 // var quantity = $(this).val(); // 获取当前输入的购买数量
                                                 // var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
 
