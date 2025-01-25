@@ -285,6 +285,14 @@
                                         layero.find('#wechatPayButton').on('click', function() {
                                             // alert(wxDefaultLink);
                                             // window.location.href = wxDefaultLink;
+
+                                            var contactInput = layero.find('.contact');
+                                            if (!validateContact(contactInput.val())) {
+                                                e.preventDefault(); // 阻止默认行为
+                                                highlightError(contactInput);
+                                                layer.msg('请输入有效联系方式');
+                                                return false;
+                                            }
                                             alert(wxDefaultLink);
                                             window.location.href = wxDefaultLink;
                                         });
@@ -293,9 +301,45 @@
                                         layero.find('#aliPayButton').on('click', function() {
                                             // alert(aliDefaultLink);
                                             // window.location.href = aliDefaultLink;
+
+                                            var contactInput = layero.find('.contact');
+                                            
+                                            if (!validateContact(contactInput.val())) {
+                                                e.preventDefault();
+                                                highlightError(contactInput);
+                                                layer.msg('请输入有效联系方式');
+                                                return false;
+                                            }
+
                                             alert(aliDefaultLink);
                                             window.location.href = aliDefaultLink;
                                         });
+
+                                        // 添加输入框样式处理
+                                        layero.find('.contact').on('input', function() {
+                                            clearErrorStyle($(this));
+                                        });
+
+                                        // 校验函数
+                                        function validateContact(value) {
+                                            return value && value.trim().length > 0;
+                                        }
+
+                                        // 错误高亮
+                                        function highlightError(input) {
+                                            input.css({
+                                                'border': '1px solid #ff4d4f',
+                                                'box-shadow': '0 0 3px rgba(255,77,79,0.3)'
+                                            });
+                                        }
+
+                                        // 清除错误样式
+                                        function clearErrorStyle(input) {
+                                            input.css({
+                                                'border': '1px solid #d9d9d9',
+                                                'box-shadow': 'none'
+                                            });
+                                        }
                             
                                         var productPrice = layero.find('#productPrice')[0];
                                         var quantity = layero.find('#quantity')[0];
@@ -380,6 +424,8 @@
                                                             // console.log(data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity);
                                                             console.log(data.wechatPayUrl);
 
+
+
                                                             // 更新支付链接
                                                             // 注意：根据您的需求更新链接，以下代码为示例
                                                             $('#wechatPayButton').off('click').on('click', function() {
@@ -388,18 +434,39 @@
                                                                 // wechatPayUrlUpdate = data.wechatPayUrl;
                                                                 // wechatPayUrlUpdate = data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;     
                                                                 // window.location.href = wechatPayUrlUpdate;
+
+                                                                // 新增校验逻辑
+                                                                var contactInput = layero.find('.contact');
+                                                                if (!validateContact(contactInput.val())) {
+                                                                    e.preventDefault(); // 阻止默认行为
+                                                                    highlightError(contactInput);
+                                                                    layer.msg('请输入有效联系方式');
+                                                                    return false;
+                                                                }
+
                                                                 alert(data.wechatPayUrl);
                                                                 window.location.href = data.wechatPayUrl;
 
                                                             });
                                                             $('#aliPayButton').off('click').on('click', function() {
                                                                 // aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                                                
+                                                                var contactInput = layero.find('.contact');
+                                                                if (!validateContact(contactInput.val())) {
+                                                                    e.preventDefault();
+                                                                    highlightError(contactInput);
+                                                                    layer.msg('请输入有效联系方式');
+                                                                    return false;
+                                                                }
+                                                                
                                                                 alert(data.aliPayUrl);
                                                                 window.location.href = data.aliPayUrl;
                                                                 // window.location.href = aliPayUrlUpdate;
                                                             });
 
                                                             isRequestPending = false;  // 请求完成，重置请求状态
+
+
                                                         },
                                                         error: function(xhr, status, error) {
                                                             console.error("AJAX Error: " + error);
@@ -409,41 +476,41 @@
                                                             isRequestPending = false;  // 请求完成，无论成功还是失败，重置请求状态
                                                             // 重新启用按钮
                                                             $('#quantity').prop('disabled', false);
-                                            }
+                                                        }
 
-                                            // 验证邮箱并高亮处理
-                                            function validateEmail() {
-                                                var email = $('.contact').val();
-                                                if (!email) {
-                                                    $('.contact').css({
-                                                        'border': '1px solid #ff0000',
-                                                        'background-color': '#fff2f2'
-                                                    });
-                                                    return false;
-                                                }
-                                                $('.contact').css({
-                                                    'border': '1px solid #ddd',
-                                                    'background-color': '#fff'
-                                                });
-                                                return true;
-                                            }
-                                            
-                                            // 输入框焦点事件 - 清除错误样式
-                                            $('.contact').on('focus', function() {
-                                                $(this).css({
-                                                    'border': '1px solid #ddd',
-                                                    'background-color': '#fff'
-                                                });
-                                            });
-                                            
-                                            // 绑定支付按钮点击事件
-                                            $('#wechatPayButton, #aliPayButton').on('click', function(e) {
-                                                if (!validateEmail()) {
-                                                    layer.msg('请输入联系方式');
-                                                    return false;
-                                                }
-                                                // ...existing code...
-                                            });
+                                                        // 验证邮箱并高亮处理
+                                                        // function validateEmail() {
+                                                        //     var email = $('.contact').val();
+                                                        //     if (!email) {
+                                                        //         $('.contact').css({
+                                                        //             'border': '1px solid #ff0000',
+                                                        //             'background-color': '#fff2f2'
+                                                        //         });
+                                                        //         return false;
+                                                        //     }
+                                                        //     $('.contact').css({
+                                                        //         'border': '1px solid #ddd',
+                                                        //         'background-color': '#fff'
+                                                        //     });
+                                                        //     return true;
+                                                        // }
+                                                        
+                                                        // 输入框焦点事件 - 清除错误样式
+                                                        // $('.contact').on('focus', function() {
+                                                        //     $(this).css({
+                                                        //         'border': '1px solid #ddd',
+                                                        //         'background-color': '#fff'
+                                                        //     });
+                                                        // });
+                                                        
+                                                        // 绑定支付按钮点击事件
+                                                        // $('#wechatPayButton, #aliPayButton').on('click', function(e) {
+                                                        //     if (!validateEmail()) {
+                                                        //         layer.msg('请输入联系方式');
+                                                        //         return false;
+                                                        //     }
+                                                        //     // ...existing code...
+                                                        // });
                                         });                                     
                                     }
                                                 // var quantity = $(this).val(); // 获取当前输入的购买数量
@@ -706,53 +773,53 @@
     // }
 
     // 在 layer.open 的 success 回调中更新支付按钮处理
-    $('#wechatPayButton').on('click', function() {
-        var quantity = $('#quantity').val();
-        var email = $('.contact').val();
+    // $('#wechatPayButton').on('click', function() {
+    //     var quantity = $('#quantity').val();
+    //     var email = $('.contact').val();
         
-        // 验证邮箱
-        if(!email || !/^[\w.-]+@[\w.-]+\.\w+$/.test(email)) {
-            layer.msg('请输入有效的邮箱地址');
-            return;
-        }
+    //     // 验证邮箱
+    //     if(!email || !/^[\w.-]+@[\w.-]+\.\w+$/.test(email)) {
+    //         layer.msg('请输入有效的邮箱地址');
+    //         return;
+    //     }
 
-        $.ajax({
-            url: wxDefaultLink,
-            method: 'POST',
-            data: {
-                quantity: quantity,
-                email: email,
-                ajax: 'true'
-            },
-            success: function(response) {
-                if(response.success) {
-                    // 开始检查订单状态
-                    checkOrderStatus(response.orderId);
-                    // 显示支付二维码
-                    layer.open({
-                        type: 1,
-                        title: '微信支付',
-                        content: '<div class="pay-qrcode"><img src="' + response.qrcode + '"></div>'
-                    });
-                } else {
-                    layer.msg(response.message || '创建订单失败');
-                }
-            }
-        });
-    });
+    //     $.ajax({
+    //         url: wxDefaultLink,
+    //         method: 'POST',
+    //         data: {
+    //             quantity: quantity,
+    //             email: email,
+    //             ajax: 'true'
+    //         },
+    //         success: function(response) {
+    //             if(response.success) {
+    //                 // 开始检查订单状态
+    //                 checkOrderStatus(response.orderId);
+    //                 // 显示支付二维码
+    //                 layer.open({
+    //                     type: 1,
+    //                     title: '微信支付',
+    //                     content: '<div class="pay-qrcode"><img src="' + response.qrcode + '"></div>'
+    //                 });
+    //             } else {
+    //                 layer.msg(response.message || '创建订单失败');
+    //             }
+    //         }
+    //     });
+    // });
 
-    $(document).ready(function() {
+    // $(document).ready(function() {
     // 监听联系邮箱输入框失去焦点事件
-    $('.contact').on('blur', function() {
-        var contactValue = $(this).val().trim();  // 获取并清除空格
-        if (contactValue === "") {  // 如果为空
-            alert("联系方式不能为空！");
-            $(this).focus();  // 聚焦回该输入框
-        }
-    });
+    // $('.contact').on('blur', function() {
+    //     var contactValue = $(this).val().trim();  // 获取并清除空格
+    //     if (contactValue === "") {  // 如果为空
+    //         alert("联系方式不能为空！");
+    //         $(this).focus();  // 聚焦回该输入框
+    //     }
+    // });
 
     // 其他代码...
-});
+    // });
 
 
 </script>
