@@ -288,7 +288,8 @@
 
                                             var contactInput = layero.find('.contact');
                                             if (!validateContact(contactInput.val())) {
-                                                e.preventDefault(); // 阻止默认行为
+                                                // e.preventDefault(); // 阻止默认行为
+                                                event.preventDefault();
                                                 highlightError(contactInput);
                                                 layer.msg('请输入有效联系方式');
                                                 return false;
@@ -305,7 +306,8 @@
                                             var contactInput = layero.find('.contact');
                                             
                                             if (!validateContact(contactInput.val())) {
-                                                e.preventDefault();
+                                                // e.preventDefault();
+                                                event.preventDefault();
                                                 highlightError(contactInput);
                                                 layer.msg('请输入有效联系方式');
                                                 return false;
@@ -438,7 +440,8 @@
                                                                 // 新增校验逻辑
                                                                 var contactInput = layero.find('.contact');
                                                                 if (!validateContact(contactInput.val())) {
-                                                                    e.preventDefault(); // 阻止默认行为
+                                                                    // e.preventDefault(); // 阻止默认行为
+                                                                    event.preventDefault();
                                                                     highlightError(contactInput);
                                                                     layer.msg('请输入有效联系方式');
                                                                     return false;
@@ -453,7 +456,8 @@
                                                                 
                                                                 var contactInput = layero.find('.contact');
                                                                 if (!validateContact(contactInput.val())) {
-                                                                    e.preventDefault();
+                                                                    // e.preventDefault();
+                                                                    event.preventDefault();
                                                                     highlightError(contactInput);
                                                                     layer.msg('请输入有效联系方式');
                                                                     return false;
