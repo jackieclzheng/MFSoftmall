@@ -324,7 +324,21 @@
 
                                         // 校验函数
                                         function validateContact(value) {
-                                            return value && value.trim().length > 0;
+                                            if (!value || value.trim().length === 0) {
+                                                layer.msg('请输入联系方式');
+                                                return false;
+                                            }
+                                            return validateEmail(value);
+                                        }
+
+                                        // 邮箱格式校验
+                                        function validateEmail(email) {
+                                            var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                                            if (!emailRegex.test(email)) {
+                                                layer.msg('请输入有效的邮箱格式');
+                                                return false;
+                                            }
+                                            return true;
                                         }
 
                                         // 错误高亮
