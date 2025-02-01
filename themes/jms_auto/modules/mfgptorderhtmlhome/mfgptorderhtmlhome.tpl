@@ -323,23 +323,35 @@
                                         });
 
                                         // 校验函数
-                                        function validateContact(value) {
-                                            return value && value.trim().length > 0;
-                                        }
+                                        // function validateContact(value) {
+                                        //     if (!value || value.trim().length === 0) {
+                                        //         return false;
+                                        //     }
+                                        //     
+                                        //     
+                                        //     return emailPattern.test(value);
+                                        // }
 
+                                        {literal}
+                                        // <script type="text/javascript">
+                                        // 校验函数
+                                        function validateContact(value) {
+                                            if (!value || value.trim().length === 0) {
+                                                return false;
+                                            }
+                                            var emailPattern = new RegExp("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+                                            var pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                                            return emailPattern.test(value);
+                                        }
+                                        // </script>
+                                        {/literal}
+
+                                        
                                         // 错误高亮
                                         function highlightError(input) {
                                             input.css({
                                                 'border': '1px solid #ff4d4f',
                                                 'box-shadow': '0 0 3px rgba(255,77,79,0.3)'
-                                            });
-                                        }
-
-                                        // 清除错误样式
-                                        function clearErrorStyle(input) {
-                                            input.css({
-                                                'border': '1px solid #d9d9d9',
-                                                'box-shadow': 'none'
                                             });
                                         }
                             
@@ -742,7 +754,7 @@
     //     //                             '<td class="text-center">\n' +
     //     //                             '<div class="min_icon_box" >\n' +
     //     //                             '<a class="tk-icon a-icon icon-tk-download" onclick="downloadFile('+data.aFileInfo.id+',\''+name+'\','+id+',\'' +data.aFileInfo.FilenameOriginal+ '\')"></a>\n' +
-    //     //                             '<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" ><?php }else{ ?><i class="tk-icon a-icon icon-tk-delete"><?php } ?></i>\n' +
+    //     //                             '<?php if (in_array("SERVICE_GOVT_INSPECTION_UPLOAD_FILE",$this->aUserPermission)){ ?><i class="tk-icon a-icon icon-tk-delete btn-left" onclick="delline(this,'+data.aFileInfo.id+',\''+name+'\',\''+op+'\',\''+columnName+'\',\''+id+'\',\''+data.aFileInfo.FilenameOriginal+'\')" ><?php }else{ ?><i class="tk-icon a-icon icon-tk-delete"><?php } ?></i>\n' +
     //     //                             '</div>\n' +
     //     //                             '</td>\n' +
     //     //                             '</tr>');
