@@ -9,6 +9,8 @@
 {* <head>
   <link href="./layui/css/layui.css" rel="stylesheet">
 </head> *}
+<script type="text/javascript" src="{$content_dir}themes/{$themename}/js/validateemail.js"></script>
+
 
 <div class="home-banner" style="-webkit-font-smoothing: auto; ">
 {* {$html_home} *}
@@ -322,31 +324,6 @@
                                             clearErrorStyle($(this));
                                         });
 
-                                        // 校验函数
-                                        // function validateContact(value) {
-                                        //     if (!value || value.trim().length === 0) {
-                                        //         return false;
-                                        //     }
-                                        //     
-                                        //     
-                                        //     return emailPattern.test(value);
-                                        // }
-
-                                        {literal}
-                                        // <script type="text/javascript">
-                                        // 校验函数
-                                        function validateContact(value) {
-                                            if (!value || value.trim().length === 0) {
-                                                return false;
-                                            }
-                                            var emailPattern = new RegExp("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
-                                            var pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-                                            return emailPattern.test(value);
-                                        }
-                                        // </script>
-                                        {/literal}
-
-                                        
                                         // 错误高亮
                                         function highlightError(input) {
                                             input.css({
