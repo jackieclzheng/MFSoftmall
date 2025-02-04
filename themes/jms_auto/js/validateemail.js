@@ -21,3 +21,11 @@ function highlightError(input) {
     });
 }
 
+$('#quantity_' + productId).on('input', function() {
+    // ...existing code...
+});
+
+var quantity = $('#quantity_' + productId).val();
+var hiddenQuantity = $('#hiddenQuantity_' + productId);
+var hiddenTotalPrice = $('#hiddenTotalPrice_' + productId);
+

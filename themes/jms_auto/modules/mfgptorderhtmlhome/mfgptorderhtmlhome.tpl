@@ -30,40 +30,26 @@
 
                     {* {var_dump($products);} *}
                     {* {$products = [1, 2, 3]; } *}
-                    {foreach $products as $product}
-                    
-
+                    {foreach from=$products item=product name=productLoop}
                         <tr class="itemgpt" style="height: 51px">
                             <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent; ">{$product.name}</td>
                             <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price|string_format:"%.2f"}</td>
-                            {* <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.availability}</td> *}
-                            {* <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.quantity}</td> *}
                             <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.product_stock}</td>
                             <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
-                                <form id="buy_block" action="" method="post">
+                                <form id="buy_block_{$product.id_product}" action="" method="post">
                                     <p class="hidden">
                                         <input type="hidden" name="token" value="{$static_token}">
-                                        <input type="hidden" name="id_product" value="{$product.id_product}" id="product_page_product_id"> 
-                                        {* <input type="hidden" name="id_product" value="{$product->id|intval}" id="product_page_product_id">  *}
+                                        <input type="hidden" name="id_product" value="{$product.id_product}" id="product_page_product_id_{$product.id_product}"> 
                                         <input type="hidden" name="add" value="1"> 
-                                        <input type="hidden" name="id_product_attribute" id="idCombination" value="{$product.id_combination}">
-                                    </p> 
+                                        <input type="hidden" name="id_product_attribute" id="idCombination_{$product.id_product}" value="{$product.id_combination|default:'0'}">
+                                    </p>
                                     <a lay-on="test-page-move" style="color: rgb(128, 128, 128);font-size: 14px;border-bottom-style:solid;border-bottom-width: 1px;border-top-width: 1px;padding-top: 2px;padding-bottom: 2px;padding-left: 5px;border-right-width: 1px;border-bottom-color: transparent;border-top-color: transparent;border-left-color: transparent;border-right-color: transparent;border-image-width: 1;width: 58;height: 30;display: inline-block;border-left-width: 1px;margin-bottom: 0px;border-left-style: solid;border-right-style: solid;border-top-style: solid;padding-right: 5px;border-image-outset: 0;border-image-repeat: stretch;border-image-slice: 100%;border-image-source: none;box-shadow: 0 1px 4px 0 #ff99e899;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;border-top-left-radius: 10px;border-top-right-radius: 10px;">
                                         <i class="fa fa-shopping-cart" aria-hidden="true"></i> 
-                                            {* <button type="submit" name="Submit" id="add_to_cart" class="btn btn-default btn-lg"> *}
-                                            {* <button type="submit" name="Submit" onClick="uploadFile" style="border-width: 0; background-color: transparent; color: rgb(128, 128, 128); "> *}
-                                            {* <input type="button" class="button" onclick="uploadFile();" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" /> *}
                                             <input type="button" class="button" value="{l s='购买'}" style="display: inline; border-width: 0; background-color: transparent; color: rgb(128, 128, 128);" />
-                                            {* <input type="button" class="button" onclick="uploadFile();" style="display: inline;" />   *}
-                                                {* <span>  *}
-                                                    {* 购买  *}
-                                                {* </span>  *}
-                                            {* </button> *}
                                     </a>
                                 </form>
                             </td>
                         </tr>
-
                     {/foreach}
                 </tbody>
             </table>
@@ -208,11 +194,11 @@
                                                     '<p class="coupon general" style="display: none; margin-bottom: 16px">优惠代卷：<input class="acg-input" type="text" name="coupon" placeholder="没有可不填写"></p>',
                                                     '<p class="general race-view" style="display: none; margin-bottom: 16px">选择种类：<span></span></p>',
                                                     // '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" onchange="acg.API.tradeAmountPerform(&#39;.trade_amount&#39;)"> <span class="kucun">库存：<span class="card_count card_count_general">一般</span></span></p>',
-                                                    '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity"> <span class="kucun">库存：<span class="card_count card_count_general">', 
+                                                    '<p class="general" style="margin-bottom: 16px">购买数量：<input class="acg-input purchase_num" type="number" name="num" value="1" id="quantity_{$product.id_product}"> <span class="kucun">库存：<span class="card_count card_count_general">', 
                                                     popProductQuantity,
                                                     '</span></span></p>',
-                                                    '<input type="hidden" id="hiddenQuantity" name="quantity" value="1">',
-                                                    // '<input type="hidden" id="hiddenTotalPrice" value="'  + popUnitPrice + '">' ,
+                                                    '<input type="hidden" id="hiddenQuantity_{$product.id_product}" name="quantity" value="1">',
+                                                    '<input type="hidden" id="hiddenTotalPrice_{$product.id_product}" value="{$popUnitPrice}">',
                                                     '<p class="general captcha_status" style="display: none; margin-bottom: 16px">人机验证：<input class="acg-input captcha-input" name="captcha" type="text" placeholder="请输入验证码"> <img class="captcha"></p>',
                                                     '<p class="purchase_count general" style="display: none; margin-bottom: 16px"></p>',
                                                     '<p class="general" style="margin-bottom: 16px">订单金额：<span class="trade_amount" id="totalPrice"> ￥' + popUnitPrice + '</span></p>',
