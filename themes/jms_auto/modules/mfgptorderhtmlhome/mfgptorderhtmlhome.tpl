@@ -321,22 +321,27 @@
                                         var productPrice = layero.find('#productPrice')[0];
                                         var quantity = layero.find('#quantity')[0];
                                         var totalPrice = layero.find('#totalPrice')[0];
-                                        console.log(layero.find('#productPrice')[0]);
-                                        console.log(layero.find('#quantity')[0]);
-                                        console.log(layero.find('#totalPrice')[0]);
-                                        console.log(layero.find('#productPrice')[0].value);
-                                        console.log(layero.find('#productPrice')[0].getAttribute('value'));
-                                        console.log(layero.find('#quantity')[0].value);
-                                        console.log(layero.find('#totalPrice')[0].value);
-                                        console.log(productPrice.value);
-                                        console.log(totalPrice.textContent);
+                                        // console.log(layero.find('#productPrice')[0]);
+                                        // console.log(layero.find('#quantity')[0]);
+                                        // console.log(layero.find('#totalPrice')[0]);
+                                        // console.log(layero.find('#productPrice')[0].value);
+                                        // console.log(layero.find('#productPrice')[0].getAttribute('value'));
+                                        // console.log(layero.find('#quantity')[0].value);
+                                        // console.log(layero.find('#totalPrice')[0].value);
+                                        // console.log(productPrice.value);
+                                        // console.log(totalPrice.textContent);
+
+                                        var quantity = $('#quantity_' + productId).val();
+                                        var hiddenQuantity = $('#hiddenQuantity_' + productId);
+                                        var hiddenTotalPrice = $('#hiddenTotalPrice_' + productId);
 
                                         $(document).ready(function() {
 
                                             var isRequestPending = false;  // 用于检查是否有正在进行的请求
                                             
                                             // 当购买数量改变时更新合计金额并发起 AJAX 请求
-                                            $('#quantity').on('input', function() {
+                                            // $('#quantity').on('input', function() {
+                                            $('#quantity_' + productId).on('input', function() {
                                                 
                                                 // 限制输入为正整数
                                                 var currentQuantity = parseInt($(this).val(), 10);
