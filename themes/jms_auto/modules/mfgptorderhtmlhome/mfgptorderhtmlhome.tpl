@@ -358,7 +358,11 @@
                                                     isRequestPending = true;
 
                                                     // 禁用按钮
-                                                    $('#quantity').prop('disabled', true);
+                                                    // $('#quantity').prop('disabled', true);
+
+                                                    // 修复按钮禁用
+                                                    $('#quantity_' + productId).prop('disabled', true);
+
                                                     
                                                     var quantity = $(this).val(); // 获取当前输入的购买数量
                                                     var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
