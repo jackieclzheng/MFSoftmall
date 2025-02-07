@@ -338,13 +338,27 @@
                                         $(document).ready(function() {
 
                                             var isRequestPending = false;  // 用于检查是否有正在进行的请求
+                                            console.log("ready before");
+                                            
+                                            // 2. 添加调试日志
+                                            console.log('DOM loaded');
+                                            console.log('productId:', productId);
+                                            
+                                            // 3. 验证选择器
+                                            var quantityInput = $('#quantity_' + productId);
+                                            console.log('找到数量输入框:', quantityInput.length);
+                                            
                                             
                                             // 当购买数量改变时更新合计金额并发起 AJAX 请求
                                             // $('#quantity').on('input', function() {
-                                            $('#quantity_' + productId).on('input', function() {
+                                            // $('#quantity_' + productId).on('input', function() {
+                                            // 4. 使用change事件替代input
+                                            quantityInput.on('change', function() {
                                                 
+                                                console.log("ready");
                                                 // 限制输入为正整数
                                                 var currentQuantity = parseInt($(this).val(), 10);
+                                                console.log(currentQuantity);
                                                 if (isNaN(currentQuantity) || currentQuantity < 1) {
                                                     $(this).val(1);  // 如果输入非数字或小于1，则重置为1
                                                     currentQuantity = 1;  // 确保currentQuantity变量也是正确的
@@ -355,6 +369,8 @@
                                                 }
                                                 
                                                 if(!isRequestPending){
+
+                                                    console.log("isRequestPending");
                                                     isRequestPending = true;
 
                                                     // 禁用按钮
