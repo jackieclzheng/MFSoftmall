@@ -335,8 +335,190 @@
                                         var hiddenQuantity = $('#hiddenQuantity_' + productId);
                                         var hiddenTotalPrice = $('#hiddenTotalPrice_' + productId);
 
-                                        $(document).ready(function() {
+                                        // $(document).ready(function() {
+                                        // // success: function(layero, index) {
 
+                                        //     var isRequestPending = false;  // 用于检查是否有正在进行的请求
+                                        //     console.log("ready before");
+                                            
+                                        //     // 2. 添加调试日志
+                                        //     console.log('DOM loaded');
+                                        //     console.log('productId:', productId);
+                                            
+                                        //     // 3. 验证选择器
+                                        //     var quantityInput = $('#quantity_' + productId);
+                                        //     console.log('找到数量输入框:', quantityInput.length);
+                                            
+                                            
+                                        //     // 当购买数量改变时更新合计金额并发起 AJAX 请求
+                                        //     // $('#quantity').on('input', function() {
+                                        //     // $('#quantity_' + productId).on('input', function() {
+                                        //     // 4. 使用change事件替代input
+                                        //     quantityInput.on('change', function() {
+                                                
+                                        //         console.log("ready");
+                                        //         // 限制输入为正整数
+                                        //         var currentQuantity = parseInt($(this).val(), 10);
+                                        //         console.log(currentQuantity);
+                                        //         if (isNaN(currentQuantity) || currentQuantity < 1) {
+                                        //             $(this).val(1);  // 如果输入非数字或小于1，则重置为1
+                                        //             currentQuantity = 1;  // 确保currentQuantity变量也是正确的
+                                        //         } else if (currentQuantity > popProductQuantity) {
+                                        //             alert("输入的数量超过了库存上限！");
+                                        //             $(this).val(popProductQuantity);  // 将值设置为库存上限
+                                        //             currentQuantity = popProductQuantity;  // 确保currentQuantity变量也是正确的
+                                        //         }
+                                                
+                                        //         if(!isRequestPending){
+
+                                        //             console.log("isRequestPending");
+                                        //             isRequestPending = true;
+
+                                        //             // 禁用按钮
+                                        //             // $('#quantity').prop('disabled', true);
+
+                                        //             // 修复按钮禁用
+                                        //             $('#quantity_' + productId).prop('disabled', true);
+
+                                                    
+                                        //             var quantity = $(this).val(); // 获取当前输入的购买数量
+                                        //             var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
+
+                                        //             var controllerLink = '{$controllerLink|escape:'javascript'}';
+
+                                        //             console.log("controllerLink2");
+                                        //             console.log(controllerLink);
+
+                                        //             // var fullUrl = baseUrl + 'module/' + moduleName + '/' + controllerName; // 构建完整的 URL
+                                        //             // var fullUrl = baseUrl + controllerLink; // 构建完整的 URL
+                                        //             var fullUrl = controllerLink; // 构建完整的 URL
+
+                                        //             console.log("fullUrl");
+                                        //             console.log(fullUrl);
+
+                                        //             // AJAX 请求获取更新的支付链接
+                                        //             $.ajax({
+                                        //                 type: 'POST',
+                                        //                 // url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                        //                 // url: '/index.php?module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                        //                 // url: 'http://mamppro.com/en/module/tinlike/mfgptorderhtmllink',
+                                        //                 // url: 'http://mamppro.com/en/module/tinlike/paylink',
+                                        //                 url: fullUrl,
+                                        //                 // http://mamppro.com/en/module/tinlike/validation
+                                        //                 data: { 
+                                        //                     action: 'updatePaymentLink',
+                                        //                     quantity: quantity,
+                                        //                     productPrice: productPrice,
+                                        //                     productId: productId,
+                                        //                     // formData.append("ajax", "true");
+                                        //                     ajax: 'true'
+                                        //                 },
+                                        //                 success: function(response) {
+                                        //                     // var data = JSON.parse(response);
+
+                                        //                     data = response; 
+
+                                        //                     // 更新订单总金额显示
+                                        //                     $('#totalPrice').text("￥" + data.totalPrice);
+                                        //                     $('#hiddenTotalPrice').val(data.totalPrice); // 更新隐藏的总价格字段，用于支付时提交
+
+                                        //                     // var orderAmountFloat = 20;
+                                        //                     console.log("paylink");
+                                        //                     // console.log(data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity);
+                                        //                     console.log(data.wechatPayUrl);
+
+
+
+                                        //                     // 更新支付链接
+                                        //                     // 注意：根据您的需求更新链接，以下代码为示例
+                                        //                     $('#wechatPayButton').off('click').on('click', function() {
+
+                                        //                         // wechatPayUrlUpdate = data.wechatPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                        //                         // wechatPayUrlUpdate = data.wechatPayUrl;
+                                        //                         // wechatPayUrlUpdate = data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;     
+                                        //                         // window.location.href = wechatPayUrlUpdate;
+
+                                        //                         // 新增校验逻辑
+                                        //                         var contactInput = layero.find('.contact');
+                                        //                         if (!validateContact(contactInput.val())) {
+                                        //                             // e.preventDefault(); // 阻止默认行为
+                                        //                             event.preventDefault();
+                                        //                             highlightError(contactInput);
+                                        //                             layer.msg('请输入有效联系方式');
+                                        //                             return false;
+                                        //                         }
+
+                                        //                         alert(data.wechatPayUrl);
+                                        //                         window.location.href = data.wechatPayUrl;
+
+                                        //                     });
+                                        //                     $('#aliPayButton').off('click').on('click', function() {
+                                        //                         // aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                                                
+                                        //                         var contactInput = layero.find('.contact');
+                                        //                         if (!validateContact(contactInput.val())) {
+                                        //                             // e.preventDefault();
+                                        //                             event.preventDefault();
+                                        //                             highlightError(contactInput);
+                                        //                             layer.msg('请输入有效联系方式');
+                                        //                             return false;
+                                        //                         }
+                                                                
+                                        //                         alert(data.aliPayUrl);
+                                        //                         window.location.href = data.aliPayUrl;
+                                        //                         // window.location.href = aliPayUrlUpdate;
+                                        //                     });
+
+                                        //                     isRequestPending = false;  // 请求完成，重置请求状态
+
+
+                                        //                 },
+                                        //                 error: function(xhr, status, error) {
+                                        //                     console.error("AJAX Error: " + error);
+                                        //                     isRequestPending = false;  // 请求完成，重置请求状态
+                                        //                 },
+                                        //                 complete: function() {
+                                        //                     isRequestPending = false;  // 请求完成，无论成功还是失败，重置请求状态
+                                        //                     // 重新启用按钮
+                                        //                     $('#quantity').prop('disabled', false);
+                                        //                 }
+
+                                        //                 // 验证邮箱并高亮处理
+                                        //                 // function validateEmail() {
+                                        //                 //     var email = $('.contact').val();
+                                        //                 //     if (!email) {
+                                        //                 //         $('.contact').css({
+                                        //                 //             'border': '1px solid #ff0000',
+                                        //                 //             'background-color': '#fff2f2'
+                                        //                 //         });
+                                        //                 //         return false;
+                                        //                 //     }
+                                        //                 //     $('.contact').css({
+                                        //                 //         'border': '1px solid #ddd',
+                                        //                 //         'background-color': '#fff'
+                                        //                 //     });
+                                        //                 //     return true;
+                                        //                 // }
+                                                        
+                                        //                 // 输入框焦点事件 - 清除错误样式
+                                        //                 // $('.contact').on('focus', function() {
+                                        //                 //     $(this).css({
+                                        //                 //         'border': '1px solid #ddd',
+                                        //                 //         'background-color': '#fff'
+                                        //                 //     });
+                                        //                 // });
+                                                        
+                                        //                 // 绑定支付按钮点击事件
+                                        //                 // $('#wechatPayButton, #aliPayButton').on('click', function(e) {
+                                        //                 //     if (!validateEmail()) {
+                                        //                 //         layer.msg('请输入联系方式');
+                                        //                 //         return false;
+                                        //                 //     }
+                                        //                 //     // ...existing code...
+                                        //                 // });
+                                        // }); 
+                                        
+                                        layer.open({
                                             var isRequestPending = false;  // 用于检查是否有正在进行的请求
                                             console.log("ready before");
                                             
@@ -344,178 +526,154 @@
                                             console.log('DOM loaded');
                                             console.log('productId:', productId);
                                             
-                                            // 3. 验证选择器
-                                            var quantityInput = $('#quantity_' + productId);
-                                            console.log('找到数量输入框:', quantityInput.length);
-                                            
-                                            
-                                            // 当购买数量改变时更新合计金额并发起 AJAX 请求
-                                            // $('#quantity').on('input', function() {
-                                            // $('#quantity_' + productId).on('input', function() {
-                                            // 4. 使用change事件替代input
-                                            quantityInput.on('change', function() {
+                                            success: function(layero, index) {
+                                                // 3. 验证选择器
+                                                // var quantityInput = $('#quantity_' + productId);
+                                                // console.log('找到数量输入框:', quantityInput.length);
+
+                                                // 使用多个选择器确保能找到元素
+                                                const quantityInput = layero.find('.purchase_num, #quantity_' + productId);
+                                                console.log("找到的数量输入框：", quantityInput.length);
                                                 
-                                                console.log("ready");
-                                                // 限制输入为正整数
-                                                var currentQuantity = parseInt($(this).val(), 10);
-                                                console.log(currentQuantity);
-                                                if (isNaN(currentQuantity) || currentQuantity < 1) {
-                                                    $(this).val(1);  // 如果输入非数字或小于1，则重置为1
-                                                    currentQuantity = 1;  // 确保currentQuantity变量也是正确的
-                                                } else if (currentQuantity > popProductQuantity) {
-                                                    alert("输入的数量超过了库存上限！");
-                                                    $(this).val(popProductQuantity);  // 将值设置为库存上限
-                                                    currentQuantity = popProductQuantity;  // 确保currentQuantity变量也是正确的
-                                                }
                                                 
-                                                if(!isRequestPending){
-
-                                                    console.log("isRequestPending");
-                                                    isRequestPending = true;
-
-                                                    // 禁用按钮
-                                                    // $('#quantity').prop('disabled', true);
-
-                                                    // 修复按钮禁用
-                                                    $('#quantity_' + productId).prop('disabled', true);
-
+                                                // 当购买数量改变时更新合计金额并发起 AJAX 请求
+                                                // $('#quantity').on('input', function() {
+                                                // $('#quantity_' + productId).on('input', function() {
+                                                // 4. 使用change事件替代input
+                                                quantityInput.on('change', function() {
                                                     
-                                                    var quantity = $(this).val(); // 获取当前输入的购买数量
-                                                    var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
+                                                    console.log("ready");
+                                                    // 限制输入为正整数
+                                                    var currentQuantity = parseInt($(this).val(), 10);
+                                                    console.log(currentQuantity);
+                                                    if (isNaN(currentQuantity) || currentQuantity < 1) {
+                                                        $(this).val(1);  // 如果输入非数字或小于1，则重置为1
+                                                        currentQuantity = 1;  // 确保currentQuantity变量也是正确的
+                                                    } else if (currentQuantity > popProductQuantity) {
+                                                        alert("输入的数量超过了库存上限！");
+                                                        $(this).val(popProductQuantity);  // 将值设置为库存上限
+                                                        currentQuantity = popProductQuantity;  // 确保currentQuantity变量也是正确的
+                                                    }
+                                                    
+                                                    if(!isRequestPending){
 
-                                                    var controllerLink = '{$controllerLink|escape:'javascript'}';
+                                                        console.log("isRequestPending");
+                                                        isRequestPending = true;
 
-                                                    console.log("controllerLink2");
-                                                    console.log(controllerLink);
+                                                        // 禁用按钮
+                                                        // $('#quantity').prop('disabled', true);
 
-                                                    // var fullUrl = baseUrl + 'module/' + moduleName + '/' + controllerName; // 构建完整的 URL
-                                                    // var fullUrl = baseUrl + controllerLink; // 构建完整的 URL
-                                                    var fullUrl = controllerLink; // 构建完整的 URL
+                                                        // 修复按钮禁用
+                                                        $('#quantity_' + productId).prop('disabled', true);
 
-                                                    console.log("fullUrl");
-                                                    console.log(fullUrl);
-
-                                                    // AJAX 请求获取更新的支付链接
-                                                    $.ajax({
-                                                        type: 'POST',
-                                                        // url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
-                                                        // url: '/index.php?module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
-                                                        // url: 'http://mamppro.com/en/module/tinlike/mfgptorderhtmllink',
-                                                        // url: 'http://mamppro.com/en/module/tinlike/paylink',
-                                                        url: fullUrl,
-                                                        // http://mamppro.com/en/module/tinlike/validation
-                                                        data: { 
-                                                            action: 'updatePaymentLink',
-                                                            quantity: quantity,
-                                                            productPrice: productPrice,
-                                                            productId: productId,
-                                                            // formData.append("ajax", "true");
-                                                            ajax: 'true'
-                                                        },
-                                                        success: function(response) {
-                                                            // var data = JSON.parse(response);
-
-                                                            data = response; 
-
-                                                            // 更新订单总金额显示
-                                                            $('#totalPrice').text("￥" + data.totalPrice);
-                                                            $('#hiddenTotalPrice').val(data.totalPrice); // 更新隐藏的总价格字段，用于支付时提交
-
-                                                            // var orderAmountFloat = 20;
-                                                            console.log("paylink");
-                                                            // console.log(data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity);
-                                                            console.log(data.wechatPayUrl);
-
-
-
-                                                            // 更新支付链接
-                                                            // 注意：根据您的需求更新链接，以下代码为示例
-                                                            $('#wechatPayButton').off('click').on('click', function() {
-
-                                                                // wechatPayUrlUpdate = data.wechatPayUrl + '&productId=' + productId + '&quantity=' + quantity;
-                                                                // wechatPayUrlUpdate = data.wechatPayUrl;
-                                                                // wechatPayUrlUpdate = data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;     
-                                                                // window.location.href = wechatPayUrlUpdate;
-
-                                                                // 新增校验逻辑
-                                                                var contactInput = layero.find('.contact');
-                                                                if (!validateContact(contactInput.val())) {
-                                                                    // e.preventDefault(); // 阻止默认行为
-                                                                    event.preventDefault();
-                                                                    highlightError(contactInput);
-                                                                    layer.msg('请输入有效联系方式');
-                                                                    return false;
-                                                                }
-
-                                                                alert(data.wechatPayUrl);
-                                                                window.location.href = data.wechatPayUrl;
-
-                                                            });
-                                                            $('#aliPayButton').off('click').on('click', function() {
-                                                                // aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
-                                                                
-                                                                var contactInput = layero.find('.contact');
-                                                                if (!validateContact(contactInput.val())) {
-                                                                    // e.preventDefault();
-                                                                    event.preventDefault();
-                                                                    highlightError(contactInput);
-                                                                    layer.msg('请输入有效联系方式');
-                                                                    return false;
-                                                                }
-                                                                
-                                                                alert(data.aliPayUrl);
-                                                                window.location.href = data.aliPayUrl;
-                                                                // window.location.href = aliPayUrlUpdate;
-                                                            });
-
-                                                            isRequestPending = false;  // 请求完成，重置请求状态
-
-
-                                                        },
-                                                        error: function(xhr, status, error) {
-                                                            console.error("AJAX Error: " + error);
-                                                            isRequestPending = false;  // 请求完成，重置请求状态
-                                                        },
-                                                        complete: function() {
-                                                            isRequestPending = false;  // 请求完成，无论成功还是失败，重置请求状态
-                                                            // 重新启用按钮
-                                                            $('#quantity').prop('disabled', false);
-                                                        }
-
-                                                        // 验证邮箱并高亮处理
-                                                        // function validateEmail() {
-                                                        //     var email = $('.contact').val();
-                                                        //     if (!email) {
-                                                        //         $('.contact').css({
-                                                        //             'border': '1px solid #ff0000',
-                                                        //             'background-color': '#fff2f2'
-                                                        //         });
-                                                        //         return false;
-                                                        //     }
-                                                        //     $('.contact').css({
-                                                        //         'border': '1px solid #ddd',
-                                                        //         'background-color': '#fff'
-                                                        //     });
-                                                        //     return true;
-                                                        // }
                                                         
-                                                        // 输入框焦点事件 - 清除错误样式
-                                                        // $('.contact').on('focus', function() {
-                                                        //     $(this).css({
-                                                        //         'border': '1px solid #ddd',
-                                                        //         'background-color': '#fff'
-                                                        //     });
-                                                        // });
-                                                        
-                                                        // 绑定支付按钮点击事件
-                                                        // $('#wechatPayButton, #aliPayButton').on('click', function(e) {
-                                                        //     if (!validateEmail()) {
-                                                        //         layer.msg('请输入联系方式');
-                                                        //         return false;
-                                                        //     }
-                                                        //     // ...existing code...
-                                                        // });
-                                        });                                     
+                                                        var quantity = $(this).val(); // 获取当前输入的购买数量
+                                                        var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
+
+                                                        var controllerLink = '{$controllerLink|escape:'javascript'}';
+
+                                                        console.log("controllerLink2");
+                                                        console.log(controllerLink);
+
+                                                        // var fullUrl = baseUrl + 'module/' + moduleName + '/' + controllerName; // 构建完整的 URL
+                                                        // var fullUrl = baseUrl + controllerLink; // 构建完整的 URL
+                                                        var fullUrl = controllerLink; // 构建完整的 URL
+
+                                                        console.log("fullUrl");
+                                                        console.log(fullUrl);
+
+                                                        // AJAX 请求获取更新的支付链接
+                                                        $.ajax({
+                                                            type: 'POST',
+                                                            // url: '/index.php?fc=module&module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                                            // url: '/index.php?module=mfgptorderhtmlhome&controller=mfgptorderhtmllink',
+                                                            // url: 'http://mamppro.com/en/module/tinlike/mfgptorderhtmllink',
+                                                            // url: 'http://mamppro.com/en/module/tinlike/paylink',
+                                                            url: fullUrl,
+                                                            // http://mamppro.com/en/module/tinlike/validation
+                                                            data: { 
+                                                                action: 'updatePaymentLink',
+                                                                quantity: quantity,
+                                                                productPrice: productPrice,
+                                                                productId: productId,
+                                                                // formData.append("ajax", "true");
+                                                                ajax: 'true'
+                                                            },
+                                                            success: function(response) {
+                                                                // var data = JSON.parse(response);
+
+                                                                data = response; 
+
+                                                                // 更新订单总金额显示
+                                                                $('#totalPrice').text("￥" + data.totalPrice);
+                                                                $('#hiddenTotalPrice').val(data.totalPrice); // 更新隐藏的总价格字段，用于支付时提交
+
+                                                                // var orderAmountFloat = 20;
+                                                                console.log("paylink");
+                                                                // console.log(data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity);
+                                                                console.log(data.wechatPayUrl);
+
+
+
+                                                                // 更新支付链接
+                                                                // 注意：根据您的需求更新链接，以下代码为示例
+                                                                $('#wechatPayButton').off('click').on('click', function() {
+
+                                                                    // wechatPayUrlUpdate = data.wechatPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                                                    // wechatPayUrlUpdate = data.wechatPayUrl;
+                                                                    // wechatPayUrlUpdate = data.wechatPayUrl + 'orderAmount=' + orderAmountFloat + '&productId=' + productId + '&quantity=' + quantity;     
+                                                                    // window.location.href = wechatPayUrlUpdate;
+
+                                                                    // 新增校验逻辑
+                                                                    var contactInput = layero.find('.contact');
+                                                                    if (!validateContact(contactInput.val())) {
+                                                                        // e.preventDefault(); // 阻止默认行为
+                                                                        event.preventDefault();
+                                                                        highlightError(contactInput);
+                                                                        layer.msg('请输入有效联系方式');
+                                                                        return false;
+                                                                    }
+
+                                                                    alert(data.wechatPayUrl);
+                                                                    window.location.href = data.wechatPayUrl;
+
+                                                                });
+                                                                $('#aliPayButton').off('click').on('click', function() {
+                                                                    // aliPayUrlUpdate = data.aliPayUrl + '&productId=' + productId + '&quantity=' + quantity;
+                                                                    
+                                                                    var contactInput = layero.find('.contact');
+                                                                    if (!validateContact(contactInput.val())) {
+                                                                        // e.preventDefault();
+                                                                        event.preventDefault();
+                                                                        highlightError(contactInput);
+                                                                        layer.msg('请输入有效联系方式');
+                                                                        return false;
+                                                                    }
+                                                                    
+                                                                    alert(data.aliPayUrl);
+                                                                    window.location.href = data.aliPayUrl;
+                                                                    // window.location.href = aliPayUrlUpdate;
+                                                                });
+
+                                                                isRequestPending = false;  // 请求完成，重置请求状态
+
+
+                                                            },
+                                                            error: function(xhr, status, error) {
+                                                                console.error("AJAX Error: " + error);
+                                                                isRequestPending = false;  // 请求完成，重置请求状态
+                                                            },
+                                                            complete: function() {
+                                                                isRequestPending = false;  // 请求完成，无论成功还是失败，重置请求状态
+                                                                // 重新启用按钮
+                                                                $('#quantity').prop('disabled', false);
+                                                            }
+                                                
+                                                });
+
+
+                                            };
+                                            
                                     }
                                                 // var quantity = $(this).val(); // 获取当前输入的购买数量
                                                 // var productPrice = $('#productPrice').attr('value'); // 假设产品价格是从页面元素获取的
