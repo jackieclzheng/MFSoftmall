@@ -57,9 +57,6 @@
     </div>
 </div>
 
-{* {include file='./mfgptorderpop.tpl'} *}
-
-{* <script src="./layui/layui.js"></script>  *}
 <script>
     
     var baseUrl = '{$shopUrl}';
@@ -198,7 +195,10 @@
                             // '</div>',
                             '</div>'].join(''), 
                             success: function(layero, index) {
-                                        
+                               
+                                // 移除默认的错误提示
+                                layero.find('.layui-layer-dialog').remove();
+
                                 var defaultPaymentLink = '{$defaultPaymentLink|escape:'javascript'}';
                                 console.log("defaultPaymentLink");
                                 console.log(defaultPaymentLink);
@@ -213,6 +213,8 @@
                                 layero.find('#wechatPayButton').on('click', function() {
                                     // alert(wxDefaultLink);
                                     // window.location.href = wxDefaultLink;
+                                    
+                                    e.preventDefault(); // 阻止默认行为
 
                                     var contactInput = layero.find('.contact');
                                     if (!validateContact(contactInput.val())) {
@@ -227,6 +229,9 @@
                                 });
                                 // 支付宝支付按钮点击事件
                                 layero.find('#aliPayButton').on('click', function() {
+                                    
+                                    e.preventDefault(); // 阻止默认行为
+                                    
                                     var contactInput = layero.find('.contact');
                                     if (!validateContact(contactInput.val())) {
                                         // e.preventDefault();
@@ -258,7 +263,7 @@
                                 layer.open({
                                     success: function(layero, index) {
                                         var isRequestPending = false;  // 用于检查是否有正在进行的请求
-                                        console.log("ready before");
+                                        console.log("ready before1");
                                         // 3. 验证选择器
                                         // var quantityInput = $('#quantity_' + productId);
                                         // console.log('找到数量输入框:', quantityInput.length);
@@ -417,5 +422,5 @@
             }
         });
     });
-    
+
 </script>
