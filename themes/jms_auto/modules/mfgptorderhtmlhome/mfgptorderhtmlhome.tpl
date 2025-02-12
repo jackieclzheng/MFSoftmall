@@ -210,7 +210,8 @@
                                 console.log("wxDefaultLink");
                                 console.log(wxDefaultLink);
                                 // 微信支付按钮点击事件
-                                layero.find('#wechatPayButton').on('click', function() {
+                                // layero.find('#wechatPayButton').on('click', function() {
+                                layero.find('#wechatPayButton').on('click', function(e) {
                                     // alert(wxDefaultLink);
                                     // window.location.href = wxDefaultLink;
                                     
@@ -228,7 +229,8 @@
                                     window.location.href = wxDefaultLink;
                                 });
                                 // 支付宝支付按钮点击事件
-                                layero.find('#aliPayButton').on('click', function() {
+                                // layero.find('#aliPayButton').on('click', function() {
+                                layero.find('#aliPayButton').on('click', function(e) {
                                     
                                     e.preventDefault(); // 阻止默认行为
                                     
@@ -267,6 +269,10 @@
                                         // 3. 验证选择器
                                         // var quantityInput = $('#quantity_' + productId);
                                         // console.log('找到数量输入框:', quantityInput.length);
+                                        
+                                        // 移除默认的错误提示
+                                        layero.find('.layui-layer-dialog').remove();
+                                        
                                         // 使用多个选择器确保能找到元素
                                         const quantityInput = layero.find('.purchase_num, #quantity_' + productId);
                                         console.log("找到的数量输入框：", quantityInput.length);
