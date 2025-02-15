@@ -73,7 +73,21 @@ class TinlikeUpdateOrderStatusModuleFrontController extends ModuleFrontControlle
 			$history = new OrderHistory();
 			$history->id_order = (int)$order['id_order'];
 			$history->changeIdOrderState(Configuration::get('PS_OS_PAYMENT'), (int)$order['id_order']);
-			$history->add();
+			// $history->add();
+
+			try {
+				$history->addWithemail(true);
+				$emailSent = true;
+			} catch (Exception $e) {
+				PrestaShopLogger::addLog(
+					'Failed to send payment success email: ' . $e->getMessage(),
+					3,
+					null,
+					'Order',
+					(int)$order['id_order']
+				);
+				$emailSent = false;
+			}
 	
 			// 返回订单支付状态
 			$this->ajaxDie(json_encode([
