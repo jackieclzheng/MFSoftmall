@@ -36,6 +36,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$cart_quantity = Tools::getValue('quantity');
 		$id_product = Tools::getValue('productId');
 		$payment_method = Tools::getValue('paymentMethod');
+		$emailAddress = Tools::getValue('emailAddress');
 		var_dump("payment_method");
 		var_dump($payment_method);
 		// die;

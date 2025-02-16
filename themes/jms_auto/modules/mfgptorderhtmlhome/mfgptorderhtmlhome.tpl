@@ -480,6 +480,10 @@
                                             console.log("fullUrl");
                                             console.log(fullUrl);
 
+                                            emailAddress =  layero.find('.contact').val();
+                                            console.log("emailAddress");
+                                            console.log(emailAddress);
+
                                             // AJAX 请求获取更新的支付链接
                                             $.ajax({
                                                 type: 'POST',
@@ -494,6 +498,7 @@
                                                     quantity: quantity,
                                                     productPrice: productPrice,
                                                     productId: productId,
+                                                    emailAddress: emailAddress, 
                                                     // formData.append("ajax", "true");
                                                     ajax: 'true'
                                                 },
