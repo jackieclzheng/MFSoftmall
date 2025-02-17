@@ -68,6 +68,7 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
             $quantity = Tools::getValue('quantity', 1);
             $productPrice = Tools::getValue('productPrice', 0.0);
             $productId = Tools::getValue('productId');
+            $emailAddress = Tools::getValue('emailAddress');
             // $productId = 10;
             $totalPrice = $quantity * $productPrice;
 
@@ -89,13 +90,15 @@ class TinlikePaylinkModuleFrontController extends ModuleFrontController
             // $aliPayUrl = $link->getModuleLink($moduleName, "validation", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
             // $aliPayUrl = $link->getModuleLink($moduleName, "validation", array('productId' => $productId, 'quantity' => $quantity));
             // $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity));
-            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'alipay'));
+            // $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'alipay'));
+            $aliPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'alipay', 'emailAddress' => $emailAddress));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "validation", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "validation", array('productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "wxpay", array('productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
             // $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity));
-            $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'wxpay'));
+            // $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'wxpay'));
+            $wechatPayUrl = $link->getModuleLink($moduleName, "paymentorder", array('productId' => $productId, 'quantity' => $quantity, 'paymentMethod' => 'wxpay', 'emailAddress' => $emailAddress));
             // var_dump("wechatpayurl");
             // var_dump($wechatPayUrl);
             // die;
