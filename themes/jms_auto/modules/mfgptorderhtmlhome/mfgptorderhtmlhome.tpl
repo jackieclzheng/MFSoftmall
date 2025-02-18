@@ -229,6 +229,7 @@
                                     // window.location.href = wxDefaultLink;
 
                                     // 拼接邮箱参数到支付链接
+                                    emailAddress = contactInput.val();
                                     var wxPayUrl = wxDefaultLink + "&emailAddress=" + encodeURIComponent(emailAddress);
                                     alert(wxPayUrl);
                                     window.location.href = wxPayUrl;
@@ -252,6 +253,7 @@
                                     // window.location.href = aliDefaultLink;
 
                                     // 拼接邮箱参数到支付链接
+                                    emailAddress = contactInput.val();
                                     var aliPayUrl = aliDefaultLink + "&emailAddress=" + encodeURIComponent(emailAddress);
                                     alert(aliPayUrl);
                                     window.location.href = aliPayUrl;
