@@ -225,8 +225,14 @@
                                         layer.msg('请输入有效联系方式');
                                         return false;
                                     }
-                                    alert(wxDefaultLink);
-                                    window.location.href = wxDefaultLink;
+                                    // alert(wxDefaultLink);
+                                    // window.location.href = wxDefaultLink;
+
+                                    // 拼接邮箱参数到支付链接
+                                    var wxPayUrl = wxDefaultLink + "&emailAddress=" + encodeURIComponent(emailAddress);
+                                    alert(wxPayUrl);
+                                    window.location.href = wxPayUrl;
+
                                 });
                                 // 支付宝支付按钮点击事件
                                 // layero.find('#aliPayButton').on('click', function() {
@@ -242,8 +248,13 @@
                                         layer.msg('请输入有效联系方式');
                                         return false;
                                     }
-                                    alert(aliDefaultLink);
-                                    window.location.href = aliDefaultLink;
+                                    // alert(aliDefaultLink);
+                                    // window.location.href = aliDefaultLink;
+
+                                    // 拼接邮箱参数到支付链接
+                                    var aliPayUrl = aliDefaultLink + "&emailAddress=" + encodeURIComponent(emailAddress);
+                                    alert(aliPayUrl);
+                                    window.location.href = aliPayUrl;
                                 });
                                 // 添加输入框样式处理
                                 layero.find('.contact').on('input', function() {
