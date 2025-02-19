@@ -59296,3 +59296,8 @@ INSERT INTO `ps_zone_shop` VALUES
 ('6','1'),
 ('7','1'),
 ('8','1');
+
+ALTER TABLE `ps_order_history`
+ADD COLUMN `customer_email` VARCHAR(255) NULL AFTER `id_order`,
+ADD COLUMN `product_username` VARCHAR(255) NULL AFTER `customer_email`,
+ADD COLUMN `product_password` VARCHAR(255) NULL AFTER `product_username`;
