@@ -59297,7 +59297,15 @@ INSERT INTO `ps_zone_shop` VALUES
 ('7','1'),
 ('8','1');
 
-ALTER TABLE `ps_order_history`
-ADD COLUMN `customer_email` VARCHAR(255) NULL AFTER `id_order`,
-ADD COLUMN `product_username` VARCHAR(255) NULL AFTER `customer_email`,
-ADD COLUMN `product_password` VARCHAR(255) NULL AFTER `product_username`;
+CREATE TABLE `ps_virtual_product_info` (
+  `id_virtual_product` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `id_product` int(10) unsigned NOT NULL,
+  `username` varchar(255) DEFAULT NULL,
+  `password` varchar(255) DEFAULT NULL,
+  `is_used` tinyint(1) NOT NULL DEFAULT '0',
+  `date_add` datetime NOT NULL,
+  `date_upd` datetime NOT NULL,
+  PRIMARY KEY (`id_virtual_product`),
+  KEY `id_product` (`id_product`),
+  KEY `is_used` (`is_used`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
