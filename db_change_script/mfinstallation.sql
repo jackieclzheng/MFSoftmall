@@ -59297,15 +59297,18 @@ INSERT INTO `ps_zone_shop` VALUES
 ('7','1'),
 ('8','1');
 
-CREATE TABLE `ps_virtual_product_info` (
+CREATE TABLE `ps_virtual_product` (
   `id_virtual_product` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_product` int(10) unsigned NOT NULL,
-  `username` varchar(255) DEFAULT NULL,
-  `password` varchar(255) DEFAULT NULL,
-  `is_used` tinyint(1) NOT NULL DEFAULT '0',
-  `date_add` datetime NOT NULL,
-  `date_upd` datetime NOT NULL,
+  `product_username` varchar(255) DEFAULT NULL,   -- 账号
+  `product_password` varchar(255) DEFAULT NULL,   -- 密码  
+  `is_used` tinyint(1) NOT NULL DEFAULT '0',     -- 是否已使用
+  `download_deadline` datetime DEFAULT NULL,      -- 原有字段
+  `nb_downloadable` int(10) unsigned DEFAULT NULL,-- 原有字段
+  `nb_days_accessible` int(10) unsigned DEFAULT NULL, -- 原有字段
   PRIMARY KEY (`id_virtual_product`),
   KEY `id_product` (`id_product`),
   KEY `is_used` (`is_used`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
