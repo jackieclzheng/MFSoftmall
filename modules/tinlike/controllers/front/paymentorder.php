@@ -1368,8 +1368,45 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 		// return true;
 		if($result){
-						
-			return $reference;
+				
+			// return $reference;
+
+			// 获取未使用的虚拟产品账号
+			$sql = "SELECT * FROM "._DB_PREFIX_."virtual_product 
+            WHERE id_product = ".(int)$id_product." 
+            AND is_used = 0 
+            LIMIT 1";
+    
+			$virtual_product = Db::getInstance()->getRow($sql);
+			
+			if ($virtual_product) {
+				// 更新订单详情表，关联虚拟产品ID
+				$sql = "UPDATE "._DB_PREFIX_."order_detail 
+						SET id_virtual_product = ".(int)$virtual_product['id_virtual_product']." 
+						WHERE id_order = ".(int)$order->id." 
+						AND product_id = ".(int)$id_product;
+				
+				Db::getInstance()->execute($sql);
+				
+				// 标记虚拟产品为已使用
+				$sql = "UPDATE "._DB_PREFIX_."virtual_product 
+						SET is_used = 1 
+						WHERE id_virtual_product = ".(int)$virtual_product['id_virtual_product'];
+				
+				Db::getInstance()->execute($sql);
+
+				// 记录到订单历史
+				$new_history = new OrderHistory();
+				$new_history->id_order = (int)$order->id;
+				$new_history->changeIdOrderState($id_order_state, $order, true);
+				$new_history->addWithemail(true, array(
+					'product_username' => $virtual_product['product_username'],
+					'product_password' => $virtual_product['product_password']
+				));
+			}
+
+    		return $order->reference;
+			
 		}
 		else {
 			return false;
