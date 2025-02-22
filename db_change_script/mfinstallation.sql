@@ -59297,6 +59297,11 @@ INSERT INTO `ps_zone_shop` VALUES
 ('7','1'),
 ('8','1');
 
+
+-- 1. 先删除表
+DROP TABLE IF EXISTS `ps_virtual_product`;
+
+-- 2. 重新创建表
 CREATE TABLE `ps_virtual_product` (
   `id_virtual_product` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `id_product` int(10) unsigned NOT NULL,
@@ -59306,9 +59311,15 @@ CREATE TABLE `ps_virtual_product` (
   `download_deadline` datetime DEFAULT NULL,      -- 原有字段
   `nb_downloadable` int(10) unsigned DEFAULT NULL,-- 原有字段
   `nb_days_accessible` int(10) unsigned DEFAULT NULL, -- 原有字段
+  `date_add` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,  -- 添加时间
+  `date_upd` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, -- 更新时间
   PRIMARY KEY (`id_virtual_product`),
   KEY `id_product` (`id_product`),
   KEY `is_used` (`is_used`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+ALTER TABLE `ps_order_detail` 
+ADD COLUMN `id_virtual_product` int(10) unsigned DEFAULT NULL AFTER `id_order`,
+ADD INDEX `id_virtual_product` (`id_virtual_product`);
 
 

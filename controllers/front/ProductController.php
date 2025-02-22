@@ -946,7 +946,7 @@ class ProductControllerCore extends FrontController
         //     WHERE p.id_product = ".(int)$id_product;
 
 		$id_lang = Context::getContext()->language->id;
-
+		$only_active = true; // 添加这行，定义是否只查询活动产品
 		$sql = 'SELECT pl.name AS product_name, p.price, sa.quantity AS stock
 				FROM `'._DB_PREFIX_.'product_shop` p
 				'.Shop::addSqlAssociation('product', 'p').'
