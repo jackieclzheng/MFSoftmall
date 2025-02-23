@@ -788,6 +788,12 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				
 			// return $reference;
 
+			// 1. 先创建订单历史记录并发送待付款邮件
+			$new_history = new OrderHistory();
+			$new_history->id_order = (int)$order->id;
+			$new_history->changeIdOrderState($id_order_state, $order, true);
+			$new_history->addWithemail(true);  // 发送待付款邮件
+
 			// 获取未使用的虚拟产品账号
 			$sql = "SELECT * FROM "._DB_PREFIX_."virtual_product 
             WHERE id_product = ".(int)$id_product." 
@@ -813,13 +819,13 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				Db::getInstance()->execute($sql);
 
 				// 记录到订单历史
-				$new_history = new OrderHistory();
-				$new_history->id_order = (int)$order->id;
-				$new_history->changeIdOrderState($id_order_state, $order, true);
-				$new_history->addWithemail(true, array(
-					'product_username' => $virtual_product['product_username'],
-					'product_password' => $virtual_product['product_password']
-				));
+				// $new_history = new OrderHistory();
+				// $new_history->id_order = (int)$order->id;
+				// $new_history->changeIdOrderState($id_order_state, $order, true);
+				// $new_history->addWithemail(true, array(
+				// 	'product_username' => $virtual_product['product_username'],
+				// 	'product_password' => $virtual_product['product_password']
+				// ));
 			}
 
     		return $order->reference;
