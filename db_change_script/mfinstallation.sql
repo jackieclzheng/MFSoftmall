@@ -59320,6 +59320,5 @@ CREATE TABLE `ps_virtual_product` (
 
 ALTER TABLE `ps_order_detail` 
 ADD COLUMN `id_virtual_product` int(10) unsigned DEFAULT NULL AFTER `id_order`,
+ADD COLUMN `customer_email` varchar(255) DEFAULT NULL AFTER `id_virtual_product`,
 ADD INDEX `id_virtual_product` (`id_virtual_product`);
-
-

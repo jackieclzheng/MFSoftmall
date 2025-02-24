@@ -670,6 +670,51 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$order_detail->createList($order, $this->context->cart, $id_order_state, $order->product_list, 0, true, 0);
 		
 		// die;
+
+		// 在这里添加email更新代码，更新emailaddress到order detail表中
+		if ($emailAddress) {
+			// 首先验证email格式
+			if (!Validate::isEmail($emailAddress)) {
+				PrestaShopLogger::addLog(
+					'Invalid email format for order: ' . (int)$order->id,
+					3,
+					null,
+					'Order',
+					(int)$order->id
+				);
+				return false;
+			}
+		
+			try {
+				// 更新order_detail记录
+				$result = Db::getInstance()->update(
+					'order_detail',
+					array(
+						'customer_email' => pSQL($emailAddress)
+					),
+					'id_order = ' . (int)$order->id . ' AND product_id = ' . (int)$id_product
+				);
+		
+				if (!$result) {
+					PrestaShopLogger::addLog(
+						'Failed to update customer_email for order: ' . (int)$order->id,
+						3,
+						null,
+						'Order',
+						(int)$order->id
+					);
+				}
+			} catch (Exception $e) {
+				PrestaShopLogger::addLog(
+					'Exception while updating customer_email: ' . $e->getMessage(),
+					3,
+					null,
+					'Order',
+					(int)$order->id
+				);
+				return false;
+			}
+		}
 		
 		var_dump("order detail1");
 		var_dump($order_detail);
