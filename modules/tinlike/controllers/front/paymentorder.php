@@ -839,6 +839,30 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$new_history->changeIdOrderState($id_order_state, $order, true);
 			$new_history->addWithemail(true);  // 发送待付款邮件
 
+
+			// 2. 确保客户邮箱地址正确设置
+			if ($emailAddress && Validate::isEmail($emailAddress)) {
+				// 临时保存原始客户邮箱
+				$original_email = $this->context->customer->email;
+				
+				// 临时修改客户邮箱为指定邮箱
+				$this->context->customer->email = $emailAddress;
+				
+				// 发送邮件到指定邮箱
+				$new_history->addWithemail(true);
+				
+				// 恢复原始客户邮箱
+				$this->context->customer->email = $original_email;
+			} else {
+				PrestaShopLogger::addLog(
+					'Invalid email address for order notification: ' . $emailAddress,
+					3,
+					null,
+					'Order',
+					(int)$order->id
+				);
+			}
+			
 			// 获取未使用的虚拟产品账号
 			$sql = "SELECT * FROM "._DB_PREFIX_."virtual_product 
             WHERE id_product = ".(int)$id_product." 
