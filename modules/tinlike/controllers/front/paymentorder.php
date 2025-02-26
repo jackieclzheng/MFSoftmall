@@ -837,7 +837,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$new_history = new OrderHistory();
 			$new_history->id_order = (int)$order->id;
 			$new_history->changeIdOrderState($id_order_state, $order, true);
-			$new_history->addWithemail(true);  // 发送待付款邮件
+			// $new_history->addWithemail(true);  // 发送待付款邮件
 
 
 			// 2. 确保客户邮箱地址正确设置
