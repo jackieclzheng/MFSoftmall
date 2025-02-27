@@ -39,6 +39,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$emailAddress = Tools::getValue('emailAddress');
 		var_dump("payment_method");
 		var_dump($payment_method);
+		var_dump("emailAddress before post");
+		var_dump($emailAddress);
 		// die;
 
 		// $product = ProductController::getProductInfoById($id_product);
@@ -133,7 +135,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		// $orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 
-		$orderNumber = $this->validateOrder($cart->id, $status, $total,  $payment_method, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
+		$orderNumber = $this->validateOrder($cart->id, $status, $total,  $payment_method, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product, $emailAddress);
 		var_dump("order reference");
 		var_dump($orderNumber);
 		// die;
@@ -209,7 +211,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 	public function validateOrder($id_cart, $id_order_state, $amount_paid, $payment_method = 'Unknown',
 		$message = null, $extra_vars = array(), $currency_special = null, $dont_touch_amount = false,
-		$secure_key = false, Shop $shop = null, $cart_quantity, $id_product)
+		$secure_key = false, Shop $shop = null, $cart_quantity, $id_product, $emailAddress)
 	{
 
 		PrestaShopLogger::addLog('debug payment validate order: ' . $secure_key, 1);
@@ -839,31 +841,82 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$new_history->changeIdOrderState($id_order_state, $order, true);
 			// $new_history->addWithemail(true);  // 发送待付款邮件
 
+			// Mail::Send(
+			// 	(int)$this->context->language->id, // 语言ID
+			// 	'order_conf', // 模板名称
+			// 	'订单确认', // 邮件主题
+			// 	$templateVars, // 邮件内容
+			// 	$emailAddress, // 收件人邮箱（这里传入自定义的邮箱地址）
+			// 	null, // 收件人姓名
+			// 	null, // 发件人邮箱
+			// 	null, // 发件人名称
+			// 	null, // 抄送
+			// 	null, // 密送
+			// 	_PS_MAIL_DIR_, // 邮件目录
+			// 	false, // 是否使用异步发送
+			// 	null, // 订单
+			// 	null, // 客户
+			// 	null, // 店铺
+			// 	null  // 发件人语言
+			// );
 
-			// 2. 确保客户邮箱地址正确设置
-			if ($emailAddress && Validate::isEmail($emailAddress)) {
-				// 临时保存原始客户邮箱
-				$original_email = $this->context->customer->email;
-				
-				// 临时修改客户邮箱为指定邮箱
-				$this->context->customer->email = $emailAddress;
-				
-				// 发送邮件到指定邮箱
-				$new_history->addWithemail(true);
-				
-				// 恢复原始客户邮箱
-				$this->context->customer->email = $original_email;
-			} else {
-				PrestaShopLogger::addLog(
-					'Invalid email address for order notification: ' . $emailAddress,
-					3,
+			var_dump("email to before");
+			var_dump($emailAddress);
+
+			try {
+				$mailResult = Mail::Send(
+					(int)$this->context->language->id,
+					'order_conf',
+					'订单确认',
+					$templateVars,
+					$emailAddress,
 					null,
-					'Order',
-					(int)$order->id
+					null,
+					null,
+					null,
+					null,
+					_PS_MAIL_DIR_,
+					false,
+					null,
+					null,
+					null,
+					null
 				);
+				
+				if(!$result) {
+					Logger::addLog("邮件发送失败: " . $emailAddress);
+				}
+			} catch(Exception $e) {
+				Logger::addLog("邮件发送异常: " . $e->getMessage());
 			}
 			
+
+			// 2. 确保客户邮箱地址正确设置
+			// if ($emailAddress && Validate::isEmail($emailAddress)) {
+			// 	// 临时保存原始客户邮箱
+			// 	$original_email = $this->context->customer->email;
+				
+			// 	// 临时修改客户邮箱为指定邮箱
+			// 	$this->context->customer->email = $emailAddress;
+				
+			// 	// 发送邮件到指定邮箱
+			// 	$new_history->addWithemail(true);
+				
+			// 	// 恢复原始客户邮箱
+			// 	$this->context->customer->email = $original_email;
+			// } else {
+			// 	PrestaShopLogger::addLog(
+			// 		'Invalid email address for order notification: ' . $emailAddress,
+			// 		3,
+			// 		null,
+			// 		'Order',
+			// 		(int)$order->id
+			// 	);
+			// }
+			
 			// 获取未使用的虚拟产品账号
+			var_dump("after email send");
+			// die;
 			$sql = "SELECT * FROM "._DB_PREFIX_."virtual_product 
             WHERE id_product = ".(int)$id_product." 
             AND is_used = 0 

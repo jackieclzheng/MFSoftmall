@@ -136,9 +136,12 @@ class MailCore extends ObjectModel
 		if (!Validate::isMailName($from_name))
 			$from_name = null;
 
+
 		// It would be difficult to send an e-mail if the e-mail is not valid, so this time we can die if there is a problem
 		if (!is_array($to) && !Validate::isEmail($to))
 		{
+			// var_dump("email to");
+			// var_dump($to);
 			Tools::dieOrLog(Tools::displayError('Error: parameter "to" is corrupted'), $die);
 			// var_dump("mail send1");
 			return false;
@@ -364,7 +367,7 @@ class MailCore extends ObjectModel
 					$mail->add();
 				}
 			}
-			// var_dump("mail send10");
+			var_dump("mail send10");
 			// die("mail send10");
 			return $send;
 		}
