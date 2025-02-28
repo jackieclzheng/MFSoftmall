@@ -874,7 +874,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 					null,
 					null,
 					null,
-					null,
+					// null,
+					'274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
 					_PS_MAIL_DIR_,
 					false,
 					null,

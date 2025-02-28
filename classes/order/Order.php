@@ -1465,6 +1465,7 @@ class OrderCore extends ObjectModel
 	 * @param int $id_employee (/!\ not optional except for Webservice.
 	 */
 	public function setCurrentState($id_order_state, $id_employee = 0)
+	// public function setCurrentState($id_order_state, $id_employee = 0, $emailAddress)
 	{
 		if (empty($id_order_state))
 			return false;
@@ -1482,7 +1483,70 @@ class OrderCore extends ObjectModel
 		$this->delivery_number = $res['delivery_number'];
 		$this->update();
 
-		$history->addWithemail();
+		// $history->addWithemail();
+		try {
+			
+			// 获取当前订单对象
+			$order = new Order((int)$this->id); // 使用OrderHistory中的id_order来加载订单
+
+			// 从 order_detail 表中获取客户邮箱
+			$emailAddress = Db::getInstance()->getValue('
+				SELECT `customer_email`
+				FROM `'._DB_PREFIX_.'order_detail`
+				WHERE `id_order` = '.(int)$this->id.' LIMIT 1'
+			);
+			
+			// 检查是否成功获取邮箱
+			if (!$emailAddress) {
+				throw new Exception('未能获取到客户邮箱');
+			}
+
+			$emailAddress = "jackieclzheng@gmail.com";
+	
+
+			// 设置模板变量，可以根据需要调整
+			$templateVars = array(
+				'{firstname}' => $this->context->customer->firstname,
+				'{lastname}' => $this->context->customer->lastname,
+				'{order_name}' => $order->reference, // 订单编号
+				'{order_url}' => $orderUrl, // 订单查看链接（可选）
+				'{total_paid}' => $order->total_paid, // 总支付金额
+				// 添加其他需要的模板变量
+			);
+		
+			// 发送付款成功的邮件
+			$mailResult = Mail::Send(
+				(int)$this->context->language->id, // 使用当前语言
+				// 'order_conf', // 模板文件名（确认订单邮件）
+				'payment', // 模板文件名（确认订单邮件）
+				// '订单确认', // 邮件主题
+				'付款成功', // 邮件主题
+				$templateVars, // 邮件内容模板变量
+				$emailAddress, // 收件人邮箱（付款成功后的指定邮箱）
+				null, // 收件人姓名（可选）
+				null, // 发件人邮箱（可选，默认使用系统设置）
+				null, // 发件人名称（可选）
+				null, // 抄送（可选）
+				// null, // 密送（可选）
+				'274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
+				_PS_MAIL_DIR_, // 邮件模板目录
+				false, // 是否异步发送
+				null, // 订单（可选，可能用于日志记录）
+				null, // 客户（可选）
+				null, // 店铺（可选）
+				null // 发件人语言（可选）
+			);
+			
+			// 检查邮件是否发送成功
+			if (!$mailResult) {
+				Logger::addLog("邮件发送失败: " . $emailAddress);
+			} else {
+				Logger::addLog("付款成功邮件已发送: " . $emailAddress);
+			}
+		} catch (Exception $e) {
+			Logger::addLog("邮件发送异常: " . $e->getMessage());
+		}
+		
 	}
 
 	public function addWs($autodate = true, $nullValues = false)

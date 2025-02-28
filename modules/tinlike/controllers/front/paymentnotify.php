@@ -184,7 +184,7 @@ class TinlikePaymentNotifyModuleFrontController extends ModuleFrontController
                     // updateOrderStatus($out_trade_no, $status);
                     $order->setCurrentState($status);
                 }
-                else {
+                else { 
                     // $order->setCurrentState(Configuration::get('PS_OS_ERROR'));
                     $status = Configuration::get('PS_OS_ERROR');
                     $order->setCurrentState($status);
