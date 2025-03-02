@@ -1497,12 +1497,26 @@ class OrderCore extends ObjectModel
 			);
 			
 			// 检查是否成功获取邮箱
+			// if (!$emailAddress) {
+			// 	throw new Exception('未能获取到客户邮箱');
+			// }
+
+			// $emailAddress = "jackieclzheng@gmail.com";
+			
+			// 2. 如果order_detail表中没有，则从customer表获取
+			// if (!$emailAddress) {
+			// 	$customer = new Customer($order->id_customer);
+			// 	$emailAddress = $customer->email;
+			// }
+		
+			// 3. 如果仍然没有，则使用默认邮箱
 			if (!$emailAddress) {
-				throw new Exception('未能获取到客户邮箱');
+				$emailAddress = "jackieclzheng@gmail.com";
+				PrestaShopLogger::addLog('Using default email address: ' . $emailAddress, 1);
 			}
 
-			$emailAddress = "jackieclzheng@gmail.com";
-	
+			// 获取正确的语言ID
+			$id_lang = (int)Configuration::get('PS_LANG_DEFAULT');
 
 			// 设置模板变量，可以根据需要调整
 			$templateVars = array(
@@ -1511,12 +1525,18 @@ class OrderCore extends ObjectModel
 				'{order_name}' => $order->reference, // 订单编号
 				'{order_url}' => $orderUrl, // 订单查看链接（可选）
 				'{total_paid}' => $order->total_paid, // 总支付金额
+				'{shop_name}' => Configuration::get('PS_SHOP_NAME'),
+				'{date}' => Tools::displayDate(date('Y-m-d H:i:s')),
+				'{shop_url}' => Tools::getShopDomainSsl(true),
 				// 添加其他需要的模板变量
 			);
+
+			$id_lang_zh = (int)Language::getIdByIso('zh');  // 或者直接使用已知的中文语言ID
 		
 			// 发送付款成功的邮件
 			$mailResult = Mail::Send(
-				(int)$this->context->language->id, // 使用当前语言
+				// (int)$this->context->language->id, // 使用当前语言
+				$id_lang_zh,  // 使用中文语言ID
 				// 'order_conf', // 模板文件名（确认订单邮件）
 				'payment', // 模板文件名（确认订单邮件）
 				// '订单确认', // 邮件主题
