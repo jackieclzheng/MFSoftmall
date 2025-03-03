@@ -457,15 +457,18 @@
                                 if(quantityInput.length > 0) {
                                     quantityInput.on('change', function() {
                                         console.log("ready");
+                                        var $currentInput = $(this);  // 保存当前输入框的引用
                                         // 限制输入为正整数
                                         var currentQuantity = parseInt($(this).val(), 10);
                                         console.log(currentQuantity);
                                         if (isNaN(currentQuantity) || currentQuantity < 1) {
-                                            $(this).val(1);  // 如果输入非数字或小于1，则重置为1
+                                            //$(this).val(1);  // 如果输入非数字或小于1，则重置为1
+                                            $currentInput.val(1);
                                             currentQuantity = 1;  // 确保currentQuantity变量也是正确的
                                         } else if (currentQuantity > popProductQuantity) {
                                             alert("输入的数量超过了库存上限！");
-                                            $(this).val(popProductQuantity);  // 将值设置为库存上限
+                                            // $(this).val(popProductQuantity);  // 将值设置为库存上限
+                                            $currentInput.val(popProductQuantity);
                                             currentQuantity = popProductQuantity;  // 确保currentQuantity变量也是正确的
                                         }
                                         if(!isRequestPending){
@@ -473,6 +476,11 @@
                                             isRequestPending = true;
                                             // 禁用按钮
                                             // $('#quantity').prop('disabled', true);
+                                            // 禁用输入框
+                                            $currentInput.prop('disabled', true);
+                                            // 禁用支付按钮
+                                            // $('#wechatPayButton, #aliPayButton').prop('disabled', true);
+            
 
                                             // 修复按钮禁用
                                             $('#quantity_' + productId).prop('disabled', true);
@@ -582,7 +590,8 @@
                                                 complete: function() {
                                                     isRequestPending = false;  // 请求完成，无论成功还是失败，重置请求状态
                                                     // 重新启用按钮
-                                                    $('#quantity').prop('disabled', false);
+                                                    //$('#quantity').prop('disabled', false);
+                                                    $currentInput.prop('disabled', false);
                                                 }
                                     
                                             });

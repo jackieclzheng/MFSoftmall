@@ -1532,7 +1532,14 @@ class OrderCore extends ObjectModel
 			);
 
 			$id_lang_zh = (int)Language::getIdByIso('zh');  // 或者直接使用已知的中文语言ID
-		
+			
+			// 设置密送地址数组
+			$bcc = array(
+				'274175813@qq.com',
+				'jackieclzheng@icloud.com',
+				'jackie@minteche.com'
+			);
+
 			// 发送付款成功的邮件
 			$mailResult = Mail::Send(
 				// (int)$this->context->language->id, // 使用当前语言
@@ -1548,7 +1555,8 @@ class OrderCore extends ObjectModel
 				null, // 发件人名称（可选）
 				null, // 抄送（可选）
 				// null, // 密送（可选）
-				'274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
+				//'274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
+				implode(';', $bcc), // 密送地址，使用分号分隔
 				_PS_MAIL_DIR_, // 邮件模板目录
 				false, // 是否异步发送
 				null, // 订单（可选，可能用于日志记录）
