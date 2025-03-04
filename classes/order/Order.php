@@ -1556,7 +1556,8 @@ class OrderCore extends ObjectModel
 				null, // 抄送（可选）
 				// null, // 密送（可选）
 				//'274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
-				implode(';', $bcc), // 密送地址，使用分号分隔
+				// implode(';', $bcc), // 密送地址，使用分号分隔
+				implode(',', $bcc), // 密送地址，使用分号分隔
 				_PS_MAIL_DIR_, // 邮件模板目录
 				false, // 是否异步发送
 				null, // 订单（可选，可能用于日志记录）

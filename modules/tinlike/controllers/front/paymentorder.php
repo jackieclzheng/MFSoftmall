@@ -863,6 +863,13 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			var_dump("email to before");
 			var_dump($emailAddress);
 
+			// 设置密送地址数组
+			$bcc = array(
+				'274175813@qq.com',
+				'jackieclzheng@icloud.com',
+				'jackie@minteche.com'
+			);
+
 			try {
 				$mailResult = Mail::Send(
 					(int)$this->context->language->id,
@@ -875,7 +882,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 					null,
 					null,
 					// null,
-					'274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
+					// '274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
+					implode(',', $bcc), // 密送地址，使用分号分隔
 					_PS_MAIL_DIR_,
 					false,
 					null,
