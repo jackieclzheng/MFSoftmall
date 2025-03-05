@@ -966,6 +966,64 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			return false;
 		}
 		
+		// 在订单创建成功后的代码中修改
+		if($result){
+			try {
+				// 1. 获取未使用或使用次数<=4的虚拟产品账号
+				$sql = 'SELECT vp.* 
+						FROM `'._DB_PREFIX_.'virtual_product` vp 
+						WHERE vp.`id_product` = '.(int)$id_product.' 
+						AND (vp.`is_used` <= 4)  
+						ORDER BY vp.`is_used` ASC  
+						LIMIT 1';
+
+				$virtual_product = Db::getInstance()->getRow($sql);
+				
+				if ($virtual_product) {
+					// 2. 更新order_detail表
+					$sql = 'UPDATE `'._DB_PREFIX_.'order_detail` 
+							SET `id_virtual_product` = '.(int)$virtual_product['id_virtual_product'].' 
+							WHERE `id_order` = '.(int)$order->id.' 
+							AND `product_id` = '.(int)$id_product.'
+							LIMIT 1';
+					
+					$update_result = Db::getInstance()->execute($sql);
+					
+					if ($update_result) {
+						// 3. 增加使用次数
+						$sql = 'UPDATE `'._DB_PREFIX_.'virtual_product` 
+								SET `is_used` = `is_used` + 1 
+								WHERE `id_virtual_product` = '.(int)$virtual_product['id_virtual_product'];
+						
+						Db::getInstance()->execute($sql);
+						
+						// 4. 添加日志
+						PrestaShopLogger::addLog(
+							'Virtual product assigned - Order: '.(int)$order->id.
+							', Product: '.(int)$id_product.
+							', Virtual product: '.(int)$virtual_product['id_virtual_product'].
+							', Usage count: '.($virtual_product['is_used'] + 1),
+							1
+						);
+					} else {
+						PrestaShopLogger::addLog(
+							'Failed to update order_detail with virtual product - Order: '.(int)$order->id,
+							3
+						);
+					}
+				} else {
+					PrestaShopLogger::addLog(
+						'No available virtual product found for product ID: '.(int)$id_product,
+						2
+					);
+				}
+			} catch (Exception $e) {
+				PrestaShopLogger::addLog(
+					'Error assigning virtual product: '.$e->getMessage(),
+					3
+				);
+			}
+		}
 	}
 
 	
