@@ -870,6 +870,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				'jackie@minteche.com'
 			);
 
+			// 使用逗号分隔，并确保没有空格
+			$bcc_string = trim(implode(',', $bcc));
+
 			try {
 				$mailResult = Mail::Send(
 					(int)$this->context->language->id,
@@ -883,7 +886,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 					null,
 					// null,
 					// '274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
-					implode(',', $bcc), // 密送地址，使用分号分隔
+					// implode(',', $bcc), // 密送地址，使用分号分隔
+					$bcc_string,
 					_PS_MAIL_DIR_,
 					false,
 					null,
