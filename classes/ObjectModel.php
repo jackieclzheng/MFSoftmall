@@ -242,18 +242,18 @@ abstract class ObjectModelCore
 						// var_dump($sql);
 						// die;
 						
-						if ($object_datas_lang = ObjectModel::$db->executeS($sql))
-							foreach ($object_datas_lang as $row)
-								foreach ($row as $key => $value)
-								{
-									if ($key != $this->def['primary'] && array_key_exists($key, $this))
-									{
-										if (!isset($object_datas[$key]) || !is_array($object_datas[$key]))
+						if ($object_datas_lang = ObjectModel::$db->executeS($sql)) {
+							foreach ($object_datas_lang as $row) {
+								foreach ($row as $key => $value) {
+									if ($key != $this->def['primary'] && property_exists($this, $key)) {
+										if (!isset($object_datas[$key]) || !is_array($object_datas[$key])) {
 											$object_datas[$key] = array();
-
+										}
 										$object_datas[$key][$row['id_lang']] = $value;
 									}
 								}
+							}
+						}
 					}
 					if (ObjectModel::$cache_objects)
 						Cache::store($cache_id, $object_datas);
@@ -265,9 +265,11 @@ abstract class ObjectModelCore
 			if ($object_datas)
 			{
 				$this->id = (int)$id;
-				foreach ($object_datas as $key => $value)
-					if (array_key_exists($key, $this))
+				foreach ($object_datas as $key => $value) {
+					if (property_exists($this, $key)) {
 						$this->{$key} = $value;
+					}
+				}
 			}
 		}
 		// var_dump("object_datas");
@@ -1601,7 +1603,7 @@ abstract class ObjectModelCore
 		if (isset($data[$this->def['primary']]))
 			$this->id = $data[$this->def['primary']];
 		foreach ($data as $key => $value)
-			if (array_key_exists($key, $this))
+			if (property_exists($this, $key))
 				$this->$key = $value;
 	}
 
