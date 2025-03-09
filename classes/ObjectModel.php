@@ -673,7 +673,7 @@ abstract class ObjectModelCore
 		$this->clearCache();
 
 		// Automatically fill dates
-		if (array_key_exists('date_upd', $this))
+		if (property_exists($this, 'date_upd'))
 		{
 			$this->date_upd = date('Y-m-d H:i:s');
 			if (isset($this->update_fields) && is_array($this->update_fields) && count($this->update_fields))
@@ -877,7 +877,7 @@ abstract class ObjectModelCore
 	public function toggleStatus()
 	{
 		// Object must have a variable called 'active'
-		if (!array_key_exists('active', $this))
+		if (!property_exists($this, 'active'))
 			throw new PrestaShopException('property "active" is missing in object '.get_class($this));
 
 		// Update only active field
@@ -1202,9 +1202,9 @@ abstract class ObjectModelCore
 		if (isset($this->{$ws_params_attribute_name}['associations']))
 			foreach ($this->{$ws_params_attribute_name}['associations'] as $assoc_name => &$association)
 			{
-				if (!array_key_exists('setter', $association) || (isset($association['setter']) && !$association['setter']))
+				if (!property_exists($association, 'setter') || (isset($association['setter']) && !$association['setter']))
 					$association['setter'] = Tools::toCamelCase('set_ws_'.$assoc_name);
-				if (!array_key_exists('getter', $association))
+				if (!property_exists($association, 'getter'))
 					$association['getter'] = Tools::toCamelCase('get_ws_'.$assoc_name);
 			}
 
@@ -1233,7 +1233,7 @@ abstract class ObjectModelCore
 			if (isset($details['validate']))
 			{
 				$current_field['validateMethod'] = (
-								array_key_exists('validateMethod', $resource_parameters['fields'][$field_name]) ?
+								isset($resource_parameters['fields'][$field_name]['validateMethod']) ?
 								array_merge($resource_parameters['fields'][$field_name]['validateMethod'], array($details['validate'])) :
 								array($details['validate'])
 							);
