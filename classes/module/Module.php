@@ -231,8 +231,13 @@ abstract class ModuleCore
 				if (isset(self::$modules_cache[$this->name]['id_module']))
 					$this->id = self::$modules_cache[$this->name]['id_module'];
 				foreach (self::$modules_cache[$this->name] as $key => $value)
-					if (array_key_exists($key, $this))
+				{
+					// 使用 property_exists 替代 array_key_exists
+					if (property_exists($this, $key))
+					{
 						$this->{$key} = $value;
+					}
+				}
 				$this->_path = __PS_BASE_URI__.'modules/'.$this->name.'/';
 			}
 			$this->local_path = _PS_MODULE_DIR_.$this->name.'/';
@@ -1327,7 +1332,7 @@ abstract class ModuleCore
 		{
 			$list = Shop::getContextListShopID();
 			$sql = 'SELECT m.id_module, m.name, (
-						SELECT COUNT(*) FROM '._DB_PREFIX_.'module_shop ms WHERE m.id_module = ms.id_module AND ms.id_shop IN ('.implode(',', $list).')
+						SELECT COUNT(*) FROM '._DB_PREFIX_.'module_shop ms WHERE m.id_module = ms.id_module AND ms.id_shop IN ('.implode(',', $list).'))
 					) as total
 					FROM '._DB_PREFIX_.'module m
 					WHERE LOWER(m.name) IN ('.Tools::strtolower(implode(',', $module_name_list)).')';
