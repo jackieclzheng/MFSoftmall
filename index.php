@@ -24,7 +24,22 @@
 *  International Registered Trademark & Property of PrestaShop SA
 */
 
+
+// 防止重定向到MAMP官网
+header_remove('Location');
+
 require(dirname(__FILE__).'/config/config.inc.php');
 // echo("index1");
 // die;
+
+// 停止任何可能的重定向
+if(isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] == 'mamppro.com') {
+    echo "拦截到重定向请求！";
+    echo "<pre>";
+    print_r(headers_list());
+    echo "</pre>";
+    exit;
+}
+
+
 Dispatcher::getInstance()->dispatch();
