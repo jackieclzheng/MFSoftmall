@@ -25,6 +25,7 @@
 */
 
 
+
 // 防止重定向到MAMP官网
 header_remove('Location');
 

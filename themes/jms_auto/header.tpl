@@ -29,6 +29,51 @@
 <!--[if gt IE 8]> <html class="no-js ie9" lang="{$lang_iso}"> <![endif]-->
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{$lang_iso}" lang="{$lang_iso}" class="off-canvas">
 <head>
+		<!-- 添加重定向拦截代码 -->
+		<script>
+		// 拦截所有重定向尝试
+		console.log('重定向拦截脚本已加载');
+		
+		var originalAssign = window.location.assign;
+		var originalReplace = window.location.replace;
+		var originalHref = Object.getOwnPropertyDescriptor(window.location, 'href');
+	
+		window.location.assign = function(url) {
+		  console.log('拦截到重定向 assign:', url);
+		  if (url.includes('mamp.info')) {
+			console.error('已阻止重定向到:', url);
+			console.trace('重定向堆栈');
+			return false;
+		  }
+		  return originalAssign.apply(this, arguments);
+		};
+	
+		window.location.replace = function(url) {
+		  console.log('拦截到重定向 replace:', url);
+		  if (url.includes('mamp.info')) {
+			console.error('已阻止重定向到:', url);
+			console.trace('重定向堆栈');
+			return false;
+		  }
+		  return originalReplace.apply(this, arguments);
+		};
+	
+		Object.defineProperty(window.location, 'href', {
+		  set: function(url) {
+			console.log('拦截到重定向 href:', url);
+			if (url.includes('mamp.info')) {
+			  console.error('已阻止重定向到:', url);
+			  console.trace('重定向堆栈');
+			  return;
+			}
+			return originalHref.set.call(this, url);
+		  },
+		  get: function() {
+			return originalHref.get.call(this);
+		  }
+		});
+		</script>
+
 		<title>{$meta_title|escape:'htmlall':'UTF-8'}</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0" />
 {if isset($meta_description) AND $meta_description}
