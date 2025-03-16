@@ -2,16 +2,16 @@
 include(dirname(__FILE__).'/config/config.inc.php');
 
 // 强制重设邮件配置（确保使用最新值）
-Configuration::updateValue('PS_MAIL_METHOD', 2);
-Configuration::updateValue('PS_MAIL_SERVER', '127.0.0.1');
-Configuration::updateValue('PS_MAIL_SMTP_PORT', 1025);
-Configuration::updateValue('PS_MAIL_SMTP_ENCRYPTION', 'off');
-Configuration::updateValue('PS_MAIL_USER', '');
-Configuration::updateValue('PS_MAIL_PASSWD', '');
+// Configuration::updateValue('PS_MAIL_METHOD', 2);
+// Configuration::updateValue('PS_MAIL_SERVER', '127.0.0.1');
+// Configuration::updateValue('PS_MAIL_SMTP_PORT', 1025);
+// Configuration::updateValue('PS_MAIL_SMTP_ENCRYPTION', 'off');
+// Configuration::updateValue('PS_MAIL_USER', '');
+// Configuration::updateValue('PS_MAIL_PASSWD', '');
 
 // 打印邮件配置
 echo "<pre>Mail配置 ：\n";
-echo "METHOD  : " . Configuration::get('PS_MAIL_METHOD') . "\n";
+echo "METHOD : " . Configuration::get('PS_MAIL_METHOD') . "\n";
 echo "SERVER: " . Configuration::get('PS_MAIL_SERVER') . "\n";
 echo "PORT: " . Configuration::get('PS_MAIL_SMTP_PORT') . "\n";
 echo "</pre>";
@@ -38,15 +38,16 @@ echo "</pre>";
 // 在BCC测试前后添加明显的标记
 echo "<pre>开始BCC测试...</pre>";
 // 使用逗号分隔的BCC测试
-$bcc = 'jackieclzheng@gmail.com,jackieclzheng@icloud.com,jackie@minteche.com';
+// $bcc = 'jackieclzheng@gmail.com,jackieclzheng@icloud.com,jackie@minteche.com';
+$bcc = '274175813@qq.com';
 echo "<pre>BCC值: " . $bcc . "</pre>";
 
 $result_bcc = Mail::Send(
     (int)Configuration::get('PS_LANG_DEFAULT'),
     'contact',
-    '带BCC的测试邮件 ' . time(),
-    array('{email}' => '274175813@qq.com', '{message}' => '这是一封带BCC的测试邮件'),
-    'test@example.com',
+    'Test with BCC ' . time(),
+    array('{email}' => 'jackieclzheng@gmail.com', '{message}' => '这是一封带BCC的测试邮件'),
+    'jackieclzheng@gmail.com',
     null,
     null,
     null,
