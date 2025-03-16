@@ -282,12 +282,29 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $returnUrl = "http://mamppro.com/en/order-history";
 		// $returnUrl = "http://mamppro.com/en/module/tinlike/paymentnotify";
 		// $returnUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
-		// $notifyUrl = $link->getModuleLink($moduleName, "paymentnotify", array('orderAmount' => $orderAmount, 'orderNumber' => $orderNumber));
+		// 生成一个更安全的 token
+		$static_token = hash_hmac(
+			'sha256', 
+			$orderNumber . $orderAmount, 
+			Configuration::get('_COOKIE_KEY_')
+		);
+
+		// 构建通知 URL
 		$notifyUrl = $link->getModuleLink($moduleName, 'paymentnotify', array(
 			'orderAmount' => $orderAmount,
 			'orderNumber' => $orderNumber,
-			'auth_key' => $static_token // 添加 static_token 参数
+			'token' => $static_token
 		));
+
+		// 记录日志
+		PrestaShopLogger::addLog(
+			"Payment notification URL generated: " . $notifyUrl,
+			1,
+			null,
+			'Order',
+			null,
+			true
+		);
 		// var_dump("notify url");
 		// var_dump($notifyUrl);
 		// die;
