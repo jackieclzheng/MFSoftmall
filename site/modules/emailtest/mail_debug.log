@@ -1,0 +1,1638 @@
+[2024-12-26 10:11:58] 开始执行邮件发送测试...
+[2024-12-26 10:11:58] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-25 21:11:58] 开始执行邮件发送测试...
+[2024-12-25 21:11:58] PrestaShop 环境加载完成
+[2024-12-25 21:11:58] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-25 21:11:58] PrestaShop 邮件配置已更新
+[2024-12-25 21:11:58] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-25 21:11:58
+)
+
+[2024-12-25 21:11:58] 测试 SMTP 连接...
+[2024-12-25 21:11:58] SMTP 连接测试成功
+[2024-12-25 21:11:58] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-25 21:11:58] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-25 21:11:58] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-26 10:12:57] 开始执行邮件发送测试...
+[2024-12-26 10:12:57] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-25 21:12:57] 开始执行邮件发送测试...
+[2024-12-25 21:12:57] PrestaShop 环境加载完成
+[2024-12-25 21:12:57] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-25 21:12:57] PrestaShop 邮件配置已更新
+[2024-12-25 21:12:57] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-25 21:12:57
+)
+
+[2024-12-25 21:12:57] 测试 SMTP 连接...
+[2024-12-25 21:12:57] SMTP 连接测试成功
+[2024-12-25 21:12:57] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-25 21:12:57] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-25 21:12:57] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-27 12:37:01] 开始执行邮件发送测试...
+[2024-12-27 12:37:01] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-26 23:37:02] 开始执行邮件发送测试...
+[2024-12-26 23:37:02] PrestaShop 环境加载完成
+[2024-12-26 23:37:02] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:37:02] PrestaShop 邮件配置已更新
+[2024-12-26 23:37:02] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-26 23:37:02
+)
+
+[2024-12-26 23:37:02] 测试 SMTP 连接...
+[2024-12-26 23:37:02] SMTP 连接测试成功
+[2024-12-26 23:37:02] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-26 23:37:02] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-26 23:37:02] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-27 12:37:55] 开始执行邮件发送测试...
+[2024-12-27 12:37:56] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-26 23:37:56] 开始执行邮件发送测试...
+[2024-12-26 23:37:56] PrestaShop 环境加载完成
+[2024-12-26 23:37:56] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:37:56] PrestaShop 邮件配置已更新
+[2024-12-26 23:37:56] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-26 23:37:56
+)
+
+[2024-12-26 23:37:56] 测试 SMTP 连接...
+[2024-12-26 23:37:56] SMTP 连接测试成功
+[2024-12-26 23:37:56] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-26 23:37:56] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-26 23:37:56] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-27 12:39:24] 开始执行邮件发送测试...
+[2024-12-27 12:39:24] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-26 23:39:36] 开始执行邮件发送测试...
+[2024-12-26 23:39:36] PrestaShop 环境加载完成
+[2024-12-26 23:39:36] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:39:36] PrestaShop 邮件配置已更新
+[2024-12-26 23:39:36] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-26 23:39:36
+)
+
+[2024-12-26 23:39:36] 测试 SMTP 连接...
+[2024-12-26 23:39:36] SMTP 连接测试成功
+[2024-12-26 23:39:36] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-26 23:39:36] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-26 23:39:36] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-27 12:40:07] 开始执行邮件发送测试...
+[2024-12-27 12:40:08] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-26 23:40:17] 开始执行邮件发送测试...
+[2024-12-26 23:40:17] PrestaShop 环境加载完成
+[2024-12-26 23:40:17] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:40:17] PrestaShop 邮件配置已更新
+[2024-12-26 23:40:17] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-26 23:40:17
+)
+
+[2024-12-26 23:40:17] 测试 SMTP 连接...
+[2024-12-26 23:40:17] SMTP 连接测试成功
+[2024-12-26 23:40:17] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-26 23:40:17] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-26 23:40:17] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-27 12:40:47] 开始执行邮件发送测试...
+[2024-12-27 12:40:47] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-26 23:40:55] 开始执行邮件发送测试...
+[2024-12-26 23:40:55] PrestaShop 环境加载完成
+[2024-12-26 23:40:55] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:40:55] PrestaShop 邮件配置已更新
+[2024-12-26 23:40:55] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-26 23:40:55
+)
+
+[2024-12-26 23:40:55] 测试 SMTP 连接...
+[2024-12-26 23:40:55] SMTP 连接测试成功
+[2024-12-26 23:40:55] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-26 23:40:55] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-26 23:40:55] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-27 12:41:09] 开始执行邮件发送测试...
+[2024-12-27 12:41:09] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-26 23:41:10] 开始执行邮件发送测试...
+[2024-12-26 23:41:10] PrestaShop 环境加载完成
+[2024-12-26 23:41:10] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:41:10] PrestaShop 邮件配置已更新
+[2024-12-26 23:41:10] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-26 23:41:10
+)
+
+[2024-12-26 23:41:10] 测试 SMTP 连接...
+[2024-12-26 23:41:10] SMTP 连接测试成功
+[2024-12-26 23:41:10] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-26 23:41:10] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-26 23:41:10] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-27 12:43:52] 开始执行邮件发送测试...
+[2024-12-27 12:43:54] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-26 23:44:02] 开始执行邮件发送测试...
+[2024-12-26 23:44:02] PrestaShop 环境加载完成
+[2024-12-26 23:44:02] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:44:02] PrestaShop 邮件配置已更新
+[2024-12-26 23:44:02] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-26 23:44:02
+)
+
+[2024-12-26 23:44:02] 测试 SMTP 连接...
+[2024-12-26 23:44:02] SMTP 连接测试成功
+[2024-12-26 23:44:02] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-26 23:44:02] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.html
+[2024-12-26 23:44:02] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/test_email.txt
+[2024-12-26 23:44:03] Mail::Send 发送失败: 未知错误
+[2024-12-26 23:44:03] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => include_once(): Failed opening '/Users/jackiezheng/mamppro/themes/jms_auto/lang/zh.php' for inclusion (include_path='/Users/jackiezheng/mamppro/tools/htmlpurifier/standalone:.:/Applications/MAMP/bin/php/php7.3.29/lib/php')
+    [file] => /Users/jackiezheng/mamppro/classes/Tools.php
+    [line] => 437
+)
+
+[2024-12-26 23:44:03] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-26 23:44:03] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-26 23:44:03] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-26 23:44:03] 脚本执行完成
+[2024-12-28 15:33:55] 开始执行邮件发送测试...
+[2024-12-28 15:33:55] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:33:56] 开始执行邮件发送测试...
+[2024-12-28 02:33:56] PrestaShop 环境加载完成
+[2024-12-28 02:33:56] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:33:56] PrestaShop 邮件配置已更新
+[2024-12-28 02:33:56] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:33:56
+)
+
+[2024-12-28 02:33:56] 测试 SMTP 连接...
+[2024-12-28 02:33:56] SMTP 连接测试成功
+[2024-12-28 02:33:56] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:33:56] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:33:56] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:33:57] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:33:57] Mail::Send 发送失败
+[2024-12-28 02:33:57] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:33:57] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:33:57] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-28 02:33:57] 脚本执行完成
+[2024-12-28 15:35:15] 开始执行邮件发送测试...
+[2024-12-28 15:35:16] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:35:17] 开始执行邮件发送测试...
+[2024-12-28 02:35:17] PrestaShop 环境加载完成
+[2024-12-28 02:35:17] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:35:17] PrestaShop 邮件配置已更新
+[2024-12-28 02:35:17] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:35:17
+)
+
+[2024-12-28 02:35:18] 测试 SMTP 连接...
+[2024-12-28 15:35:18] 开始执行邮件发送测试...
+[2024-12-28 15:35:18] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:35:18] SMTP 连接测试成功
+[2024-12-28 02:35:18] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:35:19] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:35:19] 开始执行邮件发送测试...
+[2024-12-28 02:35:19] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:35:19] PrestaShop 环境加载完成
+[2024-12-28 02:35:19] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:35:19] PrestaShop 邮件配置已更新
+[2024-12-28 02:35:20] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:35:20
+)
+
+[2024-12-28 02:35:20] 测试 SMTP 连接...
+[2024-12-28 02:35:20] SMTP 连接测试成功
+[2024-12-28 02:35:20] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:35:21] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:35:21] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:35:28] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:35:28] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:35:28] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => include_once(): Failed opening '/Users/jackiezheng/mamppro/themes/jms_auto/lang/zh.php' for inclusion (include_path='/Users/jackiezheng/mamppro/tools/htmlpurifier/standalone:.:/Applications/MAMP/bin/php/php7.3.29/lib/php')
+    [file] => /Users/jackiezheng/mamppro/classes/Tools.php
+    [line] => 437
+)
+
+[2024-12-28 02:35:28] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => include_once(): Failed opening '/Users/jackiezheng/mamppro/themes/jms_auto/lang/zh.php' for inclusion (include_path='/Users/jackiezheng/mamppro/tools/htmlpurifier/standalone:.:/Applications/MAMP/bin/php/php7.3.29/lib/php')
+    [file] => /Users/jackiezheng/mamppro/classes/Tools.php
+    [line] => 437
+)
+
+[2024-12-28 02:35:28] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:35:28] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:35:28] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:35:28] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:35:28] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:35:28] 脚本执行完成
+[2024-12-28 02:35:28] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:35:28] 脚本执行完成
+[2024-12-28 15:38:23] 开始执行邮件发送测试...
+[2024-12-28 15:38:23] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:38:32] 开始执行邮件发送测试...
+[2024-12-28 02:38:32] PrestaShop 环境加载完成
+[2024-12-28 02:38:32] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:38:32] PrestaShop 邮件配置已更新
+[2024-12-28 02:38:32] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:38:32
+)
+
+[2024-12-28 02:38:32] 测试 SMTP 连接...
+[2024-12-28 02:38:32] SMTP 连接测试成功
+[2024-12-28 02:38:32] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:38:32] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:38:32] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:38:34] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:38:34] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => include_once(): Failed opening '/Users/jackiezheng/mamppro/themes/jms_auto/lang/zh.php' for inclusion (include_path='/Users/jackiezheng/mamppro/tools/htmlpurifier/standalone:.:/Applications/MAMP/bin/php/php7.3.29/lib/php')
+    [file] => /Users/jackiezheng/mamppro/classes/Tools.php
+    [line] => 437
+)
+
+[2024-12-28 02:38:34] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:38:34] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:38:34] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:38:34] 脚本执行完成
+[2024-12-28 15:42:34] 开始执行邮件发送测试...
+[2024-12-28 15:42:35] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:42:36] 开始执行邮件发送测试...
+[2024-12-28 02:42:36] PrestaShop 环境加载完成
+[2024-12-28 02:42:36] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:42:36] PrestaShop 邮件配置已更新
+[2024-12-28 02:42:36] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:42:36
+)
+
+[2024-12-28 02:42:36] 测试 SMTP 连接...
+[2024-12-28 02:42:37] SMTP 连接测试成功
+[2024-12-28 02:42:37] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:42:37] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:42:37] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:42:49] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:42:49] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => count(): Parameter must be an array or an object that implements Countable
+    [file] => /Users/jackiezheng/mamppro/classes/ObjectModel.php
+    [line] => 684
+)
+
+[2024-12-28 02:42:49] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:42:49] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:42:49] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:42:49] 脚本执行完成
+[2024-12-28 15:44:12] 开始执行邮件发送测试...
+[2024-12-28 15:44:12] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:44:28] 开始执行邮件发送测试...
+[2024-12-28 02:44:28] PrestaShop 环境加载完成
+[2024-12-28 02:44:28] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:44:28] PrestaShop 邮件配置已更新
+[2024-12-28 02:44:28] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:44:28
+)
+
+[2024-12-28 02:44:28] 测试 SMTP 连接...
+[2024-12-28 02:44:29] SMTP 连接测试成功
+[2024-12-28 02:44:29] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:44:29] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:44:29] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:44:30] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:44:30] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => count(): Parameter must be an array or an object that implements Countable
+    [file] => /Users/jackiezheng/mamppro/classes/ObjectModel.php
+    [line] => 684
+)
+
+[2024-12-28 02:44:30] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:44:30] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:44:30] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:44:30] 脚本执行完成
+[2024-12-28 15:47:18] 开始执行邮件发送测试...
+[2024-12-28 15:47:18] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:47:22] 开始执行邮件发送测试...
+[2024-12-28 02:47:22] PrestaShop 环境加载完成
+[2024-12-28 02:47:22] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:47:22] PrestaShop 邮件配置已更新
+[2024-12-28 02:47:22] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:47:22
+)
+
+[2024-12-28 02:47:22] 测试 SMTP 连接...
+[2024-12-28 02:47:23] SMTP 连接测试成功
+[2024-12-28 02:47:23] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:47:23] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:47:23] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:47:24] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:47:24] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => count(): Parameter must be an array or an object that implements Countable
+    [file] => /Users/jackiezheng/mamppro/classes/ObjectModel.php
+    [line] => 684
+)
+
+[2024-12-28 02:47:24] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:47:24] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:47:24] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:47:24] 脚本执行完成
+[2024-12-28 15:52:08] 开始执行邮件发送测试...
+[2024-12-28 15:52:08] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:52:09] 开始执行邮件发送测试...
+[2024-12-28 02:52:09] PrestaShop 环境加载完成
+[2024-12-28 02:52:09] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:52:09] PrestaShop 邮件配置已更新
+[2024-12-28 02:52:09] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:52:09
+)
+
+[2024-12-28 02:52:09] 测试 SMTP 连接...
+[2024-12-28 02:52:09] SMTP 连接测试成功
+[2024-12-28 02:52:09] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:52:09] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:52:09] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:52:10] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:52:10] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => count(): Parameter must be an array or an object that implements Countable
+    [file] => /Users/jackiezheng/mamppro/classes/ObjectModel.php
+    [line] => 684
+)
+
+[2024-12-28 02:52:10] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:52:10] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:52:10] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:52:10] 脚本执行完成
+[2024-12-28 15:52:36] 开始执行邮件发送测试...
+[2024-12-28 15:52:36] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 02:52:37] 开始执行邮件发送测试...
+[2024-12-28 02:52:37] PrestaShop 环境加载完成
+[2024-12-28 02:52:37] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:52:37] PrestaShop 邮件配置已更新
+[2024-12-28 02:52:37] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 02:52:37
+)
+
+[2024-12-28 02:52:37] 测试 SMTP 连接...
+[2024-12-28 02:52:37] SMTP 连接测试成功
+[2024-12-28 02:52:37] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 02:52:37] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 02:52:37] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 02:52:38] Mail::Send 发送失败: 未知错误
+[2024-12-28 02:52:38] Mail::Send 发送失败: Array
+(
+    [type] => 2
+    [message] => count(): Parameter must be an array or an object that implements Countable
+    [file] => /Users/jackiezheng/mamppro/classes/ObjectModel.php
+    [line] => 684
+)
+
+[2024-12-28 02:52:38] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 02:52:38] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 02:52:38] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 02:52:38] 脚本执行完成
+[2024-12-28 16:00:44] 开始执行邮件发送测试...
+[2024-12-28 16:00:44] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:00:45] 开始执行邮件发送测试...
+[2024-12-28 03:00:45] PrestaShop 环境加载完成
+[2024-12-28 03:00:45] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:00:45] PrestaShop 邮件配置已更新
+[2024-12-28 03:00:45] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 03:00:45
+)
+
+[2024-12-28 03:00:45] 测试 SMTP 连接...
+[2024-12-28 03:00:45] SMTP 连接测试成功
+[2024-12-28 03:00:45] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:00:45] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:00:45] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 16:01:10] 开始执行邮件发送测试...
+[2024-12-28 16:01:10] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:01:11] 开始执行邮件发送测试...
+[2024-12-28 03:01:11] PrestaShop 环境加载完成
+[2024-12-28 03:01:11] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:01:11] PrestaShop 邮件配置已更新
+[2024-12-28 03:01:11] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1225
+    [message] => 这是一封测试邮件 2024-12-28 03:01:11
+)
+
+[2024-12-28 03:01:11] 测试 SMTP 连接...
+[2024-12-28 03:01:11] SMTP 连接测试成功
+[2024-12-28 03:01:11] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:01:11] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:01:11] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 16:02:17] 开始执行邮件发送测试...
+[2024-12-28 16:02:17] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:02:17] 开始执行邮件发送测试...
+[2024-12-28 03:02:17] PrestaShop 环境加载完成
+[2024-12-28 03:02:17] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:02:17] PrestaShop 邮件配置已更新
+[2024-12-28 03:02:17] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1228
+    [message] => 这是一封测试邮件 2024-12-28 03:02:17
+)
+
+[2024-12-28 03:02:17] 测试 SMTP 连接...
+[2024-12-28 03:02:17] SMTP 连接测试成功
+[2024-12-28 03:02:18] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:02:18] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:02:18] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 16:03:50] 开始执行邮件发送测试...
+[2024-12-28 16:03:50] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:03:51] 开始执行邮件发送测试...
+[2024-12-28 03:03:51] PrestaShop 环境加载完成
+[2024-12-28 03:03:51] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:03:51] PrestaShop 邮件配置已更新
+[2024-12-28 03:03:51] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1228
+    [message] => 这是一封测试邮件 2024-12-28 03:03:51
+)
+
+[2024-12-28 03:03:51] 测试 SMTP 连接...
+[2024-12-28 03:03:51] SMTP 连接测试成功
+[2024-12-28 03:03:51] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:03:51] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:03:51] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 03:03:53] Mail::Send 返回结果: 1
+[2024-12-28 03:03:53] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 03:03:53] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:03:53] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2024-12-28 03:03:53] 脚本执行完成
+[2024-12-28 16:08:48] 开始执行邮件发送测试...
+[2024-12-28 16:08:48] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:08:48] 开始执行邮件发送测试...
+[2024-12-28 03:08:48] PrestaShop 环境加载完成
+[2024-12-28 03:08:48] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:08:48] PrestaShop 邮件配置已更新
+[2024-12-28 03:08:48] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1228 给郑思石演示
+    [message] => 这是一封测试邮件 2024-12-28 03:08:48
+)
+
+[2024-12-28 03:08:48] 测试 SMTP 连接...
+[2024-12-28 03:08:48] SMTP 连接测试成功
+[2024-12-28 03:08:48] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:08:48] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:08:48] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 03:08:52] Mail::Send 返回结果: 1
+[2024-12-28 03:08:52] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 03:08:52] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:08:52] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-28 03:08:52] 脚本执行完成
+[2024-12-28 16:11:18] 开始执行邮件发送测试...
+[2024-12-28 16:11:18] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 16:12:18] 开始执行邮件发送测试...
+[2024-12-28 16:12:18] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:12:18] 开始执行邮件发送测试...
+[2024-12-28 03:12:18] PrestaShop 环境加载完成
+[2024-12-28 03:12:18] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:12:18] PrestaShop 邮件配置已更新
+[2024-12-28 03:12:18] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1228 给郑思石演示
+    [message] => 这是一封测试邮件 2024-12-28 03:12:18
+)
+
+[2024-12-28 03:12:18] 测试 SMTP 连接...
+[2024-12-28 03:12:18] SMTP 连接测试成功
+[2024-12-28 03:12:18] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:12:18] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:12:18] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 03:12:21] Mail::Send 返回结果: 1
+[2024-12-28 03:12:21] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 03:12:21] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:12:21] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-28 03:12:21] 脚本执行完成
+[2024-12-28 16:12:39] 开始执行邮件发送测试...
+[2024-12-28 16:12:39] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:12:40] 开始执行邮件发送测试...
+[2024-12-28 03:12:40] PrestaShop 环境加载完成
+[2024-12-28 03:12:40] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:12:40] PrestaShop 邮件配置已更新
+[2024-12-28 03:12:40] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 1228 给郑思石演示
+    [message] => 这是一封测试邮件 2024-12-28 03:12:40
+)
+
+[2024-12-28 03:12:40] 测试 SMTP 连接...
+[2024-12-28 03:12:40] SMTP 连接测试成功
+[2024-12-28 03:12:40] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:12:40] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:12:40] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 03:12:42] Mail::Send 返回结果: 1
+[2024-12-28 03:12:42] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 03:12:42] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:12:42] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-28 03:12:42] 脚本执行完成
+[2024-12-28 16:13:14] 开始执行邮件发送测试...
+[2024-12-28 16:13:14] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2024-12-28 03:13:14] 开始执行邮件发送测试...
+[2024-12-28 03:13:14] PrestaShop 环境加载完成
+[2024-12-28 03:13:14] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:13:14] PrestaShop 邮件配置已更新
+[2024-12-28 03:13:14] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 12282 给郑思石演示
+    [message] => 这是一封测试邮件 2024-12-28 03:13:14
+)
+
+[2024-12-28 03:13:14] 测试 SMTP 连接...
+[2024-12-28 03:13:14] SMTP 连接测试成功
+[2024-12-28 03:13:14] 使用 PrestaShop Mail 类发送邮件...
+[2024-12-28 03:13:14] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2024-12-28 03:13:14] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2024-12-28 03:13:17] Mail::Send 返回结果: 1
+[2024-12-28 03:13:17] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2024-12-28 03:13:17] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2024-12-28 03:13:17] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i 
+)
+
+[2024-12-28 03:13:17] 脚本执行完成
+[2025-01-17 00:53:34] 开始执行邮件发送测试...
+[2025-01-17 00:53:34] 开始执行邮件发送测试...
+[2025-01-17 00:53:35] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-17 00:53:35] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-17 00:53:58] 开始执行邮件发送测试...
+[2025-01-17 00:53:58] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-17 00:53:59] 开始执行邮件发送测试...
+[2025-01-17 00:53:59] PrestaShop 环境加载完成
+[2025-01-17 00:53:59] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-17 00:53:59] PrestaShop 邮件配置已更新
+[2025-01-17 00:53:59] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 12282 给郑思石演示
+    [message] => 这是一封测试邮件 2025-01-17 00:53:59
+)
+
+[2025-01-17 00:53:59] 测试 SMTP 连接...
+[2025-01-17 00:54:04] SMTP 连接测试成功
+[2025-01-17 00:54:04] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-17 00:54:04] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-17 00:54:04] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-17 00:54:15] Mail::Send 返回结果: 1
+[2025-01-17 00:54:15] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-17 00:54:15] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-17 00:54:15] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-17 00:54:15] 脚本执行完成
+[2025-01-17 00:55:45] 开始执行邮件发送测试...
+[2025-01-17 00:55:45] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-17 00:56:13] 开始执行邮件发送测试...
+[2025-01-17 00:56:13] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-17 00:56:13] 开始执行邮件发送测试...
+[2025-01-17 00:56:13] PrestaShop 环境加载完成
+[2025-01-17 00:56:13] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-17 00:56:13] PrestaShop 邮件配置已更新
+[2025-01-17 00:56:13] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250117 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 2025-01-17 00:56:13
+)
+
+[2025-01-17 00:56:13] 测试 SMTP 连接...
+[2025-01-17 00:56:13] SMTP 连接测试成功
+[2025-01-17 00:56:13] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-17 00:56:13] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-17 00:56:13] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-17 00:56:16] Mail::Send 返回结果: 1
+[2025-01-17 00:56:16] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-17 00:56:16] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-17 00:56:16] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-17 00:56:16] 脚本执行完成
+[2025-01-18 02:33:42] 开始执行邮件发送测试...
+[2025-01-18 02:34:38] 开始执行邮件发送测试...
+[2025-01-18 02:34:39] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-18 02:40:34] 开始执行邮件发送测试...
+[2025-01-18 02:40:34] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-18 02:42:38] PrestaShop 根目录: /Users/jackiezheng/mamppro
+[2025-01-18 02:46:13] PrestaShop 环境加载完成
+[2025-01-18 02:46:13] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:46:13] PrestaShop 邮件配置已更新
+[2025-01-18 02:46:13] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250117 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 2025-01-18 02:46:13
+)
+
+[2025-01-18 02:46:13] 测试 SMTP 连接...
+[2025-01-18 02:46:14] SMTP 连接测试成功
+[2025-01-18 02:46:14] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-18 02:46:14] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-18 02:46:14] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-18 02:46:16] Mail::Send 返回结果: 1
+[2025-01-18 02:46:16] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-18 02:46:16] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:46:16] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-18 02:46:16] 脚本执行完成
+[2025-01-18 02:51:42] PrestaShop 环境加载完成
+[2025-01-18 02:51:42] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:51:42] PrestaShop 邮件配置已更新
+[2025-01-18 02:51:42] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250118 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 Jackie Zheng2025-01-18 02:51:42
+)
+
+[2025-01-18 02:51:42] 测试 SMTP 连接...
+[2025-01-18 02:51:42] SMTP 连接测试成功
+[2025-01-18 02:51:42] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-18 02:51:42] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-18 02:51:42] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-18 02:51:45] Mail::Send 返回结果: 1
+[2025-01-18 02:51:45] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-18 02:51:45] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:51:45] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-18 02:51:45] 脚本执行完成
+[2025-01-18 02:55:23] PrestaShop 环境加载完成
+[2025-01-18 02:55:23] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:55:23] PrestaShop 邮件配置已更新
+[2025-01-18 02:55:23] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250118 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 Jackie Zheng2025-01-18 02:55:23
+)
+
+[2025-01-18 02:55:23] 测试 SMTP 连接...
+[2025-01-18 02:55:23] SMTP 连接测试成功
+[2025-01-18 02:55:23] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-18 02:55:23] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-18 02:55:23] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-18 02:55:26] Mail::Send 返回结果: 1
+[2025-01-18 02:55:26] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-18 02:55:26] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:55:26] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-18 02:55:26] 脚本执行完成
+[2025-01-18 02:57:20] PrestaShop 环境加载完成
+[2025-01-18 02:57:20] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:57:20] PrestaShop 邮件配置已更新
+[2025-01-18 02:57:20] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250118 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 Jackie Zheng2025-01-18 02:57:20
+)
+
+[2025-01-18 02:57:20] 测试 SMTP 连接...
+[2025-01-18 02:57:21] SMTP 连接测试成功
+[2025-01-18 02:57:21] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-18 02:57:21] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-18 02:57:21] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-18 02:57:23] Mail::Send 返回结果: 1
+[2025-01-18 02:57:23] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-18 02:57:23] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:57:23] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-18 02:57:23] 脚本执行完成
+[2025-01-18 02:58:35] PrestaShop 环境加载完成
+[2025-01-18 02:58:35] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:58:35] PrestaShop 邮件配置已更新
+[2025-01-18 02:58:35] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250118 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 Jackie Zheng update2025-01-18 02:58:35
+)
+
+[2025-01-18 02:58:35] 测试 SMTP 连接...
+[2025-01-18 02:58:35] SMTP 连接测试成功
+[2025-01-18 02:58:35] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-18 02:58:35] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-18 02:58:35] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-18 02:58:38] Mail::Send 返回结果: 1
+[2025-01-18 02:58:38] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-18 02:58:38] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-18 02:58:38] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-18 02:58:38] 脚本执行完成
+[2025-01-19 02:25:58] SMTP 配置信息: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-19 02:25:58] PrestaShop 邮件配置已更新
+[2025-01-19 02:25:58] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250119 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 Jackie Zheng update2501192025-01-19 02:25:58
+)
+
+[2025-01-19 02:25:58] 测试 SMTP 连接...
+[2025-01-19 02:25:58] SMTP 连接测试成功
+[2025-01-19 02:25:58] 使用 PrestaShop Mail 类发送邮件...
+[2025-01-19 02:25:58] 邮件模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.html
+[2025-01-19 02:25:58] 邮件文本模板存在: /Users/jackiezheng/mamppro/modules/emailtest/mails/zh/test_email.txt
+[2025-01-19 02:26:00] Mail::Send 返回结果: 1
+[2025-01-19 02:26:01] PrestaShop 邮件配置: Array
+(
+    [PS_MAIL_METHOD] => 2
+    [PS_MAIL_SERVER] => smtp.exmail.qq.com
+    [PS_MAIL_SMTP_PORT] => 465
+    [PS_MAIL_USER] => jackie@minteche.com
+    [PS_MAIL_SMTP_ENCRYPTION] => ssl
+)
+
+[2025-01-19 02:26:01] 当前 SMTP 配置: Array
+(
+    [server] => smtp.exmail.qq.com
+    [port] => 465
+    [username] => jackie@minteche.com
+    [password] => zzgky2KYXtvQsDHV
+    [encryption] => ssl
+    [from_name] => MFMooc
+)
+
+[2025-01-19 02:26:01] PHP 系统默认邮件配置: Array
+(
+    [SMTP] => localhost
+    [smtp_port] => 25
+    [sendmail_path] => /usr/sbin/sendmail -t -i
+)
+
+[2025-01-19 02:26:01] 脚本执行完成
+[2025-01-19 02:31:07] PrestaShop 邮件配置已更新
+[2025-01-19 02:31:07] 准备发送邮件: Array
+(
+    [to] => 274175813@qq.com
+    [subject] => 测试邮件 - 250119 自定义模块整体测试
+    [message] => 这是一封自定义模块测试邮件 Jackie Zheng update2501192025-01-19 02:31:07
+)
+

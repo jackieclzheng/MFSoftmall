@@ -1,0 +1,7 @@
+{
+
+    "require": {
+        "wechatpay/wechatpay": "^1.4",
+        "endroid/qr-code": "^3.5"
+    }
+}

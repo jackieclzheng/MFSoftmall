@@ -1,0 +1,16 @@
+{*
+ * @package Jms Custom Html
+ * @version 1.0
+ * @Copyright (C) 2009 - 2014 Joommasters.
+ * @license http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL
+ * @Website: http://www.joommasters.com
+*}
+<div class="slider-products-title">
+	<h3>
+		<span>{l s='Special Deals' mod='jms_deal'}</span>
+	</h3>
+	<p class="descripion">{l s='OEM Bearings, Accessries and Wearing Parts with high quality and factory price'}</p>
+</div>  
+<div class="top_content_center col-lg-6 col-md-6 col-sm-12">
+{$html_topcontent|escape:''}
+</div>	

@@ -1,0 +1,4 @@
+*ERROR* 	2024/01/08 - 00:03:16: Property Order->id_carrier is empty at line 920 in file classes/ObjectModel.php
+*ERROR* 	2024/01/08 - 00:10:43: Property Order->secure_key is not valid at line 920 in file classes/ObjectModel.php
+*ERROR* 	2024/01/08 - 00:40:29: Property Order->secure_key is not valid at line 920 in file classes/ObjectModel.php
+*ERROR* 	2024/01/08 - 01:13:22: Property Order->module is empty at line 920 in file classes/ObjectModel.php

@@ -1,0 +1,489 @@
+a:hover,
+a:focus {
+  color:#bf55ec;  
+}
+.dropcap.color {
+	color:#bf55ec;
+}
+.dropcap.dark {	
+	background-color:#bf55ec;
+}
+.styled-list li:before {
+	color:#bf55ec;	
+}
+.styled-list ul.circle li:before {	
+	color:#bf55ec
+}
+.color_mark {
+	background-color:#bf55ec;	
+}
+.color, .color:hover {
+	color:#bf55ec
+}
+.blockquote {	
+	border-top:4px solid #bf55ec
+}
+.testimonials {	
+	border-top:4px solid #bf55ec
+}
+.infobox {
+	border:1px solid #bf55ec
+}
+.infobox .inside :before {	
+	color:#bf55ec;	
+}
+.icon-circle-sm.active, .icon-circle-xs.active, .icon-circle.active {
+	background:#bf55ec;
+}
+select:focus,
+textarea:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="datetime"]:focus,
+input[type="datetime-local"]:focus,
+input[type="date"]:focus,
+input[type="month"]:focus,
+input[type="time"]:focus,
+input[type="week"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="color"]:focus,
+.inputbox:focus,
+select:hover,
+textarea:hover,
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="datetime"]:hover,
+input[type="datetime-local"]:hover,
+input[type="date"]:hover,
+input[type="month"]:hover,
+input[type="time"]:hover,
+input[type="week"]:hover,
+input[type="number"]:hover,
+input[type="email"]:hover,
+input[type="url"]:hover,
+input[type="search"]:hover,
+input[type="tel"]:hover,
+input[type="color"]:hover,
+.inputbox:hover,
+select:active,
+textarea:active,
+input[type="text"]:active,
+input[type="password"]:active,
+input[type="datetime"]:active,
+input[type="datetime-local"]:active,
+input[type="date"]:active,
+input[type="month"]:active,
+input[type="time"]:active,
+input[type="week"]:active,
+input[type="number"]:active,
+input[type="email"]:active,
+input[type="url"]:active,
+input[type="search"]:active,
+input[type="tel"]:active,
+input[type="color"]:active,
+.inputbox:active {  
+  border-color: #bf55ec;
+}
+.btn-mega {
+    background: none repeat scroll 0 0 #bf55ec;    
+	border-color: #bf55ec; 
+}
+.btn-default {
+    border: 1px solid #bf55ec;
+    color: #bf55ec;
+}
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active,
+.btn-default.active {
+	background:#bf55ec;	
+	border-color: #bf55ec;
+}
+header .topbar .dropdown-menu >li > a:focus,
+header .topbar .dropdown-menu > li >a:hover ,
+header .top-right .dropdown-menu >li > a:focus,
+header .top-right .dropdown-menu > li >a:hover {
+	color:#bf55ec;	
+}
+.mail_support > em:after {
+    color: #bf55ec;
+}
+.phone_number > em:after {
+    color: #bf55ec;
+}
+header .btn-group:hover > a, header .btn-group.open > a {
+    background: none repeat scroll 0 0 #bf55ec;
+}
+header .btn-group > a {
+    color: #bf55ec;
+}
+#productsSortForm .dropdown-menu > li > a:focus, 
+#productsSortForm .dropdown-menu > li > a:hover, 
+header .topbar .dropdown-menu > li > a:focus, 
+header .topbar .dropdown-menu > li > a:hover, 
+header .top-right .dropdown-menu > li > a:focus, 
+header .top-right .dropdown-menu > li > a:hover{
+	color: #bf55ec;
+}
+header .topbar .dropdown-menu li.selected a{
+	color: #bf55ec;
+}
+.topbar {
+    background: url("../img/medium_purple/top-bar.png") no-repeat scroll center bottom #010514;
+}
+.topnav.slidedown .jms-megamenu .nav > li.open > .dropdown-menu, .topnav.slidedown .jms-megamenu .nav > li:hover > .dropdown-menu{
+	border-color:  #bf55ec;
+}
+.topnav .jms-megamenu .nav > li.haschild.open > a:after, .topnav .jms-megamenu .nav > li.haschild:hover > a:after{
+	border-bottom: 10px solid #bf55ec;
+}
+.topnav .mega-nav > li > ul > li.group > a, .topnav .mega-nav > li.group > a{
+	color: #bf55ec;
+}
+.topnav .mega-nav > li > ul > li > ul > li.haschild:hover:after, 
+.topnav .mega-nav > li > ul > li.haschild:hover:after, 
+.topnav .mega-nav > li.haschild:hover:after {
+    color: #bf55ec;
+}
+.topnav .jms-megamenu .nav > li.active > a {
+	color:#bf55ec;
+}
+.topnav .jms-megamenu .nav > li > a:hover,
+.topnav .jms-megamenu .nav > li.open > a,
+.topnav .jms-megamenu .nav > li:hover > a {	 
+	background:none!important;
+	color:#bf55ec;
+}
+.topnav .mega-nav > li > ul > li > ul > li.open a,
+.topnav .mega-nav > li > ul > li.open > a,
+.topnav .mega-nav > li.open > a,
+.topnav .mega-nav > li > ul > li > ul > li a:hover,
+.topnav .mega-nav > li > ul > li > a:hover,
+.topnav .mega-nav > li > a:hover {
+	color:#bf55ec;
+}
+.topnav .jms-megamenu .nav > li.active > a {
+	color:#bf55ec;
+}
+.topnav .jms-megamenu .nav > li > a:hover,
+.topnav .jms-megamenu .nav > li.open > a,
+.topnav .jms-megamenu .nav > li:hover > a {	 
+	background:none!important;
+	color:#bf55ec;
+}
+.shoppingcart-box .total span, .shoppingcart-box .shipping span {
+    color: #bf55ec;    
+}
+.ajax_cart_quantity {
+    background:#bf55ec;
+}	
+.tp-caption a {
+    color: #bf55ec;
+}
+.tp-caption.big_button {
+    border: 1px solid #bf55ec;
+    color: #bf55ec !important;
+}
+.home-banner .button {
+    border: 1px solid #bf55ec;
+}
+.home-banner .button a {
+	color: #bf55ec;
+}
+.home-banner .button:hover {
+    background: none repeat scroll 0 0 #bf55ec;
+    border-color: #bf55ec;
+}
+.home-banner .button:hover a {
+	color: #fff;
+}
+.footer-navbar li:before, .jms-megamenu .haschild.group li a:before {
+    color: #bf55ec;
+}
+.tp-rightarrow.default:hover,
+.tp-leftarrow.default:hover {	
+	background:#bf55ec!important;
+	border:1px solid #bf55ec;
+}
+.tp-rightarrow.default, .tp-leftarrow.default {
+    background: #bf55ec !important;
+}
+.tp-bullets.simplebullets .bullet:hover, .tp-bullets.simplebullets .bullet.selected {
+	background:#bf55ec!important;	
+}
+.service-box:hover {
+	background:#bf55ec;
+}
+.footer-navbar li a:hover,
+.footer-navbar li a:focus {
+	color:#bf55ec;
+}
+.footer-bottom-block a {
+	color:#bf55ec;
+}
+.newsletter-box .input-group-addon {
+	background:#bf55ec;	
+}
+ul.footer_links .button:hover {
+	background:#bf55ec;		
+}
+#cart_summary tfoot td.price {  
+  color:#bf55ec;
+}
+#cart_summary tfoot td#total_price_container {  
+  color: #bf55ec;
+}
+ul.step li.step_current {
+    background: #bf55ec;
+    border-color: #bf55ec;
+}
+#cart_block_list .price {
+    color: #bf55ec;
+}
+.product-preview:hover, 
+.product-preview:hover .compare-cart-wish .addToWishlist, 
+.product-preview:hover .compare-cart-wish .add_to_compare, 
+.product-preview:hover .compare-cart-wish .quick-view{
+	border-color: #bf55ec;
+}
+.product-preview .product-btn{
+	border-color: #bf55ec;
+}
+.product-preview .cart-button span, .button_deal span{
+	color: #bf55ec;
+}
+.product-preview .product-btn i {
+    color: #bf55ec;
+}
+.product-preview .title a:hover,
+.product-preview .title a:focus {
+	color:#bf55ec;
+}
+.product-preview .product-btn:hover {
+	background-color:#bf55ec;
+}
+.price {	
+	color:#bf55ec;	
+}
+.product-preview .product-btn.cart-button.checked{
+	border-color: #bf55ec;	
+}
+.product-sort .btn-default.active,
+.product-sort .btn-default:active,
+.product-sort .btn-default:focus,
+.product-sort .btn-default:hover,
+.product-sort .open .dropdown-toggle.btn-default {	
+	background:#bf55ec;
+	border:1px solid #bf55ec;
+}
+.sort-select a.dropdown-toggle {	
+	color:#bf55ec;
+}
+.view-mode a.active span{
+	color:#bf55ec;
+}
+.products-list-in-row  .product-btn:hover {
+	background:#bf55ec;
+	border:2px solid #bf55ec;
+}
+.rating {
+    color: #bf55ec;    
+}
+.rating .star-full {
+	background:url(../img/medium_purple/star-f.png) no-repeat; 
+}
+.breadcrumbs a:hover {
+	color:#bf55ec;
+}
+.content-aside .block a.selected {	
+	color:#bf55ec;
+}
+.product-description #add_to_cart:hover {
+	background:#bf55ec;
+}
+.back-to-top:hover {
+    background:#bf55ec;
+    border-color: #bf55ec;    
+}
+.member-info .contact-icon:hover {	
+	border-color:#bf55ec;
+	background:#bf55ec;	
+}
+.content-aside .block > h3, .content-aside .block > h4.title_block, .content-aside .block > h3 a, .content-aside .block > h4.title_block a {
+    color: #bf55ec;
+}
+.pagination > .active > a, .pagination > .active > a:focus, .pagination > .active > a:hover, .pagination > .active > span, .pagination > .active > span:focus, .pagination > .active > span:hover {
+    background-color: #bf55ec;        
+    border:1px solid #bf55ec;
+}
+.pagination > li > a:focus, 
+.pagination > li > a:hover,
+.pagination > li > span:focus,
+.pagination > li > span:hover {
+    background-color: #bf55ec;    
+    border:1px solid #bf55ec;    
+}
+.pagination > li > a, .pagination > li > span{
+	color: #bf55ec;
+}
+.top-right .items #cart_block {
+    border: 2px solid #bf55ec;
+}
+.top-right .items:hover .ajax_cart_quantity{
+	color: #bf55ec;
+}
+.ajax_cart_no_product {
+    color: #bf55ec;
+}
+.shoppingcart-box .total {
+    color: #bf55ec;
+}
+#button_order_cart {
+    border: 1px solid #bf55ec;
+    color: #bf55ec;
+}
+#button_order_cart:hover {
+    background: none repeat scroll 0 0 #bf55ec;
+}
+.open .ajax_cart_quantity {
+    color: #bf55ec !important;
+}
+#more_info_block .nav-tabs li.active a {    
+	color: #bf55ec;
+}
+#criterions_list div.star_on {
+	background:url(../img/medium_purple/star-f.png) no-repeat;	
+}
+#criterions_list div.star_hover {
+	background:url(../img/medium_purple/star-f.png) no-repeat;	
+}
+.jms_select input:hover {
+    background:#bf55ec;
+}
+.owl-theme .owl-controls .owl-buttons div.owl-next:hover{
+	background: url("../img/medium_purple/chevon_right.png") no-repeat scroll left top rgba(0, 0, 0, 0);
+}
+.owl-theme .owl-controls .owl-buttons div.owl-prev:hover{
+	background: url("../img/medium_purple/chevon_right.png") no-repeat scroll left bottom rgba(0, 0, 0, 0);
+}
+.embed-responsive {
+    border: 1px solid #bf55ec;
+}
+.intro_special_product > a {
+    color: #bf55ec;
+}
+.intro_special_product .button.button-default > a {
+    border: 1px solid #bf55ec;
+    color: #bf55ec;
+}
+.intro_special_product .button.button-default:hover > a {
+    background: #bf55ec;
+    border: 1px solid #bf55ec;
+}
+.deal_home .product-preview .title a {
+    color: #bf55ec;
+}
+.countdown-section {
+    color: #bf55ec;
+}
+.countdown-section:first-child{
+	background: #bf55ec;
+}
+.jcarousel-skin-previews .jcarousel-next:hover {
+    background: url("../img/medium_purple/chevon_bottom.png") no-repeat scroll center bottom rgba(0, 0, 0, 0);
+    cursor: pointer;
+}
+.jcarousel-skin-previews .jcarousel-prev:hover {
+    background: url("../img/medium_purple/chevon_bottom.png") no-repeat scroll center top rgba(0, 0, 0, 0);
+    cursor: pointer;
+}
+.botcontent .hexagon_img1 {
+    background-image: url("../img/medium_purple/botcontent.png");
+}
+.botcontent .owl-theme .owl-controls .owl-buttons div.owl-prev:hover {
+    background: url("../img/medium_purple/chevon_right_bot.png") no-repeat scroll left bottom rgba(0, 0, 0, 0);
+}
+.botcontent .owl-theme .owl-controls .owl-buttons div.owl-next:hover {
+    background: url("../img/medium_purple/chevon_right_bot.png") no-repeat scroll left top rgba(0, 0, 0, 0);
+}
+.proverbs .owl-theme .owl-controls .owl-page.active span {
+    background:#bf55ec;
+}
+.pb-right-column .rating .star-full {
+    background: url("../img/medium_purple/star-f-product.png") no-repeat scroll 0 0 rgba(0, 0, 0, 0);
+}
+.blog-item a.preview-image {
+    border: 1px solid #bf55ec;
+}
+.brand-item a:hover img {
+    border: 1px solid #bf55ec;
+}
+div.tags_block p a:hover {
+    background-color: #bf55ec;
+}
+.pb-right-column > h2 {
+    color: #bf55ec;
+}
+.product-description #add_to_cart {
+    border: 1px solid #bf55ec;
+}
+.product-description #add_to_cart span {
+    color: #bf55ec;
+}
+.product-util .product-btn {
+    border: 1px solid #bf55ec;
+    color: #bf55ec;
+}
+.product-util .product-btn:hover {
+    background:#bf55ec;
+}
+.btn-social {
+    border: 1px solid #bf55ec;
+    color: #bf55ec;
+}
+.btn-social:hover {
+    background:#bf55ec;
+}
+#thumbs_list .owl-theme .owl-controls .owl-buttons div.owl-prev, #thumbs_list .owl-theme .owl-controls .owl-buttons div.owl-next {
+    border: 1px solid #bf55ec;
+    color: #bf55ec;
+}
+#thumbs_list .owl-theme .owl-controls.clickable .owl-buttons div:hover, 
+#thumbs_list .owl-theme .owl-controls.clickable .owl-buttons div:hover {
+    background: #bf55ec;
+}
+#more_info_block .nav-tabs li a {
+    border: 1px solid #bf55ec;
+	color: #bf55ec;
+}
+#more_info_block .nav-tabs li a:hover {
+    background: #bf55ec !important;
+}
+#more_info_block .nav-tabs li.active a {
+    background:#bf55ec !important;
+	border-color:#bf55ec;
+}
+.tp-caption.big_button:hover {
+	background:#bf55ec;
+	border:2px solid #bf55ec;
+}
+#off-canvas-menu li a:hover,
+.blog_posts .readmore:hover,
+.jms_cat_wp .jms_cat_info a.readmore:hover,   
+.jms_cat_wp .jms_cat_info h3 a:hover,
+.blog_posts .title a:hover {
+	color:#bf55ec;
+}
+.ui-slider-horizontal .ui-slider-range {
+    background:#bf55ec;
+}
+#send_friend_button:hover {
+    color: #bf55ec;
+}
+.sendtofriend #send_friend_button:hover i{
+	color: #bf55ec;
+}

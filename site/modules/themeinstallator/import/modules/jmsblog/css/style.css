@@ -1,0 +1,27 @@
+.blog-item-wrap {
+	margin-bottom:30px;
+
+}
+.blog-item-wrap .blog-item {
+	padding:20px;
+	background:#FFF;    
+    box-shadow: 2px 2px 2px #ccc;
+	transition: all 0.2s ease-in 0s;
+	border:1px solid #ececec;   
+	min-height:420px;	
+}	
+.blog-item-wrap .blog-item:hover {
+	box-shadow: 2px 0px 2px #ccc;
+	background: #f8f8f8;    
+}
+#item-fulltext img {
+	margin-bottom:10px;
+	max-width:100%;
+}
+.item-info {
+	margin-bottom:10px;
+	border-top:1px solid #ececec;
+	border-bottom:1px solid #ececec;
+	padding:10px 0px;
+	color:#666;
+}

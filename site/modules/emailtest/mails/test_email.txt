@@ -1,0 +1,2 @@
+{message}
+接收邮箱: {email}

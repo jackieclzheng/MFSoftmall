@@ -1,0 +1,489 @@
+a:hover,
+a:focus {
+  color:#ef4836;  
+}
+.dropcap.color {
+	color:#ef4836;
+}
+.dropcap.dark {	
+	background-color:#ef4836;
+}
+.styled-list li:before {
+	color:#ef4836;	
+}
+.styled-list ul.circle li:before {	
+	color:#ef4836
+}
+.color_mark {
+	background-color:#ef4836;	
+}
+.color, .color:hover {
+	color:#ef4836
+}
+.blockquote {	
+	border-top:4px solid #ef4836
+}
+.testimonials {	
+	border-top:4px solid #ef4836
+}
+.infobox {
+	border:1px solid #ef4836
+}
+.infobox .inside :before {	
+	color:#ef4836;	
+}
+.icon-circle-sm.active, .icon-circle-xs.active, .icon-circle.active {
+	background:#ef4836;
+}
+select:focus,
+textarea:focus,
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="datetime"]:focus,
+input[type="datetime-local"]:focus,
+input[type="date"]:focus,
+input[type="month"]:focus,
+input[type="time"]:focus,
+input[type="week"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+input[type="tel"]:focus,
+input[type="color"]:focus,
+.inputbox:focus,
+select:hover,
+textarea:hover,
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="datetime"]:hover,
+input[type="datetime-local"]:hover,
+input[type="date"]:hover,
+input[type="month"]:hover,
+input[type="time"]:hover,
+input[type="week"]:hover,
+input[type="number"]:hover,
+input[type="email"]:hover,
+input[type="url"]:hover,
+input[type="search"]:hover,
+input[type="tel"]:hover,
+input[type="color"]:hover,
+.inputbox:hover,
+select:active,
+textarea:active,
+input[type="text"]:active,
+input[type="password"]:active,
+input[type="datetime"]:active,
+input[type="datetime-local"]:active,
+input[type="date"]:active,
+input[type="month"]:active,
+input[type="time"]:active,
+input[type="week"]:active,
+input[type="number"]:active,
+input[type="email"]:active,
+input[type="url"]:active,
+input[type="search"]:active,
+input[type="tel"]:active,
+input[type="color"]:active,
+.inputbox:active {  
+  border-color: #ef4836;
+}
+.btn-mega {
+    background: none repeat scroll 0 0 #ef4836;    
+	border-color: #ef4836; 
+}
+.btn-default {
+    border: 1px solid #ef4836;
+    color: #ef4836;
+}
+.btn-default:hover,
+.btn-default:focus,
+.btn-default:active,
+.btn-default.active {
+	background:#ef4836;	
+	border-color: #ef4836;
+}
+header .topbar .dropdown-menu >li > a:focus,
+header .topbar .dropdown-menu > li >a:hover ,
+header .top-right .dropdown-menu >li > a:focus,
+header .top-right .dropdown-menu > li >a:hover {
+	color:#ef4836;	
+}
+.mail_support > em:after {
+    color: #ef4836;
+}
+.phone_number > em:after {
+    color: #ef4836;
+}
+header .btn-group:hover > a, header .btn-group.open > a {
+    background: none repeat scroll 0 0 #ef4836;
+}
+header .btn-group > a {
+    color: #ef4836;
+}
+#productsSortForm .dropdown-menu > li > a:focus, 
+#productsSortForm .dropdown-menu > li > a:hover, 
+header .topbar .dropdown-menu > li > a:focus, 
+header .topbar .dropdown-menu > li > a:hover, 
+header .top-right .dropdown-menu > li > a:focus, 
+header .top-right .dropdown-menu > li > a:hover{
+	color: #ef4836;
+}
+header .topbar .dropdown-menu li.selected a{
+	color: #ef4836;
+}
+.topbar {
+    background: url("../img/flamingo/top-bar.png") no-repeat scroll center bottom #010514;
+}
+.topnav.slidedown .jms-megamenu .nav > li.open > .dropdown-menu, .topnav.slidedown .jms-megamenu .nav > li:hover > .dropdown-menu{
+	border-color:  #ef4836;
+}
+.topnav .jms-megamenu .nav > li.haschild.open > a:after, .topnav .jms-megamenu .nav > li.haschild:hover > a:after{
+	border-bottom: 10px solid #ef4836;
+}
+.topnav .mega-nav > li > ul > li.group > a, .topnav .mega-nav > li.group > a{
+	color: #ef4836;
+}
+.topnav .mega-nav > li > ul > li > ul > li.haschild:hover:after, 
+.topnav .mega-nav > li > ul > li.haschild:hover:after, 
+.topnav .mega-nav > li.haschild:hover:after {
+    color: #ef4836;
+}
+.topnav .jms-megamenu .nav > li.active > a {
+	color:#ef4836;
+}
+.topnav .jms-megamenu .nav > li > a:hover,
+.topnav .jms-megamenu .nav > li.open > a,
+.topnav .jms-megamenu .nav > li:hover > a {	 
+	background:none!important;
+	color:#ef4836;
+}
+.topnav .mega-nav > li > ul > li > ul > li.open a,
+.topnav .mega-nav > li > ul > li.open > a,
+.topnav .mega-nav > li.open > a,
+.topnav .mega-nav > li > ul > li > ul > li a:hover,
+.topnav .mega-nav > li > ul > li > a:hover,
+.topnav .mega-nav > li > a:hover {
+	color:#ef4836;
+}
+.topnav .jms-megamenu .nav > li.active > a {
+	color:#ef4836;
+}
+.topnav .jms-megamenu .nav > li > a:hover,
+.topnav .jms-megamenu .nav > li.open > a,
+.topnav .jms-megamenu .nav > li:hover > a {	 
+	background:none!important;
+	color:#ef4836;
+}
+.shoppingcart-box .total span, .shoppingcart-box .shipping span {
+    color: #ef4836;    
+}
+.ajax_cart_quantity {
+    background:#ef4836;
+}	
+.tp-caption a {
+    color: #ef4836;
+}
+.tp-caption.big_button {
+    border: 1px solid #ef4836;
+    color: #ef4836 !important;
+}
+.home-banner .button {
+    border: 1px solid #ef4836;
+}
+.home-banner .button a {
+	color: #ef4836;
+}
+.home-banner .button:hover {
+    background: none repeat scroll 0 0 #ef4836;
+    border-color: #ef4836;
+}
+.home-banner .button:hover a {
+	color: #fff;
+}
+.footer-navbar li:before, .jms-megamenu .haschild.group li a:before {
+    color: #ef4836;
+}
+.tp-rightarrow.default:hover,
+.tp-leftarrow.default:hover {	
+	background:#ef4836!important;
+	border:1px solid #ef4836;
+}
+.tp-rightarrow.default, .tp-leftarrow.default {
+    background: #ef4836 !important;
+}
+.tp-bullets.simplebullets .bullet:hover, .tp-bullets.simplebullets .bullet.selected {
+	background:#ef4836!important;	
+}
+.service-box:hover {
+	background:#ef4836;
+}
+.footer-navbar li a:hover,
+.footer-navbar li a:focus {
+	color:#ef4836;
+}
+.footer-bottom-block a {
+	color:#ef4836;
+}
+.newsletter-box .input-group-addon {
+	background:#ef4836;	
+}
+ul.footer_links .button:hover {
+	background:#ef4836;		
+}
+#cart_summary tfoot td.price {  
+  color:#ef4836;
+}
+#cart_summary tfoot td#total_price_container {  
+  color: #ef4836;
+}
+ul.step li.step_current {
+    background: #ef4836;
+    border-color: #ef4836;
+}
+#cart_block_list .price {
+    color: #ef4836;
+}
+.product-preview:hover, 
+.product-preview:hover .compare-cart-wish .addToWishlist, 
+.product-preview:hover .compare-cart-wish .add_to_compare, 
+.product-preview:hover .compare-cart-wish .quick-view{
+	border-color: #ef4836;
+}
+.product-preview .product-btn{
+	border-color: #ef4836;
+}
+.product-preview .cart-button span, .button_deal span{
+	color: #ef4836;
+}
+.product-preview .product-btn i {
+    color: #ef4836;
+}
+.product-preview .title a:hover,
+.product-preview .title a:focus {
+	color:#ef4836;
+}
+.product-preview .product-btn:hover {
+	background-color:#ef4836;
+}
+.price {	
+	color:#ef4836;	
+}
+.product-preview .product-btn.cart-button.checked{
+	border-color: #ef4836;	
+}
+.product-sort .btn-default.active,
+.product-sort .btn-default:active,
+.product-sort .btn-default:focus,
+.product-sort .btn-default:hover,
+.product-sort .open .dropdown-toggle.btn-default {	
+	background:#ef4836;
+	border:1px solid #ef4836;
+}
+.sort-select a.dropdown-toggle {	
+	color:#ef4836;
+}
+.view-mode a.active span{
+	color:#ef4836;
+}
+.products-list-in-row  .product-btn:hover {
+	background:#ef4836;
+	border:2px solid #ef4836;
+}
+.rating {
+    color: #ef4836;    
+}
+.rating .star-full {
+	background:url(../img/flamingo/star-f.png) no-repeat; 
+}
+.breadcrumbs a:hover {
+	color:#ef4836;
+}
+.content-aside .block a.selected {	
+	color:#ef4836;
+}
+.product-description #add_to_cart:hover {
+	background:#ef4836;
+}
+.back-to-top:hover {
+    background:#ef4836;
+    border-color: #ef4836;    
+}
+.member-info .contact-icon:hover {	
+	border-color:#ef4836;
+	background:#ef4836;	
+}
+.content-aside .block > h3, .content-aside .block > h4.title_block, .content-aside .block > h3 a, .content-aside .block > h4.title_block a {
+    color: #ef4836;
+}
+.pagination > .active > a, .pagination > .active > a:focus, .pagination > .active > a:hover, .pagination > .active > span, .pagination > .active > span:focus, .pagination > .active > span:hover {
+    background-color: #ef4836;        
+    border:1px solid #ef4836;
+}
+.pagination > li > a:focus, 
+.pagination > li > a:hover,
+.pagination > li > span:focus,
+.pagination > li > span:hover {
+    background-color: #ef4836;    
+    border:1px solid #ef4836;    
+}
+.pagination > li > a, .pagination > li > span{
+	color: #ef4836;
+}
+.top-right .items #cart_block {
+    border: 2px solid #ef4836;
+}
+.top-right .items:hover .ajax_cart_quantity{
+	color: #ef4836;
+}
+.ajax_cart_no_product {
+    color: #ef4836;
+}
+.shoppingcart-box .total {
+    color: #ef4836;
+}
+#button_order_cart {
+    border: 1px solid #ef4836;
+    color: #ef4836;
+}
+#button_order_cart:hover {
+    background: none repeat scroll 0 0 #ef4836;
+}
+.open .ajax_cart_quantity {
+    color: #ef4836 !important;
+}
+#more_info_block .nav-tabs li.active a {    
+	color: #ef4836;
+}
+#criterions_list div.star_on {
+	background:url(../img/flamingo/star-f.png) no-repeat;	
+}
+#criterions_list div.star_hover {
+	background:url(../img/flamingo/star-f.png) no-repeat;	
+}
+.jms_select input:hover {
+    background:#ef4836;
+}
+.owl-theme .owl-controls .owl-buttons div.owl-next:hover{
+	background: url("../img/flamingo/chevon_right.png") no-repeat scroll left top rgba(0, 0, 0, 0);
+}
+.owl-theme .owl-controls .owl-buttons div.owl-prev:hover{
+	background: url("../img/flamingo/chevon_right.png") no-repeat scroll left bottom rgba(0, 0, 0, 0);
+}
+.embed-responsive {
+    border: 1px solid #ef4836;
+}
+.intro_special_product > a {
+    color: #ef4836;
+}
+.intro_special_product .button.button-default > a {
+    border: 1px solid #ef4836;
+    color: #ef4836;
+}
+.intro_special_product .button.button-default:hover > a {
+    background: #ef4836;
+    border: 1px solid #ef4836;
+}
+.deal_home .product-preview .title a {
+    color: #ef4836;
+}
+.countdown-section {
+    color: #ef4836;
+}
+.countdown-section:first-child{
+	background: #ef4836;
+}
+.jcarousel-skin-previews .jcarousel-next:hover {
+    background: url("../img/flamingo/chevon_bottom.png") no-repeat scroll center bottom rgba(0, 0, 0, 0);
+    cursor: pointer;
+}
+.jcarousel-skin-previews .jcarousel-prev:hover {
+    background: url("../img/flamingo/chevon_bottom.png") no-repeat scroll center top rgba(0, 0, 0, 0);
+    cursor: pointer;
+}
+.botcontent .hexagon_img1 {
+    background-image: url("../img/flamingo/botcontent.png");
+}
+.botcontent .owl-theme .owl-controls .owl-buttons div.owl-prev:hover {
+    background: url("../img/flamingo/chevon_right_bot.png") no-repeat scroll left bottom rgba(0, 0, 0, 0);
+}
+.botcontent .owl-theme .owl-controls .owl-buttons div.owl-next:hover {
+    background: url("../img/flamingo/chevon_right_bot.png") no-repeat scroll left top rgba(0, 0, 0, 0);
+}
+.proverbs .owl-theme .owl-controls .owl-page.active span {
+    background:#ef4836;
+}
+.pb-right-column .rating .star-full {
+    background: url("../img/flamingo/star-f-product.png") no-repeat scroll 0 0 rgba(0, 0, 0, 0);
+}
+.blog-item a.preview-image {
+    border: 1px solid #ef4836;
+}
+.brand-item a:hover img {
+    border: 1px solid #ef4836;
+}
+div.tags_block p a:hover {
+    background-color: #ef4836;
+}
+.pb-right-column > h2 {
+    color: #ef4836;
+}
+.product-description #add_to_cart {
+    border: 1px solid #ef4836;
+}
+.product-description #add_to_cart span {
+    color: #ef4836;
+}
+.product-util .product-btn {
+    border: 1px solid #ef4836;
+    color: #ef4836;
+}
+.product-util .product-btn:hover {
+    background:#ef4836;
+}
+.btn-social {
+    border: 1px solid #ef4836;
+    color: #ef4836;
+}
+.btn-social:hover {
+    background:#ef4836;
+}
+#thumbs_list .owl-theme .owl-controls .owl-buttons div.owl-prev, #thumbs_list .owl-theme .owl-controls .owl-buttons div.owl-next {
+    border: 1px solid #ef4836;
+    color: #ef4836;
+}
+#thumbs_list .owl-theme .owl-controls.clickable .owl-buttons div:hover, 
+#thumbs_list .owl-theme .owl-controls.clickable .owl-buttons div:hover {
+    background: #ef4836;
+}
+#more_info_block .nav-tabs li a {
+    border: 1px solid #ef4836;
+	color: #ef4836;
+}
+#more_info_block .nav-tabs li a:hover {
+    background: #ef4836 !important;
+}
+#more_info_block .nav-tabs li.active a {
+    background:#ef4836 !important;
+	border-color:#ef4836;
+}
+.tp-caption.big_button:hover {
+	background:#ef4836;
+	border:2px solid #ef4836;
+}
+#off-canvas-menu li a:hover,
+.blog_posts .readmore:hover,
+.jms_cat_wp .jms_cat_info a.readmore:hover,   
+.jms_cat_wp .jms_cat_info h3 a:hover,
+.blog_posts .title a:hover {
+	color:#ef4836;
+}
+.ui-slider-horizontal .ui-slider-range {
+    background:#ef4836;
+}
+#send_friend_button:hover {
+    color: #ef4836;
+}
+.sendtofriend #send_friend_button:hover i{
+	color: #ef4836;
+}

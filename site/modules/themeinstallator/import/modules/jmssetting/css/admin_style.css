@@ -1,0 +1,192 @@
+.pattern-box img {
+	width:50px;
+}
+#jms_layout {
+	padding:10px 0px; 	
+}
+#jms-tools {	
+	height:40px;	
+	float:right;
+	width:100%;
+	margin-top:-28px;
+	text-align:right;
+}
+#modules {
+	float:left;
+	width:30%;	
+}
+#theme_structure {
+	float:right;
+	width:65%;
+	margin-top:20px;
+}
+.hookbox {
+	border:1px solid #CCC;
+	background:#FFF;
+	margin-bottom:28px;
+	position:relative;
+	padding:5px;	
+}
+.hook_name {
+	font-size:12px;
+	line-height:20px;
+	padding:0px 10px;
+	border:1px solid #CCC;
+	margin:0px;
+	background:#CCC;
+	font-weight:bold;
+	position:absolute;
+	top:-22px;
+	left:0px;
+}
+.mod {
+	border:1px solid #CCC;
+	background:#FFF;
+	width:136px;
+	padding:5px;
+	margin:0px 0px 5px 5px;
+	font-size:10px;
+	float:left;
+	cursor:move;
+	height:40px;	
+}
+.mod img {
+	width:16px;
+	margin-right:5px;
+}
+#jms-toop {
+	display:block;
+	min-height:40px;
+}
+#jms-logo-topright {
+	width:100%;
+}
+#jms-logo {
+	float:left;
+	width:30%;
+	min-height:40px;
+	text-align:center;
+	line-height:40px;
+	font-size:30px;
+}
+#jms-top {
+	float:right;
+	width:65%;
+	min-height:40px;
+}
+#jms-topnav {
+	min-height:40px;
+}
+#jms-slideshow {
+	min-height:40px;
+}
+#jms-topsl {
+	min-height:40px;
+	display:none;
+}
+#jms-left {
+	width:23%;
+	float:left;
+	min-height:300px;
+}
+#jms-center {
+	width:47%;
+	float:left;
+	margin:0px 10px;
+}
+#jms-botcontent {
+	min-height:40px;		
+}
+#jms-topcontent {
+	min-height:100px;
+}
+#jms-home {
+	min-height:100px;
+}
+#jms-hometabcontent {
+	min-height:50px;		
+}
+#jms-right {
+	width:23%;
+	float:right;
+	min-height:300px;
+}
+#jms-botsl {
+	min-height:50px;	
+}
+#jms-footer {
+	min-height:50px;
+}
+#jms-footleft {	
+	min-height:50px;	
+}
+#jms-footright {
+	width:47%;
+	float:right;
+	min-height:50px;
+}
+.clearfix:before,
+.clearfix:after {
+	content: ".";
+	display: block;
+	height: 0;
+	overflow: hidden
+}
+.clearfix:after {clear: both}
+.clearfix {zoom: 1}
+
+.img-box {
+	display:inline-block;
+	cursor:pointer;
+	border:1px solid #CDCDCD;
+	width:25px;
+	height:25px;
+	border-radius:0;	
+	display:inline-block;
+	margin-right:5px;
+	overflow:hidden;
+}
+.img-box img {	
+	
+}
+.img-box.active {
+	border:1px solid red;	
+}
+select {
+	border: 1px solid #e2e2e2!important;
+    border-radius: 0px!important;    
+    font-size: 11px;
+    height: 26px!important;
+    margin: 0 5px 0 0;
+    padding: 6px;
+}
+.color {
+	border: 1px solid #e2e2e2!important;
+    border-radius: 0px!important;
+    color: #ffffff!important;
+    font-size: 11px;
+    height: 26px!important;
+    margin: 0 5px 0 0;
+    padding: 6px;
+    text-transform: uppercase;
+    width: 95px!important;
+	float:left;	
+}
+.clear-btn {
+	height: 26px;
+	border: 1px solid #e2e2e2;
+    border-radius: 0px;	
+	float:left;
+	padding:0px 8px;
+	font-size:10px;
+	font-weight:bold;
+	text-transform:uppercase;
+	line-height:24px;
+	color:#000;
+}
+.clear-btn {
+	margin-bottom:10px;
+}
+.imgs-box {
+    clear: both;
+}

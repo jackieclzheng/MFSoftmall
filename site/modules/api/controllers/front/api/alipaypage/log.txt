@@ -1,0 +1,127 @@
+2018-04-21 15:47:18  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"东西好贵","subject":"测试","total_amount":"0.01","out_trade_no":"2018421154718479"}
+2018-04-21 15:47:18  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"东西好贵","subject":"测试","total_amount":"0.01","out_trade_no":"2018421154718479"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-21 15:47:18\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'GlER53vgXnPJKwBlSkwkoIpISFz87ES8rA7dMgxao/KteezKZFkeJvcY8yU34roLWYFd7ISZYrXq9NNeV+zC15jlEGa8NN3l4F2JH5iJl6BFrUlzG3tZ92Tu2Ycn7aS8hkysI2wYMQIFl2pmYEkm8G36jbPEXfAF7GcA8u6pObB5rgg3kzc3Ds1tZ1p9JIJQpaH7NqKFwGru/doR+Mvt1U6ANl9EmLv0R1URmGrO4Tct0oA5yI52JTHe+2gYgjV9nGGhanuTHKsEHbvFxdzNFb0S66QUARsGevdVEtbioLpzbiW2bN+uWWSYPUpBkiirL5n5qa/jYO+n38sWEGxxlA==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-21 15:58:38  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"测试订单","subject":"刘福文测试订单","total_amount":"0.01","out_trade_no":"201842115583577"}
+2018-04-21 15:58:38  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"测试订单","subject":"刘福文测试订单","total_amount":"0.01","out_trade_no":"201842115583577"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-21 15:58:38\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'Fuo/zQ6B21EeQR/4TbVxYnG4u7StYHLMgkgOsRk5QkusYARQCFtIH3LjkTh9QL84UkJpPlsCW/P861k9q+Ra/aZmkSX9/ewGSNwwkBk7hpBx7E5PYlTUOnigmHRhEqe8Yq7nkaRGxVhfrFZgynIuCUMvWPcTze43PIw+p6rgXZBAxA3DYci3ljKX6bpqykdK5oByMyXryOVul5s8kBxnZnOWcK3s/f0T2KXDBTFV9naB8VOQlEr6JoMr6T810NmU+Ogf4VTqtRSdorWZbLUN9tDxcof5J1wx0QA7NOqD7OANTix2mLvjsZoDhWomjwlvhLmeLxmz6I70GlRjoKXmcw==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-21 15:59:23  array (
+  'gmt_create' => '2018-04-21 15:59:05',
+  'charset' => 'UTF-8',
+  'gmt_payment' => '2018-04-21 15:59:23',
+  'notify_time' => '2018-04-21 15:59:23',
+  'subject' => '刘福文测试订单',
+  'sign' => 'duwWH2tOBWHTMjtYUjYD0pIfhZSKFFAQNmicl0Z3rzpgXQFYIm86K7YrEAa4UZl9MhhcKN8xODsJWUIt2PfRnpRhztetS1g5ATgsWkneeyGVLn48VXj0bccMD54X1vKQ/SqRzTOXWFJiaLcINruomxtmwjP1vuELm3M8sDsg76FnEv2hQxpHwFx+7M2dse/FEQ869vnDmEMCuKjy4Gf0RcGbh3dldXRFKFC2BsbrPHSVa25DyIKNLtit5BUOJgNGPT4hJxIqXGmtSg6thzWsl4Yjd2eZFIf1FC/SFfM7i8FSvsQ9NFqMggaPP82ZngQYgvanY2HlB/Fvf8XAJTrIGg==',
+  'buyer_id' => '2088302065002741',
+  'body' => '测试订单',
+  'invoice_amount' => '0.01',
+  'version' => '1.0',
+  'notify_id' => '53f9acba19ec9c76cd07e50855bd85clpp',
+  'fund_bill_list' => '[{"amount":"0.01","fundChannel":"ALIPAYACCOUNT"}]',
+  'notify_type' => 'trade_status_sync',
+  'out_trade_no' => '201842115583577',
+  'total_amount' => '0.01',
+  'trade_status' => 'TRADE_SUCCESS',
+  'trade_no' => '2018042121001004740550564207',
+  'auth_app_id' => '2016122804682929',
+  'receipt_amount' => '0.01',
+  'point_amount' => '0.00',
+  'app_id' => '2016122804682929',
+  'buyer_pay_amount' => '0.01',
+  'sign_type' => 'RSA2',
+  'seller_id' => '2088521512118073',
+)
+2018-04-21 16:03:30  array (
+  'gmt_create' => '2018-04-21 15:59:05',
+  'charset' => 'UTF-8',
+  'gmt_payment' => '2018-04-21 15:59:23',
+  'notify_time' => '2018-04-21 16:03:30',
+  'subject' => '刘福文测试订单',
+  'sign' => 'AVylXu/Py+djD141E61HA+atVH4gsONXhhe1WTlTC1LGxrJV8YWWGSC65ROjtj+K53IDvue0iZdamm11BdkMvVAZLphUld4nhptSJpEuHvG3NYW9SzkAJeJ3OPi6fxrl9qSC4ESerNOSsDhuUkJiIktqEXZ08N9EUy9BF8rMF7BhizbTmK3yDLgVcv2W82Hre4UxVw2cWIFAeHQgZas3VId43uWHTQj1xjkCAXMp8UHudQNTkflEQKPYewWPImXlMY+5LC6nsDr9ddC9IeD9GNWY4UQbhF/ty01VaXYF4wY2VneUMdQMg+l74BhCX9PpZmvUMY2VrH8QuKJrVex62g==',
+  'buyer_id' => '2088302065002741',
+  'body' => '测试订单',
+  'invoice_amount' => '0.01',
+  'version' => '1.0',
+  'notify_id' => '53f9acba19ec9c76cd07e50855bd85clpp',
+  'fund_bill_list' => '[{"amount":"0.01","fundChannel":"ALIPAYACCOUNT"}]',
+  'notify_type' => 'trade_status_sync',
+  'out_trade_no' => '201842115583577',
+  'total_amount' => '0.01',
+  'trade_status' => 'TRADE_SUCCESS',
+  'trade_no' => '2018042121001004740550564207',
+  'auth_app_id' => '2016122804682929',
+  'receipt_amount' => '0.01',
+  'point_amount' => '0.00',
+  'app_id' => '2016122804682929',
+  'buyer_pay_amount' => '0.01',
+  'sign_type' => 'RSA2',
+  'seller_id' => '2088521512118073',
+)
+2018-04-21 16:13:05  array (
+  'gmt_create' => '2018-04-21 15:59:05',
+  'charset' => 'UTF-8',
+  'gmt_payment' => '2018-04-21 15:59:23',
+  'notify_time' => '2018-04-21 16:13:05',
+  'subject' => '刘福文测试订单',
+  'sign' => 'e2vBMAZnN0lXvk+sfJv8m7fQnt+SzqhZFX3Wx5peV6/R+YM8SN2qD/icFexXRl8b+P/m6FrWV2fCeStVU+P9KWZVDxfUBS937eLrEhxk6BvClm9aqxh8xpQqQXpIiZJ8X6ew8lQJOtOzMFk90h+27qb3O1UPt5Te6W7/4fX2IUIbz5SJOggwDJHKbOW3z5LnmffA0sfjJ3kgCILWgW2oLfmVg0Oe5KShxjHpc4dfEIC96U0+Ytwh+JJ/njo8ZRkf8DWxpF+WLDNlkjAg49ScdYfZ6L0uLtAwXReGT9zTse875l85BhQuh0dBQRaLUMdFobPZ2M4MWeL+9KGDhVWZ+Q==',
+  'buyer_id' => '2088302065002741',
+  'body' => '测试订单',
+  'invoice_amount' => '0.01',
+  'version' => '1.0',
+  'notify_id' => '53f9acba19ec9c76cd07e50855bd85clpp',
+  'fund_bill_list' => '[{"amount":"0.01","fundChannel":"ALIPAYACCOUNT"}]',
+  'notify_type' => 'trade_status_sync',
+  'out_trade_no' => '201842115583577',
+  'total_amount' => '0.01',
+  'trade_status' => 'TRADE_SUCCESS',
+  'trade_no' => '2018042121001004740550564207',
+  'auth_app_id' => '2016122804682929',
+  'receipt_amount' => '0.01',
+  'point_amount' => '0.00',
+  'app_id' => '2016122804682929',
+  'buyer_pay_amount' => '0.01',
+  'sign_type' => 'RSA2',
+  'seller_id' => '2088521512118073',
+)
+2018-04-21 16:23:24  array (
+  'gmt_create' => '2018-04-21 15:59:05',
+  'charset' => 'UTF-8',
+  'gmt_payment' => '2018-04-21 15:59:23',
+  'notify_time' => '2018-04-21 16:23:24',
+  'subject' => '刘福文测试订单',
+  'sign' => 'e+8tS2IHl/vyCKu18erN1izfuTPro0k27jE0r8QuxKpPrDumnPr6Rc1OX+WReh67eq135KCH4T9Y+kSi1owgzjRX1Kvl+NoQO7LN6ThO7qCwgSlzZYlz9tLok8RdI6/xZ9BVlLqjiq1KJv4r6FjNU9Vi6/qsSOWkbCb9Pkt8MhK12CG3+meDlozMuFSNIX8s62LPdnhRqwmp6XfndKbIkhOR5BnkBNJoPZKkHMnWEaqSfCM3W0QKypSzFF4Z0ySucK5EIhKFZvm9aszNv2En2IAnfBrpbo9Ywb4yhafVxzqnA47tbpYgK3HuhWcMgZqK9AoaU0ZV0tGQxgr7VENQMA==',
+  'buyer_id' => '2088302065002741',
+  'body' => '测试订单',
+  'invoice_amount' => '0.01',
+  'version' => '1.0',
+  'notify_id' => '53f9acba19ec9c76cd07e50855bd85clpp',
+  'fund_bill_list' => '[{"amount":"0.01","fundChannel":"ALIPAYACCOUNT"}]',
+  'notify_type' => 'trade_status_sync',
+  'out_trade_no' => '201842115583577',
+  'total_amount' => '0.01',
+  'trade_status' => 'TRADE_SUCCESS',
+  'trade_no' => '2018042121001004740550564207',
+  'auth_app_id' => '2016122804682929',
+  'receipt_amount' => '0.01',
+  'point_amount' => '0.00',
+  'app_id' => '2016122804682929',
+  'buyer_pay_amount' => '0.01',
+  'sign_type' => 'RSA2',
+  'seller_id' => '2088521512118073',
+)
+2018-04-21 17:05:44  公钥MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvWtkebfSJnn2dDowImV8Tabk567GMRZiBQi2DM/qWQ6r4QurUky0cVSFZvJGmxPNudsbHYhkMb9IZDtJQ6jpOEys06fLZlcY27DmxFS+j4xWl6fdD8xs/Di6wULVq8FDDEzihJ28TfhfXJmOF++ypeR2lLC2apraClhI2N4ZMKBgkV116zL8d/k2z9J9J+J4Z4Hm1jBgzwdIV3Y5fqIqxE5thSXlgVS45yVEtDESUZAuGyeAY0cgAGORnBO1XMpDRhmXBkEjplRoxP0pC5jbNNth5dSOyVCwOKgMkL2hChY6NGhwFyNuchPCtXCN6pfSa57xwhV5hSqgrdJ1W8NIhQIDAQAB  RSA2
+2018-04-23 17:37:07  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"Array","subject":"5","total_amount":"200.66","out_trade_no":"1"}
+2018-04-23 17:37:07  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"Array","subject":"5","total_amount":"200.66","out_trade_no":"1"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-23 17:37:07\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'iWMP18eK2ee//IEeWkKGG+JH8uN2jnVNwlj1503B0f/zxYgQMKtE4Th7lm4t9DE8luis3S8nDDIGOaZaf9KJNd5OVz9y4uDjdRtFowS8+j1JBcmAwuHHhSdwt97tha0JRqs4hkYoN6SEV++IU0LdzHfnJrkHiswTl/xtBm9IQtbVRb4WpscvoONBaAMo53prZqSPeH1broc45AUWAssjkno87dTRO9OQpS9nhKPnOKLmLcKu416NDzb0/cZDVKLXKdDAj9Bvx9kp79f2M2E4qCFYBDAyZl0Xh1V85Odvlz1OJ4ERiYydB0LHbh3WoYI+r1nF6xhyq1dpmpqp3ix4kQ==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-23 17:54:27  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"","subject":"","total_amount":"","out_trade_no":""}
+2018-04-23 17:54:27  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"","subject":"","total_amount":"","out_trade_no":""}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-23 17:54:27\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'s4G5UVCEwh1zV6qQiO0L5X5XsY7OsBQ+Ofv0uGTBNpjLNDatrneLgRlI6LxuifJH1cCBpxfSH7GQ2UeX7tSSVgrCiXPaKGTFG4PgTjzmuN4H5CapHUikLudr/AvuHZ+WfZ94DAF3aoQpt+Sw6QfZ6cJPuWZUg7KAXbU6T1vL0gaDjS9Tc/kHlsxx8zLf1jCMscZX4y8LgOuZ7ztE8RqvjeyY1MJxLtTGSuMF6n4Cy60XhjFdxUWBpBWvz0ASnVi1ekVs+r0llEB+EOOgct7gOI8ndmXq/EU1oo5kD70d3T/gtd4WTRDmaIll1fJmUA8Kfr0GTYm8z/u61s1ntsD1Jg==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-23 22:29:54  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"Array","subject":"5fsdfsdfsdfsfs","total_amount":"200.66","out_trade_no":"1212121212121"}
+2018-04-23 22:29:54  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"Array","subject":"5fsdfsdfsdfsfs","total_amount":"200.66","out_trade_no":"1212121212121"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-23 22:29:54\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'DgJc70hgRAklPirkCMMsxTfSIoH0Xux60uaHtHHGw6mU0HIGbV8u/f74ES6QNlLjZ9zAQP2uEftLW/2ryuCnhbF/X9M682DbH5xUoPwt11l95yranvo3KhlkXaevWhOZb75m4rAK6+rG0asr7koCDEzsE2gHJBnHj3LLZVizRh6RqLbMiKEpljwtVSBzCyn8fITSu6woAeXXCAkuLbQ6pe/ecZ1vMBxwaOzgoxhbWJvJcDX9YQJT0q/x+9DivAyBIhZbbbN3TobIgrUsaZM8X+o8j33oecF/pt1whorfLdgWeCRbBdaqBlIIE1EiJuyCHhT4qXLeJVPWUuNM9rRfiQ==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-23 22:30:54  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"","subject":"","total_amount":"","out_trade_no":""}
+2018-04-23 22:30:54  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"","subject":"","total_amount":"","out_trade_no":""}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-23 22:30:54\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'qMDrwUwG0OHgha4Gt1gZEdVqPpOKC/y+8u2zgaNK5CZj6k9XxC7+NiGXg4xYzsmlIMtwM7WZRgfTnGIGHsX0jCexdVevvt4aZbNuqLpJC/xUfNtDPQGzHwZkpt8G6C0kiULiOjQzjiiE0ZejavzwinU7L8N4SQhuCUAIYverIgbqYMSvnzDk++l0B/YXlSIYli/e5l2mTFBjcn0Lh2BEancLmM8JGWSLB9epqmBfh7vPA9VTxOUz7laAYU44RPLh4vWvK/W1vsjHVMK/chEVaAPqP7E8mhH/0zPOVnekrWFZnaFNqyfgDBd15NTczCWaTbmB2xXYv4oocsiTWBphmQ==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-27 00:43:58  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"46 1 30.42 Alipay 1 392e252009f9cc27af475bfd8b10d7d9","subject":"Alipay30.42","total_amount":"30.42","out_trade_no":"29"}
+2018-04-27 00:43:58  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"46 1 30.42 Alipay 1 392e252009f9cc27af475bfd8b10d7d9","subject":"Alipay30.42","total_amount":"30.42","out_trade_no":"29"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-27 00:43:58\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'ConkLzMuZ+DVJnGKrPBHsc99mxlR7Gi8FnHTd7mf7j0mEPhmu8Un9YalgKvMf7rfzVwQx8pWi7Af7WIOqStTQU1vUEQSUV3qUu7DVxGzRaxC+1WeHY0lw2taIB25Dzc3KMPPw0K6nUqHAb2AU+rQGr7hddOYLvNXd79oj+hefYRQ0bOt263ZFcujbMhr9e9Dp0yPAyK0kDgiuGI9NzMmgIHlhFdqRWrImw16TCkB9eo7QS9MKwAqvGCyAePJoGZr1yUj61O1GE777EwWOBqzHKQOD3TGOcnRiD31ji7T2+z+wBCXg73ZoKoQ0C6UNBXm4IpnalChAZIjQJLVI3PPWQ==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-27 00:44:54  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"47 1 30.42 Alipay 1 392e252009f9cc27af475bfd8b10d7d9","subject":"Alipay30.42","total_amount":"0.01","out_trade_no":"30"}
+2018-04-27 00:44:54  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"47 1 30.42 Alipay 1 392e252009f9cc27af475bfd8b10d7d9","subject":"Alipay30.42","total_amount":"0.01","out_trade_no":"30"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-27 00:44:54\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'hGGSRwxcUFrz/xCEykiy7UNYHsZe2E1fayzoC6QfBJHUKXqhHmJ+kvQMuBCggcvOC3oESmedJpwPVUi9aCt6Xu7GlTQ1+Mb13a0ohGowRo2CPqbcSAEzzNHxV/NEhjGZwwndshOn8NpwYASpZLfu3hWk+frJGiS15UZcrzMY4wod9Ot8KnPcE5vTZYKXprPdvXUoE6k+Y2zMGsJyAW6SVPs0bdNN7N3QCaWLwh/c+/3ImjySEUUOjY6JGw2frereKj8bhXMnhhLV2y66ojhl0sTQXGT9Zl8FAjLgixtfl9txQLsWiIbsadjzRIR+NLrJnF7OiJpletwQLG/433xc1w==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-27 01:31:11  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"49 1 33.91 Alipay 1 392e252009f9cc27af475bfd8b10d7d9","subject":"Alipay33.91","total_amount":"0.01","out_trade_no":"32"}
+2018-04-27 01:31:11  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"49 1 33.91 Alipay 1 392e252009f9cc27af475bfd8b10d7d9","subject":"Alipay33.91","total_amount":"0.01","out_trade_no":"32"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-27 01:31:11\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'XpxxoBktx3zZJcnr0u5fHBLrfHVsgaIhab+8Ka9P9zS+jV2PYE9CzySEOTXxpClbS5OZFOk55/2lgQGO+XkKIKqidXzdy2RN8DPcRQc+zcvKhOaXQtq4UsKjFRJDCZAUeZslciwb55lVYmlZiRzdaw+48VWn5QqcVZrCXKaeFkZRcM4dBLf2nOb+9vlK56GelVu/4sUkQeHA/v2v4FPw6lagZRv5yn2/9ZEUTv7egPi4s529ha75GoA38I/Jh/WMZq2XtdpOOY5XFLlVRWHNJe65nxzPrShLH84pnjr7b/r9Igz4VxtWWmCxZ84Trq6XXCs5Fdc3Ljh2DLY5ixBh6w==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-27 08:08:56  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"50 1 31.59 Alipay 1 dc4bde5b9164ecafaccf64f065b2ae34","subject":"Alipay31.59","total_amount":"31.59","out_trade_no":"33"}
+2018-04-27 08:08:56  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"50 1 31.59 Alipay 1 dc4bde5b9164ecafaccf64f065b2ae34","subject":"Alipay31.59","total_amount":"31.59","out_trade_no":"33"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-27 08:08:56\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'QoNBWnvwiSYnZQK6HsDtxD3pztEwqXzoBYdPnz0Qjm+G7K3ivxsVrre4571KuLlUM6+EGrWErEQb7jLn5UEuiyqtbvnPvfJjcu5zYF3SwfZmcjovXnqad2ptG1o16mJXe4nCzJzEXTYfMLnNqBrfkEv+uQJ+Vu9THatccBjNqzG8/zEGP05WxoKKGGush7idk/leKj8mxQX/MYvz+mn80idB4VnUWkip1lsWc7J2zWuzChWxPs6ToxPimptt+G4PUVh02X9c/xbQ+HVA6Wf89C0V/noC1hQIJ2eo8qynGJbIMTevNQ/W6uDZf6NuOLDM77Q5aLhwLV6ztIGsX8ceQQ==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'
+2018-04-27 08:11:55  {"product_code":"FAST_INSTANT_TRADE_PAY","body":"51 1 31.59 Alipay 1 dc4bde5b9164ecafaccf64f065b2ae34","subject":"Alipay31.59","total_amount":"0.01","out_trade_no":"34"}
+2018-04-27 08:11:55  response: '<form id=\'alipaysubmit\' name=\'alipaysubmit\' action=\'https://openapi.alipay.com/gateway.do?charset=UTF-8\' method=\'POST\'><input type=\'hidden\' name=\'biz_content\' value=\'{"product_code":"FAST_INSTANT_TRADE_PAY","body":"51 1 31.59 Alipay 1 dc4bde5b9164ecafaccf64f065b2ae34","subject":"Alipay31.59","total_amount":"0.01","out_trade_no":"34"}\'/><input type=\'hidden\' name=\'app_id\' value=\'2016122804682929\'/><input type=\'hidden\' name=\'version\' value=\'1.0\'/><input type=\'hidden\' name=\'format\' value=\'json\'/><input type=\'hidden\' name=\'sign_type\' value=\'RSA2\'/><input type=\'hidden\' name=\'method\' value=\'alipay.trade.page.pay\'/><input type=\'hidden\' name=\'timestamp\' value=\'2018-04-27 08:11:55\'/><input type=\'hidden\' name=\'alipay_sdk\' value=\'alipay-sdk-php-20161101\'/><input type=\'hidden\' name=\'notify_url\' value=\'http://www.liufuwen.cn/alipay/notify_url.php\'/><input type=\'hidden\' name=\'return_url\' value=\'http://www.liufuwen.cn/alipay/return_url.php\'/><input type=\'hidden\' name=\'charset\' value=\'UTF-8\'/><input type=\'hidden\' name=\'sign\' value=\'syGZ0031+96ojE1fR5RJwEQxKYyuwo/lawacUHOCoMtCD9qKQfmVFUDcNpJVpNV+lTHyB3U+V59Nu3/OyK/+QSZUldMpb2wQd6vyWRBV8cTt5e+bVuHmFc6nXkWMLdZxqjVHJCtGK7f9mriSANq+Mc8G8eXm1bUMFIlhJ+RBplo9ugrqj6kPv/t6bQCpl9fFufhz68dD/dbz/D0iBIZkqa9hdJyYsLcODGUjpMkHWigAtPDfqU0tF7hYxQV7pw187blza/bHuWynER4UaDTA/M7EgCIRG6A+VCPcwByT2TqQMlad6JVjLzIVYq0hQvwzxbwUq5DCgqO8tjFvSQ9rjg==\'/><input type=\'submit\' value=\'ok\' style=\'display:none;\'\'></form><script>document.forms[\'alipaysubmit\'].submit();</script>'

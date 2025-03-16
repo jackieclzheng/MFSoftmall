@@ -1,0 +1,199 @@
+*ERROR* 	2023/04/05 - 00:35:48: Incorrect date value: '0000-00-00' for column 'stats_compare_from' at row 1<br /><br /><pre>UPDATE `ps_employee` SET `id_employee` = '3',`lastname` = 'Zheng',`firstname` = 'Jackie',`email` = 'jackieclzheng@gmail.com',`id_lang` = '1',`passwd` = 'ae602e31633efa7c01004ae51352cc94',`last_passwd_gen` = '2023-04-05 00:35:46',`active` = '1',`optin` = '1',`id_profile` = '1',`bo_color` = '',`default_tab` = '1',`bo_theme` = 'default',`bo_css` = 'admin-theme.css',`bo_width` = '0',`bo_menu` = '1',`stats_date_from` = '2015-04-22',`stats_date_to` = '2015-05-22',`stats_compare_from` = '0000-00-00',`stats_compare_to` = '0000-00-00',`stats_compare_option` = '1',`preselect_date_range` = '',`id_last_order` = '8',`id_last_customer_message` = '16',`id_last_customer` = '9' WHERE `id_employee` = 3</pre> at line 646 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:31:40: Expression #13 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.pd.nb_downloadable' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+			SELECT SQL_CALC_FOUND_ROWS
+			a.`id_product`,b.name as name,`reference`,a.price as price,sa.active as active
+			, shop.name as shopname, a.id_shop_default, MAX(image_shop.id_image) id_image, cl.name `name_category`, sa.`price`, 0 AS price_final, a.`is_virtual`, pd.`nb_downloadable`, sav.`quantity` as sav_quantity, sa.`active`, IF(sav.`quantity`<=0, 1, 0) badge_danger
+			FROM `ps_product` a
+			LEFT JOIN `ps_product_lang` b ON (b.`id_product` = a.`id_product` AND b.`id_lang` = 1 AND b.`id_shop` = 1)
+			
+		LEFT JOIN `ps_image` i ON (i.`id_product` = a.`id_product`)
+		LEFT JOIN `ps_stock_available` sav ON (sav.`id_product` = a.`id_product` AND sav.`id_product_attribute` = 0
+		 AND sav.id_shop = 1  AND sav.id_shop_group = 0 )  JOIN `ps_product_shop` sa ON (a.`id_product` = sa.`id_product` AND sa.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_category_lang` cl ON (sa.`id_category_default` = cl.`id_category` AND b.`id_lang` = cl.`id_lang` AND cl.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_shop` shop ON (shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_image_shop` image_shop ON (image_shop.`id_image` = i.`id_image` AND image_shop.`cover` = 1 AND image_shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_product_download` pd ON (pd.`id_product` = a.`id_product`) 
+			
+			WHERE 1 
+			GROUP BY sa.id_product 
+			
+			ORDER BY a.`id_product` ASC LIMIT 0,50</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:31:54: Expression #13 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.pd.nb_downloadable' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+			SELECT SQL_CALC_FOUND_ROWS
+			a.`id_product`,b.name as name,`reference`,a.price as price,sa.active as active
+			, shop.name as shopname, a.id_shop_default, MAX(image_shop.id_image) id_image, cl.name `name_category`, sa.`price`, 0 AS price_final, a.`is_virtual`, pd.`nb_downloadable`, sav.`quantity` as sav_quantity, sa.`active`, IF(sav.`quantity`<=0, 1, 0) badge_danger
+			FROM `ps_product` a
+			LEFT JOIN `ps_product_lang` b ON (b.`id_product` = a.`id_product` AND b.`id_lang` = 1 AND b.`id_shop` = 1)
+			
+		LEFT JOIN `ps_image` i ON (i.`id_product` = a.`id_product`)
+		LEFT JOIN `ps_stock_available` sav ON (sav.`id_product` = a.`id_product` AND sav.`id_product_attribute` = 0
+		 AND sav.id_shop = 1  AND sav.id_shop_group = 0 )  JOIN `ps_product_shop` sa ON (a.`id_product` = sa.`id_product` AND sa.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_category_lang` cl ON (sa.`id_category_default` = cl.`id_category` AND b.`id_lang` = cl.`id_lang` AND cl.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_shop` shop ON (shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_image_shop` image_shop ON (image_shop.`id_image` = i.`id_image` AND image_shop.`cover` = 1 AND image_shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_product_download` pd ON (pd.`id_product` = a.`id_product`) 
+			
+			WHERE 1 
+			GROUP BY sa.id_product 
+			
+			ORDER BY a.`id_product` ASC LIMIT 0,50</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:33:14: Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.o.conversion_rate' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+		SELECT ca.`id_category`
+		FROM `ps_category` ca
+		LEFT JOIN `ps_category_product` capr ON ca.`id_category` = capr.`id_category`
+		LEFT JOIN (
+			SELECT pr.`id_product`, t.`totalPriceSold`
+			FROM `ps_product` pr
+			LEFT JOIN (
+				SELECT pr.`id_product`,
+					IFNULL(SUM(cp.`product_quantity`), 0) AS totalQuantitySold,
+					IFNULL(SUM(cp.`product_price` * cp.`product_quantity`), 0) / o.conversion_rate AS totalPriceSold
+				FROM `ps_product` pr
+				LEFT OUTER JOIN `ps_order_detail` cp ON pr.`id_product` = cp.`product_id`
+				LEFT JOIN `ps_orders` o ON o.`id_order` = cp.`id_order`
+				WHERE o.invoice_date BETWEEN "2023-03-05 00:00:00" AND "2023-04-05 23:59:59"
+				GROUP BY pr.`id_product`
+			) t ON t.`id_product` = pr.`id_product`
+		) t	ON t.`id_product` = capr.`id_product`
+		WHERE ca.`level_depth` > 1
+		GROUP BY ca.`id_category`
+		ORDER BY SUM(t.`totalPriceSold`) DESC LIMIT 1</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:33:41: Expression #13 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.pd.nb_downloadable' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+			SELECT SQL_CALC_FOUND_ROWS
+			a.`id_product`,b.name as name,`reference`,a.price as price,sa.active as active
+			, shop.name as shopname, a.id_shop_default, MAX(image_shop.id_image) id_image, cl.name `name_category`, sa.`price`, 0 AS price_final, a.`is_virtual`, pd.`nb_downloadable`, sav.`quantity` as sav_quantity, sa.`active`, IF(sav.`quantity`<=0, 1, 0) badge_danger
+			FROM `ps_product` a
+			LEFT JOIN `ps_product_lang` b ON (b.`id_product` = a.`id_product` AND b.`id_lang` = 1 AND b.`id_shop` = 1)
+			
+		LEFT JOIN `ps_image` i ON (i.`id_product` = a.`id_product`)
+		LEFT JOIN `ps_stock_available` sav ON (sav.`id_product` = a.`id_product` AND sav.`id_product_attribute` = 0
+		 AND sav.id_shop = 1  AND sav.id_shop_group = 0 )  JOIN `ps_product_shop` sa ON (a.`id_product` = sa.`id_product` AND sa.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_category_lang` cl ON (sa.`id_category_default` = cl.`id_category` AND b.`id_lang` = cl.`id_lang` AND cl.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_shop` shop ON (shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_image_shop` image_shop ON (image_shop.`id_image` = i.`id_image` AND image_shop.`cover` = 1 AND image_shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_product_download` pd ON (pd.`id_product` = a.`id_product`) 
+			
+			WHERE 1 
+			GROUP BY sa.id_product 
+			
+			ORDER BY a.`id_product` ASC LIMIT 0,50</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:35:18: Expression #13 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.pd.nb_downloadable' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+			SELECT SQL_CALC_FOUND_ROWS
+			a.`id_product`,b.name as name,`reference`,a.price as price,sa.active as active
+			, shop.name as shopname, a.id_shop_default, MAX(image_shop.id_image) id_image, cl.name `name_category`, sa.`price`, 0 AS price_final, a.`is_virtual`, pd.`nb_downloadable`, sav.`quantity` as sav_quantity, sa.`active`, IF(sav.`quantity`<=0, 1, 0) badge_danger
+			FROM `ps_product` a
+			LEFT JOIN `ps_product_lang` b ON (b.`id_product` = a.`id_product` AND b.`id_lang` = 1 AND b.`id_shop` = 1)
+			
+		LEFT JOIN `ps_image` i ON (i.`id_product` = a.`id_product`)
+		LEFT JOIN `ps_stock_available` sav ON (sav.`id_product` = a.`id_product` AND sav.`id_product_attribute` = 0
+		 AND sav.id_shop = 1  AND sav.id_shop_group = 0 )  JOIN `ps_product_shop` sa ON (a.`id_product` = sa.`id_product` AND sa.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_category_lang` cl ON (sa.`id_category_default` = cl.`id_category` AND b.`id_lang` = cl.`id_lang` AND cl.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_shop` shop ON (shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_image_shop` image_shop ON (image_shop.`id_image` = i.`id_image` AND image_shop.`cover` = 1 AND image_shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_product_download` pd ON (pd.`id_product` = a.`id_product`) 
+			
+			WHERE 1 
+			GROUP BY sa.id_product 
+			
+			ORDER BY a.`id_product` ASC LIMIT 0,50</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:35:24: Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.o.conversion_rate' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+		SELECT ca.`id_category`
+		FROM `ps_category` ca
+		LEFT JOIN `ps_category_product` capr ON ca.`id_category` = capr.`id_category`
+		LEFT JOIN (
+			SELECT pr.`id_product`, t.`totalPriceSold`
+			FROM `ps_product` pr
+			LEFT JOIN (
+				SELECT pr.`id_product`,
+					IFNULL(SUM(cp.`product_quantity`), 0) AS totalQuantitySold,
+					IFNULL(SUM(cp.`product_price` * cp.`product_quantity`), 0) / o.conversion_rate AS totalPriceSold
+				FROM `ps_product` pr
+				LEFT OUTER JOIN `ps_order_detail` cp ON pr.`id_product` = cp.`product_id`
+				LEFT JOIN `ps_orders` o ON o.`id_order` = cp.`id_order`
+				WHERE o.invoice_date BETWEEN "2023-03-05 00:00:00" AND "2023-04-05 23:59:59"
+				GROUP BY pr.`id_product`
+			) t ON t.`id_product` = pr.`id_product`
+		) t	ON t.`id_product` = capr.`id_product`
+		WHERE ca.`level_depth` > 1
+		GROUP BY ca.`id_category`
+		ORDER BY SUM(t.`totalPriceSold`) DESC LIMIT 1</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:35:33: Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.o.conversion_rate' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+		SELECT ca.`id_category`
+		FROM `ps_category` ca
+		LEFT JOIN `ps_category_product` capr ON ca.`id_category` = capr.`id_category`
+		LEFT JOIN (
+			SELECT pr.`id_product`, t.`totalPriceSold`
+			FROM `ps_product` pr
+			LEFT JOIN (
+				SELECT pr.`id_product`,
+					IFNULL(SUM(cp.`product_quantity`), 0) AS totalQuantitySold,
+					IFNULL(SUM(cp.`product_price` * cp.`product_quantity`), 0) / o.conversion_rate AS totalPriceSold
+				FROM `ps_product` pr
+				LEFT OUTER JOIN `ps_order_detail` cp ON pr.`id_product` = cp.`product_id`
+				LEFT JOIN `ps_orders` o ON o.`id_order` = cp.`id_order`
+				WHERE o.invoice_date BETWEEN "2023-03-05 00:00:00" AND "2023-04-05 23:59:59"
+				GROUP BY pr.`id_product`
+			) t ON t.`id_product` = pr.`id_product`
+		) t	ON t.`id_product` = capr.`id_product`
+		WHERE ca.`level_depth` > 1
+		GROUP BY ca.`id_category`
+		ORDER BY SUM(t.`totalPriceSold`) DESC LIMIT 1</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:44:42: Expression #13 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.pd.nb_downloadable' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+			SELECT SQL_CALC_FOUND_ROWS
+			a.`id_product`,b.name as name,`reference`,a.price as price,sa.active as active
+			, shop.name as shopname, a.id_shop_default, MAX(image_shop.id_image) id_image, cl.name `name_category`, sa.`price`, 0 AS price_final, a.`is_virtual`, pd.`nb_downloadable`, sav.`quantity` as sav_quantity, sa.`active`, IF(sav.`quantity`<=0, 1, 0) badge_danger
+			FROM `ps_product` a
+			LEFT JOIN `ps_product_lang` b ON (b.`id_product` = a.`id_product` AND b.`id_lang` = 1 AND b.`id_shop` = 1)
+			
+		LEFT JOIN `ps_image` i ON (i.`id_product` = a.`id_product`)
+		LEFT JOIN `ps_stock_available` sav ON (sav.`id_product` = a.`id_product` AND sav.`id_product_attribute` = 0
+		 AND sav.id_shop = 1  AND sav.id_shop_group = 0 )  JOIN `ps_product_shop` sa ON (a.`id_product` = sa.`id_product` AND sa.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_category_lang` cl ON (sa.`id_category_default` = cl.`id_category` AND b.`id_lang` = cl.`id_lang` AND cl.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_shop` shop ON (shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_image_shop` image_shop ON (image_shop.`id_image` = i.`id_image` AND image_shop.`cover` = 1 AND image_shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_product_download` pd ON (pd.`id_product` = a.`id_product`) 
+			
+			WHERE 1 
+			GROUP BY sa.id_product 
+			
+			ORDER BY a.`id_product` ASC LIMIT 0,50</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:44:51: Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.o.conversion_rate' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+		SELECT ca.`id_category`
+		FROM `ps_category` ca
+		LEFT JOIN `ps_category_product` capr ON ca.`id_category` = capr.`id_category`
+		LEFT JOIN (
+			SELECT pr.`id_product`, t.`totalPriceSold`
+			FROM `ps_product` pr
+			LEFT JOIN (
+				SELECT pr.`id_product`,
+					IFNULL(SUM(cp.`product_quantity`), 0) AS totalQuantitySold,
+					IFNULL(SUM(cp.`product_price` * cp.`product_quantity`), 0) / o.conversion_rate AS totalPriceSold
+				FROM `ps_product` pr
+				LEFT OUTER JOIN `ps_order_detail` cp ON pr.`id_product` = cp.`product_id`
+				LEFT JOIN `ps_orders` o ON o.`id_order` = cp.`id_order`
+				WHERE o.invoice_date BETWEEN "2023-03-05 00:00:00" AND "2023-04-05 23:59:59"
+				GROUP BY pr.`id_product`
+			) t ON t.`id_product` = pr.`id_product`
+		) t	ON t.`id_product` = capr.`id_product`
+		WHERE ca.`level_depth` > 1
+		GROUP BY ca.`id_category`
+		ORDER BY SUM(t.`totalPriceSold`) DESC LIMIT 1</pre> at line 651 in file classes/db/Db.php
+*ERROR* 	2023/04/05 - 05:49:17: Expression #13 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mintetest_com.pd.nb_downloadable' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by<br /><br /><pre>
+			SELECT SQL_CALC_FOUND_ROWS
+			a.`id_product`,b.name as name,`reference`,a.price as price,sa.active as active
+			, shop.name as shopname, a.id_shop_default, MAX(image_shop.id_image) id_image, cl.name `name_category`, sa.`price`, 0 AS price_final, a.`is_virtual`, pd.`nb_downloadable`, sav.`quantity` as sav_quantity, sa.`active`, IF(sav.`quantity`<=0, 1, 0) badge_danger
+			FROM `ps_product` a
+			LEFT JOIN `ps_product_lang` b ON (b.`id_product` = a.`id_product` AND b.`id_lang` = 1 AND b.`id_shop` = 1)
+			
+		LEFT JOIN `ps_image` i ON (i.`id_product` = a.`id_product`)
+		LEFT JOIN `ps_stock_available` sav ON (sav.`id_product` = a.`id_product` AND sav.`id_product_attribute` = 0
+		 AND sav.id_shop = 1  AND sav.id_shop_group = 0 )  JOIN `ps_product_shop` sa ON (a.`id_product` = sa.`id_product` AND sa.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_category_lang` cl ON (sa.`id_category_default` = cl.`id_category` AND b.`id_lang` = cl.`id_lang` AND cl.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_shop` shop ON (shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_image_shop` image_shop ON (image_shop.`id_image` = i.`id_image` AND image_shop.`cover` = 1 AND image_shop.id_shop = a.id_shop_default)
+				LEFT JOIN `ps_product_download` pd ON (pd.`id_product` = a.`id_product`) 
+			
+			WHERE 1 
+			GROUP BY sa.id_product 
+			
+			ORDER BY a.`id_product` ASC LIMIT 0,50</pre> at line 651 in file classes/db/Db.php

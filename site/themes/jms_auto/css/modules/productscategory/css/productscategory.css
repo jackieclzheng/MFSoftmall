@@ -1,0 +1,18 @@
+.slider-products {
+	
+}
+.productscategory .info_top .price.new, .productscategory .info_top .price.old {
+    font-size: 12px;
+}
+.productscategory .product-preview .info_top {
+    padding: 2px 20px;
+}
+.productscategory .info_center {
+    display: inline-block;
+    min-height: 40px;
+    padding: 10px 20px;
+    width: 100%;
+}
+.productscategory .product-preview .title a {
+    font-size: 14px;
+}

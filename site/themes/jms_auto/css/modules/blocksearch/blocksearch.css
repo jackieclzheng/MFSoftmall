@@ -1,0 +1,13 @@
+#search_query_block {
+	height:37px;
+	line-height:37px;
+	border-left:1px solid #EBEBEB;
+	border-right:1px solid #EBEBEB;
+	border-top:2px solid #EBEBEB;
+	border-bottom:2px solid #EBEBEB;
+	width:100%;
+	padding:0px 10px;
+	color:#646363;
+	font-family:'roboto slab', serif;
+	font-size:12px;
+}
