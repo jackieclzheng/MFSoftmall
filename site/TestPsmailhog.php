@@ -39,7 +39,9 @@ echo "</pre>";
 echo "<pre>开始BCC测试...</pre>";
 // 使用逗号分隔的BCC测试
 // $bcc = 'jackieclzheng@gmail.com,jackieclzheng@icloud.com,jackie@minteche.com';
-$bcc = '274175813@qq.com';
+// $bcc = '274175813@qq.com';
+// $bcc = '274175813@qq.com,chenliang@rayootech.com';
+$bcc = array('274175813@qq.com', 'chenliang@rayootech.com');
 echo "<pre>BCC值: " . $bcc . "</pre>";
 
 $result_bcc = Mail::Send(
@@ -48,6 +50,7 @@ $result_bcc = Mail::Send(
     'Test with BCC ' . time(),
     array('{email}' => 'jackieclzheng@gmail.com', '{message}' => '这是一封带BCC的测试邮件'),
     'jackieclzheng@gmail.com',
+    // 'chenliang@rayootech.com',
     null,
     null,
     null,
