@@ -203,8 +203,20 @@ class MailCore extends ObjectModel
 			$to_name = (($to_name == null || $to_name == $to) ? '' : self::mimeEncode($to_name));
 			$to_list->addTo($to, $to_name);
 		}
-		if (isset($bcc))
-			$to_list->addBcc($bcc);
+		if (isset($bcc)) {
+			if (is_string($bcc)) {
+				$bcc_addresses = explode(',', $bcc);
+				foreach ($bcc_addresses as $bcc_address) {
+					$to_list->addBcc(trim($bcc_address));
+				}
+			} else if (is_array($bcc)) {
+				foreach ($bcc as $bcc_address) {
+					$to_list->addBcc($bcc_address);
+				}
+			} else {
+				$to_list->addBcc($bcc);
+			}
+		}
 
 		try {
 			/* Connect with the appropriate configuration */
