@@ -52,6 +52,7 @@ class IndexControllerCore extends FrontController
 		// $products = array(1, 2, 3);
 		// var_dump("index");
 		// var_dump($products);
+		// var_dump(Hook::exec('displayGptOrder'));
 		// die;
 
 		$this->context->smarty->assign(array(
