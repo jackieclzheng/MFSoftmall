@@ -1,0 +1,173 @@
+"1","1","1","Delivery","Our terms and conditions of delivery","conditions, delivery, delay, shipment, pack","<h2>Shipments and returns</h2><h3>Your pack shipment</h3><p>Packages are generally dispatched within 2 days after receipt of payment and are shipped via UPS with tracking and drop-off without signature. If you prefer delivery by UPS Extra with required signature, an additional cost will be applied, so please contact us before choosing this method. Whichever shipment choice you make, we will provide you with a link to track your package online.</p><p>Shipping fees include handling and packing fees as well as postage costs. Handling fees are fixed, whereas transport fees vary according to total weight of the shipment. We advise you to group your items in one order. We cannot group two distinct orders placed separately, and shipping fees will apply to each of them. Your package will be dispatched at your own risk, but special care is taken to protect fragile objects.<br /><br />Boxes are amply sized and your items are well-protected.</p>","delivery"\n"2","1","1","Legal Notice","Legal notice","notice, legal, credits","<h2>Legal</h2><h3>Credits</h3><p>Concept and production:</p><p>This Online store was created using <a href=\"http://www.prestashop.com\">Prestashop Shopping Cart Software</a>,check out PrestaShop's <a href=\"http://www.prestashop.com/blog/en/\">ecommerce blog</a> for news and advices about selling online and running your ecommerce website.</p>","legal-notice"\n"3","1","1","Terms and conditions of use","Our terms and conditions of use","conditions, terms, use, sell","<h1 class=\"page-heading\">Terms and conditions of use</h1>
+<h3 class=\"page-subheading\">Rule 1</h3>
+<p class=\"bottom-indent\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<h3 class=\"page-subheading\">Rule 2</h3>
+<p class=\"bottom-indent\">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>
+<h3 class=\"page-subheading\">Rule 3</h3>
+<p class=\"bottom-indent\">Tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>","terms-and-conditions-of-use"\n"4","1","1","About us","Learn more about us","about us, informations","<h1 class=\"page-heading bottom-indent\">About us</h1>
+<div class=\"row\">
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-block\">
+<h3 class=\"page-subheading\">Our company</h3>
+<p><strong class=\"dark\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididun.</strong></p>
+<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. Lorem ipsum dolor sit amet conse ctetur adipisicing elit.</p>
+<ul class=\"list-1\">
+<li><em class=\"icon-ok\"></em>Top quality products</li>
+<li><em class=\"icon-ok\"></em>Best customer service</li>
+<li><em class=\"icon-ok\"></em>30-days money back guarantee</li>
+</ul>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Our team</h3>
+<img title=\"cms-img\" src=\"../img/cms/cms-img.jpg\" alt=\"cms-img\" width=\"370\" height=\"192\" />
+<p><strong class=\"dark\">Lorem set sint occaecat cupidatat non </strong></p>
+<p>Eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Testimonials</h3>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Lorem ipsum dolor sit</strong></p>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Ipsum dolor sit</strong></p>
+</div>
+</div>
+</div>","about-us"\n"5","1","1","Secure payment","Our secure payment method","secure payment, ssl, visa, mastercard, paypal","<h2>Secure payment</h2>
+<h3>Our secure payment</h3><p>With SSL</p>
+<h3>Using Visa/Mastercard/Paypal</h3><p>About this service</p>","secure-payment"\n"1","2","1","Delivery","Our terms and conditions of delivery","conditions, delivery, delay, shipment, pack","<h2>Shipments and returns</h2><h3>Your pack shipment</h3><p>Packages are generally dispatched within 2 days after receipt of payment and are shipped via UPS with tracking and drop-off without signature. If you prefer delivery by UPS Extra with required signature, an additional cost will be applied, so please contact us before choosing this method. Whichever shipment choice you make, we will provide you with a link to track your package online.</p><p>Shipping fees include handling and packing fees as well as postage costs. Handling fees are fixed, whereas transport fees vary according to total weight of the shipment. We advise you to group your items in one order. We cannot group two distinct orders placed separately, and shipping fees will apply to each of them. Your package will be dispatched at your own risk, but special care is taken to protect fragile objects.<br /><br />Boxes are amply sized and your items are well-protected.</p>","delivery"\n"2","2","1","Legal Notice","Legal notice","notice, legal, credits","<h2>Legal</h2><h3>Credits</h3><p>Concept and production:</p><p>This Online store was created using <a href=\"http://www.prestashop.com\">Prestashop Shopping Cart Software</a>,check out PrestaShop's <a href=\"http://www.prestashop.com/blog/en/\">ecommerce blog</a> for news and advices about selling online and running your ecommerce website.</p>","legal-notice"\n"3","2","1","Terms and conditions of use","Our terms and conditions of use","conditions, terms, use, sell","<h1 class=\"page-heading\">Terms and conditions of use</h1>
+<h3 class=\"page-subheading\">Rule 1</h3>
+<p class=\"bottom-indent\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<h3 class=\"page-subheading\">Rule 2</h3>
+<p class=\"bottom-indent\">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>
+<h3 class=\"page-subheading\">Rule 3</h3>
+<p class=\"bottom-indent\">Tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>","terms-and-conditions-of-use"\n"4","2","1","About us","Learn more about us","about us, informations","<h1 class=\"page-heading bottom-indent\">About us</h1>
+<div class=\"row\">
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-block\">
+<h3 class=\"page-subheading\">Our company</h3>
+<p><strong class=\"dark\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididun.</strong></p>
+<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. Lorem ipsum dolor sit amet conse ctetur adipisicing elit.</p>
+<ul class=\"list-1\">
+<li><em class=\"icon-ok\"></em>Top quality products</li>
+<li><em class=\"icon-ok\"></em>Best customer service</li>
+<li><em class=\"icon-ok\"></em>30-days money back guarantee</li>
+</ul>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Our team</h3>
+<img title=\"cms-img\" src=\"../img/cms/cms-img.jpg\" alt=\"cms-img\" width=\"370\" height=\"192\" />
+<p><strong class=\"dark\">Lorem set sint occaecat cupidatat non </strong></p>
+<p>Eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Testimonials</h3>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Lorem ipsum dolor sit</strong></p>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Ipsum dolor sit</strong></p>
+</div>
+</div>
+</div>","about-us"\n"5","2","1","Secure payment","Our secure payment method","secure payment, ssl, visa, mastercard, paypal","<h2>Secure payment</h2>
+<h3>Our secure payment</h3><p>With SSL</p>
+<h3>Using Visa/Mastercard/Paypal</h3><p>About this service</p>","secure-payment"\n"1","3","1","Delivery","Our terms and conditions of delivery","conditions, delivery, delay, shipment, pack","<h2>Shipments and returns</h2><h3>Your pack shipment</h3><p>Packages are generally dispatched within 2 days after receipt of payment and are shipped via UPS with tracking and drop-off without signature. If you prefer delivery by UPS Extra with required signature, an additional cost will be applied, so please contact us before choosing this method. Whichever shipment choice you make, we will provide you with a link to track your package online.</p><p>Shipping fees include handling and packing fees as well as postage costs. Handling fees are fixed, whereas transport fees vary according to total weight of the shipment. We advise you to group your items in one order. We cannot group two distinct orders placed separately, and shipping fees will apply to each of them. Your package will be dispatched at your own risk, but special care is taken to protect fragile objects.<br /><br />Boxes are amply sized and your items are well-protected.</p>","delivery"\n"2","3","1","Legal Notice","Legal notice","notice, legal, credits","<h2>Legal</h2><h3>Credits</h3><p>Concept and production:</p><p>This Online store was created using <a href=\"http://www.prestashop.com\">Prestashop Shopping Cart Software</a>,check out PrestaShop's <a href=\"http://www.prestashop.com/blog/en/\">ecommerce blog</a> for news and advices about selling online and running your ecommerce website.</p>","legal-notice"\n"3","3","1","Terms and conditions of use","Our terms and conditions of use","conditions, terms, use, sell","<h1 class=\"page-heading\">Terms and conditions of use</h1>
+<h3 class=\"page-subheading\">Rule 1</h3>
+<p class=\"bottom-indent\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<h3 class=\"page-subheading\">Rule 2</h3>
+<p class=\"bottom-indent\">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>
+<h3 class=\"page-subheading\">Rule 3</h3>
+<p class=\"bottom-indent\">Tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>","terms-and-conditions-of-use"\n"4","3","1","About us","Learn more about us","about us, informations","<h1 class=\"page-heading bottom-indent\">About us</h1>
+<div class=\"row\">
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-block\">
+<h3 class=\"page-subheading\">Our company</h3>
+<p><strong class=\"dark\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididun.</strong></p>
+<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. Lorem ipsum dolor sit amet conse ctetur adipisicing elit.</p>
+<ul class=\"list-1\">
+<li><em class=\"icon-ok\"></em>Top quality products</li>
+<li><em class=\"icon-ok\"></em>Best customer service</li>
+<li><em class=\"icon-ok\"></em>30-days money back guarantee</li>
+</ul>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Our team</h3>
+<img title=\"cms-img\" src=\"../img/cms/cms-img.jpg\" alt=\"cms-img\" width=\"370\" height=\"192\" />
+<p><strong class=\"dark\">Lorem set sint occaecat cupidatat non </strong></p>
+<p>Eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Testimonials</h3>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Lorem ipsum dolor sit</strong></p>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Ipsum dolor sit</strong></p>
+</div>
+</div>
+</div>","about-us"\n"5","3","1","Secure payment","Our secure payment method","secure payment, ssl, visa, mastercard, paypal","<h2>Secure payment</h2>
+<h3>Our secure payment</h3><p>With SSL</p>
+<h3>Using Visa/Mastercard/Paypal</h3><p>About this service</p>","secure-payment"\n"1","4","1","Delivery","Our terms and conditions of delivery","conditions, delivery, delay, shipment, pack","<h2>Shipments and returns</h2><h3>Your pack shipment</h3><p>Packages are generally dispatched within 2 days after receipt of payment and are shipped via UPS with tracking and drop-off without signature. If you prefer delivery by UPS Extra with required signature, an additional cost will be applied, so please contact us before choosing this method. Whichever shipment choice you make, we will provide you with a link to track your package online.</p><p>Shipping fees include handling and packing fees as well as postage costs. Handling fees are fixed, whereas transport fees vary according to total weight of the shipment. We advise you to group your items in one order. We cannot group two distinct orders placed separately, and shipping fees will apply to each of them. Your package will be dispatched at your own risk, but special care is taken to protect fragile objects.<br /><br />Boxes are amply sized and your items are well-protected.</p>","delivery"\n"2","4","1","Legal Notice","Legal notice","notice, legal, credits","<h2>Legal</h2><h3>Credits</h3><p>Concept and production:</p><p>This Online store was created using <a href=\"http://www.prestashop.com\">Prestashop Shopping Cart Software</a>,check out PrestaShop's <a href=\"http://www.prestashop.com/blog/en/\">ecommerce blog</a> for news and advices about selling online and running your ecommerce website.</p>","legal-notice"\n"3","4","1","Terms and conditions of use","Our terms and conditions of use","conditions, terms, use, sell","<h1 class=\"page-heading\">Terms and conditions of use</h1>
+<h3 class=\"page-subheading\">Rule 1</h3>
+<p class=\"bottom-indent\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<h3 class=\"page-subheading\">Rule 2</h3>
+<p class=\"bottom-indent\">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>
+<h3 class=\"page-subheading\">Rule 3</h3>
+<p class=\"bottom-indent\">Tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam&#1102;</p>","terms-and-conditions-of-use"\n"4","4","1","About us","Learn more about us","about us, informations","<h1 class=\"page-heading bottom-indent\">About us</h1>
+<div class=\"row\">
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-block\">
+<h3 class=\"page-subheading\">Our company</h3>
+<p><strong class=\"dark\">Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididun.</strong></p>
+<p>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam. Lorem ipsum dolor sit amet conse ctetur adipisicing elit.</p>
+<ul class=\"list-1\">
+<li><em class=\"icon-ok\"></em>Top quality products</li>
+<li><em class=\"icon-ok\"></em>Best customer service</li>
+<li><em class=\"icon-ok\"></em>30-days money back guarantee</li>
+</ul>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Our team</h3>
+<img title=\"cms-img\" src=\"../img/cms/cms-img.jpg\" alt=\"cms-img\" width=\"370\" height=\"192\" />
+<p><strong class=\"dark\">Lorem set sint occaecat cupidatat non </strong></p>
+<p>Eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
+</div>
+</div>
+<div class=\"col-xs-12 col-sm-4\">
+<div class=\"cms-box\">
+<h3 class=\"page-subheading\">Testimonials</h3>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Lorem ipsum dolor sit</strong></p>
+<div class=\"testimonials\">
+<div class=\"inner\"><span class=\"before\">“</span>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet conse ctetur adipisicing elit. Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod.<span class=\"after\">”</span></div>
+</div>
+<p><strong class=\"dark\">Ipsum dolor sit</strong></p>
+</div>
+</div>
+</div>","about-us"\n"5","4","1","Secure payment","Our secure payment method","secure payment, ssl, visa, mastercard, paypal","<h2>Secure payment</h2>
+<h3>Our secure payment</h3><p>With SSL</p>
+<h3>Using Visa/Mastercard/Paypal</h3><p>About this service</p>","secure-payment"\n

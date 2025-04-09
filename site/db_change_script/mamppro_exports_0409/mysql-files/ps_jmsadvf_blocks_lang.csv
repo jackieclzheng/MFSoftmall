@@ -1,0 +1,117 @@
+"1","1","Categories","<div class=\"block-content\">
+<ul><li class=\"item\"><a title=\"Specials\" href=\"/index.php?id_category=74&amp;controller=category&amp;id_lang=1\">Crusher</a></li>
+<li class=\"item\"><a title=\"New products\" href=\"/index.php?id_category=86&amp;controller=category&amp;id_lang=1\">Sand Making Equipments</a></li>
+<li class=\"item\"><a title=\"Best sellers\" href=\"/index.php?id_category=96&amp;controller=category&amp;id_lang=1\">Mining Equipments</a></li>
+<li class=\"item\"><a title=\"Our stores\" href=\"/index.php?id_category=51&amp;controller=category&amp;id_lang=1\">Wearing Parts</a></li>
+</ul></div>"\n"1","2","Categories","<div class=\"block-content\">
+<ul><li class=\"item\"><a title=\"Specials\" href=\"/index.php?id_category=74&amp;controller=category&amp;id_lang=1\">Crusher</a></li>
+<li class=\"item\"><a title=\"New products\" href=\"/index.php?id_category=86&amp;controller=category&amp;id_lang=1\">Sand Making Equipments</a></li>
+<li class=\"item\"><a title=\"Best sellers\" href=\"/index.php?id_category=96&amp;controller=category&amp;id_lang=1\">Mining Equipments</a></li>
+<li class=\"item\"><a title=\"Our stores\" href=\"/index.php?id_category=51&amp;controller=category&amp;id_lang=1\">Wearing Parts</a></li>
+</ul></div>"\n"1","3","产品目录","<div class=\"block-content\">
+<ul><li class=\"item\"><a title=\"Specials\" href=\"/index.php?id_category=74&amp;controller=category&amp;id_lang=1\">破碎机</a></li>
+<li class=\"item\"><a title=\"New products\" href=\"/index.php?id_category=86&amp;controller=category&amp;id_lang=1\">砂石生产设备</a></li>
+<li class=\"item\"><a title=\"Best sellers\" href=\"/index.php?id_category=96&amp;controller=category&amp;id_lang=1\">选矿设备</a></li>
+<li class=\"item\"><a title=\"Our stores\" href=\"/index.php?id_category=51&amp;controller=category&amp;id_lang=1\">备件</a></li>
+</ul></div>"\n"2","1","Wearing Parts","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?id_category=52&amp;controller=category&amp;id_lang=1\">Jaw Plate</a></li>
+<li><a href=\"/index.php?id_category=53&amp;controller=category&amp;id_lang=1\">Cheek Plate</a></li>
+<li><a href=\"/index.php?id_category=54&amp;controller=category&amp;id_lang=1\">Impact Plate</a></li>
+<li><a href=\"/index.php?id_category=55&amp;controller=category&amp;id_lang=1\">Blow Bar</a></li>
+</ul></div>"\n"2","2","易损件","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?id_category=52&amp;controller=category&amp;id_lang=1\">颚板</a></li>
+<li><a href=\"/index.php?id_category=53&amp;controller=category&amp;id_lang=1\">边护板</a></li>
+<li><a href=\"/index.php?id_category=54&amp;controller=category&amp;id_lang=1\">反击衬板</a></li>
+<li><a href=\"/index.php?id_category=55&amp;controller=category&amp;id_lang=1\">板锤</a></li>
+</ul></div>"\n"2","3","易损件","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?id_category=52&amp;controller=category&amp;id_lang=1\">颚板</a></li>
+<li><a href=\"/index.php?id_category=53&amp;controller=category&amp;id_lang=1\">边护板</a></li>
+<li><a href=\"/index.php?id_category=54&amp;controller=category&amp;id_lang=1\">反击衬板</a></li>
+<li><a href=\"/index.php?id_category=55&amp;controller=category&amp;id_lang=1\">板锤</a></li>
+</ul></div>"\n"3","1","Information","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?controller=prices-drop&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">Specials</a></li>
+<li><a href=\"/index.php?controller=new-products&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">New products</a></li>
+<li><a href=\"/index.php?controller=best-sales&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">Best sellers</a></li>
+<li><a href=\"/index.php?controller=contact\">Contact us</a></li>
+</ul></div>"\n"3","2","最新资讯","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?controller=prices-drop&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">特价产品</a></li>
+<li><a href=\"/index.php?controller=new-products&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">最新产品</a></li>
+<li><a href=\"/index.php?controller=best-sales&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">最畅销产品</a></li>
+<li><a href=\"/index.php?controller=contact\">联系我们</a></li>
+</ul></div>"\n"3","3","最新资讯","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?controller=prices-drop&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">特价产品</a></li>
+<li><a href=\"/index.php?controller=new-products&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">最新产品</a></li>
+<li><a href=\"/index.php?controller=best-sales&amp;live_configurator_token=f348bdf929fe2a805ad98254dee13852&amp;id_shop=1&amp;id_employee=1&amp;theme=&amp;theme_font=\">最畅销产品</a></li>
+<li><a href=\"/index.php?controller=contact\">联系我们</a></li>
+</ul></div>"\n"4","1","My account","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?controller=authentication&amp;back=history\">My orders</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=order-slip\">My credit slips</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=addresses\">My addresses</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=identity\">My personal info</a></li>
+</ul></div>"\n"4","2","我的账户","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?controller=authentication&amp;back=history\">我的订单</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=order-slip\">我的代金券</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=addresses\">我的地址</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=identity\">我的个人信息</a></li>
+</ul></div>"\n"4","3","我的账户","<div class=\"block-content\">
+<ul><li><a href=\"/index.php?controller=authentication&amp;back=history\">我的订单</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=order-slip\">我的代金券</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=addresses\">我的地址</a></li>
+<li><a href=\"/index.php?controller=authentication&amp;back=identity\">我的个人信息</a></li>
+</ul></div>"\n"5","1","Contact","<ul><li><strong> Minteche Engineering Group Co., Ltd</strong></li>
+<li class=\"marker\">North Fute Road, Shanghai Free Trade Zone, China</li>
+<li class=\"phone_number\">+86 18321116956</li>
+<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>
+</ul>"\n"5","2","聯絡我們","<ul><li><strong> Minteche Engineering Group Co., Ltd</strong></li>
+<li class=\"marker\">North Fute Road, Shanghai Free Trade Zone, China</li>
+<li class=\"phone_number\">+86 18321116956</li>
+<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>
+</ul>"\n"5","3","联络我们","<ul><li><strong>上海敏琪工程设备有限公司</strong></li>
+<li class=\"marker\">上海自由贸易试验区富特北路81号2栋楼1层1136部</li>
+<li class=\"phone_number\">+86 18321116956</li>
+<li class=\"mail\"><a href=\"mailto:sales@minteche.com\">sales@minteche.com</a></li>
+</ul>"\n"6","1","Social",""\n"6","2","Social",""\n"6","3","Social",""\n"7","1","Payment",""\n"7","2","Payment",""\n"7","3","Payment",""\n"8","1","Copyright text","<div class=\"footer-block\" style=\"width:30%;\">
+<div class=\"block-content\"><!-- Block payment logo module -->
+<div id=\"paiement_logo_block_left\" class=\"paiement_logo_block pull-left\"><a href=\"/\"> <img src=\"/themes/jms_auto/images/logo_paiement_visa.jpg\" alt=\"visa\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_mastercard.jpg\" alt=\"mastercard\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_paypal.jpg\" alt=\"paypal\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_discover.jpg\" alt=\"discover\" width=\"27\" height=\"20\" /></a></div>
+</div>
+</div>
+<div class=\"footer-block\" style=\"width:70%;\">
+<div class=\"block-content\">
+<div class=\"pull-right\">
+<p>All Rights Reserved.Designed by <a href=\"http://www.cloudsontech.com/\">Minteche Engineering Group Co., Ltd</a>. Technical Supported and Designed by <a href=\"http://www.cloudsontech.com/\">CLoudSonTech.com</a>.</p>
+</div>
+</div>
+</div>"\n"8","2","Copyright text","<div class=\"footer-block\" style=\"width:30%;\">
+<div class=\"block-content\"><!-- Block payment logo module -->
+<div id=\"paiement_logo_block_left\" class=\"paiement_logo_block pull-left\"><a href=\"/\"> <img src=\"/themes/jms_auto/images/logo_paiement_visa.jpg\" alt=\"visa\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_mastercard.jpg\" alt=\"mastercard\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_paypal.jpg\" alt=\"paypal\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_discover.jpg\" alt=\"discover\" width=\"27\" height=\"20\" /></a></div>
+</div>
+</div>
+<div class=\"footer-block\" style=\"width:70%;\">
+<div class=\"block-content\">
+<div class=\"pull-right\">
+<p>All Rights Reserved.Designed by <a href=\"http://www.cloudsontech.com/\">Minteche Engineering Group Co., Ltd</a>. Technical Supported and Designed by <a href=\"http://www.cloudsontech.com/\">CLoudSonTech.com</a>.</p>
+</div>
+</div>
+</div>"\n"8","3","Copyright text","<div class=\"footer-block\" style=\"width:30%;\">
+<div class=\"block-content\"><!-- Block payment logo module -->
+<div id=\"paiement_logo_block_left\" class=\"paiement_logo_block pull-left\"><a href=\"/\"> <img src=\"/themes/jms_auto/images/logo_paiement_visa.jpg\" alt=\"visa\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_mastercard.jpg\" alt=\"mastercard\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_paypal.jpg\" alt=\"paypal\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_discover.jpg\" alt=\"discover\" width=\"27\" height=\"20\" /></a></div>
+</div>
+</div>
+<div class=\"footer-block\" style=\"width:70%;\">
+<div class=\"block-content\">
+<div class=\"pull-right\">
+<p>All Rights Reserved.Designed by <a href=\"http://www.cloudsontech.com/\">Minteche Engineering Group Co., Ltd</a>. Technical Supported and Designed by <a href=\"http://www.cloudsontech.com/\">CLoudSonTech.com</a>.</p>
+</div>
+</div>
+</div>"\n"8","4","Copyright text","<div class=\"footer-block\" style=\"width:30%;\">
+<div class=\"block-content\"><!-- Block payment logo module -->
+<div id=\"paiement_logo_block_left\" class=\"paiement_logo_block pull-left\"><a href=\"%EF%BC%83\"> <img src=\"/themes/jms_auto/images/logo_paiement_visa.jpg\" alt=\"visa\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_mastercard.jpg\" alt=\"mastercard\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_paypal.jpg\" alt=\"paypal\" width=\"27\" height=\"20\" /><img src=\"/themes/jms_auto/images/logo_paiement_discover.jpg\" alt=\"discover\" width=\"27\" height=\"20\" /></a></div>
+</div>
+</div>
+<div class=\"footer-block\" style=\"width:70%;\">
+<div class=\"block-content\">
+<div class=\"pull-right\">
+<p>All Rights Reserved.Designed by <a href=\"http://www.cloudsontech.com/\">Minteche Engineering Group Co., Ltd</a>. Technical Supported and Designed by <a href=\"http://www.cloudsontech.com/\">CLoudSonTech.com</a>.</p>
+</div>
+</div>
+</div>"\n

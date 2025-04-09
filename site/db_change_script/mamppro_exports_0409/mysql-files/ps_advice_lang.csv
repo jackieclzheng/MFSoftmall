@@ -1,0 +1,253 @@
+"2458","1","<div id=\"wrap_id_advice_62969060\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"62969060\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"Microsoften\" href=\"{link}AdminModules{/link}&install=Microsoften&module_name=Microsoften&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/Microsoften.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/62969060.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Reach new consumers and grow your business with Microsoft Ads and Listings.</p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_62969060 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=62969060&url='+link;
+                $('#wrap_id_advice_62969060 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2459","1","<div id=\"wrap_id_advice_16436645\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"16436645\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"Shipstation\" href=\"{link}AdminModules{/link}&install=Shipstation&module_name=Shipstation&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/Shipstation.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/16436645.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Ship your orders with confidence, save on top carriers and automate your processes.</p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_16436645 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=16436645&url='+link;
+                $('#wrap_id_advice_16436645 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2460","1","<div id=\"wrap_id_advice_674\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"674\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"sendinblue\" href=\"{link}AdminModules{/link}&install=sendinblue&module_name=sendinblue&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/sendinblue.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/674.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Easily manage your email, newsletter and SMS campaigns with one single interface<br/></p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_674 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=674&url='+link;
+                $('#wrap_id_advice_674 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2461","1"," <div id=\"wrap_id_advice_55164033\"> <section id=\"0_Shipstation\" class=\"panel\" style=\"display:none\"> <header class=\"panel-heading\"> <span class=\"icon-lightbulb\"></span> Tips of the day </header> <div class=\"panel-body\" style=\"padding:0\"> <img class=\"img-responsive\" src=\"https://storage.googleapis.com/production-gamification-assets/tips/Shipstation.png?1643636630372\" style=\"float:right; margin-left: 5px;\"> <img src=\"https://gamification.prestashop.com/api/getAdviceImg/55164033.png\"/> <p> <b>Automate your processes</b> </p> <p> Shipping doesn’t have to be expensive or time-consuming. </p> <span class=\"text-right\" style=\"float:right\"> <a class=\"btn btn-default\" target=\"_blank\" href=\"https://gamification.prestashop.com/get_advice_link.php?id_advice=55164033&url=https://addons.prestashop.com/en/delivery-tracking/46218-shipstation.html%3Futm_source%3Dback-office%26utm_medium%3Dtipoftheday%26utm_campaign%3Dpartenariats%26utm_content%3DShipstation\"> Test For Free </a> </span> </div> </section><script> $(document).ready( function () { $('#'+rand(0)+'_Shipstation').show(); }); function rand(nbr){ return Math.floor(Math.random()*(nbr+1)); } </script> </div>"\n"2458","2","<div id=\"wrap_id_advice_62969060\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"62969060\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"Microsoften\" href=\"{link}AdminModules{/link}&install=Microsoften&module_name=Microsoften&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/Microsoften.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/62969060.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Reach new consumers and grow your business with Microsoft Ads and Listings.</p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_62969060 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=62969060&url='+link;
+                $('#wrap_id_advice_62969060 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2458","3","<div id=\"wrap_id_advice_62969060\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"62969060\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"Microsoften\" href=\"{link}AdminModules{/link}&install=Microsoften&module_name=Microsoften&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/Microsoften.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/62969060.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Reach new consumers and grow your business with Microsoft Ads and Listings.</p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_62969060 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=62969060&url='+link;
+                $('#wrap_id_advice_62969060 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2459","2","<div id=\"wrap_id_advice_16436645\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"16436645\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"Shipstation\" href=\"{link}AdminModules{/link}&install=Shipstation&module_name=Shipstation&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/Shipstation.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/16436645.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Ship your orders with confidence, save on top carriers and automate your processes.</p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_16436645 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=16436645&url='+link;
+                $('#wrap_id_advice_16436645 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2459","3","<div id=\"wrap_id_advice_16436645\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"16436645\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"Shipstation\" href=\"{link}AdminModules{/link}&install=Shipstation&module_name=Shipstation&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/Shipstation.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/16436645.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Ship your orders with confidence, save on top carriers and automate your processes.</p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_16436645 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=16436645&url='+link;
+                $('#wrap_id_advice_16436645 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2460","2","<div id=\"wrap_id_advice_674\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"674\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"sendinblue\" href=\"{link}AdminModules{/link}&install=sendinblue&module_name=sendinblue&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/sendinblue.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/674.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Easily manage your email, newsletter and SMS campaigns with one single interface<br/></p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_674 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=674&url='+link;
+                $('#wrap_id_advice_674 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2460","3","<div id=\"wrap_id_advice_674\">
+            <div class=\"col-lg-6\">
+              <section id=\"\" class=\"panel panel-advice\" style=\"position: relative; padding: 10px; min-height: 75px;\">
+                <a href=\"#\" id=\"674\" class=\"close_link gamification_premium_close\" style=\"display: none; position: absolute; top: 10px; right: 10px;\">
+                  <i class=\"icon-remove\"></i>
+                </a>
+                <span class=\"gamification-close-confirmation hide\">
+                  Are you sure?
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"delete\">
+                    <i class=\"icon-trash\"></i>Delete
+                  </button>
+                  <button class=\"btn btn-default btn-sm\" data-advice=\"cancel\">Cancel</button>
+                </span>
+                <a class=\"preactivationLink row\" rel=\"sendinblue\" href=\"{link}AdminModules{/link}&install=sendinblue&module_name=sendinblue&redirectconfig\" style=\"display: table; margin: 0; text-decoration: none;\">
+                  <img src=\"https://storage.googleapis.com/production-gamification-assets/premium/sendinblue.png\" class=\"advice-img img-thumbnail\">
+                  <img src=\"https://gamification.prestashop.com/api/getAdviceImg/674.png\" class=\"hide\">
+                  <p class=\"advice-description\" style=\"padding: 0 20px; display: table-cell; vertical-align: middle;\">Easily manage your email, newsletter and SMS campaigns with one single interface<br/></p>
+                </a>
+              </section>
+            </div>
+            <script>
+              $(document).ready( function () {
+                var link = $('#wrap_id_advice_674 .preactivationLink')[0].href;
+                link = encodeURIComponent(link);
+                var newUrl = 'https://gamification.prestashop.com/get_advice_link.php?id_advice=674&url='+link;
+                $('#wrap_id_advice_674 .preactivationLink')[0].href = newUrl;
+              });
+            </script>
+          </div>"\n"2461","2"," <div id=\"wrap_id_advice_55164033\"> <section id=\"0_Shipstation\" class=\"panel\" style=\"display:none\"> <header class=\"panel-heading\"> <span class=\"icon-lightbulb\"></span> Tips of the day </header> <div class=\"panel-body\" style=\"padding:0\"> <img class=\"img-responsive\" src=\"https://storage.googleapis.com/production-gamification-assets/tips/Shipstation.png?1643636630372\" style=\"float:right; margin-left: 5px;\"> <img src=\"https://gamification.prestashop.com/api/getAdviceImg/55164033.png\"/> <p> <b>Automate your processes</b> </p> <p> Shipping doesn’t have to be expensive or time-consuming. </p> <span class=\"text-right\" style=\"float:right\"> <a class=\"btn btn-default\" target=\"_blank\" href=\"https://gamification.prestashop.com/get_advice_link.php?id_advice=55164033&url=https://addons.prestashop.com/en/delivery-tracking/46218-shipstation.html%3Futm_source%3Dback-office%26utm_medium%3Dtipoftheday%26utm_campaign%3Dpartenariats%26utm_content%3DShipstation\"> Test For Free </a> </span> </div> </section><script> $(document).ready( function () { $('#'+rand(0)+'_Shipstation').show(); }); function rand(nbr){ return Math.floor(Math.random()*(nbr+1)); } </script> </div>"\n"2461","3"," <div id=\"wrap_id_advice_55164033\"> <section id=\"0_Shipstation\" class=\"panel\" style=\"display:none\"> <header class=\"panel-heading\"> <span class=\"icon-lightbulb\"></span> Tips of the day </header> <div class=\"panel-body\" style=\"padding:0\"> <img class=\"img-responsive\" src=\"https://storage.googleapis.com/production-gamification-assets/tips/Shipstation.png?1643636630372\" style=\"float:right; margin-left: 5px;\"> <img src=\"https://gamification.prestashop.com/api/getAdviceImg/55164033.png\"/> <p> <b>Automate your processes</b> </p> <p> Shipping doesn’t have to be expensive or time-consuming. </p> <span class=\"text-right\" style=\"float:right\"> <a class=\"btn btn-default\" target=\"_blank\" href=\"https://gamification.prestashop.com/get_advice_link.php?id_advice=55164033&url=https://addons.prestashop.com/en/delivery-tracking/46218-shipstation.html%3Futm_source%3Dback-office%26utm_medium%3Dtipoftheday%26utm_campaign%3Dpartenariats%26utm_content%3DShipstation\"> Test For Free </a> </span> </div> </section><script> $(document).ready( function () { $('#'+rand(0)+'_Shipstation').show(); }); function rand(nbr){ return Math.floor(Math.random()*(nbr+1)); } </script> </div>"\n

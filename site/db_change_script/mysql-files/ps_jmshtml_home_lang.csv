@@ -1,0 +1,160 @@
+"1","1","<div class=\"home_center\">
+<h3>Hot Products</h3>
+<p class=\"descripion\">The most popular products in the world from Minteche Group in 2015.</p>
+<div class=\"row\">
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img1\">
+<p>anh 1</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=10&amp;controller=product&amp;id_lang=1\">Crushers</a>
+<p class=\"detail\">Crusher is widely used for mining, smelting, building material, road, railway and chemical industry, etc.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=10&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img2\">
+<p>anh 2</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=15&amp;controller=product&amp;id_lang=1\">Vibrating Screen</a>
+<p class=\"detail\">Stable structure, strong exciting force, high efficiency, low noise pollution, easy to maintain and durability.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=15&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img3\">
+<p>anh 3</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=16&amp;controller=product&amp;id_lang=1\">Vibrating Feeder</a>
+<p class=\"detail\">Vibrating feeder can feed block or granule materials from the material storage to charging device evenly and continuously.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=16&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img4\">
+<p>anh 3</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=20&amp;controller=product&amp;id_lang=1\">Magnetic Seperator</a>
+<p class=\"detail\">Magnetic Drum Separator is suitable for metallurgical mining, beneficiation and dressing plant.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=20&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+</div>
+</div>"\n"2","1",""\n"1","2","<div class=\"home_center\">
+<h3>Hot Products</h3>
+<p class=\"descripion\">The most popular products in the world from Minteche Group in 2015.</p>
+<div class=\"row\">
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img1\">
+<p>anh 1</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=10&amp;controller=product&amp;id_lang=1\">Crushers</a>
+<p class=\"detail\">Crusher is widely used for mining, smelting, building material, road, railway and chemical industry, etc.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=10&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img2\">
+<p>anh 2</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=15&amp;controller=product&amp;id_lang=1\">Vibrating Screen</a>
+<p class=\"detail\">Stable structure, strong exciting force, high efficiency, low noise pollution, easy to maintain and durability.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=15&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img3\">
+<p>anh 3</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=16&amp;controller=product&amp;id_lang=1\">Vibrating Feeder</a>
+<p class=\"detail\">Vibrating feeder can feed block or granule materials from the material storage to charging device evenly and continuously.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=16&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img4\">
+<p>anh 3</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=20&amp;controller=product&amp;id_lang=1\">Magnetic Seperator</a>
+<p class=\"detail\">Magnetic Drum Separator is suitable for metallurgical mining, beneficiation and dressing plant.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=20&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+</div>
+</div>"\n"1","3","<div class=\"home_center\">
+<h3>Hot Products</h3>
+<p class=\"descripion\">The most popular products in the world from Minteche Group in 2015.</p>
+<div class=\"row\">
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img1\">
+<p>anh 1</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=10&amp;controller=product&amp;id_lang=1\">Crushers</a>
+<p class=\"detail\">Crusher is widely used for mining, smelting, building material, road, railway and chemical industry, etc.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=10&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img2\">
+<p>anh 2</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=15&amp;controller=product&amp;id_lang=1\">Vibrating Screen</a>
+<p class=\"detail\">Stable structure, strong exciting force, high efficiency, low noise pollution, easy to maintain and durability.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=15&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img3\">
+<p>anh 3</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=16&amp;controller=product&amp;id_lang=1\">Vibrating Feeder</a>
+<p class=\"detail\">Vibrating feeder can feed block or granule materials from the material storage to charging device evenly and continuously.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=16&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+<div class=\"col-md-3 col-lg-3 col-sm-6 home_detail\">
+<div class=\"hexagon hexagon1\">
+<div class=\"hexagon-in1\">
+<div class=\"hexagon-in2 hexagon_img4\">
+<p>anh 3</p>
+</div>
+</div>
+</div>
+<a title=\"\" href=\"/index.php?id_product=20&amp;controller=product&amp;id_lang=1\">Magnetic Seperator</a>
+<p class=\"detail\">Magnetic Drum Separator is suitable for metallurgical mining, beneficiation and dressing plant.</p>
+<div class=\"button btn-default\"><a title=\"\" href=\"/index.php?id_product=20&amp;controller=product&amp;id_lang=1\">View More</a></div>
+</div>
+</div>
+</div>"\n"1","4",""\n"2","2",""\n"2","3",""\n
