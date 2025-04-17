@@ -2,7 +2,8 @@
 
 MYSQL_PATH="/usr/local/mysql-8.0.41-macos15-x86_64"
 DB_NAME="mamppro"
-CSV_DIR="/Users/jackiezheng/mamppro/site/db_change_script/mamppro_exports_0409/mysql-files"
+# CSV_DIR="/Users/jackiezheng/mamppro/site/db_change_script/mamppro_exports_0409/mysql-files"
+CSV_DIR="/Users/jackiezheng/mamppro/site/db_change_script/mysql-files"
 
 echo "请输入MySQL 8.0 密码:"
 read -s MYSQL_PASSWORD
