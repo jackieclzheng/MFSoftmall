@@ -2,7 +2,6 @@
 
 MYSQL_PATH="/usr/local/mysql-8.0.41-macos15-x86_64"
 DB_NAME="mamppro"
-# CSV_DIR="/Users/jackiezheng/mamppro/site/db_change_script/mamppro_exports_0409/mysql-files"
 CSV_DIR="/Users/jackiezheng/mamppro/site/db_change_script/mysql-files"
 
 echo "请输入MySQL 8.0 密码:"
@@ -21,12 +20,25 @@ for csv_file in "$CSV_DIR"/*.csv; do
   table_name=$(basename "$csv_file" .csv)
   echo "处理表: $table_name"
   
-  # 创建一个包含数据内容的SQL文件
-  echo "-- 为 $table_name 生成SQL" > "/tmp/${table_name}_import.sql"
-  echo "CREATE TABLE IF NOT EXISTS \`$table_name\` (id INT AUTO_INCREMENT PRIMARY KEY, data TEXT);" >> "/tmp/${table_name}_import.sql"
+  # 首先读取CSV的头部来创建表结构
+  header=$(head -n 1 "$csv_file")
+  columns=$(echo $header | sed 's/,/ VARCHAR(255),/g')
   
-  # 读取CSV，转换为INSERT语句
-  awk -F, 'NR>1 {gsub(/"/, "\\\"", $0); print "INSERT INTO `'"$table_name"'` (data) VALUES (\"" $0 "\");"}' "$csv_file" >> "/tmp/${table_name}_import.sql"
+  # 创建建表和导入数据的SQL
+  cat > "/tmp/${table_name}_import.sql" << EOF
+  CREATE TABLE IF NOT EXISTS \`$table_name\` (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ${columns} VARCHAR(255)
+  );
+  
+  LOAD DATA INFILE '$csv_file'
+  INTO TABLE \`$table_name\`
+  FIELDS TERMINATED BY ','
+  ENCLOSED BY '"'
+  LINES TERMINATED BY '\n'
+  IGNORE 1 LINES
+  (${columns});
+EOF
   
   # 导入SQL文件
   $MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD $DB_NAME < "/tmp/${table_name}_import.sql"
