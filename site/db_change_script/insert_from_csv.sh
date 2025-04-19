@@ -21,14 +21,29 @@ for csv_file in "$CSV_DIR"/*.csv; do
   echo "处理表: $table_name"
   
   # 首先读取CSV的头部来创建表结构
-  header=$(head -n 1 "$csv_file")
-  columns=$(echo $header | sed 's/,/ VARCHAR(255),/g')
+  header=$(head -n 1 "$csv_file" | tr -d '\r\n')
+  
+  # 处理列名，移除引号并正确格式化
+  columns=""
+  IFS=',' read -ra ADDR <<< "$header"
+  for i in "${ADDR[@]}"; do
+    # 移除引号并清理列名
+    clean_column=$(echo "$i" | tr -d '"' | sed 's/[^a-zA-Z0-9_]/_/g')
+    if [ -z "$columns" ]; then
+      columns="$clean_column VARCHAR(255)"
+    else
+      columns="$columns, $clean_column VARCHAR(255)"
+    fi
+  done
+  
+  # 创建列名列表（用于 LOAD DATA INFILE）
+  load_columns=$(echo "$header" | tr -d '"' | sed 's/[^a-zA-Z0-9_,]/_/g')
   
   # 创建建表和导入数据的SQL
   cat > "/tmp/${table_name}_import.sql" << EOF
   CREATE TABLE IF NOT EXISTS \`$table_name\` (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    ${columns} VARCHAR(255)
+    $columns
   );
   
   LOAD DATA INFILE '$csv_file'
@@ -37,7 +52,7 @@ for csv_file in "$CSV_DIR"/*.csv; do
   ENCLOSED BY '"'
   LINES TERMINATED BY '\n'
   IGNORE 1 LINES
-  (${columns});
+  ($load_columns);
 EOF
   
   # 导入SQL文件
