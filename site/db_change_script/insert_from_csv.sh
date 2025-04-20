@@ -4,6 +4,9 @@ MYSQL_PATH="/usr/local/mysql-8.0.41-macos15-x86_64"
 DB_NAME="mamppro"
 CSV_DIR="/Users/jackiezheng/mamppro/site/db_change_script/mysql-files"
 
+# 定义要跳过的表
+SKIP_TABLES="ps_log"
+
 echo "请输入MySQL 8.0 密码:"
 read -s MYSQL_PASSWORD
 echo ""
@@ -18,6 +21,13 @@ for csv_file in "$CSV_DIR"/*.csv; do
   fi
   
   table_name=$(basename "$csv_file" .csv)
+  
+  # 检查是否是需要跳过的表
+  if [[ "$SKIP_TABLES" == *"$table_name"* ]]; then
+    echo "跳过表: $table_name"
+    continue
+  fi
+  
   echo "处理表: $table_name"
   
   # 首先读取CSV的头部来创建表结构
