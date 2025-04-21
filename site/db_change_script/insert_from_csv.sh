@@ -12,6 +12,22 @@ log_message() {
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1"
 }
 
+# 清理列名函数
+clean_column_name() {
+    local col_name=$1
+    # 移除引号和特殊字符
+    col_name=$(echo "$col_name" | tr -d '"' | sed 's/[^a-zA-Z0-9_]/_/g')
+    # 如果以数字开头，添加前缀
+    if [[ $col_name =~ ^[0-9] ]]; then
+        col_name="col_${col_name}"
+    fi
+    # 如果为空，生成随机列名
+    if [ -z "$col_name" ]; then
+        col_name="column_$(date +%s%N)"
+    fi
+    echo "$col_name"
+}
+
 echo "请输入MySQL 8.0 密码:"
 read -s MYSQL_PASSWORD
 echo ""
@@ -66,16 +82,16 @@ for csv_file in "${csv_files[@]}"; do
     
     # 处理列名
     columns=""
+    original_columns=""
     IFS=',' read -ra ADDR <<< "$header"
     for i in "${ADDR[@]}"; do
-        clean_column=$(echo "$i" | tr -d '"' | sed 's/[^a-zA-Z0-9_]/_/g')
-        if [ -z "$clean_column" ]; then
-            clean_column="column_$(date +%s%N)"
-        fi
+        clean_column=$(clean_column_name "$i")
         if [ -z "$columns" ]; then
             columns="$clean_column VARCHAR(255)"
+            original_columns="$clean_column"
         else
             columns="$columns, $clean_column VARCHAR(255)"
+            original_columns="$original_columns, $clean_column"
         fi
     done
     
@@ -103,7 +119,6 @@ EOF
     
     # 然后导入数据
     log_message "开始导入数据到表: $table_name"
-    load_columns=$(echo "$header" | tr -d '"' | sed 's/[^a-zA-Z0-9_,]/_/g')
     
     cat > "$sql_file" << EOF
 LOAD DATA INFILE '$csv_file'
@@ -112,7 +127,7 @@ FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES
-($load_columns);
+($original_columns);
 EOF
     
     if ! $MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD $DB_NAME < "$sql_file" 2>/tmp/mysql_error.log; then
