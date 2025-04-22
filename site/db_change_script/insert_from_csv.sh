@@ -15,15 +15,12 @@ log_message() {
 # 清理列名函数
 clean_column_name() {
     local col_name=$1
+    local col_index=$2
     # 移除引号和特殊字符
     col_name=$(echo "$col_name" | tr -d '"' | sed 's/[^a-zA-Z0-9_]/_/g')
-    # 如果以数字开头，添加前缀
-    if [[ $col_name =~ ^[0-9] ]]; then
-        col_name="col_${col_name}"
-    fi
-    # 如果为空，生成随机列名
-    if [ -z "$col_name" ]; then
-        col_name="column_$(date +%s%N)"
+    # 如果以数字开头或为空，添加前缀和索引
+    if [[ $col_name =~ ^[0-9] ]] || [ -z "$col_name" ]; then
+        col_name="col_${col_index}_${col_name}"
     fi
     echo "$col_name"
 }
@@ -82,16 +79,15 @@ for csv_file in "${csv_files[@]}"; do
     
     # 处理列名
     columns=""
-    original_columns=""
+    column_index=0
     IFS=',' read -ra ADDR <<< "$header"
     for i in "${ADDR[@]}"; do
-        clean_column=$(clean_column_name "$i")
+        ((column_index++))
+        clean_column=$(clean_column_name "$i" "$column_index")
         if [ -z "$columns" ]; then
             columns="$clean_column VARCHAR(255)"
-            original_columns="$clean_column"
         else
             columns="$columns, $clean_column VARCHAR(255)"
-            original_columns="$original_columns, $clean_column"
         fi
     done
     
@@ -106,7 +102,6 @@ CREATE TABLE \`$table_name\` (
     id INT AUTO_INCREMENT PRIMARY KEY,
     $columns
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 SET foreign_key_checks = 1;
 EOF
     
@@ -117,26 +112,33 @@ EOF
         continue
     fi
     
-    # 然后导入数据
+    # 准备导入数据
     log_message "开始导入数据到表: $table_name"
     
-    cat > "$sql_file" << EOF
-LOAD DATA INFILE '$csv_file'
-INTO TABLE \`$table_name\`
-FIELDS TERMINATED BY ','
-ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
-IGNORE 1 LINES
-($original_columns);
-EOF
+    # 创建一个临时文件来存储处理后的CSV数据
+    temp_csv="/tmp/${table_name}_temp.csv"
+    tail -n +2 "$csv_file" > "$temp_csv"
     
-    if ! $MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD $DB_NAME < "$sql_file" 2>/tmp/mysql_error.log; then
+    # 使用 mysqlimport 导入数据
+    if ! $MYSQL_PATH/bin/mysqlimport \
+        --local \
+        --fields-terminated-by=',' \
+        --fields-enclosed-by='"' \
+        --lines-terminated-by='\n' \
+        --user=root \
+        --password=$MYSQL_PASSWORD \
+        --columns="$columns" \
+        $DB_NAME \
+        "$temp_csv" 2>/tmp/mysql_error.log; then
+        
         log_message "错误: 导入数据到 $table_name 失败"
         cat /tmp/mysql_error.log
+        rm -f "$temp_csv"
         continue
     fi
     
-    log_message "成功完成表 $table_name 的导入"
+    # 清理临时文件
+    rm -f "$temp_csv"
     rm -f "$sql_file"
     
     # 显示导入的记录数
