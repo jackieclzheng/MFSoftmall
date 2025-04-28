@@ -77,17 +77,34 @@ for csv_file in "${csv_files[@]}"; do
         continue
     fi
     
-    # 处理列名
+    # 处理列名，去重并优化类型
+    declare -A col_name_count
     columns=""
+    column_names=""
     column_index=0
     IFS=',' read -ra ADDR <<< "$header"
     for i in "${ADDR[@]}"; do
         ((column_index++))
         clean_column=$(clean_column_name "$i" "$column_index")
-        if [ -z "$columns" ]; then
-            columns="$clean_column VARCHAR(255)"
+        # 列名去重
+        if [[ -n "${col_name_count[$clean_column]}" ]]; then
+            col_name_count[$clean_column]=$((col_name_count[$clean_column]+1))
+            clean_column="${clean_column}_${col_name_count[$clean_column]}"
         else
-            columns="$columns, $clean_column VARCHAR(255)"
+            col_name_count[$clean_column]=1
+        fi
+        # 字段类型优化
+        if [ $column_index -le 20 ]; then
+            col_type="VARCHAR(255)"
+        else
+            col_type="TEXT"
+        fi
+        if [ -z "$columns" ]; then
+            columns="$clean_column $col_type"
+            column_names="$clean_column"
+        else
+            columns="$columns, $clean_column $col_type"
+            column_names="$column_names, $clean_column"
         fi
     done
     
@@ -127,7 +144,7 @@ EOF
         --lines-terminated-by='\n' \
         --user=root \
         --password=$MYSQL_PASSWORD \
-        --columns="$columns" \
+        --columns="$column_names" \
         $DB_NAME \
         "$temp_csv" 2>/tmp/mysql_error.log; then
         
