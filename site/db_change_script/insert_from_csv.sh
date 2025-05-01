@@ -29,9 +29,9 @@ echo "请输入MySQL 8.0 密码:"
 read -s MYSQL_PASSWORD
 echo ""
 
-# 创建数据库
+# 创建数据库并启用本地数据加载
 log_message "创建数据库 $DB_NAME"
-$MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD -e "CREATE DATABASE IF NOT EXISTS $DB_NAME CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
+$MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD -e "CREATE DATABASE IF NOT EXISTS $DB_NAME CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci; SET GLOBAL local_infile=1;"
 
 # 首先列出所有要处理的文件
 log_message "开始扫描CSV文件..."
@@ -77,8 +77,9 @@ for csv_file in "${csv_files[@]}"; do
         continue
     fi
     
-    # 处理列名，去重并优化类型
-    declare -A col_name_count
+    # 使用普通数组来处理列名
+    declare -a col_names=()
+    declare -a col_counts=()
     columns=""
     column_names=""
     column_index=0
@@ -86,19 +87,26 @@ for csv_file in "${csv_files[@]}"; do
     for i in "${ADDR[@]}"; do
         ((column_index++))
         clean_column=$(clean_column_name "$i" "$column_index")
-        # 列名去重
-        if [[ -n "${col_name_count[$clean_column]}" ]]; then
-            col_name_count[$clean_column]=$((col_name_count[$clean_column]+1))
-            clean_column="${clean_column}_${col_name_count[$clean_column]}"
-        else
-            col_name_count[$clean_column]=1
+        
+        # 检查是否存在重复的列名
+        duplicate=0
+        for ((j=0; j<${#col_names[@]}; j++)); do
+            if [ "${col_names[$j]}" = "$clean_column" ]; then
+                col_counts[$j]=$((col_counts[$j]+1))
+                clean_column="${clean_column}_${col_counts[$j]}"
+                duplicate=1
+                break
+            fi
+        done
+        
+        if [ $duplicate -eq 0 ]; then
+            col_names+=("$clean_column")
+            col_counts+=(1)
         fi
-        # 字段类型优化
-        if [ $column_index -le 20 ]; then
-            col_type="VARCHAR(255)"
-        else
-            col_type="TEXT"
-        fi
+        
+        # 使用TEXT类型以避免行大小限制
+        col_type="TEXT"
+        
         if [ -z "$columns" ]; then
             columns="$clean_column $col_type"
             column_names="$clean_column"
@@ -118,7 +126,7 @@ DROP TABLE IF EXISTS \`$table_name\`;
 CREATE TABLE \`$table_name\` (
     id INT AUTO_INCREMENT PRIMARY KEY,
     $columns
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
 SET foreign_key_checks = 1;
 EOF
     
@@ -136,18 +144,15 @@ EOF
     temp_csv="/tmp/${table_name}_temp.csv"
     tail -n +2 "$csv_file" > "$temp_csv"
     
-    # 使用 mysqlimport 导入数据
-    if ! $MYSQL_PATH/bin/mysqlimport \
-        --local \
-        --fields-terminated-by=',' \
-        --fields-enclosed-by='"' \
-        --lines-terminated-by='\n' \
-        --user=root \
-        --password=$MYSQL_PASSWORD \
-        --columns="$column_names" \
-        $DB_NAME \
-        "$temp_csv" 2>/tmp/mysql_error.log; then
-        
+    # 使用 mysql LOAD DATA LOCAL INFILE 代替 mysqlimport
+    load_data_sql="LOAD DATA LOCAL INFILE '$temp_csv' 
+        INTO TABLE \`$table_name\` 
+        FIELDS TERMINATED BY ',' 
+        ENCLOSED BY '\"' 
+        LINES TERMINATED BY '\n' 
+        ($column_names);"
+    
+    if ! $MYSQL_PATH/bin/mysql --local-infile=1 -u root -p$MYSQL_PASSWORD $DB_NAME -e "$load_data_sql" 2>/tmp/mysql_error.log; then
         log_message "错误: 导入数据到 $table_name 失败"
         cat /tmp/mysql_error.log
         rm -f "$temp_csv"
