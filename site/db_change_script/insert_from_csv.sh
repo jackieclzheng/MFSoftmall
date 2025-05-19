@@ -120,7 +120,36 @@ for csv_file in "${csv_files[@]}"; do
     sql_file="/tmp/${table_name}_import.sql"
     
     log_message "创建表结构: $table_name"
-    cat > "$sql_file" << EOF
+
+    # 在处理CSV文件的循环中添加特殊处理
+
+    if [ "$table_name" = "ps_access" ]; then
+        log_message "使用预定义结构创建 ps_access 表"
+        cat > "$sql_file" << EOF
+SET foreign_key_checks = 0;
+DROP TABLE IF EXISTS \`ps_access\`;
+CREATE TABLE \`ps_access\` (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    profile_id INT NOT NULL,
+    auth_item_id INT NOT NULL,
+    can_create TINYINT(1) DEFAULT 0,
+    can_read TINYINT(1) DEFAULT 0,
+    can_update TINYINT(1) DEFAULT 0,
+    can_delete TINYINT(1) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
+SET foreign_key_checks = 1;
+EOF
+        # 继续使用原来的表创建逻辑
+        if ! $MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD $DB_NAME < "$sql_file" 2>/tmp/mysql_error.log; then
+            log_message "错误: 创建表 ps_access 失败"
+            cat /tmp/mysql_error.log
+            continue
+        fi
+        # 修改列名变量以匹配预定义结构
+        column_names="profile_id, auth_item_id, can_create, can_read, can_update, can_delete"
+    else
+        # 原来的表创建逻辑
+        cat > "$sql_file" << EOF
 SET foreign_key_checks = 0;
 DROP TABLE IF EXISTS \`$table_name\`;
 CREATE TABLE \`$table_name\` (
@@ -129,12 +158,12 @@ CREATE TABLE \`$table_name\` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
 SET foreign_key_checks = 1;
 EOF
-    
-    # 先创建表结构
-    if ! $MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD $DB_NAME < "$sql_file" 2>/tmp/mysql_error.log; then
-        log_message "错误: 创建表 $table_name 失败"
-        cat /tmp/mysql_error.log
-        continue
+        # 先创建表结构
+        if ! $MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD $DB_NAME < "$sql_file" 2>/tmp/mysql_error.log; then
+            log_message "错误: 创建表 $table_name 失败"
+            cat /tmp/mysql_error.log
+            continue
+        fi
     fi
     
     # 准备导入数据
