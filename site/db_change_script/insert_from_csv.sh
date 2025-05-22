@@ -16,12 +16,23 @@ log_message() {
 clean_column_name() {
     local col_name=$1
     local col_index=$2
-    # 移除引号和特殊字符
+    
+    # 移除引号和特殊字符，保留字母、数字和下划线
     col_name=$(echo "$col_name" | tr -d '"' | sed 's/[^a-zA-Z0-9_]/_/g')
-    # 如果以数字开头或为空，添加前缀和索引
-    if [[ $col_name =~ ^[0-9] ]] || [ -z "$col_name" ]; then
-        col_name="col_${col_index}_${col_name}"
+    
+    # 如果列名为空或只包含特殊字符被转换成下划线
+    if [ -z "$col_name" ] || [ "$col_name" = "_" ]; then
+        col_name="column_${col_index}"
     fi
+    
+    # 如果以数字开头，添加前缀
+    if [[ $col_name =~ ^[0-9] ]]; then
+        col_name="col_${col_name}"
+    fi
+    
+    # 始终添加列索引作为后缀以确保唯一性
+    col_name="${col_name}_${col_index}"
+    
     echo "$col_name"
 }
 
@@ -88,24 +99,11 @@ for csv_file in "${csv_files[@]}"; do
         ((column_index++))
         clean_column=$(clean_column_name "$i" "$column_index")
         
-        # 检查是否存在重复的列名
-        duplicate=0
-        for ((j=0; j<${#col_names[@]}; j++)); do
-            if [ "${col_names[$j]}" = "$clean_column" ]; then
-                col_counts[$j]=$((col_counts[$j]+1))
-                clean_column="${clean_column}_${col_counts[$j]}"
-                duplicate=1
-                break
-            fi
-        done
+        # 直接添加到数组
+        col_names+=("$clean_column")
         
-        if [ $duplicate -eq 0 ]; then
-            col_names+=("$clean_column")
-            col_counts+=(1)
-        fi
-        
-        # 使用TEXT类型以避免行大小限制
-        col_type="TEXT"
+        # 使用 VARCHAR 类型替代 TEXT，并设置合理的长度
+        col_type="VARCHAR(255)"
         
         if [ -z "$columns" ]; then
             columns="$clean_column $col_type"
