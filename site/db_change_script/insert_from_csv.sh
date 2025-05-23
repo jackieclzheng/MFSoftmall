@@ -22,7 +22,7 @@ clean_column_name() {
     
     # 如果列名为空或只包含特殊字符被转换成下划线
     if [ -z "$col_name" ] || [ "$col_name" = "_" ]; then
-        col_name="column_${col_index}"
+        col_name="col_${col_index}"
     fi
     
     # 如果以数字开头，添加前缀
@@ -30,8 +30,13 @@ clean_column_name() {
         col_name="col_${col_name}"
     fi
     
-    # 始终添加列索引作为后缀以确保唯一性
-    col_name="${col_name}_${col_index}"
+    # 截断列名以确保不超过64个字符（MySQL的限制）
+    # 保留前30个字符，然后添加列索引
+    if [ ${#col_name} -gt 30 ]; then
+        col_name="${col_name:0:30}_${col_index}"
+    else
+        col_name="${col_name}_${col_index}"
+    fi
     
     echo "$col_name"
 }
@@ -95,6 +100,8 @@ for csv_file in "${csv_files[@]}"; do
     column_names=""
     column_index=0
     IFS=',' read -ra ADDR <<< "$header"
+    
+    # 修改列类型处理部分
     for i in "${ADDR[@]}"; do
         ((column_index++))
         clean_column=$(clean_column_name "$i" "$column_index")
@@ -102,18 +109,28 @@ for csv_file in "${csv_files[@]}"; do
         # 直接添加到数组
         col_names+=("$clean_column")
         
-        # 使用 VARCHAR 类型替代 TEXT，并设置合理的长度
-        col_type="VARCHAR(255)"
+        # 使用TEXT类型来避免行大小限制
+        if [ ${#clean_column} -gt 30 ]; then
+            col_type="TEXT"
+        else
+            col_type="VARCHAR(255)"
+        fi
         
         if [ -z "$columns" ]; then
-            columns="$clean_column $col_type"
-            column_names="$clean_column"
+            columns="\`$clean_column\` $col_type"
+            column_names="\`$clean_column\`"
         else
-            columns="$columns, $clean_column $col_type"
-            column_names="$column_names, $clean_column"
+            columns="$columns, \`$clean_column\` $col_type"
+            column_names="$column_names, \`$clean_column\`"
         fi
     done
     
+    # 在创建表之前添加调试输出
+    log_message "表 $table_name 的列定义:"
+    echo "$columns" | tr ',' '\n' | while read -r col; do
+        log_message "  $col"
+    done
+
     # 创建临时SQL文件
     sql_file="/tmp/${table_name}_import.sql"
     
