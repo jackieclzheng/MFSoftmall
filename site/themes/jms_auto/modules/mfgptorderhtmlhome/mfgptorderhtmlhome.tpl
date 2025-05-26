@@ -16,7 +16,7 @@
 {* {$html_home} *}
     <div class="card">
         <div class="card-header" style="font-size:16px; text-align: left;font-weight: 300;height: 45px; padding-left: 24px;border-bottom: 30;padding-bottom: 0px;border-bottom-width: 0px; padding-right: 24px;">
-            <p class="card-title"> OpenAI ChatGPT成品账号自动发货</p>
+            <p class="card-title"> OpenAI ChatGPT成品账号自动发货11</p>
         </div>
         <div class="card-block">
             <table class="layui-table" style="background-color: transparent">
@@ -33,7 +33,8 @@
                     {foreach from=$products item=product name=productLoop}
                         <tr class="itemgpt" style="height: 51px">
                             <td style="padding: 1px; line-height: 24px; font-weight:400; font-size: 14px; border-left-color: transparent; border-right-color: transparent; ">{$product.name}</td>
-                            <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price|string_format:"%.2f"}</td>
+                            {* <td style="width:80px; text-align:center;font-size:14px;color: rgb(254,0,220);padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price|string_format:"%.2f"}</td> *}
+                            <td style="width:80px; text-align:center;font-size:14px;color: #FE00DC;padding-bottom: 10px;padding-top: 10px; padding-right: 2px; padding-left: 0px; border-right-color: transparent;">{$product.price|string_format:"%.2f"}</td>
                             <td style="width:80px; color: rgb(46,194,93); text-align:center; font-weight:400; font-size: 14px; border-right-color: transparent">{$product.product_stock}</td>
                             <td style="text-align: center; border-right-color: transparent; padding-left: 0px;padding-right: 0px;">
                                 <form id="buy_block_{$product.id_product}" action="" method="post">

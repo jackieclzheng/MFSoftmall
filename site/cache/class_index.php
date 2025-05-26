@@ -2615,18 +2615,6 @@
     'type' => 'class',
     'override' => false,
   ),
-  'Notification' => 
-  array (
-    'path' => '',
-    'type' => 'class',
-    'override' => false,
-  ),
-  'NotificationCore' => 
-  array (
-    'path' => 'classes/Notification.php',
-    'type' => 'class',
-    'override' => false,
-  ),
   'ObjectModel' => 
   array (
     'path' => '',
