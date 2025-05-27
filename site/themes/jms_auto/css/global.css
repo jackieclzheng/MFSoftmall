@@ -4852,3 +4852,20 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
     padding: 10px 15px;
 	margin-bottom: 25px;
 }
+/* 调整轮播图位置 */
+.tp-banner-container {
+    margin-right: 200px; /* 向左移动，给右侧留出空间 */
+    width: calc(100% - 200px); /* 减少宽度 */
+}
+
+/* 或者使用 padding 方式 */
+.slideshow {
+    padding-right: 200px;
+    box-sizing: border-box;
+}
+
+/* 确保轮播图不会溢出 */
+.tp-banner {
+    max-width: 100%;
+    overflow: hidden;
+}
