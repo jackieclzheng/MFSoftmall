@@ -4869,3 +4869,20 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
     max-width: 100%;
     overflow: hidden;
 }
+
+/* 修复导航栏过大的右边距 */
+.navbar-brand {
+    margin-right: 20px !important;
+    margin-left: 0 !important;
+}
+
+.container .navbar-brand {
+    margin-right: 20px !important;
+    margin-left: 0 !important;
+}
+
+/* 确保导航栏布局正常 */
+.container .row {
+    margin-left: auto;
+    margin-right: 0;
+}

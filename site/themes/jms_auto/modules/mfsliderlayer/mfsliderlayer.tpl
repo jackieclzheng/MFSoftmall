@@ -9,6 +9,7 @@
 <link href='http://fonts.googleapis.com/css?family={$config.MF_SL_GOOGLEFONT}' rel='stylesheet' type='text/css'>
 {/if}
 <div id="mfsliderlayer" {if $config.MF_SL_CLASSSUFFIX}class="{$config.MF_SL_CLASSSUFFIX}"{/if}>
+{* <div id="mfsliderlayer" {if $config.MF_SL_CLASSSUFFIX}class="{$config.MF_SL_CLASSSUFFIX}"{/if} style="margin-right: 200px; width: calc(100% - 200px);"> *}
 <div class="tp-banner-container"><div class="tp-banner">	
 <ul>
 {foreach from=$slides item=slide name=mfsliderlayer}
