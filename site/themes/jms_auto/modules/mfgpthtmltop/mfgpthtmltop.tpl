@@ -12,7 +12,7 @@
             <div class="navbar-brand" style="margin-right: 720px;margin-left: -30;">
                 <a href="https://www.mfmooc.com/">
                     <img src="{$content_dir}themes/{$themename}/img/favicon.ico" height="30px" style="border-radius: 50%;box-shadow: #f0d1d4 1px 1px 1px;">
-                     <span style="position: relative;top: 4px;left: 3px;font-weight: bold;color: #1396558a; font-size: 20px">OpenAI ChatGPT店铺</span></a>
+                     <span style="position: relative;top: 4px;left: 3px;font-weight: bold;color: #1396558a; font-size: 20px">OpenAI ChatGPT店铺12</span></a>
             </div>
             <div class="row">
                 <a class="nav-link" href="https://www.mfmooc.com/" style="font-weight: bolder; font-size: 16px"><i class="fa fa-shopping-cart" aria-hidden="true" style="font-size: 16px"></i>购物</a>
