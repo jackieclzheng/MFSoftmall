@@ -4852,20 +4852,42 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
     padding: 10px 15px;
 	margin-bottom: 25px;
 }
-/* 调整轮播图位置 */
+
+
+
 .tp-banner-container {
-    margin-right: 200px; /* 向左移动，给右侧留出空间 */
-    width: calc(100% - 200px); /* 减少宽度 */
+    margin-right: 0 !important;
+    width: 100% !important;
 }
-
-/* 或者使用 padding 方式 */
 .slideshow {
-    padding-right: 200px;
-    box-sizing: border-box;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+.tp-banner {
+    max-width: 100% !important;
+    overflow: hidden !important;
 }
 
-/* 确保轮播图不会溢出 */
-.tp-banner {
-    max-width: 100%;
-    overflow: hidden;
+/* 修改header容器宽度 */
+.navbar {
+    width: 100% !important;
+    left: 0 !important;
+    margin: 0 !important;
+}
+
+/* 修改header内容对齐 */
+.navbar .container {
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+/* 修复header中的导航栏样式 */
+.navbar-brand {
+    margin-right: auto !important;
+    margin-left: 15px !important; /* 给logo添加左边距 */
+}
+
+/* 调整右侧菜单位置 */
+.row {
+    margin-right: 15px !important; /* 给右侧菜单添加右边距 */
 }
