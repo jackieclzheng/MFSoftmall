@@ -4904,3 +4904,7 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
     /* margin-right: 15px !important; 给右侧菜单添加右边距 */
     margin-right: 30px !important; /* 给右侧菜单添加右边距 */
 }
+
+#mfsliderlayer {
+    margin-top: -40px;
+  }
