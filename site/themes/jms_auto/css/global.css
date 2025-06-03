@@ -4858,6 +4858,7 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 .tp-banner-container {
     margin-right: 0 !important;
     width: 100% !important;
+    height: 600px; /* 调整为你想要的高度 */
 }
 .slideshow {
     padding-right: 0 !important;
@@ -4907,4 +4908,4 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 
 #mfsliderlayer {
     margin-top: -40px;
-  }
+}
