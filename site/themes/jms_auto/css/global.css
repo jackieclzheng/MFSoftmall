@@ -4858,7 +4858,7 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 .tp-banner-container {
     margin-right: 0 !important;
     width: 100% !important;
-    height: 550px; 
+    height: 600px; 
 }
 .slideshow {
     padding-right: 0 !important;
@@ -4924,3 +4924,13 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
     height: 100%;
     object-fit: cover; 
 } */
+
+.tp-rightarrow,
+.tp-leftarrow,
+.tparrows {
+    z-index: 9999 !important;
+}
+.tp-banner-container,
+.tp-banner {
+    overflow: visible !important;
+}
