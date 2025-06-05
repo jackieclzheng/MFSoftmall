@@ -4929,8 +4929,81 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 .tp-leftarrow,
 .tparrows {
     z-index: 9999 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
 }
 .tp-banner-container,
 .tp-banner {
     overflow: visible !important;
+}
+
+.tp-arr-allwrapper {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.tp-rightarrow,
+.tp-leftarrow,
+.tparrows {
+    width: 48px !important;
+    height: 48px !important;
+    background: rgba(0,0,0,0.3) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    color: #fff !important;
+    font-size: 28px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border: none !important;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+    z-index: 9999 !important;
+    top: 50% !important;
+    margin-top: -24px !important;
+}
+
+.tp-rightarrow:hover,
+.tp-leftarrow:hover,
+.tparrows:hover {
+    background: #039aff !important; /* PrestaShop主色 */
+    color: #fff !important;
+}
+
+
+
+.tp-rightarrow .tp-arr-allwrapper,
+.tp-leftarrow .tp-arr-allwrapper {
+    display: none !important;
+}
+
+.tp-rightarrow::after {
+    content: "\\f105";
+    font-family: "FontAwesome";
+    font-size: 28px;
+    color: #fff;
+    display: block;
+    text-align: center;
+    line-height: 48px;
+}
+.tp-leftarrow::after {
+    content: "\\f104";
+    font-family: "FontAwesome";
+    font-size: 28px;
+    color: #fff;
+    display: block;
+    text-align: center;
+    line-height: 48px;
+}
+
+.tp-rightarrow,
+.tp-leftarrow,
+.tparrows {
+    background: rgba(0,0,0,0.3) !important;
+}
+.tp-rightarrow:hover,
+.tp-leftarrow:hover,
+.tparrows:hover {
+    background: #039aff !important;
 }

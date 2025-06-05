@@ -8,6 +8,7 @@
 {if $config.MF_SL_GOOGLEFONT}
 <link href='http://fonts.googleapis.com/css?family={$config.MF_SL_GOOGLEFONT}' rel='stylesheet' type='text/css'>
 {/if}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <div id="mfsliderlayer" {if $config.MF_SL_CLASSSUFFIX}class="{$config.MF_SL_CLASSSUFFIX}"{/if}>
 <div class="tp-banner-container"><div class="tp-banner">	
 <ul>

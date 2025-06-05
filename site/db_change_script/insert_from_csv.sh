@@ -154,7 +154,7 @@ CREATE TABLE \`ps_access\` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
 SET foreign_key_checks = 1;
 EOF
-        # 继续使用原来的表创建逻辑
+        # 继续使用原来的表创建逻
         if ! $MYSQL_PATH/bin/mysql -u root -p$MYSQL_PASSWORD $DB_NAME < "$sql_file" 2>/tmp/mysql_error.log; then
             log_message "错误: 创建表 ps_access 失败"
             cat /tmp/mysql_error.log
