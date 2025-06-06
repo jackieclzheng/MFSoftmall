@@ -4925,7 +4925,7 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
     object-fit: cover; 
 } */
 
-.tp-rightarrow,
+/* .tp-rightarrow,
 .tp-leftarrow,
 .tparrows {
     z-index: 9999 !important;
@@ -4967,7 +4967,7 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 .tp-rightarrow:hover,
 .tp-leftarrow:hover,
 .tparrows:hover {
-    background: #039aff !important; /* PrestaShop主色 */
+    background: #039aff !important; 
     color: #fff !important;
 }
 
@@ -5007,3 +5007,102 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 .tparrows:hover {
     background: #039aff !important;
 }
+
+.tp-rightarrow,
+.tp-leftarrow,
+.tparrows {
+    z-index: 9999 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 48px !important;
+    height: 48px !important;
+    background: rgba(0,0,0,0.3) !important;
+    background-image: none !important;
+    border-radius: 50% !important;
+    color: #fff !important;
+    font-size: 28px !important;
+    box-shadow: none !important;
+    border: none !important;
+    transition: background 0.3s, color 0.3s;
+    cursor: pointer;
+    top: 50% !important;
+    margin-top: -24px !important;
+} */
+
+/* .tp-rightarrow:hover,
+.tp-leftarrow:hover,
+.tparrows:hover {
+    background: #039aff !important;
+    color: #fff !important;
+}
+
+.tp-rightarrow .tp-arr-allwrapper,
+.tp-leftarrow .tp-arr-allwrapper,
+.tp-rightarrow .tp-arr-iwrapper,
+.tp-leftarrow .tp-arr-iwrapper,
+.tp-rightarrow .tp-arr-imgholder,
+.tp-leftarrow .tp-arr-imgholder,
+.tp-rightarrow .tp-arr-imgholder2,
+.tp-leftarrow .tp-arr-imgholder2 {
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+} */
+
+/* .tp-rightarrow::after {
+    content: "\\f105";
+    font-family: "FontAwesome";
+    font-size: 28px;
+    color: #fff;
+    display: block;
+    text-align: center;
+    line-height: 48px;
+}
+.tp-leftarrow::after {
+    content: "\\f104";
+    font-family: "FontAwesome";
+    font-size: 28px;
+    color: #fff;
+    display: block;
+    text-align: center;
+    line-height: 48px;
+}
+
+.tp-rightarrow::before,
+.tp-leftarrow::before {
+    display: none !important;
+} */
+
+
+
+/* 恢复原生背景和阴影，不做自定义 */
+.tp-rightarrow .tp-arr-iwrapper,
+.tp-leftarrow .tp-arr-iwrapper {
+    color: #fff !important;   /* 箭头变白 */
+    font-size: 32px !important;
+}
+
+/* 如果你用FontAwesome箭头，保留伪元素 */
+.tp-rightarrow .tp-arr-iwrapper::after {
+    content: "\\f105";
+    font-family: "FontAwesome";
+    color: #fff;
+    font-size: 32px;
+    display: block;
+    text-align: center;
+    line-height: 48px;
+}
+.tp-leftarrow .tp-arr-iwrapper::after {
+    content: "\\f104";
+    font-family: "FontAwesome";
+    color: #fff;
+    font-size: 32px;
+    display: block;
+    text-align: center;
+    line-height: 48px;
+}
+
+/* 不要再隐藏 .tp-arr-allwrapper、.tp-arr-iwrapper 等容器 */
