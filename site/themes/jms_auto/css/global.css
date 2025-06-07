@@ -5087,7 +5087,7 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 
 /* 如果你用FontAwesome箭头，保留伪元素 */
 .tp-rightarrow .tp-arr-iwrapper::after {
-    content: "\\f105";
+    /* content: "\\f105"; */
     font-family: "FontAwesome";
     color: #fff;
     font-size: 32px;
@@ -5096,7 +5096,7 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
     line-height: 48px;
 }
 .tp-leftarrow .tp-arr-iwrapper::after {
-    content: "\\f104";
+    /* content: "\\f104"; */
     font-family: "FontAwesome";
     color: #fff;
     font-size: 32px;
@@ -5106,3 +5106,9 @@ _:valid\0, .contacts-form input.form-control, .contacts-form textarea.form-contr
 }
 
 /* 不要再隐藏 .tp-arr-allwrapper、.tp-arr-iwrapper 等容器 */
+
+.tp-rightarrow, .tp-leftarrow {
+    top: 65% !important;
+    margin-top: 0 !important;
+    transform: translateY(-50%) !important;
+}
