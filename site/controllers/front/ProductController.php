@@ -945,6 +945,8 @@ class ProductControllerCore extends FrontController
         //     LEFT JOIN "._DB_PREFIX_."stock_available sa ON (p.id_product = sa.id_product)
         //     WHERE p.id_product = ".(int)$id_product;
 
+		// var_dump("id_product");
+		// var_dump($id_product);
 		$id_lang = Context::getContext()->language->id;
 		$only_active = true; // 添加这行，定义是否只查询活动产品
 		$sql = 'SELECT pl.name AS product_name, p.price, sa.quantity AS stock

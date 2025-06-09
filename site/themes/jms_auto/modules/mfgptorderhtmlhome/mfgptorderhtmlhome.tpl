@@ -206,8 +206,10 @@
                                 var roundedPopUnitPrice = Math.round(popUnitPrice);
                                 console.log("roundedPopUnitPrice");
                                 console.log(roundedPopUnitPrice);
-                                var wxDefaultLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1" + "&paymentMethod=wxpay" ;
-                                var aliDefaultLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1" + "&paymentMethod=alipay";
+                                // var wxDefaultLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1" + "&paymentMethod=wxpay" ;
+                                // var aliDefaultLink = defaultPaymentLink + "?productId=" + productId + "&quantity=1" + "&paymentMethod=alipay";
+                                var wxDefaultLink = defaultPaymentLink + "&productId=" + productId + "&quantity=1" + "&paymentMethod=wxpay" ;
+                                var aliDefaultLink = defaultPaymentLink + "&productId=" + productId + "&quantity=1" + "&paymentMethod=alipay";
                                 console.log("wxDefaultLink");
                                 console.log(wxDefaultLink);
                                 // 微信支付按钮点击事件

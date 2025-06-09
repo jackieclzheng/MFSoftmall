@@ -41,13 +41,23 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump($payment_method);
 		var_dump("emailAddress before post");
 		var_dump($emailAddress);
+		var_dump($id_product);
 		// die;
 
 		// $product = ProductController::getProductInfoById($id_product);
 
 		// 改为
+
+		
+
 		$productController = new ProductController();
 		$product = $productController->getProductInfoById($id_product);
+
+
+		var_dump("product controller");
+		// var_dump($productController);
+		var_dump("product");
+		var_dump($product);
 
 		$price = $product["price"];
 		$formatPrice = round($price, 2);
