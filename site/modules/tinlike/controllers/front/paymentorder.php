@@ -57,19 +57,22 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump("product controller");
 		// var_dump($productController);
 		var_dump("product");
-		var_dump($product);
+		// var_dump($product);
 
 		$price = $product["price"];
+		var_dump("price");
+		var_dump($price);
 		$formatPrice = round($price, 2);
 		$orderAmountFromUrl = $cart_quantity * $formatPrice;
 
-		// var_dump("cart object");
+		var_dump("cart object");
 		// var_dump($cart);
-		PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id, 1);
+		// PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id, 1);
 		// PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id_cart, 1);
 		$cart = $this->context->cart;
-		PrestaShopLogger::addLog('debug payment order cart: ' . $cart->id, 1);
-		// var_dump($cart->id);
+		// PrestaShopLogger::addLog('debug payment order cart: ' . $cart->id, 1);
+		var_dump("cart id");
+		var_dump($cart->id);
 		// die;
 		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active){
 			// die("cart id customer 0");
@@ -116,7 +119,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// die;
 
 
-		// var_dump($status);
+		var_dump("status");
+		var_dump($status);
 
 		
 		// $alipay_config = array(
@@ -139,8 +143,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $this->module->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key);
 		
 		// PrestaShopLogger::addLog('debug payment validate order cart post process: ' . $cart, 1);
-		PrestaShopLogger::addLog('debug payment validate order cart post process: ' . $cart->id_customer, 1);
-		PrestaShopLogger::addLog('debug payment validate order post process: ' . $customer->secure_key, 1);
+		// PrestaShopLogger::addLog('debug payment validate order cart post process: ' . $cart->id_customer, 1);
+		// PrestaShopLogger::addLog('debug payment validate order post process: ' . $customer->secure_key, 1);
 
 		// $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		// $orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
