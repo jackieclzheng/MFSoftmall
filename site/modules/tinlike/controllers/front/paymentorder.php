@@ -154,7 +154,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump($orderNumber);
 		// die;
 		var_dump("validation end1");
-		// die;
+		die;
 		
 		// $cart->id = "20240115";
 		// var_dump("cart id");
