@@ -127,7 +127,8 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $aop->rsaPrivateKey = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCEb0ksx0kOu0cjfry6+l6rs8ADAs1/cOMGyD9EAEuu5nSN0FI5VAkgAeqos5ef4Ql4tRoS6tb/MSuYOsUsEC9oQ36P7toqOPVbbeS3T1oT+By8NAqUMJymMkLwTGeQxkNXQrs5rmquuYHeirR6VCe54rzrOweYR2kIdotersH2twxStum3ERzlwTcYIMrY9z56U1/N5VXso+Zt/v6P6QkcbLRQxxKTskSFO5pwjL/kn0lNMn7lUid5BaTMrM9nHa35MDALXcsrdAVLT5hh4+64IoK71Trt5PNiTqIGzyoK1bqncPvLznPGedow+1SVSlq9bKkFrVyOJEprK8ZDHCwXAgMBAAECggEAQzHDyviCVPsoqRXQ5H3MMwpMzjpJ0fOQ/Qv1LaeIvwEm+h1M2tGMn7TZPyeAMxqXF6urwxVsaKamG+MVz7mWlCxKtvTVtL6Znv4vIeMdLSyiR8uP4oiXsqul0w6xLX+rA0dUf3vDnUt6XVO7JqY0Udh9Skz1GYqB/E1JgYzh1S9f1xPCtVl9OMDviY9lxfEbnUgLgFBJOMk0z7EPo1KEEF1a63ZmU5QevXd0shBHByrtZfvm9MX8E2L/YhV1WIT4ilNUT7NeJw7SGu79gA+5WDBmzsBus0qQLFvp3RGvyplSSNfVW6S5WgtRexo/FQCnv3s0rfnV+xR+kBvSg8+4oQKBgQD4E054aBNrKcD0noqxm87Fd8kyyWlllkDKSqclUvVQtDFgn9fys43DqcxoY1uriGSGOYaEpHRoQtVJRZMfnNs7E4qaL1Khu4lU03WFY+ESWCQ1mtkOZXYOUilKYc6nF8AIMlejRHXVocEnnec3bp5BnTmnmgNgEhQVXJGm8xivJQKBgQCIqk0NTuWnfj16aRacoaa4hZtC2Tf2Ta8pX4CgYyb32pAsTEEuBq3ktq3JDye1m58mWnW1kzSFZg060KH1piZbAWTtFC+EQ6A3vNr2wqjV+GKT9tUVcE+UisV9o1+RymVTl3saewMXjCBbj0MXJtvqzw/l2Y1wg38mRU6AAxnXiwKBgQDgIyl6Fqa84yvImNo9IMZQmir6LQqCU6BUZeDhEzQ8Z6JZZ/KIAXzrtSXPhz4THJeewqjsfV4DuabVnfwQyvs1RDGtn2YsZLHvJ2N+UsDPfz2wBSlqHXft9oQCBZ7eT9IcVcfi5v8ENzK6pat75QEtzW2DJd841Py6VDnxOqEp1QKBgE9dbu+6kL2rHzK2Uo5VhgeEd3zjvo8H4CALuRvrWNb5E17WTcfX0yaOO/AWH/5kSJEyWUdAHHEXqbktLdEFUyLodV8EqO+LgkC8KQDCXOAdpcm9v1L67QwbZsMmnDqDKkLYJoJjS5FiK+xgDxsj0vTSmK3noC7l/nIQL51Br8EvAoGAaXQmRs0I98De3RsUwbUvc1jI++qoxzgAMlTki2aADrCAaz/L8n21Oau4xPlEhUxBGcvzjitDSfmxYmakwxVAT4goIaWOBESDK1P88Uof/nIJraHprSVTHPo0tMMhWlK2ylHb2AdU5guONITVKlEpEGUyOgBfnv83G7ceWXGcCpw=';
 		// /** 密钥格式为pkcs1,如何获取私钥请参考;https://opensupport.alipay.com/support/helpcenter/207/201602469554  **/
 		// 智高诚sandbox环境应用私钥
-		 $aop->rsaPrivateKey = 'MIIEpQIBAAKCAQEAqpOOdUVLG+GI3j3hg9cmCaRyb1QG9x/G7C8iMl1qGItfUwnQt69cADfyTb/UXGpiakEQ/YzLrH+Ka9/4ucoSIGxMU3n7830yZsFLbzmkbkkb25SRacZN8E4b7SF54fdUZ4OtdymfoGVM4Hk5FumWxS3zcRuXY2pu5AuLWhpck6ujI68koHIFbkNAPfjvD03qjMt5Sszyi5aT02GiMdIN3FaI8GnoPTV1x5fgQyvq8flzWpyXhAFuUGNtTV3hdQLJvCwiBFDSzcLuHJQFZ2dfpl9+8HPzgiwoKxlPR86wpUwIN0qTGo25OfO/mLRw9ElDDPSvb3NYTDwHVnX8WWsKbQIDAQABAoIBAQCRG8Xs7W3f4hVVOr9GMRkiysqu+oSSZm4LLm2g+ubuymHlekwcdwmFBhMTIUW++KGQUpnpmIUL0dQnwPkO1GBnRLoJqZQ0pyThVT6e+CJxz6/rNJAfs5tJ+qi3KetN1+HtzY8b+ETbZlHoBDgUzdJ9G4IljptS75A2X7vEgviOheN1qE0N5KqY60T3GXB6LTs5pJmoT/W4MzAYG2dd29PeWHSn8uk3sA1pIEVppcQg2Cd1kjvBNCGNbfEWT5mzBXiMwKFlZfEcUIPwR3jZXqTU0bRdyVKODBjLU6CZMtxCFSnBpRRUJ6ZbWClfPGlaHGfv4A9IY8rFgSzgB02rtIYBAoGBAPp8DdFrvQnZot4WIJRVLWSnBSpWdwt+efdTaYogMnZ/fdiXk7ukx06ZzLByi3FLBboxYdKozpWpu8DPV6JW0iLtPKiyUTvfoQzKCyi+NpxTbmNi9jnjYPJ4r5WfITidWRGqDPyL8W8BK+q8crLu2QL9GUM6BHk1UAbRF2dK5w/dAoGBAK5VEkUbuElblpXK/RcoC8e68YeAnZ3W41dstFJu/KF9xu64PLGZAx+IZAHjdPSbi3hyLPzSwBOHUrbxJVw8bRAT/XplB5q9fSnLjs7Fg8pTBaL0+1FC9vckMeh5BIDvS0EXOB/A2DEU+L1actpjArMhV7KzDLQRZMXZ4B4GPYPRAoGBAPj9e9bi3AUAnE9be4M3sGnPROkzDh8U2DSsa8rr+n2kefplomryf1R4uenj0w0JYGYXVIBNYR2QnZwp/5jV6Qji/ltK9kkoITVPWgxkGHEI1kBhTRV6GxKsOQ3oIuPeNX3DpikdCyAm7/rk3LdVic7YvNYAxBWgky5ThoodANbZAoGAe2/5E73g6vBS25VzRyYv0ShpRIypDc3OA2UQ+R1k++PXK8iAETBKqdUlGsE3WsuYIZyWhh2jqzAyPR7aWUjf4HaHEFbg34w0R5e+cmIgQu4uG4hjOtKzk6KpQ/YMXk8RdfE+6Bzf90DmLw0QLdnVW4jMU9e7svRt6jmvGxNIE0ECgYEAq5m53Xqr1Wx+W/W6sPskxwG+f8faH6aiHx+HoLylop1hocJWn0u37UrOiYx+Ov13Q1qjjoWTepLZp6dezlc9qEBxPSz5lVH1HWd8sEUF8yDqrU0W5uaKuoRc6FQoWsEDnXSe6YMwegdepkc07UTXA7s912e9wUEaJuGR/6D0c8A=';
+		//  $aop->rsaPrivateKey = 'MIIEpQIBAAKCAQEAqpOOdUVLG+GI3j3hg9cmCaRyb1QG9x/G7C8iMl1qGItfUwnQt69cADfyTb/UXGpiakEQ/YzLrH+Ka9/4ucoSIGxMU3n7830yZsFLbzmkbkkb25SRacZN8E4b7SF54fdUZ4OtdymfoGVM4Hk5FumWxS3zcRuXY2pu5AuLWhpck6ujI68koHIFbkNAPfjvD03qjMt5Sszyi5aT02GiMdIN3FaI8GnoPTV1x5fgQyvq8flzWpyXhAFuUGNtTV3hdQLJvCwiBFDSzcLuHJQFZ2dfpl9+8HPzgiwoKxlPR86wpUwIN0qTGo25OfO/mLRw9ElDDPSvb3NYTDwHVnX8WWsKbQIDAQABAoIBAQCRG8Xs7W3f4hVVOr9GMRkiysqu+oSSZm4LLm2g+ubuymHlekwcdwmFBhMTIUW++KGQUpnpmIUL0dQnwPkO1GBnRLoJqZQ0pyThVT6e+CJxz6/rNJAfs5tJ+qi3KetN1+HtzY8b+ETbZlHoBDgUzdJ9G4IljptS75A2X7vEgviOheN1qE0N5KqY60T3GXB6LTs5pJmoT/W4MzAYG2dd29PeWHSn8uk3sA1pIEVppcQg2Cd1kjvBNCGNbfEWT5mzBXiMwKFlZfEcUIPwR3jZXqTU0bRdyVKODBjLU6CZMtxCFSnBpRRUJ6ZbWClfPGlaHGfv4A9IY8rFgSzgB02rtIYBAoGBAPp8DdFrvQnZot4WIJRVLWSnBSpWdwt+efdTaYogMnZ/fdiXk7ukx06ZzLByi3FLBboxYdKozpWpu8DPV6JW0iLtPKiyUTvfoQzKCyi+NpxTbmNi9jnjYPJ4r5WfITidWRGqDPyL8W8BK+q8crLu2QL9GUM6BHk1UAbRF2dK5w/dAoGBAK5VEkUbuElblpXK/RcoC8e68YeAnZ3W41dstFJu/KF9xu64PLGZAx+IZAHjdPSbi3hyLPzSwBOHUrbxJVw8bRAT/XplB5q9fSnLjs7Fg8pTBaL0+1FC9vckMeh5BIDvS0EXOB/A2DEU+L1actpjArMhV7KzDLQRZMXZ4B4GPYPRAoGBAPj9e9bi3AUAnE9be4M3sGnPROkzDh8U2DSsa8rr+n2kefplomryf1R4uenj0w0JYGYXVIBNYR2QnZwp/5jV6Qji/ltK9kkoITVPWgxkGHEI1kBhTRV6GxKsOQ3oIuPeNX3DpikdCyAm7/rk3LdVic7YvNYAxBWgky5ThoodANbZAoGAe2/5E73g6vBS25VzRyYv0ShpRIypDc3OA2UQ+R1k++PXK8iAETBKqdUlGsE3WsuYIZyWhh2jqzAyPR7aWUjf4HaHEFbg34w0R5e+cmIgQu4uG4hjOtKzk6KpQ/YMXk8RdfE+6Bzf90DmLw0QLdnVW4jMU9e7svRt6jmvGxNIE0ECgYEAq5m53Xqr1Wx+W/W6sPskxwG+f8faH6aiHx+HoLylop1hocJWn0u37UrOiYx+Ov13Q1qjjoWTepLZp6dezlc9qEBxPSz5lVH1HWd8sEUF8yDqrU0W5uaKuoRc6FQoWsEDnXSe6YMwegdepkc07UTXA7s912e9wUEaJuGR/6D0c8A=';
+		 $aop->rsaPrivateKey = 'MIIEpAIBAAKCAQEApg81EdKMFXhGVibKCYh0ILMFJW+PbVOk6bIqAmBwDPFPHjuqXpWcrFG8QotlQlyJN8aM96ZaiQQLhxEcpI9tKrAvj5v3CWNdUxSR5ewrcww2Qlfb77GrngFLH1YDcuLmUlaq1yue+5NOmOkH4mkc6bwdkPAkpR6w+jE39oLwHqb46D6/DE8n4R8carJlEHpkpROVKh8Dfw7u0b7Qvqf+7PmuHi6AK3Zi+hsgw4bjHi6NjB/ERDSgLmyWBacgsMuB+dF9TlLr/HhEOQuXP+akbyXCcdnrUVeDd0igFyT7p6CxYnhSJDEVipXiUnBJGTXvzhjErF4euK0WWwp5BPUr9wIDAQABAoIBAAeEkrt+07a5Hj4SPX1W/yLn1+jM9ypU6hdmaH55DTmYxyMwQlNL5K7seGBu3SO2+sNaqtEfZ+PiGf+AZ9KPZ7rSBSU0Q2faZsQ3Hy/QlFr+B4rTXXKpkYJyvorpovhVi2XY5J0fLXBoR9umWSQH7DYsvQ3twUr0a8C377eqT+KjS7NOrIcKEVWKj4gWPwfa5C9EQjOhVR5rviYZ/HEaMQBZE6+GrXPeP0Wr8WSOx4Y/iiN/lgYs/r9EaoMNg8hNaLixoipLdUWISFhAJHUtjYmY5Wo2HAzo4lbFllhK6UXqcAKSuktPhz7tOqUyRCZHE+EUHq0Y+/gLEue1oYcXKAECgYEA7Hclok9V83HmG8H7V1QxFR4CpTxq1Cc6sBjBVbqGb8WDyT1dz6D0Fp4whQ8q/+2ZtbaproQ4O7C++4TKKPNj0ZQEjlrLNh/lzpMu2K737ISmwXZfmlahA4CmzKZ7qKRtQki5nifeX6Kk5CvVs5mB9NHY5A7dSsBKI8blbCubr/cCgYEAs8cW4hdCgz57bwtw+29UQ92nzgd0yfuE0OYEmFgzq2iCv0sVdWP3dS16WWV7X5tOqX8z3Hqc+Idp+iZv1ayQPV/RADbG0f2SCevhsAsFb20BB8oUOLt5N8ZSAS4dlY0a76kVK2Wwc5oS2jh40VT5QG3iMiImDZrEMT0KHA8LZAECgYEAgspwJXOOTeXs6eOEeswVjeGYgv6E9C1yl55JqXpPC5mLCA8KSWJ0P+JlYeN+3Cn2f/y1o9J8K//Z0tKi4r2ks3IUhwyPI7PG71iXa8BzXv4MIiuwO3S5AG/zUnSvJxszV5tUF7djlzAl1hKs0/cPW3OKbLIQEl2DZICJuyfvqAcCgYAv+69r4PFrvj2Lwe4B7hD7nCmxn+PYFT250+reDoyb72UWUaAEmQ3vRJgnTCLFvdoc+0qISmGjI+FxVtj6mvhUqUJLYFNosNlNtJukNQzaVKm1voXvLnqIHHK+xeQ3ilXqKaLw1k9mS3VEsVXt6VQtkiaRYvPtJaW/zp7oJkvQAQKBgQCdcEgip5ILSBUJzEYlo2iaQSxMrz/2LqG+WxEH0Cnjba2UZGrMR1Ikcur9KKiso3dbuWZyMexUk/CDXeJHD4GOApVEKkuNlydk5g407IiLnXiQZsE3THYE4qNcINaRBrrp6yo5rX3X0z+39DkqVl8Cs2z4u8mW1vtW+szS7D74aw==';
 		// 智高诚live环境应用私钥
 		// $aop->rsaPrivateKey = 'MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDZobQ489+rZUHLNgb0FshekHe56DFEfc9clBRc9PVLXQ0j5rk9TZfk5mb8Vc+iyxR4l/46Tr7IW3mUHGQ+ok/Oo6aTqUULUgJYief/+YHo3L57kRoyIGvDAQjd9+NsxEOJZ2nPLLIGwkN+6ifsgOTFgp7s+gY3tMFJ9pYat/94fHtvRwzpSeqDVUatqdGwBvgXGykiWDKr8ONbxHf5LioWEHN+da23Thmcl+VQd2JVuHHuxN74qGc2P3ZL+hGhSXGIQ1CKellVwNoG0LwbI2iAh2S7VGN8dQmNFX4crNRicygMVyW9AthLjyg6+9xBDLeMtf/mbtIMmeigtqFzz1ubAgMBAAECggEAC5N8YKMoPJewPjzrdcRYeB87HxpotHn0s7n0s1UcTxvt/QDizY35DGXtCHMQDlq7BgcfsL5Li6DCAMzZ0DMWB6nQzH3ufEGqekcrngQJkvda8nuvZwcudDrz28q5wClYZlCn4itAdPeUW4XdBcl9Ybwm8/gAqKnmtiZ1qYor/p6XUE+StH5nlleJwA20848Nd00wBiQUcnOmHgJnwDVgARA98TQdD7Ik+Wi0XxrN9s8y2AsjuKzw/tsECXlZQxSbpN37dbLV88quBeardXt/fX2r42Poy1UOKzDDZbv4f/VpJcaIqvqlQfCD+i6K6r6g2E14YQbXboRYbmyV0bxsMQKBgQD75a4i/RJCU6qUd08UFTH1XG1gyeu97MARhhkB5L/fagRs7VrFNO9OEvyBDxVtU+zycgwgx/DrzyWfAwwbtGj7DqCtlL+oiMIVrRRQBdXIo4KRK00oDjC/zak5RIhQ+8u7oJrBC6dXPBWtp/YmNaBC0+TFd2xupmS49e9JdoTAHQKBgQDdLSYhlS/d4xAtwz7oZhqzPqt7buM7uJMJOx7r07lUCiy0W8k6L0xi/yEP9tThWrb2EcyWjFEitMvJJiprGT33wxlu1+RtojVq3LIwJdRh9QVQCHqpM2GzCawdl7YxvqM61mOmO+jHXqfll/pSOSJ2ROlD8aMIrcBaNC1nGAEtFwKBgQDx4XwUhvSIkjSjeemKfEvLsuQo49wmNPe+HAlZYyHH09LKEiVuZsVAMEUdXLGTmNpXeKIivDuhA/m5NkDjPZrtMP+jjsl3eVL9Y4S0ztWZY0FWSsE9LFstYrwTjLZlJVReJ/tSUfFvd/fNGBLqX+YzJatw3ptVqRvg6+/JmDAjFQKBgAfQD3fCOFWjLrAfJHq7GJhaT15l1VsHsxHxZ6825GYGkfuw/lOy1gTtNDLHKk/nj2zzxgFPZZJPRp+NXJQ56Ql2d9CFickhoLdsolK3E2B+cjiYhBSz/vB/F/hXopTxQfzTE+QMW7WnL1EZ5DrBT+lTl9XRlEu7L39ANpZcr7XzAoGAYneCusU2aKbQV1oYb489vJ/XFNNqVPzK2/ZSfPJQeMc8WgtIgCIUs4clpRjZPdq9nnPbGfDXq6tZudzI3qmMd3KugXBtay2lxkas/m69rYWgK93sonfojF/uY02H3iNA40DG8EmrII0TrPl6k6pyxwaAZgPljSlDbErSmoG6X8A=';
 		// $aop->rsaPrivateKey = 'MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCat3Q8TGzgczJlEy97JCTUFJn4OiHawhdQ4ylCgNiWWrlyng+w8C0cNYPwEqXbpN/zqtRIR0TykxrIkLFZ1MKUI/54lzkna27camMuGSCTaKUnBK28KUqD697wBlxBJpMvJZ1h/f+/5UP07XBbqaHMgKVmpNi6SvX5J0ouB+M3YNjuctN0o8FJo10OKF9RjJ5qSP8+5DtGdB6yb1FWbpp0MM6/HKwXqoXmF58VH8M6jyjGqhnCDMLwbQyFf1ZlKKO7D5WiiE2f9BCcdPLzVGjO9ogb93VSgHdoPG1cMSpm/RE/3f5L07ZBLwV+ivm+oXeisJp5XtvQTgFJFMmUl2uxAgMBAAECggEBAJTfE7x1uYobrpEtbdGqzLk5fZIptau+eRr/ChOQ0VeTwr/0MZsK8A0lvWfDOc7ojgn0BcHqugBD5lC5Ub3jiLttCw5UTM2OhaUXxYl06jCNT+UEjnvwq1/XFbSWGi0ihhumsRK6il3GqKZD1oqM5kBWRVFIK7bOLHLrCGjUdCEyyPM2YLgciHcMoSPfsbXF6cW6A/UOSkNiX/blH96I1+AuFdWneMk9KfsF+aowJnqm+F4xDXbpruFPauHR/oTyRfC1JZ+w/pkNAQbz5VX4f90IvvWXV3jc3v2hTEAXzHhS/LiHVqp7lKZE/GTqK/EC6OLL+FVXN2yILl8LN4WqH4UCgYEA+0tVdoOvG5D7fGh41yh/5g195xwEgcjkNcdpD14EpPhLRQJMe1rIOai9cGGqEestoiexxbr1S49he+BF/Ii/b+O/HsfeAXsCr4dXoumEE4qcgbziFGem5x4Zp6CG29G/TZ5K8CHtAPZB7Lp8bll+aA+rOYOaj7xpel6DZsEjO9sCgYEAnZ0kSfgK6WVZYIRtJcZlUFZx7m2RoByGG8/K5EG8HFBG3KWj2JPXjimATpmy0ZvXSiMM2tJPA57nT/akobUUJaQLttmIvnYcgwInEQz8KB5Swh/wm1iHmgfPPkvgfeBZc0D5Dhl1f6eAewDqW7C/NEQMAOCHa8N7hMvYyZDbsmMCgYEAmOtR+YnO4F6Muzsz9fJ+SjeBm0bQc04VmahchW54Mw+pdjgc5J/s4jGN/jpgbQEJRvkS1DmeFboN330t+awZmvQjlI6ZyZramogoy0mBBwc9kDGp/jLJPTFy+S/VgSUVXh1qitCKUiCJI46kM96f7qFCWAB+6OMF6OJk4f27/CsCgYBn67OAne4741oh3E7HCF/Gr6ihJ1dMNWJrNf+1rm3kUT3Xv9MfOqN2lYCG0qpnsBQsSp3wLZhxb7VeMOZtxKILC3W50wZpZiD4dFPj1ybvIMc6Par8EkweUCXiEk9rT6BK8L0GAd1KFNwOvhTH7eq0AGXVsjU35YUskudWR4/DtwKBgQCueujFS20NYlzakXC9NncZSTOeYdV8cVPxqG0RlNNJ5fl8NrsBei6hw8yPz+kmX3pUiY3kLvI7rcITMdP5OPA3bGy3y9OFWBldx2TC0vCHKeYQKfBV5/0yTv4FKep2CROcsTUuizn86SJQayERcZ1xHaNfC6Zf65Nz1wnkpwmc5w==';
@@ -144,10 +145,15 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// 智高诚live环境应用公钥
 		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/appCertPublicKey.crt";
 		// $appCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/certification/appCertPublicKey_2021004142615678.crt";
-			$appCertPath = $moduleDir . '/zgccertlive/sandbox/appPublicCert.crt';
-
-		// 输出路径以确认路径正确
-			PrestaShopLogger::addLog('debug wxpay app cert path: ' . $appCertPath, 1);
+			// $appCertPath = $moduleDir . '/zgccertlive/sandbox/appPublicCert.crt';
+			$appCertPath = $moduleDir . '/zgccertlive/sandbox260616/appPublicCert.crt';
+			if (!file_exists($appCertPath) || !is_readable($appCertPath)) {
+				PrestaShopLogger::addLog('Error: Alipay App Public Certificate file not found or not readable at ' . $appCertPath, 3);
+				$this->errors[] = $this->trans('Alipay configuration error: App Public Certificate file is missing or unreadable.', [], 'Modules.TinlikeValidation.Shop');
+				Tools::redirect($link->getPageLink('order', true, null, ['step' => 3]));
+				return;
+			}
+			PrestaShopLogger::addLog('debug alipay app cert path: ' . $appCertPath, 1);
 
 		// /** 支付宝公钥证书路径，下载后保存位置的绝对路径 **/
 		// 沐风sandbox环境支付宝公钥
@@ -156,8 +162,15 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayCertPublicKey_RSA2.crt";
 		// 智高诚sandbox环境支付宝公钥
 		//    $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/sandbox/alipayPublicCert.crt";
-		   $alipayCertPath = $moduleDir . '/zgccertlive/sandbox/alipayPublicCert.crt';
-		   PrestaShopLogger::addLog('debug wxpay app cert path: ' . $alipayCertPath, 1);
+		//    $alipayCertPath = $moduleDir . '/zgccertlive/sandbox/alipayPublicCert.crt';
+		   $alipayCertPath = $moduleDir . '/zgccertlive/sandbox260616/alipayPublicCert.crt';
+		   if (!file_exists($alipayCertPath) || !is_readable($alipayCertPath)) {
+				PrestaShopLogger::addLog('Error: Alipay Public Certificate file not found or not readable at ' . $alipayCertPath, 3);
+				$this->errors[] = $this->trans('Alipay configuration error: Alipay Public Certificate file is missing or unreadable.', [], 'Modules.TinlikeValidation.Shop');
+				Tools::redirect($link->getPageLink('order', true, null, ['step' => 3]));
+				return;
+			}
+		   PrestaShopLogger::addLog('debug alipay public cert path: ' . $alipayCertPath, 1);
 		// 智高诚live环境支付宝公钥
 		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/alipayPublicKey_RSA2.crt";
 		// $alipayCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/certification/alipayCertPublicKey_RSA2.crt";
@@ -169,11 +182,15 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/certlive/alipayRootCert.crt";
 		// 智高诚sandbox环境支付宝根证书
 		//    $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/sandbox/alipayRootCert.crt";
-		   $rootCertPath = $moduleDir . '/zgccertlive/sandbox/alipayRootCert.crt';
-		   PrestaShopLogger::addLog('debug wxpay app cert path: ' . $rootCertPath, 1);
-		// 智高诚live环境支付宝根证书
-		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/alipayRootCert.crt";
-		// $rootCertPath = "/Users/jackiezheng/mamppro/modules/tinlike/zgccertlive/certification/alipayRootCert.crt";
+		//    $rootCertPath = $moduleDir . '/zgccertlive/sandbox/alipayRootCert.crt';
+		   $rootCertPath = $moduleDir . '/zgccertlive/sandbox260616/alipayRootCert.crt';
+		   if (!file_exists($rootCertPath) || !is_readable($rootCertPath)) {
+				PrestaShopLogger::addLog('Error: Alipay Root Certificate file not found or not readable at ' . $rootCertPath, 3);
+				$this->errors[] = $this->trans('Alipay configuration error: Alipay Root Certificate file is missing or unreadable.', [], 'Modules.TinlikeValidation.Shop');
+				Tools::redirect($link->getPageLink('order', true, null, ['step' => 3]));
+				return;
+			}
+		   PrestaShopLogger::addLog('debug alipay root cert path: ' . $rootCertPath, 1);
 
 		// /** 设置签名类型 **/
 		$aop->signType= "RSA2";
@@ -203,32 +220,20 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// $orderNumber = date('YmdHis') . rand(1000, 9999);
 
 		// /** 设置业务参数 **/
-		$request->setBizContent("{" .
-			// "\"out_trade_no\":\"商户订单号,商户自定义，需保证在商户端不重复，如：20200612000145\"," .
+		$bizContent = "{" .
 			"\"out_trade_no\":\"$orderNumber\"," .
 			"\"product_code\":\"FAST_INSTANT_TRADE_PAY\"," .//销售产品码,固定值
-			// "\"total_amount\":\"0.01\"," .//订单金额
 			"\"total_amount\":\"$orderAmount\"," . // 订单金额，使用从URL获取的值
-			// "\"total_amount\":\"{$orderAmount}\"," .
 			"\"subject\":\"ChatGPT账号\"," .
-			/** 业务扩展参数 **/
-		//  "\"extend_params\":{" .
-					/** 系统商编号，填写服务商的PID用于获取返佣，返佣参数传值前提：传值账号需要签约返佣协议，用于isv商户。 **/
-					//"\"sys_service_provider_id\":\"2088511833207846\"," .
-					
-					/** 花呗分期参数传值前提：必须有该接口花呗收款准入条件，且需签约花呗分期 **/
-					/** 指定可选期数，只支持3/6/12期，还款期数越长手续费越高 **/
-					// "\"hb_fq_num\":\"3\"," .
-							
-					/** 指定花呗分期手续费承担方式，手续费可以由用户全承担（该值为0），也可以商户全承担（该值为100），但不可以共同承担，即不可取0和100外的其他值。 **/
-					//"\"hb_fq_seller_percent\":\"100\"" .
-		//  "}," .
-								
-			/** 订单描述 **/                    
 			"\"body\":\"订单描述\"" .
-		"}");
+		"}";
+
+		$request->setBizContent($bizContent);
+
+		PrestaShopLogger::addLog('debug alipay request bizContent: ' . $bizContent, 1);
 
 		// /**注：支付结果以异步通知为准，不能以同步返回为准，因为如果实际支付成功，但因为外力因素，如断网、断电等导致页面没有跳转，则无法接收到同步通知；**/
+
 		// /** 支付完成的跳转地址,用于用户视觉感知支付已成功，传值外网可以访问的地址，如果同步未跳转可参考该文档进行确认：https://opensupport.alipay.com/support/helpcenter/193/201602474937 **/
 		
 		// $request->setReturnUrl("http://mamppro.com/en/order-confirmation"); //http://mamppro.com/en/order-confirmation
@@ -327,14 +332,33 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		// var_dump($request);
 
 		// /** 调用SDK生成form表单 **/
-		$result = $aop->pageExecute($request); 
+		$result = ''; // 初始化为空字符串
+		try {
+			$result = $aop->pageExecute($request); 
 
-		// var_dump($result);
-		// die;
+			// 记录原始结果，即使为空也记录
+			PrestaShopLogger::addLog('debug alipay pageExecute raw result: ' . $result, 1);
 
-		// echo($result);
+			// 检查结果是否为空或只包含空白字符
+			if (empty(trim($result))) {
+				$this->errors[] = $this->trans('Alipay payment gateway returned an empty or invalid response. Please check Alipay logs or contact customer service.', [], 'Modules.TinlikeValidation.Shop');
+				Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
+				return;
+			}
 
-		die($result);
+			// 如果结果不为空，直接输出并退出，因为这是支付宝返回的HTML表单
+			echo $result;
+			exit;
+
+		} catch (Exception $e) {
+			PrestaShopLogger::addLog('debug alipay pageExecute exception: ' . $e->getMessage() . ' Trace: ' . $e->getTraceAsString(), 3);
+			$this->errors[] = $this->trans('Alipay payment processing error: %s. Please try again or contact customer service.', [$e->getMessage()], 'Modules.TinlikeValidation.Shop');
+			Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
+			return;
+		}
+
+		// 这行代码在 try-catch 块中已经处理了所有情况，不应该再执行到这里，可以移除或作为最后的保险
+		// die($result);
 
 		// $cart = $this->context->cart;
 		// if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active)
