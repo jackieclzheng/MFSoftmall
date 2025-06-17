@@ -76,6 +76,9 @@ class HistoryControllerCore extends FrontController
 			'slowValidation' => Tools::isSubmit('slowvalidation')
 		));
 
+        // 调试输出 $orders 数组的内容
+        // error_log(print_r($orders, true));
+
 		// var_dump("history");
 		// die;
 

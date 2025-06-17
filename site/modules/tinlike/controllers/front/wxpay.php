@@ -199,7 +199,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
             // 'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
             'serial'     => '3DBEE08E648E4FB09450A307C06AFA7218B6D531',            
             // 'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/apiclient_key.pem'),
-            'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/mf/latest/apiclient_key.pem'),
+            // 'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/mf/latest/apiclient_key.pem'),
+            'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/zgc/apiclient_key.pem'),
             'certs'      => [
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
