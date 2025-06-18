@@ -195,16 +195,19 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         
         // 配置参数
         $config = [
-            'mchid'      => '1596921721',
+            // 'mchid'      => '1596921721',
+            'mchid'      => '1719895665',
             // 'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
-            'serial'     => '3DBEE08E648E4FB09450A307C06AFA7218B6D531',            
+            // 'serial'     => '3DBEE08E648E4FB09450A307C06AFA7218B6D531', 
+            'serial'     => '670156B734B36D4E902EFD09CB59BD75887DB4B0',            
             // 'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/apiclient_key.pem'),
             // 'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/mf/latest/apiclient_key.pem'),
             'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/zgc/apiclient_key.pem'),
             'certs'      => [
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
-                '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate($moduleDir . '/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
+                // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate($moduleDir . '/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
+                '500ECAD716E8627BF3F8C88E46D15A72EEA4422A' => PemUtil::loadCertificate($moduleDir . '/wxcert/zgc/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
             ],
             // 'secret'     => 'APIv3_key',
             'secret'     => 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX',
