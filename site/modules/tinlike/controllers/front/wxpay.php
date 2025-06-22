@@ -202,12 +202,12 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
             'serial'     => '670156B734B36D4E902EFD09CB59BD75887DB4B0',            
             // 'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/apiclient_key.pem'),
             // 'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/mf/latest/apiclient_key.pem'),
-            'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/zgc/apiclient_key.pem'),
+            'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/jysz/apiclient_key.pem'),
             'certs'      => [
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate($moduleDir . '/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
-                '500ECAD716E8627BF3F8C88E46D15A72EEA4422A' => PemUtil::loadCertificate($moduleDir . '/wxcert/zgc/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
+                '500ECAD716E8627BF3F8C88E46D15A72EEA4422A' => PemUtil::loadCertificate($moduleDir . '/wxcert/jysz/wechatpay_500ECAD716E8627BF3F8C88E46D15A72EEA4422A.pem')
             ],
             // 'secret'     => 'APIv3_key',
             'secret'     => 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX',
@@ -315,7 +315,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         
         // 调试：打印即将发送到微信支付API的请求数据
         $requestData = [
-            'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
+            'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID 沐课学堂
             'mchid' => $config['mchid'],
             'description' => '商品描述',
             'out_trade_no' => $orderNumber,
