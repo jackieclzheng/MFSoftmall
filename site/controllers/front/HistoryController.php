@@ -71,10 +71,10 @@ class HistoryControllerCore extends FrontController
 					$order['virtual'] = $myOrder->isVirtual(false);
 
 					// 查订单状态名称
-					$order_state = OrderState::getOrderState($order['current_state'], $this->context->language->id);
-					$order['order_state'] = $order_state['name'];
-					$order['order_state_color'] = $order_state['color']; // 如果你需要颜色
-					$order['id_order_state'] = $order['current_state'];  // 保证模板能用
+					// $order_state = OrderState::getOrderState($order['current_state'], $this->context->language->id);
+					// $order['order_state'] = $order_state['name'];
+					// $order['order_state_color'] = $order_state['color']; // 如果你需要颜色
+					// $order['id_order_state'] = $order['current_state'];  // 保证模板能用
 
 					// 日志调试
 					PrestaShopLogger::addLog('订单ID: '.$order['id_order'].' 状态ID: '.$order['current_state'].' 状态名称: '.$order['order_state'], 1);
