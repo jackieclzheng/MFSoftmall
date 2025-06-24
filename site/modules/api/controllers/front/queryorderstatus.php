@@ -279,7 +279,7 @@ class TinlikeQueryOrderStatusModuleFrontController extends ModuleFrontController
 
 		// ('1','3','Awaiting check payment','cheque'),
 		// ('2','3','付款成功','payment'),
-		// ('3','3','处理中','preparation'),
+		// ('3','3','待付款','preparation'),
 		// ('4','3','Shipped','shipped'),
 		// ('5','3','Delivered',''),
 		// ('6','3','Canceled','order_canceled'),

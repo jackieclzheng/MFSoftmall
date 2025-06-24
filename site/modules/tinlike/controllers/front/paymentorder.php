@@ -850,29 +850,24 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			// return $reference;
 
 			// 1. 先创建订单历史记录并发送待付款邮件
+			// $new_history = new OrderHistory();
+			// $new_history->id_order = (int)$order->id;
+			// var_dump('准备插入order_history, order_id:', $order->id, 'state:', $id_order_state);
+			// $ok = $new_history->changeIdOrderState($id_order_state, $order, true);
+			// var_dump('changeIdOrderState result:', $ok);
+			// if (!$ok) {
+			// 	PrestaShopLogger::addLog('changeIdOrderState failed for order_id='.$order->id.', state='.$id_order_state, 3);
+			// }
+
 			$new_history = new OrderHistory();
 			$new_history->id_order = (int)$order->id;
-			$new_history->changeIdOrderState($id_order_state, $order, true);
-			// $new_history->addWithemail(true);  // 发送待付款邮件
-
-			// Mail::Send(
-			// 	(int)$this->context->language->id, // 语言ID
-			// 	'order_conf', // 模板名称
-			// 	'订单确认', // 邮件主题
-			// 	$templateVars, // 邮件内容
-			// 	$emailAddress, // 收件人邮箱（这里传入自定义的邮箱地址）
-			// 	null, // 收件人姓名
-			// 	null, // 发件人邮箱
-			// 	null, // 发件人名称
-			// 	null, // 抄送
-			// 	null, // 密送
-			// 	_PS_MAIL_DIR_, // 邮件目录
-			// 	false, // 是否使用异步发送
-			// 	null, // 订单
-			// 	null, // 客户
-			// 	null, // 店铺
-			// 	null  // 发件人语言
-			// );
+			$new_history->id_order_state = (int)$id_order_state; // 必须设置
+			$new_history->date_add = date('Y-m-d H:i:s'); // 可选，通常会自动填充
+			$ok = $new_history->add();
+			var_dump('order_history add result:', $ok);
+			if (!$ok) {
+				PrestaShopLogger::addLog('order_history add failed for order_id='.$order->id.', state='.$id_order_state, 3);
+			}
 
 			var_dump("email to before");
 			var_dump($emailAddress);
