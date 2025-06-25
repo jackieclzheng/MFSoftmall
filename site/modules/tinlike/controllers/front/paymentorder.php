@@ -909,15 +909,10 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 					null,
 					null,
 					null,
-					// '274175813@qq.com, jackieclzheng@icloud.com, jackie@minteche.com', // 密送多个邮箱（用逗号分隔）, // 密送（可选）
-					// implode(',', $bcc), // 密送地址，使用分号分隔
-					// $bcc_string,
 					_PS_MAIL_DIR_,
 					false,
 					null,
-					null,
-					null,
-					null
+					$bcc_string
 				);
 				
 				if(!$result) {
