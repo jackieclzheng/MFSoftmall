@@ -912,7 +912,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 					_PS_MAIL_DIR_,
 					false,
 					null,
-					$bcc_string
+					// $bcc_string
+					$bcc
 				);
 				
 				if(!$result) {
