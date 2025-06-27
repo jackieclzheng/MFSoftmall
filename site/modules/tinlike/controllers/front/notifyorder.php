@@ -45,13 +45,15 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
         $data = json_decode($json, true);
 
+		PrestaShopLogger::addLog('debug wxpay notify order json_decode result: ' . print_r($data, true), 1);
+
 		// 获取加密的 resource 数据
 		if (isset($data['resource'])) {
 			$ciphertext = $data['resource']['ciphertext']; // 加密的文本
 			$associatedData = $data['resource']['associated_data']; // 关联数据
 			$nonce = $data['resource']['nonce']; // 随机数
 
-			// 使用 APIv3 密钥进行解密
+			// 使用 APIv3 密钥进行解密 B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX
 			$apiV3Key = 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX'; // 你的 APIv3 密钥
 			PrestaShopLogger::addLog('debug wxpay notify decryptedArray before: ' . $associatedData, 1);
 			try {
