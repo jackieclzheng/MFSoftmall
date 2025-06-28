@@ -49,6 +49,7 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
 		// 获取加密的 resource 数据
 		if (isset($data['resource'])) {
+			PrestaShopLogger::addLog('debug wxpay notify resource: ' . print_r($data['resource'], true), 1);
 			$ciphertext = $data['resource']['ciphertext']; // 加密的文本
 			$associatedData = $data['resource']['associated_data']; // 关联数据
 			$nonce = $data['resource']['nonce']; // 随机数
