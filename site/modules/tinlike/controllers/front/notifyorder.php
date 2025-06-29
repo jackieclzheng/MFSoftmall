@@ -57,60 +57,43 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			// 使用 APIv3 密钥进行解密 B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX
 			$apiV3Key = 'B7fGh9W3N8yL2P4uQ7eJ6tX1vM5zR2cX'; // 你的 APIv3 密钥
 			PrestaShopLogger::addLog('debug wxpay notify decryptedArray before: ' . $associatedData, 1);
+			
 			try {
-				// 调用 SDK 中的 AesGcm::decrypt 方法来解密
 				$decryptedData = AesGcm::decrypt($ciphertext, $apiV3Key, $nonce, $associatedData);
 				$decryptedArray = json_decode($decryptedData, true);
 
+				if (!$decryptedArray) {
+					PrestaShopLogger::addLog('decryptedArray is empty, decryptedData: ' . $decryptedData, 3);
+					return;
+				}
+
+				if (!isset($decryptedArray['attach'])) {
+					PrestaShopLogger::addLog('attach not found in decryptedArray: ' . print_r($decryptedArray, true), 3);
+					return;
+				}
+
 				PrestaShopLogger::addLog('debug wxpay notify decryptedArray: ' . $decryptedArray, 1);
 				// 解析 attach 字段
-				if (isset($decryptedArray['attach'])) {
-					$attachData = json_decode($decryptedArray['attach'], true);
-					PrestaShopLogger::addLog('debug wxpay notify attach data: ' . $attachData, 1);
-					// if (isset($attachData['orderNumber'])) {
-					if (isset($attachData['orderNumber']) && isset($attachData['userId'])) {
-						$orderNumber = $attachData['orderNumber'];
-						$userId = $attachData['userId'];  // 提取 userId
-						PrestaShopLogger::addLog('debug wxpay notify attach data order number user id: ' . $orderNumber. $userId, 1);
-					} else {
-						PrestaShopLogger::addLog('debug wxpay notify attach data no order number: ' . $attachData, 1);
-						$orderNumber = null;
-					}
-					
-					// if (isset($attachData['productId'])) {
-					// 	$productId = $attachData['productId'];
-					// } else {
-					// 	$productId = null;
-					// }
-					
-					// if (isset($attachData['quantity'])) {
-					// 	$quantity = $attachData['quantity'];
-					// } else {
-					// 	$quantity = null;
-					// }
-					
-
-					// 输出解密后的 attach 数据
-					// echo "Order Number: " . $orderNumber . PHP_EOL;
-					// echo "Product ID: " . $productId . PHP_EOL;
-					// echo "Quantity: " . $quantity . PHP_EOL;
+				$attachData = json_decode($decryptedArray['attach'], true);
+				PrestaShopLogger::addLog('debug wxpay notify attach data: ' . $attachData, 1);
+				
+				if (isset($attachData['orderNumber']) && isset($attachData['userId'])) {
+					$orderNumber = $attachData['orderNumber'];
+					$userId = $attachData['userId'];  // 提取 userId
+					PrestaShopLogger::addLog('debug wxpay notify attach data order number user id: ' . $orderNumber. $userId, 1);
 				} else {
-					// echo "Attach field not found." . PHP_EOL;
-					PrestaShopLogger::addLog('Attach field not found in decrypted data.', 3);
-                    return;
+					PrestaShopLogger::addLog('debug wxpay notify attach data no order number: ' . $attachData, 1);
+					$orderNumber = null;
 				}
+				
+				// ...后续逻辑...
 			} catch (Exception $e) {
-				// 解密失败时的处理
-				// echo '解密失败: ' . $e->getMessage();
 				PrestaShopLogger::addLog('Decryption failed: ' . $e->getMessage(), 3);
-                // echo '解密失败: ' . $e->getMessage();
-                return;
+				return;
 			}
 		} else {
-			// echo 'Resource field not found.' . PHP_EOL;
 			PrestaShopLogger::addLog('Resource field not found in the request.', 3);
-            // echo 'Resource field not found.';
-            return;
+			return;
 		}
 
 		// claude的写法
@@ -231,9 +214,40 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// 确保 orderNumber 和 updateOrderUrl 都有效
 		if (!empty($orderNumber) && !empty($updateOrderUrl)) {
 			PrestaShopLogger::addLog('debug wxpay notify update url if ' . $updateOrderUrl, 1);
+			
+			// 添加并发请求调试信息
+			$requestId = uniqid('notify_', true);
+			$currentTime = microtime(true);
+			PrestaShopLogger::addLog('=== CONCURRENT DEBUG START === RequestID: ' . $requestId . ' Time: ' . date('Y-m-d H:i:s', $currentTime), 1);
+			PrestaShopLogger::addLog('OrderNumber: ' . $orderNumber . ' UserID: ' . $userId, 1);
+			
+			// 检查服务器状态
+			$loadAvg = sys_getloadavg();
+			PrestaShopLogger::addLog('Server load: ' . implode(', ', $loadAvg), 1);
+			
+			// 检查内存使用
+			$memUsage = memory_get_usage(true);
+			$memPeak = memory_get_peak_usage(true);
+			PrestaShopLogger::addLog('Memory: ' . round($memUsage/1024/1024,2) . 'MB, Peak: ' . round($memPeak/1024/1024,2) . 'MB', 1);
+			
+			// 检查PHP进程ID
+			if (function_exists('posix_getpid')) {
+				$pid = posix_getpid();
+				PrestaShopLogger::addLog('PHP Process ID: ' . $pid, 1);
+			}
+			
+			// 记录请求头信息
+			$headers = getallheaders();
+			PrestaShopLogger::addLog('Request headers: ' . json_encode($headers), 1);
+			
+			PrestaShopLogger::addLog('=== ABOUT TO REDIRECT === RequestID: ' . $requestId, 1);
+			
 			// ob_end_clean(); // 清除可能的输出缓冲，确保 header() 可以工作
 			Tools::redirect($updateOrderUrl);
 
+			// 如果代码执行到这里，说明redirect没有成功
+			PrestaShopLogger::addLog('WARNING: Code executed after Tools::redirect() - RequestID: ' . $requestId, 3);
+			
 			// while (ob_get_level()) {
 			// 	ob_end_clean();
 			// }
@@ -242,6 +256,7 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			// exit;
 		} else {
 			// 处理 orderNumber 或 updateOrderUrl 无效的情况
+			PrestaShopLogger::addLog('ERROR: Invalid orderNumber or updateOrderUrl - OrderNumber: ' . $orderNumber . ' URL: ' . $updateOrderUrl, 3);
 			// $this->errors[] = $this->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
 			// $translator = $this->module->getTranslator();
 			$errorMsg = Translate::getModuleTranslation($this->module, 'Invalid order number or URL.', 'notifyorder');
