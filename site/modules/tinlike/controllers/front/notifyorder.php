@@ -243,7 +243,17 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			PrestaShopLogger::addLog('=== ABOUT TO REDIRECT === RequestID: ' . $requestId, 1);
 			
 			// ob_end_clean(); // 清除可能的输出缓冲，确保 header() 可以工作
-			Tools::redirect($updateOrderUrl);
+			$ch = curl_init();
+			curl_setopt($ch, CURLOPT_URL, $updateOrderUrl);
+			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+			curl_setopt($ch, CURLOPT_TIMEOUT, 10); // 10秒超时
+			$response = curl_exec($ch);
+			if (curl_errno($ch)) {
+				PrestaShopLogger::addLog('notifyorder.php curl 请求失败: ' . curl_error($ch), 3);
+			} else {
+				PrestaShopLogger::addLog('notifyorder.php curl 请求结果: ' . $response, 1);
+			}
+			curl_close($ch);
 
 			// 如果代码执行到这里，说明redirect没有成功
 			PrestaShopLogger::addLog('WARNING: Code executed after Tools::redirect() - RequestID: ' . $requestId, 3);
