@@ -42,7 +42,7 @@
         var baseUrl = '{$shopUrl}';
 
         // 定时检查订单状态
-        setInterval(function() {
+        var intervalId = setInterval(function() {
             if(!isRequestPending) {
                 isRequestPending = true;
                 $.ajax({
@@ -53,6 +53,8 @@
                         if (response.status === 'paid') {
                             // 跳转到指定页面
                             window.location.href = baseUrl + 'path/to/success_page';
+                            // 停止定时器
+                            clearInterval(intervalId);
                         }
                         isRequestPending = false;
                     },
