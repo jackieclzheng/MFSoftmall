@@ -51,6 +51,9 @@
                     data: { orderNumber: orderNumber },
                     success: function(response) {
                         if (response.status === 'paid') {
+                            console.log('order paid');
+                            isRequestPending = true;
+
                             // 跳转到指定页面
                             window.location.href = baseUrl + 'path/to/success_page';
                             // 停止定时器
