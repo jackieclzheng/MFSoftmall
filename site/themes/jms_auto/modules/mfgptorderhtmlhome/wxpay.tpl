@@ -50,14 +50,11 @@
                     method: 'POST',
                     data: { orderNumber: orderNumber },
                     success: function(response) {
-                        if (response.status === 'paid') {
+                        if (response.status === 'success' && response.orderStatus === 'payment') {
                             console.log('order paid');
-                            isRequestPending = true;
-
-                            // 跳转到指定页面
-                            window.location.href = baseUrl + 'path/to/success_page';
-                            // 停止定时器
                             clearInterval(intervalId);
+                            window.location.href = baseUrl + 'path/to/success_page';
+                            return;
                         }
                         isRequestPending = false;
                     },
