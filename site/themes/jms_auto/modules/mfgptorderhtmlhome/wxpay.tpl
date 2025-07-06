@@ -50,6 +50,16 @@
                     method: 'POST',
                     data: { orderNumber: orderNumber },
                     success: function(response) {
+                        // 如果是字符串，先转成对象
+                        if (typeof response === 'string') {
+                            try {
+                                response = JSON.parse(response);
+                            } catch (e) {
+                                console.error('JSON parse error:', e, response);
+                                isRequestPending = false;
+                                return;
+                            }
+                        }
                         if (response.status === 'success' && response.orderStatus === 'payment') {
                             console.log('order paid');
                             clearInterval(intervalId);
