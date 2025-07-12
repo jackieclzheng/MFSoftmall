@@ -39,63 +39,89 @@
             });
         }
 
-        var isRequestPending = false;
-        var orderNumber = '你的订单号'; // 这里要替换成实际订单号
+        var baseUrl = '{$shopUrl}'; // 确保有定义
+        var orderNumber = '{$orderNumber}'; // 确保有定义
 
-        // 定时检查订单状态 - 最终修复版本
-        var intervalId = setInterval(function() {
-            if(!isRequestPending) {
-                isRequestPending = true;
+        (function() {
+            var uniqueKey = 'orderChecker_' + orderNumber + '_' + Date.now();
+            if (window[uniqueKey]) {
+                console.log('Order checker already running for this order');
+                return;
+            }
+            var checkerState = {
+                isDestroyed: false,
+                isRequestPending: false,
+                intervalId: null,
+                hasFoundPayment: false
+            };
+            window[uniqueKey] = checkerState;
+            function destroyChecker() {
+                if (checkerState.isDestroyed) return;
+                console.log('Destroying order checker:', uniqueKey);
+                checkerState.isDestroyed = true;
+                if (checkerState.intervalId) {
+                    clearInterval(checkerState.intervalId);
+                    checkerState.intervalId = null;
+                }
+                delete window[uniqueKey];
+            }
+            function checkOrderStatus() {
+                if (checkerState.isDestroyed || checkerState.hasFoundPayment) {
+                    destroyChecker();
+                    return;
+                }
+                if (checkerState.isRequestPending) {
+                    return;
+                }
+                checkerState.isRequestPending = true;
                 $.ajax({
                     url: baseUrl + 'module/tinlike/checkOrderStatus',
                     method: 'POST',
                     data: { orderNumber: orderNumber },
                     success: function(response) {
-                        // 如果是字符串，先转成对象
+                        if (checkerState.isDestroyed || checkerState.hasFoundPayment) {
+                            return;
+                        }
                         if (typeof response === 'string') {
                             try {
                                 response = JSON.parse(response);
                             } catch (e) {
                                 console.error('JSON parse error:', e, response);
-                                isRequestPending = false;
+                                checkerState.isRequestPending = false;
                                 return;
                             }
                         }
-                        
                         if (response.status === 'success' && response.orderStatus === 'payment') {
-                            console.log('order paid');
-                            
-                            // 立即设置标志位，防止后续请求
-                            isRequestPending = true;
-                            
-                            // 立即清理定时器
-                            clearInterval(intervalId);
-                            
-                            // 延迟跳转，确保定时器完全清理
-                            setTimeout(function() {
-                                window.location.href = baseUrl + 'path/to/success_page';
-                            }, 100);
-                            
+                            console.log('order paid - destroying checker');
+                            checkerState.hasFoundPayment = true;
+                            destroyChecker();
+                            window.location.replace(baseUrl + 'path/to/success_page');
                             return;
                         }
-                        
-                        isRequestPending = false;
+                        checkerState.isRequestPending = false;
                     },
                     error: function(xhr, status, error) {
+                        if (checkerState.isDestroyed) return;
                         console.error("Order status check failed: " + error);
-                        isRequestPending = false;
+                        checkerState.isRequestPending = false;
                     }
                 });
             }
-        }, 5000); // 每5秒检查一次订单状态
-
-        // 页面离开时清理定时器
-        $(window).on('beforeunload', function() {
-            if (typeof intervalId !== 'undefined') {
-                clearInterval(intervalId);
-            }
-        });
+            checkerState.intervalId = setInterval(checkOrderStatus, 5000);
+            $(window).on('beforeunload.orderChecker', function() {
+                destroyChecker();
+            });
+            $(document).on('visibilitychange.orderChecker', function() {
+                if (document.hidden) {
+                    destroyChecker();
+                }
+            });
+            window.destroyOrderChecker = destroyChecker;
+            console.log('Order checker initialized:', uniqueKey);
+        })();
     });
 </script>
+
+{* <script src="https://cdn.bootcdn.net/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
 
 {* <script src="https://cdn.bootcdn.net/ajax/libs/jQuery-viewport-checker/1.8.8/jquery.viewportchecker.min.js"></script> *}
