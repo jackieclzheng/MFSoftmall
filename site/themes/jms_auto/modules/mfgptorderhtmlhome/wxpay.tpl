@@ -124,6 +124,17 @@
 
 <script>
     $(document).ready(function() {
+        // 全局状态管理 - 在脚本最开始就设置
+        if (!window.orderSystemState) {
+            window.orderSystemState = {
+                isPaymentComplete: false,
+                isRedirecting: false,
+                checkerInstances: new Set(),
+                allIntervals: new Set(),
+                allRequests: new Set()
+            };
+        }
+
         // 检查 jQuery 版本
         console.log("jQuery version: " + jQuery.fn.jquery);
 
@@ -140,177 +151,176 @@
 
         var baseUrl = '{$shopUrl}'; // 确保有定义
         var orderNumber = '{$orderNumber}'; // 确保有定义
+        var successPageUrl = '{$successPageUrl}'; // 建议在模板中定义
+
+        // 全局清理函数
+        function globalCleanup() {
+            console.log('=== GLOBAL CLEANUP TRIGGERED ===');
+            window.orderSystemState.isPaymentComplete = true;
+            window.orderSystemState.allIntervals.forEach(function(intervalId) {
+                clearInterval(intervalId);
+            });
+            window.orderSystemState.allIntervals.clear();
+            window.orderSystemState.allRequests.forEach(function(request) {
+                if (request && request.abort) {
+                    request.abort();
+                }
+            });
+            window.orderSystemState.allRequests.clear();
+            window.orderSystemState.checkerInstances.forEach(function(instance) {
+                if (instance && instance.destroy) {
+                    instance.destroy();
+                }
+            });
+            window.orderSystemState.checkerInstances.clear();
+            $(window).off('.orderSystem');
+            $(document).off('.orderSystem');
+            console.log('=== GLOBAL CLEANUP COMPLETED ===');
+        }
+
+        // 如果已经完成支付，直接返回
+        if (window.orderSystemState.isPaymentComplete) {
+            console.log('Payment already completed, skipping checker initialization');
+            return;
+        }
 
         (function() {
             var uniqueKey = 'orderChecker_' + orderNumber + '_' + Date.now();
-            
-            // 检查是否已经在跳转中或已完成支付
-            if (window[uniqueKey] || window.isOrderPaid || window.isRedirecting) {
-                console.log('Order checker already running or order already paid');
-                return;
-            }
-            
-            var checkerState = {
+            var checkerInstance = {
+                id: uniqueKey,
                 isDestroyed: false,
                 isRequestPending: false,
                 intervalId: null,
-                hasFoundPayment: false,
-                isRedirecting: false
-            };
-            
-            window[uniqueKey] = checkerState;
-            
-            function destroyChecker() {
-                if (checkerState.isDestroyed) return;
-                console.log('Destroying order checker:', uniqueKey);
-                checkerState.isDestroyed = true;
-                
-                // 清理定时器
-                if (checkerState.intervalId) {
-                    clearInterval(checkerState.intervalId);
-                    checkerState.intervalId = null;
-                }
-                
-                // 清理事件监听器
-                $(window).off('beforeunload.orderChecker');
-                $(document).off('visibilitychange.orderChecker');
-                
-                // 清理全局变量
-                delete window[uniqueKey];
-                
-                // 中止所有待处理的 AJAX 请求
-                if (checkerState.currentRequest) {
-                    checkerState.currentRequest.abort();
-                }
-            }
-            
-            function redirectToSuccess() {
-                if (checkerState.isRedirecting) return;
-                
-                console.log('Redirecting to success page...');
-                checkerState.isRedirecting = true;
-                window.isRedirecting = true;
-                window.isOrderPaid = true;
-                
-                // 立即销毁检查器
-                destroyChecker();
-                
-                // 延迟跳转，确保当前请求完成
-                setTimeout(function() {
-                    window.location.replace(baseUrl + 'path/to/success_page');
-                }, 100);
-            }
-            
-            function checkOrderStatus() {
-                // 多重检查确保不会重复执行
-                if (checkerState.isDestroyed || 
-                    checkerState.hasFoundPayment || 
-                    checkerState.isRedirecting || 
-                    window.isOrderPaid || 
-                    window.isRedirecting) {
-                    destroyChecker();
-                    return;
-                }
-                
-                if (checkerState.isRequestPending) {
-                    console.log('Previous request still pending, skipping...');
-                    return;
-                }
-                
-                checkerState.isRequestPending = true;
-                
-                // 保存当前请求的引用，以便需要时可以中止
-                checkerState.currentRequest = $.ajax({
-                    url: baseUrl + 'module/tinlike/checkOrderStatus',
-                    method: 'POST',
-                    data: { orderNumber: orderNumber },
-                    timeout: 10000, // 10秒超时
-                    success: function(response) {
-                        // 再次检查状态
-                        if (checkerState.isDestroyed || 
-                            checkerState.hasFoundPayment || 
-                            checkerState.isRedirecting || 
-                            window.isOrderPaid) {
-                            return;
+                currentRequest: null,
+                destroy: function() {
+                    if (this.isDestroyed) return;
+                    console.log('Destroying checker instance:', this.id);
+                    this.isDestroyed = true;
+                    if (this.intervalId) {
+                        clearInterval(this.intervalId);
+                        window.orderSystemState.allIntervals.delete(this.intervalId);
+                        this.intervalId = null;
+                    }
+                    if (this.currentRequest) {
+                        this.currentRequest.abort();
+                        window.orderSystemState.allRequests.delete(this.currentRequest);
+                        this.currentRequest = null;
+                    }
+                    window.orderSystemState.checkerInstances.delete(this);
+                    if (window[this.id]) {
+                        delete window[this.id];
+                    }
+                },
+                redirectToSuccess: function() {
+                    if (window.orderSystemState.isRedirecting || window.orderSystemState.isPaymentComplete) {
+                        console.log('Redirect already in progress or payment already completed');
+                        return;
+                    }
+                    console.log('=== PAYMENT DETECTED - INITIATING REDIRECT ===');
+                    window.orderSystemState.isRedirecting = true;
+                    window.orderSystemState.isPaymentComplete = true;
+                    globalCleanup();
+                    setTimeout(function() {
+                        try {
+                            window.location.href = baseUrl + successPageUrl;
+                        } catch (e) {
+                            console.error('Redirect failed:', e);
+                            window.location.replace(baseUrl + successPageUrl);
                         }
-                        
-                        if (typeof response === 'string') {
-                            try {
-                                response = JSON.parse(response);
-                            } catch (e) {
-                                console.error('JSON parse error:', e, response);
-                                checkerState.isRequestPending = false;
+                    }, 50);
+                },
+                checkOrderStatus: function() {
+                    var self = this;
+                    if (self.isDestroyed || 
+                        window.orderSystemState.isPaymentComplete || 
+                        window.orderSystemState.isRedirecting) {
+                        console.log('Checker stopped - payment complete or redirecting');
+                        self.destroy();
+                        return;
+                    }
+                    if (self.isRequestPending) {
+                        console.log('Previous request still pending, skipping check');
+                        return;
+                    }
+                    console.log('Checking order status...');
+                    self.isRequestPending = true;
+                    self.currentRequest = $.ajax({
+                        url: baseUrl + 'module/tinlike/checkOrderStatus',
+                        method: 'POST',
+                        data: { orderNumber: orderNumber },
+                        timeout: 8000,
+                        beforeSend: function(xhr) {
+                            if (window.orderSystemState.isPaymentComplete) {
+                                xhr.abort();
+                                return false;
+                            }
+                        },
+                        success: function(response) {
+                            if (self.isDestroyed || 
+                                window.orderSystemState.isPaymentComplete || 
+                                window.orderSystemState.isRedirecting) {
+                                console.log('State changed during request, ignoring response');
                                 return;
                             }
+                            if (typeof response === 'string') {
+                                try {
+                                    response = JSON.parse(response);
+                                } catch (e) {
+                                    console.error('JSON parse error:', e);
+                                    self.isRequestPending = false;
+                                    return;
+                                }
+                            }
+                            console.log('Order status response:', response);
+                            if (response.status === 'success' && response.orderStatus === 'payment') {
+                                console.log('=== PAYMENT CONFIRMED ===');
+                                self.redirectToSuccess();
+                                return;
+                            }
+                            self.isRequestPending = false;
+                        },
+                        error: function(xhr, status, error) {
+                            if (self.isDestroyed || status === 'abort') {
+                                console.log('Request aborted or checker destroyed');
+                                return;
+                            }
+                            console.error('Order status check failed:', error);
+                            self.isRequestPending = false;
+                        },
+                        complete: function() {
+                            if (self.currentRequest) {
+                                window.orderSystemState.allRequests.delete(self.currentRequest);
+                                self.currentRequest = null;
+                            }
                         }
-                        
-                        if (response.status === 'success' && response.orderStatus === 'payment') {
-                            console.log('Payment detected - stopping all checks');
-                            checkerState.hasFoundPayment = true;
-                            redirectToSuccess();
-                            return;
-                        }
-                        
-                        checkerState.isRequestPending = false;
-                    },
-                    error: function(xhr, status, error) {
-                        if (checkerState.isDestroyed) return;
-                        
-                        // 如果是手动中止的请求，不记录错误
-                        if (status === 'abort') {
-                            console.log('Request aborted');
-                            return;
-                        }
-                        
-                        console.error("Order status check failed: " + error);
-                        checkerState.isRequestPending = false;
-                    },
-                    complete: function() {
-                        checkerState.currentRequest = null;
-                    }
-                });
-            }
-            
-            // 页面可见性变化时的处理
-            $(document).on('visibilitychange.orderChecker', function() {
-                if (document.hidden) {
-                    console.log('Page hidden, destroying checker');
-                    destroyChecker();
-                } else {
-                    // 页面重新可见时，检查是否需要重新开始轮询
-                    console.log('Page visible again');
-                    if (!checkerState.isDestroyed && !checkerState.hasFoundPayment && !window.isOrderPaid) {
-                        checkOrderStatus();
+                    });
+                    if (self.currentRequest) {
+                        window.orderSystemState.allRequests.add(self.currentRequest);
                     }
                 }
+            };
+            window.orderSystemState.checkerInstances.add(checkerInstance);
+            window[uniqueKey] = checkerInstance;
+            checkerInstance.intervalId = setInterval(function() {
+                checkerInstance.checkOrderStatus();
+            }, 5000);
+            window.orderSystemState.allIntervals.add(checkerInstance.intervalId);
+            $(window).on('beforeunload.orderSystem', function() {
+                console.log('Page unloading, cleaning up...');
+                globalCleanup();
             });
-            
-            // 页面卸载时的清理
-            $(window).on('beforeunload.orderChecker', function() {
-                destroyChecker();
+            $(document).on('visibilitychange.orderSystem', function() {
+                if (document.hidden) {
+                    console.log('Page hidden, cleaning up...');
+                    globalCleanup();
+                }
             });
-            
-            // 检查 URL 变化（如果支持 pushState）
-            if (window.history && window.history.pushState) {
-                var originalPushState = history.pushState;
-                history.pushState = function() {
-                    originalPushState.apply(history, arguments);
-                    if (window.location.pathname.includes('order-history')) {
-                        console.log('Navigated to order history, destroying checker');
-                        destroyChecker();
-                    }
-                };
-            }
-            
-            // 启动轮询
-            checkerState.intervalId = setInterval(checkOrderStatus, 5000);
-            
-            // 立即执行一次检查
-            checkOrderStatus();
-            
-            // 提供手动销毁的全局方法
-            window.destroyOrderChecker = destroyChecker;
-            
+            $(window).on('popstate.orderSystem', function() {
+                console.log('Navigation detected, cleaning up...');
+                globalCleanup();
+            });
+            checkerInstance.checkOrderStatus();
+            window.destroyOrderChecker = globalCleanup;
             console.log('Order checker initialized:', uniqueKey);
         })();
     });
