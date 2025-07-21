@@ -61,8 +61,7 @@
         console.log("orderNumber");
         console.log(orderNumber);
 
-        // 定时检查订单状态
-        setInterval(function() {
+        var timerId = setInterval(function() {
             if(!isRequestPending) {
                 isRequestPending = true;
                 $.ajax({
@@ -90,6 +89,8 @@
                         // if (parsedResponse.status === 'success' && parsedResponse.orderStatus !== 'success') {
                         if (parsedResponse.status === 'success' && parsedResponse.orderStatus !== 'preparation') {
                             console.log("ajax success after if");
+                            // 跳转前清除定时器
+                            clearInterval(timerId);
                             // 异步通知
                             $.ajax({
                                 // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
