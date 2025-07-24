@@ -885,6 +885,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 
 			try {
 				// 在发送邮件之前添加以下代码来设置模板变量
+				$cart = $this->context->cart;
+				$summary = $cart->getSummaryDetails();
 				$templateVars = array(
 					'{firstname}' => $this->context->customer->firstname,
 					'{lastname}' => $this->context->customer->lastname,
@@ -895,13 +897,15 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 					'{shop_name}' => Configuration::get('PS_SHOP_NAME'),
 					'{date}' => Tools::displayDate(date('Y-m-d H:i:s')), // 当前日期
 					'{id_order}' => $order->id,
-					'{email}' => $emailAddress
+					'{email}' => $emailAddress,
+					'{product}' => json_encode($summary['products'], JSON_UNESCAPED_UNICODE), // 商品信息
+					'{discount}' => json_encode($summary['discounts'], JSON_UNESCAPED_UNICODE) // 折扣信息
 				);
 				
 				$mailResult = Mail::Send(
 					(int)$this->context->language->id,
 					'order_conf',
-					'订单确认',
+					'订单确认1',
 					$templateVars,
 					$emailAddress,
 					null,
