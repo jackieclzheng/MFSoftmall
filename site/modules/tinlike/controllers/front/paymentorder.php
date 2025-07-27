@@ -905,7 +905,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				$mailResult = Mail::Send(
 					(int)$this->context->language->id,
 					'order_conf',
-					'订单确认1',
+					'订单确认',
 					$templateVars,
 					$emailAddress,
 					null,
