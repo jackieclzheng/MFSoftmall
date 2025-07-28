@@ -93,27 +93,13 @@ class OrderControllerCore extends ParentOrderController
 				Tools::displayPrice($minimal_purchase, $currency), Tools::displayPrice($this->context->cart->getOrderTotal(false, Cart::ONLY_PRODUCTS), $currency)
 			);
 		}
-		if (!$this->context->customer->isLogged(true) && in_array($this->step, array(1, 2, 3)))
-		{
-
-			$params = array();
-			if ($this->step)
-				$params['step'] = (int)$this->step;
-			if ($multi = (int)Tools::getValue('multi-shipping'))
-				$params['multi-shipping'] = $multi;
-			$back_url = $this->context->link->getPageLink('order', true, (int)$this->context->language->id, $params);
-
-			$params = array('back' => $back_url);
-			if ($multi)
-				$params['multi-shipping'] = $multi;
-			if ($guest = (int)Configuration::get('PS_GUEST_CHECKOUT_ENABLED'))
-				$params['display_guest_checkout'] = $guest;
-
-			// var_dump("order controller5");
-			// die;
-
-			Tools::redirect($this->context->link->getPageLink('authentication', true, (int)$this->context->language->id, $params));
-		}
+		if (!$this->context->customer->isLogged(true) && in_array($this->step, array(1, 2, 3))) {
+    // 只要允许访客结账就不跳转
+    if (!(int)Configuration::get('PS_GUEST_CHECKOUT_ENABLED')) {
+        Tools::redirect($this->context->link->getPageLink('authentication', true, (int)$this->context->language->id, $params));
+    }
+    // 否则什么都不做，允许继续
+}
 
 		if (Tools::getValue('multi-shipping') == 1)
 			$this->context->smarty->assign('multi_shipping', true);
