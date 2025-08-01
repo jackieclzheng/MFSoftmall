@@ -94,11 +94,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			
 		$customer = new Customer($cart->id_customer);
 		
-		if (!Validate::isLoadedObject($customer)){
-			// die("customer not loaded");
-			// Tools::redirect('index.php?controller=order&step=1');
-			Tools::redirect('index.php?controller=authentication&back=my-account');
-		}
+		// if (!Validate::isLoadedObject($customer)){
+		// 	// die("customer not loaded");
+		// 	// Tools::redirect('index.php?controller=order&step=1');
+		// 	Tools::redirect('index.php?controller=authentication&back=my-account');
+		// }
 			// Tools::redirect('index.php?controller=order&step=1');	
 			
 		$currency = $this->context->currency;
