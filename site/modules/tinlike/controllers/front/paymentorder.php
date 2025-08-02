@@ -65,20 +65,36 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$formatPrice = round($price, 2);
 		$orderAmountFromUrl = $cart_quantity * $formatPrice;
 
-		var_dump("cart object");
+		$maxCartIdInOrders = $db->getValue('SELECT MAX(id_cart) FROM ' . _DB_PREFIX_ . 'orders');
+
+		// 如果找到了最大的购物车 ID，则设置新的购物车 ID 为最大值加 1
+		if ($maxCartIdInOrders) {
+			$newCartId = $maxCartIdInOrders + 1;
+		} else {
+			// 如果订单表中没有记录，则从 1 开始
+			$newCartId = 1;
+		}
+
+		// 创建新的购物车对象
+		$cart = new Cart();
+		$cart->id = $newCartId;
+
+		// var_dump("cart object");
 		// var_dump($cart);
 		// PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id, 1);
 		// PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id_cart, 1);
-		$cart = $this->context->cart;
+		// $cart = $this->context->cart;
 		// PrestaShopLogger::addLog('debug payment order cart: ' . $cart->id, 1);
 		var_dump("cart id");
 		var_dump($cart->id);
+		// $cart->id = 1; 
 		// die;
 		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active){
 			// die("cart id customer 0");
 			// Tools::redirect('index.php?controller=order&step=1');
 			Tools::redirect('index.php?controller=authentication&back=my-account');
 		}
+		// die;
 			// Tools::redirect('index.php?controller=order&step=1');
 
 		// Check that this payment option is still available in case the customer changed his address just before the end of the checkout process
