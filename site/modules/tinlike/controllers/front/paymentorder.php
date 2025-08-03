@@ -65,6 +65,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$formatPrice = round($price, 2);
 		$orderAmountFromUrl = $cart_quantity * $formatPrice;
 
+		$db = Db::getInstance();
 		$maxCartIdInOrders = $db->getValue('SELECT MAX(id_cart) FROM ' . _DB_PREFIX_ . 'orders');
 
 		// 如果找到了最大的购物车 ID，则设置新的购物车 ID 为最大值加 1
