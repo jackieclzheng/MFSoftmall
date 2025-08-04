@@ -90,24 +90,24 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		var_dump($cart->id);
 		// $cart->id = 1; 
 		// die;
-		if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active){
-			// die("cart id customer 0");
-			// Tools::redirect('index.php?controller=order&step=1');
-			Tools::redirect('index.php?controller=authentication&back=my-account');
-		}
+		// if ($cart->id_customer == 0 || $cart->id_address_delivery == 0 || $cart->id_address_invoice == 0 || !$this->module->active){
+		// 	// die("cart id customer 0");
+		// 	// Tools::redirect('index.php?controller=order&step=1');
+		// 	Tools::redirect('index.php?controller=authentication&back=my-account');
+		// }
 		// die;
 			// Tools::redirect('index.php?controller=order&step=1');
 
 		// Check that this payment option is still available in case the customer changed his address just before the end of the checkout process
-		$authorized = false;
-		foreach (Module::getPaymentModules() as $module)
-			if ($module['name'] == 'tinlike')
-			{
-				$authorized = true;
-				break;
-			}
-		if (!$authorized)
-			die($this->module->l('This payment method is not available.', 'validation'));
+		// $authorized = false;
+		// foreach (Module::getPaymentModules() as $module)
+		// 	if ($module['name'] == 'tinlike')
+		// 	{
+		// 		$authorized = true;
+		// 		break;
+		// 	}
+		// if (!$authorized)
+		// 	die($this->module->l('This payment method is not available.', 'validation'));
 			
 		$customer = new Customer($cart->id_customer);
 		
