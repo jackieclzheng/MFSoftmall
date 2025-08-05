@@ -109,7 +109,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// if (!$authorized)
 		// 	die($this->module->l('This payment method is not available.', 'validation'));
 			
-		$customer = new Customer($cart->id_customer);
+		// $customer = new Customer($cart->id_customer);
 		
 		// if (!Validate::isLoadedObject($customer)){
 		// 	// die("customer not loaded");
