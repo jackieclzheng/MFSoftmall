@@ -80,6 +80,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$cart = new Cart();
 		$cart->id = $newCartId;
 
+		if (!$this->context->customer->isLogged(true)) {
+			if  (!(int)Configuration::get('PS_GUEST_CHECKOUT_ENABLED'))
+				 Tools::redirect('index.php?controller=authentication&back=my-account');
+		}
+
 		// var_dump("cart object");
 		// var_dump($cart);
 		// PrestaShopLogger::addLog('debug payment order context cart: ' . $this->context->cart->id, 1);
