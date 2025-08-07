@@ -37,6 +37,21 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$id_product = Tools::getValue('productId');
 		$payment_method = Tools::getValue('paymentMethod');
 		$emailAddress = Tools::getValue('emailAddress');
+		// Guest 客户处理 - 基于邮箱
+		$id_customer = 0; // Guest 用户默认为 0
+		$guestEmail = $emailAddress;
+		$secure_key = $this->generateGuestSecureKey($guestEmail);
+	  
+		if (isset($this->context->cookie->id_customer) &&
+		$this->context->cookie->id_customer > 0) {
+			$id_customer = (int)$this->context->cookie->id_customer;
+			$secure_key = $this->context->customer->secure_key;
+		}
+	  
+		var_dump("id_customer (guest support)");
+		var_dump($id_customer);
+		var_dump("secure_key");
+		var_dump($secure_key);
 		var_dump("payment_method");
 		var_dump($payment_method);
 		var_dump("emailAddress before post");
@@ -436,11 +451,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// 	echo "No customer logged in";
 		// }
 
-		if (isset($this->context->cookie->id_customer)) {
-			$id_customer = (int)$this->context->cookie->id_customer;
-			// 现在您有了客户ID
-			// echo "Customer ID: " . $id_customer;
-		} 
+		// if (isset($this->context->cookie->id_customer)) {
+		// 	$id_customer = (int)$this->context->cookie->id_customer;
+		// 	// 现在您有了客户ID
+		// 	// echo "Customer ID: " . $id_customer;
+		// } 
 		// else {
 		// 	echo "No customer logged in";
 		// }
@@ -1171,6 +1186,11 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			return "API请求失败";
 		}
 	}
+
+	private function generateGuestSecureKey($email) {
+			return md5($email . date('Y-m-d H:i:s') .
+		Tools::getRemoteAddr() . mt_rand());
+  }
 
 
 	
