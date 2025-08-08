@@ -33,6 +33,21 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		
 		// Inside your postProcess method
 		// $orderAmountFromUrl = Tools::getValue('orderAmount');
+		
+		// 验证必要参数
+		if (empty($cart_quantity) || empty($id_product) ||
+		empty($payment_method)) {
+			PrestaShopLogger::addLog('Missing required parameters in 
+		payment order', 3);
+			Tools::redirect('index.php?controller=order&step=1');
+		}
+
+		// 验证邮箱格式（guest用户必需）
+		if (!$this->context->customer->isLogged(true) && (empty($emailAddress) || !Validate::isEmail($emailAddress))) {
+			PrestaShopLogger::addLog('Invalid or missing email for guest checkout', 3);
+			Tools::redirect('index.php?controller=order&step=1');
+		}
+		
 		$cart_quantity = Tools::getValue('quantity');
 		$id_product = Tools::getValue('productId');
 		$payment_method = Tools::getValue('paymentMethod');
@@ -95,9 +110,25 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		$cart = new Cart();
 		$cart->id = $newCartId;
 
+		// if (!$this->context->customer->isLogged(true)) {
+		// 	if  (!(int)Configuration::get('PS_GUEST_CHECKOUT_ENABLED'))
+		// 		 Tools::redirect('index.php?controller=authentication&back=my-account');
+		// }
+
+		// 检查用户登录状态和guest模式
 		if (!$this->context->customer->isLogged(true)) {
-			if  (!(int)Configuration::get('PS_GUEST_CHECKOUT_ENABLED'))
-				 Tools::redirect('index.php?controller=authentication&back=my-account');
+			// 如果guest结账功能被禁用，强制跳转到登录页面
+			if (!(int)Configuration::get('PS_GUEST_CHECKOUT_ENABLED')) {
+				Tools::redirect('index.php?controller=authentication&bac
+		k=my-account');
+			}
+			// 如果guest结账启用但没有提供email，跳转到登录页面  
+			if (empty($emailAddress) ||
+		!Validate::isEmail($emailAddress)) {
+				Tools::redirect('index.php?controller=authentication&bac
+		k=my-account');
+			}
+			// 有效的guest用户（有email），可以继续
 		}
 
 		// var_dump("cart object");
@@ -466,14 +497,32 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// die;
 
 		// $id_customer = 2; // 客户ID
-		$id_address_invoice = 1; // 发票地址ID
-		$id_address_delivery = 1; // 送货地址ID
-		$id_currency = 1; // 货币ID
+		// $id_address_invoice = 1; // 发票地址ID
+		// $id_address_delivery = 1; // 送货地址ID
+		// $id_currency = 1; // 货币ID
 		// $id_lang = $context->language->id ?: Configuration::get('PS_LANG_DEFAULT');
-		$id_lang = $this->context->language->id;
+		// $id_lang = $this->context->language->id;
 		// $id_lang = 1; // 语言ID
-		var_dump($id_lang);
+		// var_dump($id_lang);
 		// die;
+
+		// Guest用户地址处理
+		if ($id_customer == 0) {
+			// 为guest用户获取或创建默认地址
+			$id_address_invoice =
+		(int)Configuration::get('PS_GUEST_CHECKOUT_ADDRESS') ?: 1;
+			$id_address_delivery =
+		(int)Configuration::get('PS_GUEST_CHECKOUT_ADDRESS') ?: 1;
+		} else {
+			// 已登录用户使用其默认地址
+			$customer = new Customer($id_customer);
+			$id_address_invoice = $customer->id_address_invoice ?: 1;
+			$id_address_delivery = $customer->id_address_delivery ?: 1;
+		}
+		$id_currency = 1; // 货币ID
+		$id_lang = $this->context->language->id;
+
+
 
 		// var_dump("payment order context");
 
@@ -577,14 +626,24 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $order->total_products_wt = 120.00; // 含税产品总额
 		$order->total_products_wt = $amount_paid; // 含税产品总额
 		//补其它参数
-		$order->secure_key = ($secure_key ? pSQL($secure_key) : pSQL($this->context->customer->secure_key));
-		var_dump("order secure_key1");
-		var_dump($order->secure_key);
+		// $order->secure_key = ($secure_key ? pSQL($secure_key) : pSQL($this->context->customer->secure_key));
+		// var_dump("order secure_key1");
+		// var_dump($order->secure_key);
 		// $order->secure_key = "40ed06c6b64686145d6d9acc186dc1b7";
-		var_dump("order secure_key2");
-		var_dump($order->secure_key);
+		// var_dump("order secure_key2");
+		// var_dump($order->secure_key);
 		// die;
 		// $order->payment = $payment_method;
+
+		// 确保guest用户使用生成的secure_key
+		if ($id_customer == 0) {
+			// Guest用户始终使用生成的secure_key
+			$order->secure_key = pSQL($secure_key);
+		} else {
+			// 已登录用户使用其secure_key或生成的secure_key
+			$order->secure_key = ($secure_key ? pSQL($secure_key) :
+			pSQL($this->context->customer->secure_key));
+		}
 
 		$this->name = "tinlikepaymentorder";
 
@@ -925,8 +984,15 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 				$cart = $this->context->cart;
 				$summary = $cart->getSummaryDetails();
 				$templateVars = array(
-					'{firstname}' => $this->context->customer->firstname,
-					'{lastname}' => $this->context->customer->lastname,
+					// '{firstname}' => $this->context->customer->firstname,
+					// '{lastname}' => $this->context->customer->lastname,
+
+					// Guest用户姓名处理
+					'{firstname}' => ($id_customer == 0 ? 'Guest' :
+					$this->context->customer->firstname),
+					'{lastname}' => ($id_customer == 0 ? 'Customer' :
+					$this->context->customer->lastname),
+
 					'{order_name}' => $order->reference, // 订单编号
 					'{order_status}' => $order_status->name, // 订单状态
 					'{payment}' => $order->payment, // 支付方式
