@@ -37,8 +37,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// 验证必要参数
 		if (empty($cart_quantity) || empty($id_product) ||
 		empty($payment_method)) {
-			PrestaShopLogger::addLog('Missing required parameters in 
-		payment order', 3);
+			PrestaShopLogger::addLog('Missing required parameters in payment order', 3);
 			Tools::redirect('index.php?controller=order&step=1');
 		}
 
