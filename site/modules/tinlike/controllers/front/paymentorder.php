@@ -35,6 +35,23 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $orderAmountFromUrl = Tools::getValue('orderAmount');
 		
 		// 验证必要参数
+		// if (empty($cart_quantity) || empty($id_product) ||
+		// empty($payment_method)) {
+		// 	PrestaShopLogger::addLog('Missing required parameters in payment order', 3);
+		// 	Tools::redirect('index.php?controller=order&step=1');
+		// }
+
+		// // 验证邮箱格式（guest用户必需）
+		// if (!$this->context->customer->isLogged(true) && (empty($emailAddress) || !Validate::isEmail($emailAddress))) {
+		// 	PrestaShopLogger::addLog('Invalid or missing email for guest checkout', 3);
+		// 	Tools::redirect('index.php?controller=order&step=1');
+		// }
+		
+		$cart_quantity = Tools::getValue('quantity');
+		$id_product = Tools::getValue('productId');
+		$payment_method = Tools::getValue('paymentMethod');
+		$emailAddress = Tools::getValue('emailAddress');
+
 		if (empty($cart_quantity) || empty($id_product) ||
 		empty($payment_method)) {
 			PrestaShopLogger::addLog('Missing required parameters in payment order', 3);
@@ -46,11 +63,6 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			PrestaShopLogger::addLog('Invalid or missing email for guest checkout', 3);
 			Tools::redirect('index.php?controller=order&step=1');
 		}
-		
-		$cart_quantity = Tools::getValue('quantity');
-		$id_product = Tools::getValue('productId');
-		$payment_method = Tools::getValue('paymentMethod');
-		$emailAddress = Tools::getValue('emailAddress');
 		// Guest 客户处理 - 基于邮箱
 		$id_customer = 0; // Guest 用户默认为 0
 		$guestEmail = $emailAddress;
