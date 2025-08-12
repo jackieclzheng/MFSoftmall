@@ -228,7 +228,9 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 		// $orderNumber = $this->validateOrder($cart->id, $status, $total, $this->module->displayName, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product);
 
-		$orderNumber = $this->validateOrder($cart->id, $status, $total,  $payment_method, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product, $emailAddress);
+		// $orderNumber = $this->validateOrder($cart->id, $status, $total,  $payment_method, NULL, array(), (int)$currency->id, false, $customer->secure_key, NULL, $cart_quantity, $id_product, $emailAddress);
+		$orderNumber = $this->validateOrder($cart->id, $status, $total,  $payment_method, NULL, array(), (int)$currency->id, false, $secure_key, NULL, $cart_quantity, $id_product, $emailAddress);
+		
 		var_dump("order reference");
 		var_dump($orderNumber);
 		// die;
