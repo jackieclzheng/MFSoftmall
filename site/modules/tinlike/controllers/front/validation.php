@@ -29,9 +29,9 @@ class TinlikeValidationModuleFrontController extends ModuleFrontController
 		$context = Context::getContext();
 		$link = $context->link;
 
-		if (!$this->context->customer->isLogged()) {
-			Tools::redirect('index.php?controller=authentication&back=' . urlencode($this->context->link->getModuleLink($this->module->name, $this->controller_name)));
-		}
+		// if (!$this->context->customer->isLogged()) {
+		// 	Tools::redirect('index.php?controller=authentication&back=' . urlencode($this->context->link->getModuleLink($this->module->name, $this->controller_name)));
+		// }
 		
 		$quantity = Tools::getValue('quantity', 1);
 		// $productPrice = Tools::getValue('productPrice', 0.0);
