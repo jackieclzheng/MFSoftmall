@@ -80,9 +80,10 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				if (isset($attachData['orderNumber']) && isset($attachData['userId'])) {
 					$orderNumber = $attachData['orderNumber'];
 					$userId = $attachData['userId'];  // 提取 userId
-					PrestaShopLogger::addLog('debug wxpay notify attach data order number user id: ' . $orderNumber. $userId, 1);
+					$emailAddress = isset($attachData['emailAddress']) ? $attachData['emailAddress'] : null; // 提取 emailAddress
+					PrestaShopLogger::addLog('debug wxpay notify attach data order number user id email: ' . $orderNumber . ' ' . $userId . ' ' . $emailAddress, 1);
 				} else {
-					PrestaShopLogger::addLog('debug wxpay notify attach data no order number: ' . $attachData, 1);
+					PrestaShopLogger::addLog('debug wxpay notify attach data no order number: ' . print_r($attachData, true), 1);
 					$orderNumber = null;
 				}
 				
@@ -200,81 +201,13 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// } else {
 		// 	$orderNumber = null;
 		// }
-		PrestaShopLogger::addLog('debug wxpay notify update url before order number: ' . $orderNumber, 1);
-		// $updateOrderUrl = $link->getModuleLink($moduleName, "updateorderstatus", array('orderNumber' => $orderNumber));
-		$updateOrderUrl = $link->getModuleLink($moduleName, 'updateorderstatus', array('orderNumber' => $orderNumber, 'userId' => $userId));
-		PrestaShopLogger::addLog('debug wxpay notify update url after url: ' . $updateOrderUrl, 1);
+		PrestaShopLogger::addLog('debug wxpay notify before update order status: ' . $orderNumber, 1);
 		
-		// Tools::redirect($updateOrderUrl);
-
-		// if ($payment_method == "wxpay"){
-		// 	Tools::redirect($updateOrderUrl);
-		// }
-
-		// 确保 orderNumber 和 updateOrderUrl 都有效
-		if (!empty($orderNumber) && !empty($updateOrderUrl)) {
-			PrestaShopLogger::addLog('debug wxpay notify update url if ' . $updateOrderUrl, 1);
-			
-			// 添加并发请求调试信息
-			$requestId = uniqid('notify_', true);
-			$currentTime = microtime(true);
-			PrestaShopLogger::addLog('=== CONCURRENT DEBUG START === RequestID: ' . $requestId . ' Time: ' . date('Y-m-d H:i:s', $currentTime), 1);
-			PrestaShopLogger::addLog('OrderNumber: ' . $orderNumber . ' UserID: ' . $userId, 1);
-			
-			// 检查服务器状态
-			$loadAvg = sys_getloadavg();
-			PrestaShopLogger::addLog('Server load: ' . implode(', ', $loadAvg), 1);
-			
-			// 检查内存使用
-			$memUsage = memory_get_usage(true);
-			$memPeak = memory_get_peak_usage(true);
-			PrestaShopLogger::addLog('Memory: ' . round($memUsage/1024/1024,2) . 'MB, Peak: ' . round($memPeak/1024/1024,2) . 'MB', 1);
-			
-			// 检查PHP进程ID
-			if (function_exists('posix_getpid')) {
-				$pid = posix_getpid();
-				PrestaShopLogger::addLog('PHP Process ID: ' . $pid, 1);
-			}
-			
-			// 记录请求头信息
-			$headers = getallheaders();
-			PrestaShopLogger::addLog('Request headers: ' . json_encode($headers), 1);
-			
-			PrestaShopLogger::addLog('=== ABOUT TO REDIRECT === RequestID: ' . $requestId, 1);
-			
-			// ob_end_clean(); // 清除可能的输出缓冲，确保 header() 可以工作
-			$ch = curl_init();
-			curl_setopt($ch, CURLOPT_URL, $updateOrderUrl);
-			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-			curl_setopt($ch, CURLOPT_TIMEOUT, 10); // 10秒超时
-			$response = curl_exec($ch);
-			if (curl_errno($ch)) {
-				PrestaShopLogger::addLog('notifyorder.php curl 请求失败: ' . curl_error($ch), 3);
-			} else {
-				PrestaShopLogger::addLog('notifyorder.php curl 请求结果: ' . $response, 1);
-			}
-			curl_close($ch);
-
-			// 如果代码执行到这里，说明redirect没有成功
-			PrestaShopLogger::addLog('WARNING: Code executed after Tools::redirect() - RequestID: ' . $requestId, 3);
-			
-			// while (ob_get_level()) {
-			// 	ob_end_clean();
-			// }
-			// PrestaShopLogger::addLog('Current system date and time notify before head updateurl' . $updateOrderUrl, 1);
-			// header('Location: ' . $updateOrderUrl);
-			// exit;
+		// 直接在这里更新订单状态
+		if (!empty($orderNumber)) {
+			$this->updateOrderStatus($orderNumber, $userId, $emailAddress);
 		} else {
-			// 处理 orderNumber 或 updateOrderUrl 无效的情况
-			PrestaShopLogger::addLog('ERROR: Invalid orderNumber or updateOrderUrl - OrderNumber: ' . $orderNumber . ' URL: ' . $updateOrderUrl, 3);
-			// $this->errors[] = $this->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
-			// $translator = $this->module->getTranslator();
-			$errorMsg = Translate::getModuleTranslation($this->module, 'Invalid order number or URL.', 'notifyorder');
-			$this->errors[] = $errorMsg;
-			// $this->errors[] = $translator->trans('Invalid order number or URL.', [], 'Modules.YourModule.Shop');
-
-			// 可以选择跳转到错误页面或显示错误信息
-			// Tools::redirect('index.php?controller=error');
+			PrestaShopLogger::addLog('ERROR: orderNumber is empty', 3);
 		}
 
 		
@@ -297,6 +230,105 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		);
 	}
 
+	/**
+	 * 直接更新订单状态
+	 */
+	private function updateOrderStatus($orderNumber, $userId, $emailAddress = null)
+	{
+		PrestaShopLogger::addLog('Starting updateOrderStatus for order: ' . $orderNumber . ', userId: ' . $userId . ', email: ' . $emailAddress, 1);
 
+		// 初始化数据库实例
+		$db = Db::getInstance();
+		
+		// 查询订单信息，支持guest订单通过emailAddress查询
+		if ($userId == 0 && !empty($emailAddress)) {
+			// Guest订单：通过emailAddress查询
+			$sql = 'SELECT o.id_order, osl.template 
+			FROM ' . _DB_PREFIX_ . 'orders o
+			LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
+			ON o.current_state = osl.id_order_state
+			LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od 
+			ON o.id_order = od.id_order
+			WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
+			AND o.id_customer = 0 
+			AND od.customer_email = \'' . pSQL($emailAddress) . '\'
+			AND osl.id_lang = ' . (int)$this->context->language->id . '
+			LIMIT 1';
+		} else {
+			// 注册用户订单：通过id_customer查询
+			$sql = 'SELECT o.id_order, osl.template 
+			FROM ' . _DB_PREFIX_ . 'orders o
+			LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
+			ON o.current_state = osl.id_order_state
+			WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
+			AND o.id_customer = ' . (int)$userId . ' 
+			AND osl.id_lang = ' . (int)$this->context->language->id;
+		}
+
+		PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
+
+		$order = $db->getRow($sql);
+	
+		if (!$order) {
+			// 如果未找到订单
+			PrestaShopLogger::addLog('Order not found for orderNumber: ' . $orderNumber, 3);
+			return false;
+		}
+	
+		// 获取订单状态模板
+		$orderStateTemplate = $order['template'];
+		PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate, 1);
+	
+		// 检查订单是否为处理中状态，如果是则更新为支付成功
+		if ($orderStateTemplate == 'preparation') {
+			try {
+				// 更新订单状态为支付成功
+				$history = new OrderHistory();
+				$history->id_order = (int)$order['id_order'];
+				$history->changeIdOrderState(Configuration::get('PS_OS_PAYMENT'), (int)$order['id_order']);
+
+				// 发送支付成功邮件
+				$history->addWithemail(true);
+				
+				PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber, 1);
+				
+				// 返回成功状态（如果需要给微信返回响应）
+				echo json_encode([
+					'status' => 'success',
+					'message' => 'Order status updated successfully'
+				]);
+				
+				return true;
+				
+			} catch (Exception $e) {
+				PrestaShopLogger::addLog(
+					'Failed to update order status: ' . $e->getMessage(),
+					3,
+					null,
+					'Order',
+					(int)$order['id_order']
+				);
+				
+				// 返回失败状态
+				echo json_encode([
+					'status' => 'error', 
+					'message' => 'Failed to update order status'
+				]);
+				
+				return false;
+			}
+		} else {
+			// 订单已经是其他状态，记录日志
+			PrestaShopLogger::addLog('Order ' . $orderNumber . ' is already in state: ' . $orderStateTemplate, 1);
+			
+			// 返回当前状态
+			echo json_encode([
+				'status' => 'already_processed',
+				'orderStatus' => $orderStateTemplate
+			]);
+			
+			return true;
+		}
+	}
 
 }
