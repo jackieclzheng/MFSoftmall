@@ -157,6 +157,7 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 		// $productPrice = Tools::getValue('productPrice', 0.0);
 		$productId = Tools::getValue('productId');
         $orderNumber = Tools::getValue('orderNumber');
+        $emailAddress = Tools::getValue('emailAddress'); // 获取emailAddress参数
         
 		// $orderAmount = Tools::getValue('order_amount');
 		// $orderAmount = Tools::getValue('orderAmount');
@@ -329,7 +330,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                 'quantity' => $quantity,
                 'customField' => 'customValue',
                 'orderNumber' => $orderNumber,
-                'userId' => $userId
+                'userId' => $userId,
+                'emailAddress' => $emailAddress
             ]),
         ];
         PrestaShopLogger::addLog('debug wxpay request data: ' . json_encode($requestData), 1);
