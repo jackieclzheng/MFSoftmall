@@ -72,10 +72,10 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 					return;
 				}
 
-				PrestaShopLogger::addLog('debug wxpay notify decryptedArray: ' . $decryptedArray, 1);
+				PrestaShopLogger::addLog('debug wxpay notify decryptedArray: ' . print_r($decryptedArray, true), 1);
 				// 解析 attach 字段
 				$attachData = json_decode($decryptedArray['attach'], true);
-				PrestaShopLogger::addLog('debug wxpay notify attach data: ' . $attachData, 1);
+				PrestaShopLogger::addLog('debug wxpay notify attach data: ' . print_r($attachData, true), 1);
 				
 				if (isset($attachData['orderNumber']) && isset($attachData['userId'])) {
 					$orderNumber = $attachData['orderNumber'];
@@ -262,7 +262,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			ON o.current_state = osl.id_order_state
 			WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
 			AND o.id_customer = ' . (int)$userId . ' 
-			AND osl.id_lang = ' . (int)$this->context->language->id;
+			AND osl.id_lang = ' . (int)$this->context->language->id . '
+			LIMIT 1';
 		}
 
 		PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
@@ -282,13 +283,35 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// 检查订单是否为处理中状态，如果是则更新为支付成功
 		if ($orderStateTemplate == 'preparation') {
 			try {
-				// 更新订单状态为支付成功
+				// 获取支付成功状态ID
+				$paymentStateId = Configuration::get('PS_OS_PAYMENT');
+				PrestaShopLogger::addLog('Payment state ID: ' . $paymentStateId, 1);
+				
+				// 加载Order对象
+				$orderObj = new Order((int)$order['id_order']);
+				if (!Validate::isLoadedObject($orderObj)) {
+					throw new Exception('Cannot load order object');
+				}
+				
+				// 设置当前状态为支付成功
+				$orderObj->setCurrentState($paymentStateId);
+				
+				// 创建OrderHistory记录
 				$history = new OrderHistory();
 				$history->id_order = (int)$order['id_order'];
-				$history->changeIdOrderState(Configuration::get('PS_OS_PAYMENT'), (int)$order['id_order']);
-
-				// 发送支付成功邮件
-				$history->addWithemail(true);
+				$history->id_employee = 0; // 系统自动更新
+				$history->id_order_state = $paymentStateId;
+				$history->date_add = date('Y-m-d H:i:s');
+				
+				// 保存历史记录
+				if (!$history->add()) {
+					throw new Exception('Failed to add order history');
+				}
+				
+				// 发送邮件通知
+				if ($history->sendEmail($orderObj)) {
+					PrestaShopLogger::addLog('Payment confirmation email sent for order: ' . $orderNumber, 1);
+				}
 				
 				PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber, 1);
 				
@@ -312,7 +335,7 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				// 返回失败状态
 				echo json_encode([
 					'status' => 'error', 
-					'message' => 'Failed to update order status'
+					'message' => 'Failed to update order status: ' . $e->getMessage()
 				]);
 				
 				return false;
