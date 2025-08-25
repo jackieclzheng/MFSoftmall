@@ -240,22 +240,36 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// 初始化数据库实例
 		$db = Db::getInstance();
 		
-		// 查询订单信息，支持guest订单通过emailAddress查询
-		if ($userId == 0 && !empty($emailAddress)) {
-			// Guest订单：通过emailAddress查询
-			$sql = 'SELECT o.id_order, osl.template 
-			FROM ' . _DB_PREFIX_ . 'orders o
-			LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
-			ON o.current_state = osl.id_order_state
-			LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od 
-			ON o.id_order = od.id_order
-			WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
-			AND o.id_customer = 0 
-			AND od.customer_email = \'' . pSQL($emailAddress) . '\'
-			AND osl.id_lang = ' . (int)$this->context->language->id . '
-			LIMIT 1';
+		// 查询订单信息，根据用户类型使用不同的查询策略
+		if ($userId == 0) {
+			// Guest订单：先尝试用email查询，如果email为空则只用订单号查询
+			if (!empty($emailAddress)) {
+				PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
+				$sql = 'SELECT o.id_order, osl.template 
+				FROM ' . _DB_PREFIX_ . 'orders o
+				LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
+				ON o.current_state = osl.id_order_state
+				LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od 
+				ON o.id_order = od.id_order
+				WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
+				AND o.id_customer = 0 
+				AND od.customer_email = \'' . pSQL($emailAddress) . '\'
+				AND osl.id_lang = ' . (int)$this->context->language->id . '
+				LIMIT 1';
+			} else {
+				PrestaShopLogger::addLog('Querying guest order without email (email missing): ' . $orderNumber, 2);
+				$sql = 'SELECT o.id_order, osl.template 
+				FROM ' . _DB_PREFIX_ . 'orders o
+				LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
+				ON o.current_state = osl.id_order_state
+				WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
+				AND o.id_customer = 0 
+				AND osl.id_lang = ' . (int)$this->context->language->id . '
+				LIMIT 1';
+			}
 		} else {
 			// 注册用户订单：通过id_customer查询
+			PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
 			$sql = 'SELECT o.id_order, osl.template 
 			FROM ' . _DB_PREFIX_ . 'orders o
 			LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
