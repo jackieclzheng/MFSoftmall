@@ -280,12 +280,11 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		$orderStateTemplate = $order['template'];
 		PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate, 1);
 	
-		// 检查订单是否为未支付状态，如果是则更新为支付成功
-		// 根据数据库实际配置，允许的状态：preparation（待付款）、cheque（等待支票支付）、bankwire（等待电子汇票支付）
-		$allowedStates = ['preparation', 'cheque', 'bankwire'];
-		PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate . ', checking against allowed states: ' . implode(',', $allowedStates), 1);
+		// 检查订单是否为处理中状态，如果是则更新为支付成功
+		// 只允许 preparation 状态的订单更新，防止重复更新和状态混乱
+		PrestaShopLogger::addLog('Checking if order can be updated. Current state: ' . $orderStateTemplate . ', required state: preparation', 1);
 		
-		if (in_array($orderStateTemplate, $allowedStates)) {
+		if ($orderStateTemplate == 'preparation') {
 			try {
 				// 获取支付成功状态ID
 				$paymentStateId = Configuration::get('PS_OS_PAYMENT');
@@ -345,8 +344,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				return false;
 			}
 		} else {
-			// 订单状态不允许更新，记录详细日志
-			PrestaShopLogger::addLog('Order ' . $orderNumber . ' cannot be updated. Current state: ' . $orderStateTemplate . '. Allowed states: ' . implode(',', $allowedStates), 2);
+			// 订单不是 preparation 状态，记录详细日志
+			PrestaShopLogger::addLog('Order ' . $orderNumber . ' cannot be updated. Current state: ' . $orderStateTemplate . '. Only preparation status can be updated to payment.', 2);
 			
 			// 检查订单是否已经是支付成功状态
 			if ($orderStateTemplate == 'payment') {
@@ -356,11 +355,11 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 					'orderStatus' => $orderStateTemplate
 				]);
 			} else {
-				PrestaShopLogger::addLog('Order ' . $orderNumber . ' is in unexpected state: ' . $orderStateTemplate, 3);
+				PrestaShopLogger::addLog('Order ' . $orderNumber . ' is in unexpected state: ' . $orderStateTemplate . '. Expected preparation status.', 3);
 				echo json_encode([
 					'status' => 'state_not_allowed',
 					'currentStatus' => $orderStateTemplate,
-					'allowedStates' => $allowedStates
+					'expectedStatus' => 'preparation'
 				]);
 			}
 			
