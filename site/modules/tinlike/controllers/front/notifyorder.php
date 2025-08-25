@@ -280,8 +280,12 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		$orderStateTemplate = $order['template'];
 		PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate, 1);
 	
-		// 检查订单是否为处理中状态，如果是则更新为支付成功
-		if ($orderStateTemplate == 'preparation') {
+		// 检查订单是否为未支付状态，如果是则更新为支付成功
+		// 根据数据库实际配置，允许的状态：preparation（待付款）、cheque（等待支票支付）、bankwire（等待电子汇票支付）
+		$allowedStates = ['preparation', 'cheque', 'bankwire'];
+		PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate . ', checking against allowed states: ' . implode(',', $allowedStates), 1);
+		
+		if (in_array($orderStateTemplate, $allowedStates)) {
 			try {
 				// 获取支付成功状态ID
 				$paymentStateId = Configuration::get('PS_OS_PAYMENT');
@@ -341,14 +345,24 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				return false;
 			}
 		} else {
-			// 订单已经是其他状态，记录日志
-			PrestaShopLogger::addLog('Order ' . $orderNumber . ' is already in state: ' . $orderStateTemplate, 1);
+			// 订单状态不允许更新，记录详细日志
+			PrestaShopLogger::addLog('Order ' . $orderNumber . ' cannot be updated. Current state: ' . $orderStateTemplate . '. Allowed states: ' . implode(',', $allowedStates), 2);
 			
-			// 返回当前状态
-			echo json_encode([
-				'status' => 'already_processed',
-				'orderStatus' => $orderStateTemplate
-			]);
+			// 检查订单是否已经是支付成功状态
+			if ($orderStateTemplate == 'payment') {
+				PrestaShopLogger::addLog('Order ' . $orderNumber . ' is already in payment status, no update needed', 1);
+				echo json_encode([
+					'status' => 'already_paid',
+					'orderStatus' => $orderStateTemplate
+				]);
+			} else {
+				PrestaShopLogger::addLog('Order ' . $orderNumber . ' is in unexpected state: ' . $orderStateTemplate, 3);
+				echo json_encode([
+					'status' => 'state_not_allowed',
+					'currentStatus' => $orderStateTemplate,
+					'allowedStates' => $allowedStates
+				]);
+			}
 			
 			return true;
 		}
