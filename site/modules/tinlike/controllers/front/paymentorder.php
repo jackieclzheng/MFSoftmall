@@ -271,7 +271,8 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			'productId' => $id_product,
             // 'quantity' => $quantity,
 			'quantity' => $cart_quantity,
-			'orderNumber' => $orderNumber
+			'orderNumber' => $orderNumber,
+			'emailAddress' => $emailAddress
         ));
 		$redirectAliUrl = $link->getModuleLink('tinlike', 'validation', array(
             // 'productId' => $productId,
