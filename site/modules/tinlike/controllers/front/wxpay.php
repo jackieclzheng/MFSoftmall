@@ -196,18 +196,14 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         
         // 配置参数
         $config = [
-            // 'mchid'      => '1596921721',
             'mchid'      => '1719895665',
             // 'serial'     => '79292E21107E2E87FF02B4DBB9ABF74908F9B606',
-            // 'serial'     => '3DBEE08E648E4FB09450A307C06AFA7218B6D531', 
             'serial'     => '670156B734B36D4E902EFD09CB59BD75887DB4B0',            
             // 'privateKey' => PemUtil::loadPrivateKey('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/apiclient_key.pem'),
-            // 'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/mf/latest/apiclient_key.pem'),
             'privateKey' => PemUtil::loadPrivateKey($moduleDir . '/wxcert/jysz/apiclient_key.pem'),
             'certs'      => [
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/apiclient_cert.pem')
                 // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate('file:///Users/jackiezheng/mamppro/modules/tinlike/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
-                // '3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28' => PemUtil::loadCertificate($moduleDir . '/wxcert/mf/latest/wechatpay_3F6E9677D3867B5A5053C7C1E1763CBA89DE7A28.pem')
                 '500ECAD716E8627BF3F8C88E46D15A72EEA4422A' => PemUtil::loadCertificate($moduleDir . '/wxcert/jysz/wechatpay_500ECAD716E8627BF3F8C88E46D15A72EEA4422A.pem')
             ],
             // 'secret'     => 'APIv3_key',
@@ -257,12 +253,12 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         //     $notifyUrl = 'https:' . $notifyUrl;
         // }
 
-        // 强制使用https
-        if (strpos($notifyUrl, 'http://') === 0) {
-            $notifyUrl = 'https://' . substr($notifyUrl, 7);
-        } elseif (strpos($notifyUrl, '//') === 0) {
-            $notifyUrl = 'https:' . $notifyUrl;
-        }
+        // 本地开发环境保持http，生产环境使用https
+        // if (strpos($notifyUrl, 'http://') === 0) {
+        //     $notifyUrl = 'https://' . substr($notifyUrl, 7);
+        // } elseif (strpos($notifyUrl, '//') === 0) {
+        //     $notifyUrl = 'https:' . $notifyUrl;
+        // }
         
         // var_dump("notifyUrl");
         // var_dump($notifyUrl);
@@ -279,148 +275,51 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         // 动态构建 notify_url
         // $notifyUrl = $shopUrl . '/zh/module/tinlike/notifyorder';
 
-        // PrestaShopLogger::addLog('debug wxpay notify url: ' . $notifyUrl, 1);
+        PrestaShopLogger::addLog('debug wxpay notify url: ' . $notifyUrl, 1);
         
     
-        // $response = $app->v3->pay->transactions->native->post([
-        //     'json' => [
-        //         'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
-        //         'mchid' => $config['mchid'],
-        //         'description' => '商品描述',
-        //         // 'out_trade_no' => '12345678901234567891',
-        //         'out_trade_no' => $orderNumber,
-        //         // 'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-        //         // 'notify_url' => $notifyUrl,
-        //         // 'notify_url' => 'https://9619m667x0.zicp.fun/',
-        //         // ./cpolar http 192.168.2.11:80
-        //         // 'notify_url' => 'https://da70d0a.r12.cpolar.top/zh/module/tinlike/notifyorder',
-        //         'notify_url' => $notifyUrl,
-        //         // 'notify_url' => $returnUrl,
-        //         // 'return_url' => $returnUrl,
-        //         'amount' => [
-        //             // 'total' => 100,
-        //             'total' => $orderAmount,
-        //             'currency' => 'CNY'
-        //         ],
-        //         // 使用 attach 字段传递自定义数据
-        //         'attach' => json_encode([
-        //             'productId' => $productId,
-        //             'quantity' => $quantity,
-        //             'customField' => 'customValue', // 可以添加更多的自定义字段
-        //             'orderNumber' => $orderNumber, // 可以添加更多的自定义字段
-        //             'userId' => $userId // 可以添加更多的自定义字段
-        //         ]),
-        //     ]
-        // ]);
-
-        
-        // 调试：打印即将发送到微信支付API的请求数据
-        $requestData = [
-            'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID 沐课学堂
-            'mchid' => $config['mchid'],
-            'description' => '商品描述',
-            'out_trade_no' => $orderNumber,
-            'notify_url' => $notifyUrl,
-            'amount' => [
-                'total' => $orderAmount,
-                'currency' => 'CNY'
-            ],
-            'attach' => json_encode([
-                'productId' => $productId,
-                'quantity' => $quantity,
-                'customField' => 'customValue',
-                'orderNumber' => $orderNumber,
-                'userId' => $userId,
-                'emailAddress' => $emailAddress
-            ]),
-        ];
-        PrestaShopLogger::addLog('debug wxpay request data: ' . json_encode($requestData), 1);
-
         try {
+            PrestaShopLogger::addLog('wxpay: About to call WeChat API', 1);
             $response = $app->v3->pay->transactions->native->post([
-                'json' => $requestData
+                'json' => [
+                    'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
+                    'mchid' => $config['mchid'],
+                    'description' => '商品描述',
+                    // 'out_trade_no' => '12345678901234567891',
+                    'out_trade_no' => $orderNumber,
+                    // 'notify_url' => 'https://yourdomain.com/path/to/notify.php',
+                    // 'notify_url' => $notifyUrl,
+                    // 'notify_url' => 'https://9619m667x0.zicp.fun/',
+                    // ./cpolar http 192.168.2.11:80
+                    // 'notify_url' => 'https://da70d0a.r12.cpolar.top/zh/module/tinlike/notifyorder',
+                    'notify_url' => $notifyUrl,
+                    // 'notify_url' => $returnUrl,
+                    // 'return_url' => $returnUrl,
+                    'amount' => [
+                        // 'total' => 100,
+                        'total' => $orderAmount,
+                        'currency' => 'CNY'
+                    ],
+                    // 使用 attach 字段传递自定义数据 (限制127字节)
+                    'attach' => json_encode([
+                        'orderNumber' => $orderNumber,
+                        'userId' => $userId,
+                        'emailAddress' => $emailAddress
+                    ]),
+                ]
             ]);
-
+            
             PrestaShopLogger::addLog('debug wxpay response status code: ' . $response->getStatusCode(), 1);
             $responseBody = $response->getBody()->getContents();
             PrestaShopLogger::addLog('debug wxpay response body: ' . $responseBody, 1);
-
-            // 检查响应状态码是否为 200
-            if ($response->getStatusCode() === 200) {
-                $responseArray = json_decode($responseBody, true);
-
-                if (isset($responseArray['code_url'])) {
-                    // **原始的成功处理逻辑开始**
-
-                    // 创建二维码对象
-                    $qrCode = new QrCode($responseArray['code_url']);
-                    $qrCode->setSize(300);
-                    $qrCode->setMargin(10);
-
-                    $writer = new PngWriter();
-                    $qrCodeImage = $writer->writeString($qrCode);
-
-                    $qrCodeBase64 = base64_encode($qrCodeImage);
-                    $qrCodeDataUri = 'data:image/png;base64,' . $qrCodeBase64;
-                    
-                    $shopUrl = $link->getModuleLink($this->module->name, 'queryorderstatus');
-
-                    // 将二维码数据 URI 和返回 URL 分配给模板
-                    $this->context->smarty->assign([
-                        'qrCodeUrl' => $qrCodeDataUri,
-                        'returnUrl' => $link->getPageLink('history', true),
-                        'orderNumber' => $orderNumber,
-                        'shopUrl' => $shopUrl
-                    ]);
-                    $this->setTemplate('wxpay.tpl');
-                    return;
-
-                    // **原始的成功处理逻辑结束**
-
-                } else {
-                    // API 响应成功（200），但未返回 code_url，通常意味着业务逻辑错误
-                    $errorMessage = $this->trans('Failed to get QR code URL. Please try again or contact customer service.', [], 'Modules.TinlikeWxpay.Shop');
-                    if (isset($responseArray['code']) && isset($responseArray['message'])) {
-                        // 如果微信API返回了具体的业务错误码和信息，可以更详细地记录
-                        PrestaShopLogger::addLog('debug wxpay business error: Code=' . $responseArray['code'] . ' Message=' . $responseArray['message'], 2);
-                        $errorMessage = $this->trans('Payment failed: %s. Please try again or contact customer service.', [$responseArray['message']], 'Modules.TinlikeWxpay.Shop');
-                    }
-                    $this->errors[] = $errorMessage;
-                    // 重定向到购物车或订单历史，并显示错误
-                    Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
-                    return;
-                }
-
-            } else {
-                // API 响应非 200 状态码 (例如 403, 500 等)
-                $errorMessage = $this->trans('Payment request failed due to an API error. Please try again or contact customer service.', [], 'Modules.TinlikeWxpay.Shop');
-                $errorDetails = json_decode($responseBody, true);
-                if (isset($errorDetails['code']) && isset($errorDetails['message'])) {
-                    // 提取微信支付 API 返回的具体错误信息
-                    $detailedErrorMessage = $this->trans('Payment failed: %s (%s). Please try again or contact customer service.', [$errorDetails['message'], $errorDetails['code']], 'Modules.TinlikeWxpay.Shop');
-                    PrestaShopLogger::addLog('debug wxpay API error: HTTP Status=' . $response->getStatusCode() . ' Response=' . $responseBody, 3);
-                    $errorMessage = $detailedErrorMessage;
-                } else {
-                    PrestaShopLogger::addLog('debug wxpay API error: HTTP Status=' . $response->getStatusCode() . ' Response=' . $responseBody, 3);
-                }
-                $this->errors[] = $errorMessage;
-                // 重定向到购物车或订单历史，并显示错误
-                Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
-                return;
-            }
-
-        } catch (\Exception $e) {
-            // 捕获 Guzzle 或其他底层异常 (例如网络连接问题、证书问题)
-            PrestaShopLogger::addLog('debug wxpay API exception: ' . $e->getMessage() . ' Trace: ' . $e->getTraceAsString(), 3);
-            $this->errors[] = $this->trans('Payment processing error: %s. Please try again or contact customer service.', [$e->getMessage()], 'Modules.TinlikeWxpay.Shop');
-            // 重定向到购物车或订单历史，并显示错误
-            Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
+        } catch (Exception $e) {
+            PrestaShopLogger::addLog('wxpay API call failed: ' . $e->getMessage(), 3);
+            PrestaShopLogger::addLog('wxpay API exception trace: ' . $e->getTraceAsString(), 3);
+            $this->errors[] = 'WeChat Pay API error: ' . $e->getMessage();
             return;
         }
 
-
         // var_dump($response);
-        // var_dump("after response");
         // die;
 
         if ($response->getStatusCode() === 200) {
