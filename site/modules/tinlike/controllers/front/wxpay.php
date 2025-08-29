@@ -278,213 +278,109 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         PrestaShopLogger::addLog('debug wxpay notify url: ' . $notifyUrl, 1);
         
     
+        // 调试：打印即将发送到微信支付API的请求数据
+        $requestData = [
+            'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID 沐课学堂
+            'mchid' => $config['mchid'],
+            'description' => '商品描述',
+            'out_trade_no' => $orderNumber,
+            'notify_url' => $notifyUrl,
+            'amount' => [
+                'total' => $orderAmount,
+                'currency' => 'CNY'
+            ],
+            'attach' => json_encode([
+                'productId' => $productId,
+                'quantity' => $quantity,
+                'customField' => 'customValue',
+                'orderNumber' => $orderNumber,
+                'userId' => $userId
+            ]),
+        ];
+        PrestaShopLogger::addLog('debug wxpay request data: ' . json_encode($requestData), 1);
+
         try {
-            PrestaShopLogger::addLog('wxpay: About to call WeChat API', 1);
             $response = $app->v3->pay->transactions->native->post([
-                'json' => [
-                    'appid' => 'wxc89a623029f611e1',  // 公众号ID或者小程序ID
-                    'mchid' => $config['mchid'],
-                    'description' => '商品描述',
-                    // 'out_trade_no' => '12345678901234567891',
-                    'out_trade_no' => $orderNumber,
-                    // 'notify_url' => 'https://yourdomain.com/path/to/notify.php',
-                    // 'notify_url' => $notifyUrl,
-                    // 'notify_url' => 'https://9619m667x0.zicp.fun/',
-                    // ./cpolar http 192.168.2.11:80
-                    // 'notify_url' => 'https://da70d0a.r12.cpolar.top/zh/module/tinlike/notifyorder',
-                    'notify_url' => $notifyUrl,
-                    // 'notify_url' => $returnUrl,
-                    // 'return_url' => $returnUrl,
-                    'amount' => [
-                        // 'total' => 100,
-                        'total' => $orderAmount,
-                        'currency' => 'CNY'
-                    ],
-                    // 使用 attach 字段传递自定义数据 (限制127字节)
-                    'attach' => json_encode([
-                        'orderNumber' => $orderNumber,
-                        'userId' => $userId,
-                        'emailAddress' => $emailAddress
-                    ]),
-                ]
+                'json' => $requestData
             ]);
-            
+
             PrestaShopLogger::addLog('debug wxpay response status code: ' . $response->getStatusCode(), 1);
             $responseBody = $response->getBody()->getContents();
             PrestaShopLogger::addLog('debug wxpay response body: ' . $responseBody, 1);
-        } catch (Exception $e) {
-            PrestaShopLogger::addLog('wxpay API call failed: ' . $e->getMessage(), 3);
-            PrestaShopLogger::addLog('wxpay API exception trace: ' . $e->getTraceAsString(), 3);
-            $this->errors[] = 'WeChat Pay API error: ' . $e->getMessage();
+
+            // 检查响应状态码是否为 200
+            if ($response->getStatusCode() === 200) {
+                $responseArray = json_decode($responseBody, true);
+
+                if (isset($responseArray['code_url'])) {
+                    // **原始的成功处理逻辑开始**
+
+                    // 创建二维码对象
+                    $qrCode = new QrCode($responseArray['code_url']);
+                    $qrCode->setSize(300);
+                    $qrCode->setMargin(10);
+
+                    $writer = new PngWriter();
+                    $qrCodeImage = $writer->writeString($qrCode);
+
+                    $qrCodeBase64 = base64_encode($qrCodeImage);
+                    $qrCodeDataUri = 'data:image/png;base64,' . $qrCodeBase64;
+                    
+                    $shopUrl = $link->getModuleLink($this->module->name, 'queryorderstatus');
+
+                    // 将二维码数据 URI 和返回 URL 分配给模板
+                    $this->context->smarty->assign([
+                        'qrCodeUrl' => $qrCodeDataUri,
+                        'returnUrl' => $link->getPageLink('history', true),
+                        'orderNumber' => $orderNumber,
+                        'shopUrl' => $shopUrl
+                    ]);
+                    $this->setTemplate('wxpay.tpl');
+                    return;
+
+                    // **原始的成功处理逻辑结束**
+
+                } else {
+                    // API 响应成功（200），但未返回 code_url，通常意味着业务逻辑错误
+                    $errorMessage = $this->trans('Failed to get QR code URL. Please try again or contact customer service.', [], 'Modules.TinlikeWxpay.Shop');
+                    if (isset($responseArray['code']) && isset($responseArray['message'])) {
+                        // 如果微信API返回了具体的业务错误码和信息，可以更详细地记录
+                        PrestaShopLogger::addLog('debug wxpay business error: Code=' . $responseArray['code'] . ' Message=' . $responseArray['message'], 2);
+                        $errorMessage = $this->trans('Payment failed: %s. Please try again or contact customer service.', [$responseArray['message']], 'Modules.TinlikeWxpay.Shop');
+                    }
+                    $this->errors[] = $errorMessage;
+                    // 重定向到购物车或订单历史，并显示错误
+                    Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
+                    return;
+                }
+
+            } else {
+                // API 响应非 200 状态码 (例如 403, 500 等)
+                $errorMessage = $this->trans('Payment request failed due to an API error. Please try again or contact customer service.', [], 'Modules.TinlikeWxpay.Shop');
+                $errorDetails = json_decode($responseBody, true);
+                if (isset($errorDetails['code']) && isset($errorDetails['message'])) {
+                    // 提取微信支付 API 返回的具体错误信息
+                    $detailedErrorMessage = $this->trans('Payment failed: %s (%s). Please try again or contact customer service.', [$errorDetails['message'], $errorDetails['code']], 'Modules.TinlikeWxpay.Shop');
+                    PrestaShopLogger::addLog('debug wxpay API error: HTTP Status=' . $response->getStatusCode() . ' Response=' . $responseBody, 3);
+                    $errorMessage = $detailedErrorMessage;
+                } else {
+                    PrestaShopLogger::addLog('debug wxpay API error: HTTP Status=' . $response->getStatusCode() . ' Response=' . $responseBody, 3);
+                }
+                $this->errors[] = $errorMessage;
+                // 重定向到购物车或订单历史，并显示错误
+                Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
+                return;
+            }
+
+        } catch (\Exception $e) {
+            // 捕获 Guzzle 或其他底层异常 (例如网络连接问题、证书问题)
+            PrestaShopLogger::addLog('debug wxpay API exception: ' . $e->getMessage() . ' Trace: ' . $e->getTraceAsString(), 3);
+            $this->errors[] = $this->trans('Payment processing error: %s. Please try again or contact customer service.', [$e->getMessage()], 'Modules.TinlikeWxpay.Shop');
+            // 重定向到购物车或订单历史，并显示错误
+            Tools::redirect($link->getPageLink('order', true, null, ['step' => 3])); // 或者其他合适的错误页面
             return;
         }
 
-        // var_dump($response);
-        // die;
-
-        if ($response->getStatusCode() === 200) {
-            // $responseBody = json_decode($response->getBody(), true);
-            // if (isset($responseBody['code_url'])) {
-            //     $codeUrl = $responseBody['code_url'];
-            //     // 生成二维码并显示
-            //     // 你可以使用类似 PHP QR Code 库生成二维码并在页面上显示
-            //     echo '<img src="生成二维码的URL">';
-            // } else {
-            //     $this->errors[] = $this->trans('Failed to get payment code URL.', [], 'Modules.TinlikeWxpay.Shop');
-            // }
-            $responseArray = json_decode($response->getBody()->getContents(), true);
-
-            if (isset($responseArray['code_url'])) {
-                $codeUrl = $responseArray['code_url'];
-
-                // var_dump("code url");
-                // var_dump($codeUrl);
-                // die; 
-                // 生成二维码并显示
-                // use Endroid\QrCode\QrCode;
-                // use Endroid\QrCode\Writer\PngWriter;
-
-                // $qrCode = QrCode::create($codeUrl);
-                // $writer = new PngWriter();
-                // $result = $writer->write($qrCode);
-                // $qrCodeImage = $result->getString();
-
-                // // 输出二维码图像
-                // header('Content-Type: image/png');
-                // echo $qrCodeImage;
-                // exit;
-
-                // 创建二维码对象
-                // $qrCode = QrCode::create($codeUrl)->setEncoding(new Encoding('UTF-8'))
-                // ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
-                // ->setSize(300)
-                // ->setMargin(10)
-                // ->setRoundBlockSizeMode(new RoundBlockSizeModeMargin())
-                // ->setLogoPath(__DIR__.'/path/to/logo.png')
-                // ->setLabel(Label::create('Scan the code')->setTextColor(new Color(255, 0, 0)));
-
-                // $qrCode = new QrCode($codeUrl);
-                // $qrCode->setEncoding(new Encoding('UTF-8'))
-                // ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
-                // ->setSize(300)
-                // ->setMargin(10);
-
-                // $qrCode = QrCode::create($codeUrl)
-                // ->setErrorCorrectionLevel(new ErrorCorrectionLevelLow())
-                // ->setRoundBlockSizeMode(new RoundBlockSizeModeMargin());
-
-                $qrCode = new QrCode($codeUrl);
-                $qrCode->setSize(300);
-                $qrCode->setMargin(10);
-                // $qrCode->setErrorCorrectionLevel(new ErrorCorrectionLevelLow());
-
-                // 生成二维码图片
-                // $writer = new PngWriter();
-                // $result = $writer->write($qrCode);
-
-                $writer = new PngWriter();
-                $qrCodeImage = $writer->writeString($qrCode);
-
-                // 输出二维码图片
-                // header('Content-Type: '.$result->getMimeType());
-                // echo $result->getString();
-                // exit;
-
-                $qrCodeBase64 = base64_encode($qrCodeImage);
-                $qrCodeDataUri = 'data:image/png;base64,' . $qrCodeBase64;
-
-                // var_dump($qrCodeDataUri);
-                // die;
-
-                
-                
-                // $returnUrl = $link->getModuleLink($this->module->name, 'paymentorder', array(
-                //     'orderAmount' => $orderAmount,
-                //     'productId' => $productId,
-                //     'quantity' => $quantity
-                // ));
-
-                // die(json_encode([
-                //     'qrCodeUrl' => $qrCodeDataUri,
-                //     'returnUrl' => $returnUrl
-                // ]));
-
-                // header('Content-Type: image/png');
-                // echo $qrCodeImage;
-                // exit;
-
-                // $orderNumber = 2;
-
-                $shopUrl = $link->getModuleLink($this->module->name, 'queryorderstatus');
-
-                // 将二维码数据 URI 和返回 URL 分配给模板
-                $this->context->smarty->assign([
-                    'qrCodeUrl' => $qrCodeDataUri,
-                    // 'returnUrl' => $link->getModuleLink($this->module->name, 'paymentorder', [
-                    //     'orderAmount' => $orderAmount,
-                    //     'productId' => $productId,
-                    //     'quantity' => $quantity
-                    //     // 'orderNumber' => $orderNumber
-                    // ]),
-                    'returnUrl' => $link->getPageLink('history', true),
-                    // 'page_name' => "wxpay",
-                    'orderNumber' => $orderNumber,
-                    'shopUrl' => $shopUrl
-                ]);
-
-                // die;
-                // var_dump("smarty_THEME_JS_DIR_");
-                // var_dump($smarty._THEME_JS_DIR_);
-
-                // if (!file_exists('/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl')) {
-                //     die('模板文件不存在。');
-                // }
-
-                // die;
-                
-
-                // $this->setTemplate('module:tinlike/views/templates/front/wxpay.tpl');
-                $this->setTemplate('wxpay.tpl');
-                // $this->setTemplate('themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl');
-                // $this->setTemplate('/Users/jackiezheng/mamppro/themes/jms_auto/modules/mfgptorderhtmlhome/wxpay.tpl');
-
-                // die;
-                return;
-
-
-            } else {
-                // 处理没有 code_url 的情况
-                // die(json_encode(['error' => 'Failed to get QR code URL.']));
-                // var_dump($responseArray);
-                // die('未能获取到支付二维码URL');
-
-                $this->errors[] = $this->trans('Failed to get QR code URL.', [], 'Modules.TinlikeWxpay.Shop');
-            }
-
-        } else {
-            // die(json_encode(['error' => 'Payment request failed.']));
-            // $this->errors[] = $this->trans('Payment request failed.', [], 'Modules.TinlikeWxpay.Shop');
-            $this->errors[] = $this->trans('Payment request failed.', [], 'Modules.TinlikeWxpay.Shop');
-        }
-
-
-        // die;
-
-        $moduleName = $this->module->name; 
-        // $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $totalPrice, 'productId' => $productId, 'quantity' => $quantity));
-        $returnUrl = $link->getModuleLink($moduleName, "paymentorder", array('orderAmount' => $orderAmount, 'productId' => $productId, 'quantity' => $quantity));
-        
-        // 同步跳转地址示例
-        // $returnUrl = 'https://yourdomain.com/path/to/return.php';
-        // $returnUrl = 'http://mamppro.com/zh/order-history';
-        echo "<script>window.location.href='{$returnUrl}';</script>";
-    
-        // 输出结果
-        // echo json_encode($response->toArray());
-    
-       
-    
-    
     }
 
 }
