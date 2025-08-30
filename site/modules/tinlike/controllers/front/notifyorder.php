@@ -77,17 +77,60 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				$attachData = json_decode($decryptedArray['attach'], true);
 				PrestaShopLogger::addLog('debug wxpay notify attach data: ' . print_r($attachData, true), 1);
 				
+				// Detailed logging for each attach field
+				PrestaShopLogger::addLog('debug wxpay notify attach - productId: ' . ($attachData['productId'] ?? 'NOT_SET'), 1);
+				PrestaShopLogger::addLog('debug wxpay notify attach - quantity: ' . ($attachData['quantity'] ?? 'NOT_SET'), 1);
+				PrestaShopLogger::addLog('debug wxpay notify attach - orderNumber: ' . ($attachData['orderNumber'] ?? 'NOT_SET'), 1);
+				PrestaShopLogger::addLog('debug wxpay notify attach - userId: ' . ($attachData['userId'] ?? 'NOT_SET'), 1);
+				PrestaShopLogger::addLog('debug wxpay notify attach - emailAddress: ' . (isset($attachData['emailAddress']) ? ($attachData['emailAddress'] ?: 'EMPTY_STRING') : 'NOT_SET'), 1);
+				
 				if (isset($attachData['orderNumber']) && !empty($attachData['orderNumber'])) {
 					$orderNumber = $attachData['orderNumber'];
 					$userId = (!empty($attachData['userId'])) ? $attachData['userId'] : 0;  // Guest用户设为0
 					$emailAddress = (!empty($attachData['emailAddress'])) ? $attachData['emailAddress'] : null; // 提取 emailAddress
 					PrestaShopLogger::addLog('debug wxpay notify processing order: ' . $orderNumber . ' userId: ' . $userId . ' email: ' . ($emailAddress ?: 'none'), 1);
+					
+					// 如果是guest订单但emailAddress为空，尝试从数据库获取
+					if ($userId == 0 && empty($emailAddress)) {
+						$db = Db::getInstance();
+						$emailQuery = 'SELECT od.customer_email FROM ' . _DB_PREFIX_ . 'order_detail od LEFT JOIN ' . _DB_PREFIX_ . 'orders o ON od.id_order = o.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' LIMIT 1';
+						$emailFromDb = $db->getValue($emailQuery);
+						if ($emailFromDb) {
+							$emailAddress = $emailFromDb;
+							PrestaShopLogger::addLog('Retrieved emailAddress from database: ' . $emailAddress, 1);
+						}
+					}
 				} else {
 					PrestaShopLogger::addLog('debug wxpay notify attach data no order number: ' . print_r($attachData, true), 1);
 					$orderNumber = null;
 				}
 				
-				// ...后续逻辑...
+				// 验证支付状态是否为成功
+				if (isset($decryptedArray['trade_state']) && $decryptedArray['trade_state'] === 'SUCCESS') {
+					PrestaShopLogger::addLog('Payment successful for order: ' . $orderNumber, 1);
+					
+					// 验证必要参数并调用订单状态更新
+					if (!empty($orderNumber)) {
+						// 对于guest用户(userId=0)，必须有emailAddress才能更新订单
+						if ($userId == 0) {
+							if (!empty($emailAddress)) {
+								PrestaShopLogger::addLog('Guest order update - orderNumber: ' . $orderNumber . ', email: ' . $emailAddress, 1);
+								$this->updateOrderStatus($orderNumber, $userId, $emailAddress);
+							} else {
+								PrestaShopLogger::addLog('ERROR: Guest order cannot be updated - emailAddress is empty for order: ' . $orderNumber, 3);
+							}
+						} else {
+							// 注册用户订单可以不需要email（使用userId验证）
+							PrestaShopLogger::addLog('Registered user order update - orderNumber: ' . $orderNumber . ', userId: ' . $userId, 1);
+							$this->updateOrderStatus($orderNumber, $userId, $emailAddress);
+						}
+					} else {
+						PrestaShopLogger::addLog('ERROR: orderNumber is empty, cannot update order status', 3);
+					}
+				} else {
+					$tradeState = isset($decryptedArray['trade_state']) ? $decryptedArray['trade_state'] : 'UNKNOWN';
+					PrestaShopLogger::addLog('Payment not successful. Trade state: ' . $tradeState, 2);
+				}
 			} catch (Exception $e) {
 				PrestaShopLogger::addLog('Decryption failed: ' . $e->getMessage(), 3);
 				return;
@@ -201,14 +244,7 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// } else {
 		// 	$orderNumber = null;
 		// }
-		PrestaShopLogger::addLog('debug wxpay notify before update order status: ' . $orderNumber, 1);
-		
-		// 直接在这里更新订单状态
-		if (!empty($orderNumber)) {
-			$this->updateOrderStatus($orderNumber, $userId, $emailAddress);
-		} else {
-			PrestaShopLogger::addLog('ERROR: orderNumber is empty', 3);
-		}
+		// 订单状态更新逻辑已移至支付成功验证后的位置
 
 		
     }
@@ -237,36 +273,30 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 	{
 		PrestaShopLogger::addLog('Starting updateOrderStatus for order: ' . $orderNumber . ', userId: ' . $userId . ', email: ' . $emailAddress, 1);
 
+		// 安全检查：guest用户必须提供emailAddress
+		if ($userId == 0 && empty($emailAddress)) {
+			PrestaShopLogger::addLog('SECURITY ERROR: Guest order update rejected - emailAddress is required for guest orders. Order: ' . $orderNumber, 3);
+			return false;
+		}
+
 		// 初始化数据库实例
 		$db = Db::getInstance();
 		
 		// 查询订单信息，根据用户类型使用不同的查询策略
 		if ($userId == 0) {
-			// Guest订单：先尝试用email查询，如果email为空则只用订单号查询
-			if (!empty($emailAddress)) {
-				PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
-				$sql = 'SELECT o.id_order, osl.template 
-				FROM ' . _DB_PREFIX_ . 'orders o
-				LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
-				ON o.current_state = osl.id_order_state
-				LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od 
-				ON o.id_order = od.id_order
-				WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
-				AND o.id_customer = 0 
-				AND od.customer_email = \'' . pSQL($emailAddress) . '\'
-				AND osl.id_lang = ' . (int)$this->context->language->id . '
-				LIMIT 1';
-			} else {
-				PrestaShopLogger::addLog('Querying guest order without email (email missing): ' . $orderNumber, 2);
-				$sql = 'SELECT o.id_order, osl.template 
-				FROM ' . _DB_PREFIX_ . 'orders o
-				LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
-				ON o.current_state = osl.id_order_state
-				WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
-				AND o.id_customer = 0 
-				AND osl.id_lang = ' . (int)$this->context->language->id . '
-				LIMIT 1';
-			}
+			// Guest订单：必须使用email验证（因为前面已经验证email不为空）
+			PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
+			$sql = 'SELECT o.id_order, osl.template 
+			FROM ' . _DB_PREFIX_ . 'orders o
+			LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
+			ON o.current_state = osl.id_order_state
+			LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od 
+			ON o.id_order = od.id_order
+			WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
+			AND o.id_customer = 0 
+			AND od.customer_email = \'' . pSQL($emailAddress) . '\'
+			AND osl.id_lang = ' . (int)$this->context->language->id . '
+			LIMIT 1';
 		} else {
 			// 注册用户订单：通过id_customer查询
 			PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
@@ -283,10 +313,19 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
 
 		$order = $db->getRow($sql);
+		
+		// Debug: 记录查询结果
+		PrestaShopLogger::addLog('Query result: ' . print_r($order, true), 1);
 	
 		if (!$order) {
 			// 如果未找到订单
 			PrestaShopLogger::addLog('Order not found for orderNumber: ' . $orderNumber, 3);
+			
+			// 尝试简化查询看是否订单存在
+			$simpleQuery = 'SELECT id_order, reference, id_customer, current_state FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
+			$simpleResult = $db->getRow($simpleQuery);
+			PrestaShopLogger::addLog('Simple order check: ' . print_r($simpleResult, true), 1);
+			
 			return false;
 		}
 	
@@ -306,12 +345,16 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				
 				// 加载Order对象
 				$orderObj = new Order((int)$order['id_order']);
+				PrestaShopLogger::addLog('Order object loaded - ID: ' . $orderObj->id . ', current_state: ' . $orderObj->current_state, 1);
+				
 				if (!Validate::isLoadedObject($orderObj)) {
 					throw new Exception('Cannot load order object');
 				}
 				
 				// 设置当前状态为支付成功
-				$orderObj->setCurrentState($paymentStateId);
+				PrestaShopLogger::addLog('Before setCurrentState - Order ID: ' . $orderObj->id . ', new state: ' . $paymentStateId, 1);
+				$setStateResult = $orderObj->setCurrentState($paymentStateId);
+				PrestaShopLogger::addLog('setCurrentState result: ' . ($setStateResult ? 'SUCCESS' : 'FAILED'), 1);
 				
 				// 创建OrderHistory记录
 				$history = new OrderHistory();
@@ -320,14 +363,22 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 				$history->id_order_state = $paymentStateId;
 				$history->date_add = date('Y-m-d H:i:s');
 				
+				PrestaShopLogger::addLog('Creating OrderHistory - order_id: ' . $history->id_order . ', state: ' . $history->id_order_state, 1);
+				
 				// 保存历史记录
-				if (!$history->add()) {
+				$historyResult = $history->add();
+				PrestaShopLogger::addLog('OrderHistory add result: ' . ($historyResult ? 'SUCCESS' : 'FAILED'), 1);
+				
+				if (!$historyResult) {
 					throw new Exception('Failed to add order history');
 				}
 				
 				// 发送邮件通知
-				if ($history->sendEmail($orderObj)) {
-					PrestaShopLogger::addLog('Payment confirmation email sent for order: ' . $orderNumber, 1);
+				try {
+					$emailResult = $history->sendEmail($orderObj);
+					PrestaShopLogger::addLog('Email notification result: ' . ($emailResult ? 'SUCCESS' : 'FAILED') . ' for order: ' . $orderNumber, 1);
+				} catch (Exception $emailException) {
+					PrestaShopLogger::addLog('Email notification exception: ' . $emailException->getMessage(), 2);
 				}
 				
 				PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber, 1);

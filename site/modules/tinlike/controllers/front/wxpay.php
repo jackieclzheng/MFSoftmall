@@ -159,6 +159,14 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
         $orderNumber = Tools::getValue('orderNumber');
         $emailAddress = Tools::getValue('emailAddress'); // 获取emailAddress参数
         
+        // Debug logging for input parameters
+        PrestaShopLogger::addLog('debug wxpay input params - productId: ' . $productId, 1);
+        PrestaShopLogger::addLog('debug wxpay input params - quantity: ' . $quantity, 1);
+        PrestaShopLogger::addLog('debug wxpay input params - orderNumber: ' . $orderNumber, 1);
+        PrestaShopLogger::addLog('debug wxpay input params - emailAddress: ' . ($emailAddress ?: 'NULL/EMPTY'), 1);
+        PrestaShopLogger::addLog('debug wxpay $_POST data: ' . json_encode($_POST), 1);
+        PrestaShopLogger::addLog('debug wxpay $_GET data: ' . json_encode($_GET), 1);
+        
 		// $orderAmount = Tools::getValue('order_amount');
 		// $orderAmount = Tools::getValue('orderAmount');
 		// $totalPrice = $quantity * $productPrice;
@@ -167,6 +175,11 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
 
         // 获取当前用户的 ID
 		$userId = $context->customer->id;
+		
+		// Debug logging for user information
+		PrestaShopLogger::addLog('debug wxpay user info - userId: ' . $userId, 1);
+		PrestaShopLogger::addLog('debug wxpay user info - isLogged: ' . ($context->customer->isLogged() ? 'true' : 'false'), 1);
+		PrestaShopLogger::addLog('debug wxpay user info - customer email: ' . ($context->customer->email ?: 'NULL/EMPTY'), 1);
 
         $productController = new ProductController();
         $product = $productController->getProductInfoById($productId);
@@ -292,11 +305,22 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
             'attach' => json_encode([
                 'productId' => $productId,
                 'quantity' => $quantity,
-                'customField' => 'customValue',
                 'orderNumber' => $orderNumber,
-                'userId' => $userId
+                'userId' => $userId,
+                'emailAddress' => $emailAddress
             ]),
         ];
+        
+        // Debug logging for attach field specifically
+        $attachData = [
+            'productId' => $productId,
+            'quantity' => $quantity,
+            'orderNumber' => $orderNumber,
+            'userId' => $userId,
+            'emailAddress' => $emailAddress
+        ];
+        PrestaShopLogger::addLog('debug wxpay attach data before encoding: ' . json_encode($attachData), 1);
+        PrestaShopLogger::addLog('debug wxpay attach data after encoding: ' . $requestData['attach'], 1);
         PrestaShopLogger::addLog('debug wxpay request data: ' . json_encode($requestData), 1);
 
         try {
