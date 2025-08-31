@@ -286,45 +286,84 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		if ($userId == 0) {
 			// Guest订单：必须使用email验证（因为前面已经验证email不为空）
 			PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
-			$sql = 'SELECT o.id_order, osl.template 
-			FROM ' . _DB_PREFIX_ . 'orders o
-			LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
-			ON o.current_state = osl.id_order_state
-			LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od 
-			ON o.id_order = od.id_order
-			WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
-			AND o.id_customer = 0 
-			AND od.customer_email = \'' . pSQL($emailAddress) . '\'
-			AND osl.id_lang = ' . (int)$this->context->language->id . '
-			LIMIT 1';
+			// $sql = 'SELECT o.id_order, osl.template FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl ON o.current_state = osl.id_order_state LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = 0 AND od.customer_email = \'' . pSQL($emailAddress) . '\' AND osl.id_lang = ' . (int)$this->context->language->id . ' LIMIT 1';
+			$query = new DbQuery();
+			$query->select('o.id_order, osl.template')
+				->from('orders', 'o')
+				->leftJoin('order_state_lang', 'osl', 'o.current_state = osl.id_order_state')
+				->leftJoin('order_detail', 'od', 'o.id_order = od.id_order')
+				->where('o.reference = "' . pSQL($orderNumber) . '"')
+				->where('o.id_customer = 0')
+				->where('od.customer_email = "' . pSQL($emailAddress) . '"')
+				->where('osl.id_lang = ' . (int)$this->context->language->id)
+				->limit(1);
+			$sql = $query->build();
 		} else {
 			// 注册用户订单：通过id_customer查询
 			PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
-			$sql = 'SELECT o.id_order, osl.template 
-			FROM ' . _DB_PREFIX_ . 'orders o
-			LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl 
-			ON o.current_state = osl.id_order_state
-			WHERE o.reference = \'' . pSQL($orderNumber) . '\' 
-			AND o.id_customer = ' . (int)$userId . ' 
-			AND osl.id_lang = ' . (int)$this->context->language->id . '
-			LIMIT 1';
+			$query = new DbQuery();
+			$query->select('o.id_order, osl.template')
+			      ->from('orders', 'o')
+			      ->leftJoin('order_state_lang', 'osl', 'o.current_state = osl.id_order_state')
+			      ->where('o.reference = "' . pSQL($orderNumber) . '"')
+			      ->where('o.id_customer = ' . (int)$userId)
+			      ->where('osl.id_lang = ' . (int)$this->context->language->id)
+			      ->limit(1);
+			$sql = $query->build();
 		}
 
 		PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
+		
+		// Debug: 记录SQL参数详情
+		PrestaShopLogger::addLog('SQL Debug - orderNumber: [' . $orderNumber . ']', 1);
+		PrestaShopLogger::addLog('SQL Debug - emailAddress: [' . $emailAddress . ']', 1);
+		PrestaShopLogger::addLog('SQL Debug - context language id: [' . $this->context->language->id . ']', 1);
+		PrestaShopLogger::addLog('SQL Debug - _DB_PREFIX_: [' . _DB_PREFIX_ . ']', 1);
+		
+		// 测试 getRow 方法是否正常工作
+		$testSimpleSQL = "SELECT 1 as test_value";
+		$testResult = $db->getRow($testSimpleSQL);
+		PrestaShopLogger::addLog('getRow method test - simple SQL result: ' . print_r($testResult, true), 1);
 
 		$order = $db->getRow($sql);
 		
 		// Debug: 记录查询结果
 		PrestaShopLogger::addLog('Query result: ' . print_r($order, true), 1);
+		
+		// Debug: 记录数据库连接信息
+		PrestaShopLogger::addLog('Database instance class: ' . get_class($db), 1);
+		
+		// Debug: 尝试执行一个简单查询验证连接
+		$testQuery = 'SELECT COUNT(*) as count FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
+		$testResult = $db->getValue($testQuery);
+		PrestaShopLogger::addLog('Test query result for reference count: ' . $testResult, 1);
 	
 		if (!$order) {
 			// 如果未找到订单
 			PrestaShopLogger::addLog('Order not found for orderNumber: ' . $orderNumber, 3);
 			
-			// 尝试简化查询看是否订单存在
-			$simpleQuery = 'SELECT id_order, reference, id_customer, current_state FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
-			$simpleResult = $db->getRow($simpleQuery);
-			PrestaShopLogger::addLog('Simple order check: ' . print_r($simpleResult, true), 1);
+			// 分步调试查询
+			// 1. 检查订单是否存在
+			$orderCheck = 'SELECT id_order, reference, id_customer, current_state FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
+			$orderResult = $db->getRow($orderCheck);
+			PrestaShopLogger::addLog('Step 1 - Order exists check: ' . print_r($orderResult, true), 1);
+			
+			if ($orderResult) {
+				// 2. 检查订单详情中的email
+				$emailCheck = 'SELECT id_order, customer_email FROM ' . _DB_PREFIX_ . 'order_detail WHERE id_order = ' . (int)$orderResult['id_order'];
+				$emailResult = $db->getRow($emailCheck);
+				PrestaShopLogger::addLog('Step 2 - Email check: ' . print_r($emailResult, true), 1);
+				
+				// 3. 检查订单状态语言表
+				$stateCheck = 'SELECT id_order_state, template, name FROM ' . _DB_PREFIX_ . 'order_state_lang WHERE id_order_state = ' . (int)$orderResult['current_state'] . ' AND id_lang = ' . (int)$this->context->language->id;
+				$stateResult = $db->getRow($stateCheck);
+				PrestaShopLogger::addLog('Step 3 - State lang check: ' . print_r($stateResult, true), 1);
+				
+				// 4. 尝试不带语言限制的查询
+				$noLangQuery = 'SELECT o.id_order, os.template FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_state os ON o.current_state = os.id_order_state LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = 0 AND od.customer_email = \'' . pSQL($emailAddress) . '\' LIMIT 1';
+				$noLangResult = $db->getRow($noLangQuery);
+				PrestaShopLogger::addLog('Step 4 - Query without language: ' . print_r($noLangResult, true), 1);
+			}
 			
 			return false;
 		}
