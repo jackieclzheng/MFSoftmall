@@ -286,30 +286,13 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		if ($userId == 0) {
 			// Guest订单：必须使用email验证（因为前面已经验证email不为空）
 			PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
-			// $sql = 'SELECT o.id_order, osl.template FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_state_lang osl ON o.current_state = osl.id_order_state LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = 0 AND od.customer_email = \'' . pSQL($emailAddress) . '\' AND osl.id_lang = ' . (int)$this->context->language->id . ' LIMIT 1';
-			$query = new DbQuery();
-			$query->select('o.id_order, osl.template')
-				->from('orders', 'o')
-				->leftJoin('order_state_lang', 'osl', 'o.current_state = osl.id_order_state')
-				->leftJoin('order_detail', 'od', 'o.id_order = od.id_order')
-				->where('o.reference = "' . pSQL($orderNumber) . '"')
-				->where('o.id_customer = 0')
-				->where('od.customer_email = "' . pSQL($emailAddress) . '"')
-				->where('osl.id_lang = ' . (int)$this->context->language->id)
-				->limit(1);
-			$sql = $query->build();
+			
+			// 使用原生SQL避免DbQuery的换行符问题
+			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = 0 AND od.customer_email = \'' . pSQL($emailAddress) . '\' LIMIT 1';
 		} else {
 			// 注册用户订单：通过id_customer查询
 			PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
-			$query = new DbQuery();
-			$query->select('o.id_order, osl.template')
-			      ->from('orders', 'o')
-			      ->leftJoin('order_state_lang', 'osl', 'o.current_state = osl.id_order_state')
-			      ->where('o.reference = "' . pSQL($orderNumber) . '"')
-			      ->where('o.id_customer = ' . (int)$userId)
-			      ->where('osl.id_lang = ' . (int)$this->context->language->id)
-			      ->limit(1);
-			$sql = $query->build();
+			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = ' . (int)$userId . ' LIMIT 1';
 		}
 
 		PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
@@ -330,13 +313,21 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// Debug: 记录查询结果
 		PrestaShopLogger::addLog('Query result: ' . print_r($order, true), 1);
 		
-		// Debug: 记录数据库连接信息
-		PrestaShopLogger::addLog('Database instance class: ' . get_class($db), 1);
-		
-		// Debug: 尝试执行一个简单查询验证连接
-		$testQuery = 'SELECT COUNT(*) as count FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\'';
-		$testResult = $db->getValue($testQuery);
-		PrestaShopLogger::addLog('Test query result for reference count: ' . $testResult, 1);
+		// 如果找到订单，获取状态模板信息
+		if ($order) {
+			// 单独查询状态模板，避免语言表JOIN问题
+			$stateTemplateSql = 'SELECT template FROM ' . _DB_PREFIX_ . 'order_state_lang WHERE id_order_state = ' . (int)$order['current_state'] . ' AND id_lang = ' . (int)$this->context->language->id . ' LIMIT 1';
+			$stateTemplate = $db->getValue($stateTemplateSql);
+			
+			// 如果语言表没有记录，从主状态表获取
+			if (!$stateTemplate) {
+				$stateTemplateSql2 = 'SELECT template FROM ' . _DB_PREFIX_ . 'order_state WHERE id_order_state = ' . (int)$order['current_state'] . ' LIMIT 1';
+				$stateTemplate = $db->getValue($stateTemplateSql2);
+			}
+			
+			$order['template'] = $stateTemplate;
+			PrestaShopLogger::addLog('State template retrieved: ' . $stateTemplate, 1);
+		}
 	
 		if (!$order) {
 			// 如果未找到订单
