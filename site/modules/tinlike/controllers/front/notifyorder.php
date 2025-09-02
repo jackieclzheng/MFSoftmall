@@ -327,6 +327,27 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		PrestaShopLogger::addLog('Query result type: ' . gettype($order), 1);
 		PrestaShopLogger::addLog('Is order empty: ' . (empty($order) ? 'YES' : 'NO'), 1);
 		
+		// 如果查询失败，立即进行诊断
+		if (!$order && $userId == 0) {
+			// 首先检查订单是否存在
+			$orderExistsSQL = "SELECT id_order, reference, id_customer FROM " . _DB_PREFIX_ . "orders WHERE reference = '" . pSQL($orderNumber) . "'";
+			$orderExists = $db->getRow($orderExistsSQL);
+			PrestaShopLogger::addLog('Order exists check: ' . print_r($orderExists, true), 1);
+			
+			if ($orderExists) {
+				// 检查订单详情表中是否有对应记录
+				$orderDetailSQL = "SELECT id_order, customer_email FROM " . _DB_PREFIX_ . "order_detail WHERE id_order = " . (int)$orderExists['id_order'];
+				$orderDetail = $db->getRow($orderDetailSQL);
+				PrestaShopLogger::addLog('Order detail check: ' . print_r($orderDetail, true), 1);
+				
+				// 检查邮箱是否完全匹配
+				if ($orderDetail && $orderDetail['customer_email']) {
+					$emailMatch = ($orderDetail['customer_email'] === $emailAddress);
+					PrestaShopLogger::addLog('Email match check: expected [' . $emailAddress . '], found [' . $orderDetail['customer_email'] . '], match: ' . ($emailMatch ? 'YES' : 'NO'), 1);
+				}
+			}
+		}
+		
 		// 如果查询失败，尝试简化查询进行诊断
 		if (!$order && $userId == 0) {
 			// 测试1：只查订单表
