@@ -287,7 +287,7 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			// Guest订单：必须使用email验证（因为前面已经验证email不为空）
 			PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
 			
-			// 使用原生SQL避免DbQuery的换行符问题
+			// 构建SQL查询 - 确保单行无换行符
 			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = 0 AND od.customer_email = \'' . pSQL($emailAddress) . '\' LIMIT 1';
 		} else {
 			// 注册用户订单：通过id_customer查询
@@ -295,7 +295,12 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = ' . (int)$userId . ' LIMIT 1';
 		}
 
-		PrestaShopLogger::addLog('updateOrderStatus sql: ' . str_replace(["\n", "\r"], ' ', $sql), 1);
+		// 清理SQL中的所有换行符和制表符
+		$sql = str_replace(["\n", "\r", "\t"], ' ', $sql);
+		$sql = preg_replace('/\s+/', ' ', $sql); // 将多个空格合并为单个空格
+		$sql = trim($sql); // 移除首尾空格
+		
+		PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
 		
 		// Debug: 记录SQL参数详情
 		PrestaShopLogger::addLog('SQL Debug - orderNumber: [' . $orderNumber . ']', 1);
