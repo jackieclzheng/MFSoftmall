@@ -288,11 +288,11 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
 			
 			// 使用原生SQL避免DbQuery的换行符问题
-			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = ' . pSQL($orderNumber) . ' AND o.id_customer = 0 AND od.customer_email = ' . pSQL($emailAddress) . ' LIMIT 1';
+			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = 0 AND od.customer_email = \'' . pSQL($emailAddress) . '\' LIMIT 1';
 		} else {
 			// 注册用户订单：通过id_customer查询
 			PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
-			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o WHERE o.reference = ' . pSQL($orderNumber) . ' AND o.id_customer = ' . (int)$userId . ' LIMIT 1';
+			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = ' . (int)$userId . ' LIMIT 1';
 		}
 
 		PrestaShopLogger::addLog('updateOrderStatus sql: ' . str_replace(["\n", "\r"], ' ', $sql), 1);
