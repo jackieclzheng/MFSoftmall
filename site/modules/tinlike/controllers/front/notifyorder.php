@@ -315,6 +315,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
 		// Debug: 记录执行前的SQL和参数
 		PrestaShopLogger::addLog('About to execute SQL: ' . $sql, 1);
+		PrestaShopLogger::addLog('SQL hex dump: ' . bin2hex($sql), 1);
+		PrestaShopLogger::addLog('SQL length: ' . strlen($sql), 1);
 		PrestaShopLogger::addLog('pSQL orderNumber result: [' . pSQL($orderNumber) . ']', 1);
 		PrestaShopLogger::addLog('pSQL emailAddress result: [' . pSQL($emailAddress) . ']', 1);
 		
