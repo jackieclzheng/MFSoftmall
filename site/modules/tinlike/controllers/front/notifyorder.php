@@ -288,14 +288,14 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
 			
 			// 使用原生SQL避免DbQuery的换行符问题
-			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = 0 AND od.customer_email = \'' . pSQL($emailAddress) . '\' LIMIT 1';
+			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o LEFT JOIN ' . _DB_PREFIX_ . 'order_detail od ON o.id_order = od.id_order WHERE o.reference = ' . pSQL($orderNumber) . ' AND o.id_customer = 0 AND od.customer_email = ' . pSQL($emailAddress) . ' LIMIT 1';
 		} else {
 			// 注册用户订单：通过id_customer查询
 			PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
-			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o WHERE o.reference = \'' . pSQL($orderNumber) . '\' AND o.id_customer = ' . (int)$userId . ' LIMIT 1';
+			$sql = 'SELECT o.id_order, o.current_state FROM ' . _DB_PREFIX_ . 'orders o WHERE o.reference = ' . pSQL($orderNumber) . ' AND o.id_customer = ' . (int)$userId . ' LIMIT 1';
 		}
 
-		PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
+		PrestaShopLogger::addLog('updateOrderStatus sql: ' . str_replace(["\n", "\r"], ' ', $sql), 1);
 		
 		// Debug: 记录SQL参数详情
 		PrestaShopLogger::addLog('SQL Debug - orderNumber: [' . $orderNumber . ']', 1);
@@ -308,10 +308,32 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		$testResult = $db->getRow($testSimpleSQL);
 		PrestaShopLogger::addLog('getRow method test - simple SQL result: ' . print_r($testResult, true), 1);
 
+		// Debug: 记录执行前的SQL和参数
+		PrestaShopLogger::addLog('About to execute SQL: ' . $sql, 1);
+		PrestaShopLogger::addLog('pSQL orderNumber result: [' . pSQL($orderNumber) . ']', 1);
+		PrestaShopLogger::addLog('pSQL emailAddress result: [' . pSQL($emailAddress) . ']', 1);
+		
 		$order = $db->getRow($sql);
 		
-		// Debug: 记录查询结果
+		// Debug: 记录查询结果和SQL执行状态
 		PrestaShopLogger::addLog('Query result: ' . print_r($order, true), 1);
+		PrestaShopLogger::addLog('Query result type: ' . gettype($order), 1);
+		PrestaShopLogger::addLog('Is order empty: ' . (empty($order) ? 'YES' : 'NO'), 1);
+		
+		// 如果查询失败，尝试简化查询进行诊断
+		if (!$order && $userId == 0) {
+			// 测试1：只查订单表
+			$testSql1 = 'SELECT id_order, current_state FROM ' . _DB_PREFIX_ . 'orders WHERE reference = \'' . pSQL($orderNumber) . '\' AND id_customer = 0';
+			$testResult1 = $db->getRow($testSql1);
+			PrestaShopLogger::addLog('Test 1 - Order only: ' . print_r($testResult1, true), 1);
+			
+			// 测试2：只查订单详情表
+			if ($testResult1) {
+				$testSql2 = 'SELECT customer_email FROM ' . _DB_PREFIX_ . 'order_detail WHERE id_order = ' . (int)$testResult1['id_order'];
+				$testResult2 = $db->getRow($testSql2);
+				PrestaShopLogger::addLog('Test 2 - Order detail: ' . print_r($testResult2, true), 1);
+			}
+		}
 		
 		// 如果找到订单，获取状态模板信息
 		if ($order) {
