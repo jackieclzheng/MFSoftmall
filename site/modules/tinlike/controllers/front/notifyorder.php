@@ -284,11 +284,42 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		
 		// 查询订单信息，根据用户类型使用不同的查询策略
 		if ($userId == 0) {
-			// Guest订单：必须使用email验证（因为前面已经验证email不为空）
-			PrestaShopLogger::addLog('Querying guest order with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
+			// Guest订单：两步校验，先定位订单，再校验 email，避免 JOIN 带来的边缘情况
+			PrestaShopLogger::addLog('Querying guest order (two-step) with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
 			
-			// 构建SQL查询 - 使用INNER JOIN确保关联数据存在
-			$sql = "SELECT o.id_order, o.current_state FROM " . _DB_PREFIX_ . "orders o INNER JOIN " . _DB_PREFIX_ . "order_detail od ON o.id_order = od.id_order WHERE o.reference = '" . pSQL($orderNumber) . "' AND o.id_customer = 0 AND od.customer_email = '" . pSQL($emailAddress) . "' LIMIT 1";
+			// 第一步：只查订单表定位订单
+			$orderOnlySql = "SELECT o.id_order, o.current_state FROM " . _DB_PREFIX_ . "orders o WHERE o.reference = '" . pSQL($orderNumber) . "' AND o.id_customer = 0 LIMIT 1";
+			$orderOnlySql = str_replace(["\n", "\r", "\t"], ' ', $orderOnlySql);
+			$orderOnlySql = preg_replace('/\s+/', ' ', $orderOnlySql);
+			$orderOnlySql = trim($orderOnlySql);
+			PrestaShopLogger::addLog('Guest step 1 SQL: ' . $orderOnlySql, 1);
+			$guestOrderRow = $db->getRow($orderOnlySql);
+			PrestaShopLogger::addLog('Guest step 1 result: ' . print_r($guestOrderRow, true), 1);
+
+			if ($guestOrderRow) {
+				// 第二步：用 id_order 在明细表核对 email
+				$emailCheckSql = 'SELECT customer_email FROM ' . _DB_PREFIX_ . 'order_detail WHERE id_order = ' . (int)$guestOrderRow['id_order'] . ' LIMIT 1';
+				PrestaShopLogger::addLog('Guest step 2 SQL: ' . $emailCheckSql, 1);
+				$emailRow = $db->getRow($emailCheckSql);
+				PrestaShopLogger::addLog('Guest step 2 result: ' . print_r($emailRow, true), 1);
+				
+				if ($emailRow && $emailRow['customer_email'] === $emailAddress) {
+					$order = [
+						'id_order' => (int)$guestOrderRow['id_order'],
+						'current_state' => (int)$guestOrderRow['current_state'],
+					];
+					PrestaShopLogger::addLog('Guest two-step verification passed. Order located: ' . print_r($order, true), 1);
+				} else {
+					$order = false;
+					PrestaShopLogger::addLog('Guest two-step verification failed: email not matched or missing', 2);
+				}
+			} else {
+				$order = false;
+				PrestaShopLogger::addLog('Guest step 1: order not found by reference/id_customer', 2);
+			}
+
+			// 为后续统一分支兼容，构造一个 $sql 变量用于调试展示
+			$sql = $orderOnlySql . ' /* two-step followed by email check */';
 		} else {
 			// 注册用户订单：通过id_customer查询
 			PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
@@ -320,7 +351,10 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		PrestaShopLogger::addLog('pSQL orderNumber result: [' . pSQL($orderNumber) . ']', 1);
 		PrestaShopLogger::addLog('pSQL emailAddress result: [' . pSQL($emailAddress) . ']', 1);
 		
-		$order = $db->getRow($sql);
+		// 对注册用户，直接执行一次查询；对 guest，$order 已在两步校验中赋值
+		if ($userId != 0) {
+			$order = $db->getRow($sql);
+		}
 		
 		// Debug: 记录查询结果和SQL执行状态
 		PrestaShopLogger::addLog('Query result: ' . print_r($order, true), 1);
@@ -368,15 +402,30 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			// 单独查询状态模板，避免语言表JOIN问题
 			$stateTemplateSql = 'SELECT template FROM ' . _DB_PREFIX_ . 'order_state_lang WHERE id_order_state = ' . (int)$order['current_state'] . ' AND id_lang = ' . (int)$this->context->language->id . ' LIMIT 1';
 			$stateTemplate = $db->getValue($stateTemplateSql);
+			PrestaShopLogger::addLog('State template SQL with lang: ' . $stateTemplateSql, 1);
+			PrestaShopLogger::addLog('State template result with lang: ' . ($stateTemplate ?: 'NULL'), 1);
 			
 			// 如果语言表没有记录，从主状态表获取
 			if (!$stateTemplate) {
 				$stateTemplateSql2 = 'SELECT template FROM ' . _DB_PREFIX_ . 'order_state WHERE id_order_state = ' . (int)$order['current_state'] . ' LIMIT 1';
 				$stateTemplate = $db->getValue($stateTemplateSql2);
+				PrestaShopLogger::addLog('State template SQL main: ' . $stateTemplateSql2, 1);
+				PrestaShopLogger::addLog('State template result main: ' . ($stateTemplate ?: 'NULL'), 1);
+			}
+			
+			// 如果仍然没有模板，直接使用状态ID进行比较
+			if (!$stateTemplate) {
+				PrestaShopLogger::addLog('No template found, using direct state ID comparison. Current state: ' . $order['current_state'], 1);
+				// PrestaShop中，状态3通常是"处理中"（preparation），状态2通常是"支付完成"
+				$preparationStateId = 3; // 通常preparation状态的ID
+				if ((int)$order['current_state'] === $preparationStateId) {
+					$stateTemplate = 'preparation';
+					PrestaShopLogger::addLog('Assigned preparation template based on state ID: ' . $order['current_state'], 1);
+				}
 			}
 			
 			$order['template'] = $stateTemplate;
-			PrestaShopLogger::addLog('State template retrieved: ' . $stateTemplate, 1);
+			PrestaShopLogger::addLog('Final state template: ' . ($stateTemplate ?: 'NULL'), 1);
 		}
 	
 		if (!$order) {
