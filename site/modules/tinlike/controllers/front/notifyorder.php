@@ -288,7 +288,7 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			PrestaShopLogger::addLog('Querying guest order (two-step) with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
 			
 			// 第一步：只查订单表定位订单
-			$orderOnlySql = "SELECT o.id_order, o.current_state FROM " . _DB_PREFIX_ . "orders o WHERE o.reference = '" . pSQL($orderNumber) . "' AND o.id_customer = 0 LIMIT 1";
+			$orderOnlySql = "SELECT o.id_order, o.current_state FROM " . _DB_PREFIX_ . "orders o WHERE o.reference = '" . pSQL($orderNumber) . "' AND o.id_customer = 0";
 			$orderOnlySql = str_replace(["\n", "\r", "\t"], ' ', $orderOnlySql);
 			$orderOnlySql = preg_replace('/\s+/', ' ', $orderOnlySql);
 			$orderOnlySql = trim($orderOnlySql);
@@ -354,6 +354,24 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 		// 对注册用户，直接执行一次查询；对 guest，$order 已在两步校验中赋值
 		if ($userId != 0) {
 			$order = $db->getRow($sql);
+			PrestaShopLogger::addLog('Registered user getRow executed - SQL: ' . $sql . ', Result: ' . print_r($order, true), 1);
+		} else {
+			PrestaShopLogger::addLog('Guest order already processed in two-step verification, skipping getRow', 1);
+		}
+		
+		// 如果查询无结果，进行详细诊断
+		if (!$order) {
+			// 检查订单是否存在（不限制id_customer）
+			$checkOrderSql = "SELECT id_order, reference, id_customer, current_state FROM " . _DB_PREFIX_ . "orders WHERE reference = '" . pSQL($orderNumber) . "'";
+			$checkOrder = $db->getRow($checkOrderSql);
+			PrestaShopLogger::addLog('Order existence check SQL: ' . $checkOrderSql, 1);
+			PrestaShopLogger::addLog('Order existence check result: ' . print_r($checkOrder, true), 1);
+			
+			if ($checkOrder) {
+				PrestaShopLogger::addLog('ORDER FOUND but id_customer mismatch. Expected: 0, Found: ' . $checkOrder['id_customer'], 1);
+			} else {
+				PrestaShopLogger::addLog('ORDER NOT FOUND in database with reference: ' . $orderNumber, 3);
+			}
 		}
 		
 		// Debug: 记录查询结果和SQL执行状态
