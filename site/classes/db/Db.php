@@ -660,6 +660,7 @@ abstract class DbCore
 			$sql = $sql->build();
 
 		$sql = rtrim($sql, " \t\n\r\0\x0B;").' LIMIT 1';
+		// PrestaShopLogger::addLog('db get row SQL: ' . $sql, 1);
 		
 		// echo("DB getRow" . $sql);
 		// die;
@@ -677,6 +678,7 @@ abstract class DbCore
 		$this->result = $this->query($sql);
 
 		// echo("DB result: " . $this->result);
+		// PrestaShopLogger::addLog('db get row result: ' . $this->result, 1);
 		if (!$this->result)
 			$result = false;
 		else

@@ -295,6 +295,13 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			PrestaShopLogger::addLog('Guest step 1 SQL: ' . $orderOnlySql, 1);
 			$guestOrderRow = $db->getRow($orderOnlySql);
 			PrestaShopLogger::addLog('Guest step 1 result: ' . print_r($guestOrderRow, true), 1);
+			PrestaShopLogger::addLog('Guest step 1 result type: ' . gettype($guestOrderRow), 1);
+			PrestaShopLogger::addLog('Guest step 1 result empty: ' . (empty($guestOrderRow) ? 'YES' : 'NO'), 1);
+			PrestaShopLogger::addLog('Guest step 1 result boolean: ' . ($guestOrderRow ? 'TRUE' : 'FALSE'), 1);
+			if (is_array($guestOrderRow)) {
+				PrestaShopLogger::addLog('Guest step 1 result count: ' . count($guestOrderRow), 1);
+				PrestaShopLogger::addLog('Guest step 1 result keys: ' . implode(',', array_keys($guestOrderRow)), 1);
+			}
 
 			if ($guestOrderRow) {
 				// 第二步：用 id_order 在明细表核对 email
