@@ -459,81 +459,38 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
                 $paymentStateId = Configuration::get('PS_OS_PAYMENT');
                 PrestaShopLogger::addLog('Payment state ID: ' . $paymentStateId, 1);
                 
-                $existingHistorySql = "SELECT id_order_history, id_order_state FROM " . _DB_PREFIX_ . "order_history WHERE id_order = " . (int)$order['id_order'] . " ORDER BY id_order_history DESC";
-                $existingRecord = $db->getRow($existingHistorySql);
+                $history = new OrderHistory();
+                $history->id_order = (int)$order['id_order'];
+                $history->changeIdOrderState(Configuration::get('PS_OS_PAYMENT'), (int)$order['id_order']);
                 
-                if ($existingRecord) {
-                    PrestaShopLogger::addLog('Found existing history record: ID ' . $existingRecord['id_order_history'] . ', State: ' . $existingRecord['id_order_state'], 1);
-                    PrestaShopLogger::addLog('Updating existing record to payment state instead of creating new one...', 1);
+                try {
+                    $historyResult = $history->addWithemail(true);
+                    $emailSent = true;
+                    PrestaShopLogger::addLog('SUCCESS: Updated order status with changeIdOrderState + addWithemail', 1);
+                } catch (Exception $e) {
+                    PrestaShopLogger::addLog(
+                        'Failed to send payment success email: ' . $e->getMessage(),
+                        3,
+                        null,
+                        'Order',
+                        (int)$order['id_order']
+                    );
+                    $emailSent = false;
+                    $historyResult = true;
+                }
+                
+                if ($historyResult) {
+                    PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method)', 1);
                     
-                    $updateSql = "UPDATE " . _DB_PREFIX_ . "order_history SET id_order_state = " . (int)$paymentStateId . ", date_add = '" . date('Y-m-d H:i:s') . "' WHERE id_order_history = " . (int)$existingRecord['id_order_history'];
-                    $updateResult = $db->execute($updateSql);
+                    echo json_encode([
+                        'status' => 'success',
+                        'message' => 'Order status updated successfully',
+                        'action' => 'prestashop_standard_update'
+                    ]);
                     
-                    if ($updateResult) {
-                        PrestaShopLogger::addLog('SUCCESS: Updated existing history record ID ' . $existingRecord['id_order_history'] . ' to payment state', 1);
-                        
-                        $updateOrderSql = "UPDATE " . _DB_PREFIX_ . "orders SET current_state = " . (int)$paymentStateId . " WHERE id_order = " . (int)$order['id_order'];
-                        $db->execute($updateOrderSql);
-                        PrestaShopLogger::addLog('Order current_state updated to payment', 1);
-                        
-                        try {
-                            $orderObj = new Order((int)$order['id_order']);
-                            $history = new OrderHistory();
-                            $emailResult = $history->sendEmail($orderObj);
-                            PrestaShopLogger::addLog('Email notification result: ' . ($emailResult ? 'SUCCESS' : 'FAILED') . ' for order: ' . $orderNumber, 1);
-                        } catch (Exception $emailException) {
-                            PrestaShopLogger::addLog('Email notification exception: ' . $emailException->getMessage(), 2);
-                        }
-                        
-                        PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber . ' (updated existing record)', 1);
-                        
-                        echo json_encode([
-                            'status' => 'success',
-                            'message' => 'Order status updated successfully',
-                            'action' => 'updated_existing_record'
-                        ]);
-                        
-                        return true;
-                        
-                    } else {
-                        throw new Exception('Failed to update existing history record');
-                    }
+                    return true;
                 } else {
-                    PrestaShopLogger::addLog('No existing history record found, using updateorderstatus.php logic', 1);
-                    
-                    $history = new OrderHistory();
-                    $history->id_order = (int)$order['id_order'];
-                    $history->changeIdOrderState(Configuration::get('PS_OS_PAYMENT'), (int)$order['id_order']);
-                    
-                    try {
-                        $historyResult = $history->addWithemail(true);
-                        $emailSent = true;
-                        PrestaShopLogger::addLog('SUCCESS: Updated order status with changeIdOrderState + addWithemail', 1);
-                    } catch (Exception $e) {
-                        PrestaShopLogger::addLog(
-                            'Failed to send payment success email: ' . $e->getMessage(),
-                            3,
-                            null,
-                            'Order',
-                            (int)$order['id_order']
-                        );
-                        $emailSent = false;
-                        $historyResult = true;
-                    }
-                    
-                    if ($historyResult) {
-                        PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method)', 1);
-                        
-                        echo json_encode([
-                            'status' => 'success',
-                            'message' => 'Order status updated successfully',
-                            'action' => 'prestashop_standard_update'
-                        ]);
-                        
-                        return true;
-                    } else {
-                        throw new Exception('Failed to update order status with PrestaShop standard method');
-                    }
+                    throw new Exception('Failed to update order status with PrestaShop standard method');
                 }
                 
             } catch (Exception $e) {
