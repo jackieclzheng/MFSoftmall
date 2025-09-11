@@ -352,12 +352,19 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                     
                     $shopUrl = $link->getModuleLink($this->module->name, 'queryorderstatus');
 
+                    // 构建guest订单查询页面的URL，包含订单号和邮箱参数
+                    $guestOrderTrackingUrl = $link->getModuleLink($this->module->name, 'guestordertracking', [
+                        'order_reference' => $orderNumber,
+                        'email' => $emailAddress
+                    ]);
+                    
                     // 将二维码数据 URI 和返回 URL 分配给模板
                     $this->context->smarty->assign([
                         'qrCodeUrl' => $qrCodeDataUri,
-                        'returnUrl' => $link->getPageLink('history', true),
+                        'returnUrl' => $guestOrderTrackingUrl,
                         'orderNumber' => $orderNumber,
-                        'shopUrl' => $shopUrl
+                        'shopUrl' => $shopUrl,
+                        'emailAddress' => $emailAddress
                     ]);
                     $this->setTemplate('wxpay.tpl');
                     return;
