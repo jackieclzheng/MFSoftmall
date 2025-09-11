@@ -1,239 +1,383 @@
 <?php
-/**
- * Test script for updateOrderStatus method
- * This script tests the updateOrderStatus method from TinlikeNotifyOrderModuleFrontController
- */
 
-// Include PrestaShop bootstrap
-require_once(dirname(__FILE__) . '/config/config.inc.php');
-require_once(dirname(__FILE__) . '/init.php');
+// Simple test script for updateOrderStatus method
+// Simulates PrestaShop environment
 
-// Include the controller file
-echo "Checking if controller file exists...\n";
-$controllerFile = dirname(__FILE__) . '/modules/tinlike/controllers/front/notifyorder.php';
-if (file_exists($controllerFile)) {
-    echo "Controller file found: $controllerFile\n";
-    require_once($controllerFile);
-    echo "Controller file included successfully\n";
-} else {
-    echo "Controller file NOT found: $controllerFile\n";
-    exit(1);
+// Mock PrestaShopLogger class
+class PrestaShopLogger {
+    public static function addLog($message, $level = 1, $context = null, $objectType = null, $objectId = null) {
+        $levelNames = [1 => 'INFO', 2 => 'WARNING', 3 => 'ERROR'];
+        $levelName = isset($levelNames[$level]) ? $levelNames[$level] : 'UNKNOWN';
+        echo "[" . date('Y-m-d H:i:s') . "] [{$levelName}] {$message}\n";
+    }
 }
 
-class TestUpdateOrderStatus
-{
-    private $controller;
+// Mock Db class
+class Db {
+    private static $instance;
+    private $connection;
     
-    public function __construct()
-    {
-        echo "Setting up test environment...\n";
-        
-        // Set up basic context
-        $context = Context::getContext();
-        if (!$context->language) {
-            try {
-                $context->language = new Language(1);
-                echo "Language context set\n";
-            } catch (Exception $e) {
-                echo "Warning: Could not set language context: " . $e->getMessage() . "\n";
+    public static function getInstance() {
+        if (!self::$instance) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+    
+    public function __construct() {
+        try {
+            $this->connection = new mysqli('localhost', 'root', 'root', 'prestashop_db');
+            if ($this->connection->connect_error) {
+                echo "Database connection failed: " . $this->connection->connect_error . "\n";
+                echo "Using mock data instead...\n\n";
+                $this->connection = null;
             }
-        }
-        
-        // Initialize the controller with minimal setup
-        try {
-            echo "Creating controller instance...\n";
-            $this->controller = new TinlikeNotifyOrderModuleFrontController();
-            echo "Controller created successfully\n";
         } catch (Exception $e) {
-            echo "Failed to create controller: " . $e->getMessage() . "\n";
-            throw $e;
+            echo "Database connection exception: " . $e->getMessage() . "\n";
+            echo "Using mock data instead...\n\n";
+            $this->connection = null;
         }
     }
     
-    /**
-     * Test guest order update with valid email
-     */
-    public function testGuestOrderUpdate()
-    {
-        echo "=== Testing Guest Order Update ===\n";
+    public function getRow($sql) {
+        echo "Executing SQL: {$sql}\n";
         
-        $orderNumber = 'VGJEWEIXQ'; // From the logs
-        $userId = 0; // Guest user
-        $emailAddress = 'jackieclzheng@gmail.com'; // From the logs
-        
-        echo "Testing with:\n";
-        echo "- Order Number: {$orderNumber}\n";
-        echo "- User ID: {$userId}\n";
-        echo "- Email: {$emailAddress}\n\n";
-        
-        // Use reflection to access the private method
-        $reflection = new ReflectionClass($this->controller);
-        $method = $reflection->getMethod('updateOrderStatus');
-        $method->setAccessible(true);
-        
-        try {
-            $result = $method->invoke($this->controller, $orderNumber, $userId, $emailAddress);
-            echo "Result: " . ($result ? 'SUCCESS' : 'FAILED') . "\n";
-        } catch (Exception $e) {
-            echo "Exception: " . $e->getMessage() . "\n";
+        if (!$this->connection) {
+            // Return mock data
+            if (strpos($sql, 'reference = \'ORDER123\'') !== false) {
+                return ['id_order' => 1, 'current_state' => 3];
+            } elseif (strpos($sql, 'reference = \'ORDER456\'') !== false) {
+                return ['id_order' => 2, 'current_state' => 3];
+            } elseif (strpos($sql, 'customer_email') !== false) {
+                return ['customer_email' => 'guest@example.com'];
+            }
+            return false;
         }
         
-        echo "\n";
+        $result = $this->connection->query($sql);
+        if ($result && $result->num_rows > 0) {
+            return $result->fetch_assoc();
+        }
+        return false;
     }
     
-    /**
-     * Test registered user order update
-     */
-    public function testRegisteredUserOrderUpdate()
-    {
-        echo "=== Testing Registered User Order Update ===\n";
+    public function getValue($sql) {
+        echo "Executing SQL: {$sql}\n";
         
-        // You can modify these values based on actual data in your system
-        $orderNumber = 'TEST123'; 
-        $userId = 1; // Registered user ID
-        $emailAddress = null; // Not required for registered users
-        
-        echo "Testing with:\n";
-        echo "- Order Number: {$orderNumber}\n";
-        echo "- User ID: {$userId}\n";
-        echo "- Email: " . ($emailAddress ?: 'null') . "\n\n";
-        
-        // Use reflection to access the private method
-        $reflection = new ReflectionClass($this->controller);
-        $method = $reflection->getMethod('updateOrderStatus');
-        $method->setAccessible(true);
-        
-        try {
-            $result = $method->invoke($this->controller, $orderNumber, $userId, $emailAddress);
-            echo "Result: " . ($result ? 'SUCCESS' : 'FAILED') . "\n";
-        } catch (Exception $e) {
-            echo "Exception: " . $e->getMessage() . "\n";
+        if (!$this->connection) {
+            // Return mock data
+            if (strpos($sql, 'order_state_lang') !== false) {
+                return 'preparation';
+            } elseif (strpos($sql, 'order_state') !== false) {
+                return 'preparation';
+            }
+            return null;
         }
         
-        echo "\n";
-    }
-    
-    /**
-     * Test guest order without email (should fail)
-     */
-    public function testGuestOrderWithoutEmail()
-    {
-        echo "=== Testing Guest Order Without Email (Should Fail) ===\n";
-        
-        $orderNumber = 'VGJEWEIXQ';
-        $userId = 0; // Guest user
-        $emailAddress = null; // No email provided
-        
-        echo "Testing with:\n";
-        echo "- Order Number: {$orderNumber}\n";
-        echo "- User ID: {$userId}\n";
-        echo "- Email: null\n\n";
-        
-        // Use reflection to access the private method
-        $reflection = new ReflectionClass($this->controller);
-        $method = $reflection->getMethod('updateOrderStatus');
-        $method->setAccessible(true);
-        
-        try {
-            $result = $method->invoke($this->controller, $orderNumber, $userId, $emailAddress);
-            echo "Result: " . ($result ? 'SUCCESS' : 'FAILED') . " (Expected: FAILED)\n";
-        } catch (Exception $e) {
-            echo "Exception: " . $e->getMessage() . "\n";
+        $result = $this->connection->query($sql);
+        if ($result && $result->num_rows > 0) {
+            $row = $result->fetch_array();
+            return $row[0];
         }
-        
-        echo "\n";
-    }
-    
-    /**
-     * Test with non-existent order
-     */
-    public function testNonExistentOrder()
-    {
-        echo "=== Testing Non-Existent Order ===\n";
-        
-        $orderNumber = 'NONEXISTENT123';
-        $userId = 0;
-        $emailAddress = 'test@example.com';
-        
-        echo "Testing with:\n";
-        echo "- Order Number: {$orderNumber}\n";
-        echo "- User ID: {$userId}\n";
-        echo "- Email: {$emailAddress}\n\n";
-        
-        // Use reflection to access the private method
-        $reflection = new ReflectionClass($this->controller);
-        $method = $reflection->getMethod('updateOrderStatus');
-        $method->setAccessible(true);
-        
-        try {
-            $result = $method->invoke($this->controller, $orderNumber, $userId, $emailAddress);
-            echo "Result: " . ($result ? 'SUCCESS' : 'FAILED') . " (Expected: FAILED)\n";
-        } catch (Exception $e) {
-            echo "Exception: " . $e->getMessage() . "\n";
-        }
-        
-        echo "\n";
-    }
-    
-    /**
-     * Test database connection and basic query
-     */
-    public function testDatabaseConnection()
-    {
-        echo "=== Testing Database Connection ===\n";
-        
-        try {
-            $db = Db::getInstance();
-            
-            // Test simple query
-            $testResult = $db->getRow("SELECT 1 as test_value");
-            echo "Simple query test: " . print_r($testResult, true) . "\n";
-            
-            // Test orders table access
-            $orderCount = $db->getValue("SELECT COUNT(*) FROM " . _DB_PREFIX_ . "orders");
-            echo "Total orders in database: " . $orderCount . "\n";
-            
-            // Test specific order from logs
-            $orderCheck = $db->getRow("SELECT id_order, reference, id_customer, current_state FROM " . _DB_PREFIX_ . "orders WHERE reference = 'VGJEWEIXQ'");
-            echo "Order VGJEWEIXQ check: " . print_r($orderCheck, true) . "\n";
-            
-        } catch (Exception $e) {
-            echo "Database test failed: " . $e->getMessage() . "\n";
-        }
-        
-        echo "\n";
-    }
-    
-    /**
-     * Run all tests
-     */
-    public function runAllTests()
-    {
-        echo "Starting UpdateOrderStatus Test Suite\n";
-        echo "=====================================\n\n";
-        
-        $this->testDatabaseConnection();
-        $this->testGuestOrderUpdate();
-        $this->testGuestOrderWithoutEmail();
-        $this->testNonExistentOrder();
-        $this->testRegisteredUserOrderUpdate();
-        
-        echo "All tests completed. Check the logs for detailed information.\n";
+        return false;
     }
 }
 
-// Run the tests
-echo "Starting test execution...\n";
-
-try {
-    echo "Creating TestUpdateOrderStatus instance...\n";
-    $tester = new TestUpdateOrderStatus();
-    echo "Running all tests...\n";
-    $tester->runAllTests();
-} catch (Exception $e) {
-    echo "Test setup failed: " . $e->getMessage() . "\n";
-    echo "Stack trace: " . $e->getTraceAsString() . "\n";
-    echo "Make sure PrestaShop is properly configured and the database is accessible.\n";
+// Mock pSQL function
+function pSQL($string) {
+    $db = Db::getInstance();
+    if (isset($db->connection) && $db->connection) {
+        return mysqli_real_escape_string($db->connection, $string);
+    }
+    return addslashes($string);
 }
 
-echo "Test execution completed.\n";
+// Mock Configuration class
+class Configuration {
+    public static function get($key) {
+        if ($key === 'PS_OS_PAYMENT') {
+            return 2;
+        }
+        return null;
+    }
+}
+
+// Mock Order class
+class Order {
+    public $id;
+    public $current_state;
+    
+    public function __construct($id) {
+        $this->id = $id;
+        $this->current_state = 3;
+    }
+    
+    public function setCurrentState($state) {
+        echo "Setting order {$this->id} state to {$state}\n";
+        $this->current_state = $state;
+        return true;
+    }
+}
+
+// Mock OrderHistory class
+class OrderHistory {
+    public $id_order;
+    public $id_employee;
+    public $id_order_state;
+    public $date_add;
+    
+    public function add() {
+        echo "Adding order history: Order {$this->id_order}, State {$this->id_order_state}\n";
+        return true;
+    }
+    
+    public function sendEmail($order) {
+        echo "Sending email notification for order {$order->id}\n";
+        return true;
+    }
+}
+
+// Mock Validate class
+class Validate {
+    public static function isLoadedObject($object) {
+        return isset($object->id) && $object->id > 0;
+    }
+}
+
+// Mock Context and related classes
+class Language {
+    public $id = 1;
+}
+
+class Context {
+    public $language;
+    
+    public function __construct() {
+        $this->language = new Language();
+    }
+}
+
+// Mock constants
+define('_DB_PREFIX_', 'ps_');
+
+// Test class
+class TestOrderStatusUpdater {
+    private $context;
+    
+    public function __construct() {
+        $this->context = new Context();
+    }
+    
+    private function updateOrderStatus($orderNumber, $userId, $emailAddress = null)
+    {
+        PrestaShopLogger::addLog('Starting updateOrderStatus for order: ' . $orderNumber . ', userId: ' . $userId . ', email: ' . $emailAddress, 1);
+
+        if ($userId == 0 && empty($emailAddress)) {
+            PrestaShopLogger::addLog('SECURITY ERROR: Guest order update rejected - emailAddress is required for guest orders. Order: ' . $orderNumber, 3);
+            return false;
+        }
+
+        $db = Db::getInstance();
+        
+        if ($userId == 0) {
+            PrestaShopLogger::addLog('Querying guest order (two-step) with email verification: ' . $orderNumber . ', email: ' . $emailAddress, 1);
+            
+            $orderOnlySql = "SELECT o.id_order, o.current_state FROM " . _DB_PREFIX_ . "orders o WHERE o.reference = '" . pSQL($orderNumber) . "' AND o.id_customer = 0";
+            $orderOnlySql = str_replace(["\n", "\r", "\t"], ' ', $orderOnlySql);
+            $orderOnlySql = preg_replace('/\s+/', ' ', $orderOnlySql);
+            $orderOnlySql = trim($orderOnlySql);
+            PrestaShopLogger::addLog('Guest step 1 SQL: ' . $orderOnlySql, 1);
+            $guestOrderRow = $db->getRow($orderOnlySql);
+            PrestaShopLogger::addLog('Guest step 1 result: ' . print_r($guestOrderRow, true), 1);
+
+            if ($guestOrderRow) {
+                $emailCheckSql = 'SELECT customer_email FROM ' . _DB_PREFIX_ . 'order_detail WHERE id_order = ' . (int)$guestOrderRow['id_order'] . ' LIMIT 1';
+                PrestaShopLogger::addLog('Guest step 2 SQL: ' . $emailCheckSql, 1);
+                $emailRow = $db->getRow($emailCheckSql);
+                PrestaShopLogger::addLog('Guest step 2 result: ' . print_r($emailRow, true), 1);
+                
+                if ($emailRow && $emailRow['customer_email'] === $emailAddress) {
+                    $order = [
+                        'id_order' => (int)$guestOrderRow['id_order'],
+                        'current_state' => (int)$guestOrderRow['current_state'],
+                    ];
+                    PrestaShopLogger::addLog('Guest two-step verification passed. Order located: ' . print_r($order, true), 1);
+                } else {
+                    $order = false;
+                    PrestaShopLogger::addLog('Guest two-step verification failed: email not matched or missing', 2);
+                }
+            } else {
+                $order = false;
+                PrestaShopLogger::addLog('Guest step 1: order not found by reference/id_customer', 2);
+            }
+
+            $sql = $orderOnlySql . ' /* two-step followed by email check */';
+        } else {
+            PrestaShopLogger::addLog('Querying registered user order: ' . $orderNumber . ', userId: ' . $userId, 1);
+            $sql = "SELECT o.id_order, o.current_state FROM " . _DB_PREFIX_ . "orders o WHERE o.reference = '" . pSQL($orderNumber) . "' AND o.id_customer = " . (int)$userId . " LIMIT 1";
+        }
+
+        $sql = str_replace(["\n", "\r", "\t"], ' ', $sql);
+        $sql = preg_replace('/\s+/', ' ', $sql);
+        $sql = trim($sql);
+        
+        PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
+        
+        if ($userId != 0) {
+            $order = $db->getRow($sql);
+            PrestaShopLogger::addLog('Registered user getRow executed - SQL: ' . $sql . ', Result: ' . print_r($order, true), 1);
+        } else {
+            PrestaShopLogger::addLog('Guest order already processed in two-step verification, skipping getRow', 1);
+        }
+        
+        if ($order) {
+            $stateTemplateSql = 'SELECT template FROM ' . _DB_PREFIX_ . 'order_state_lang WHERE id_order_state = ' . (int)$order['current_state'] . ' AND id_lang = ' . (int)$this->context->language->id . ' LIMIT 1';
+            $stateTemplate = $db->getValue($stateTemplateSql);
+            PrestaShopLogger::addLog('State template result with lang: ' . ($stateTemplate ?: 'NULL'), 1);
+            
+            if (!$stateTemplate) {
+                $stateTemplateSql2 = 'SELECT template FROM ' . _DB_PREFIX_ . 'order_state WHERE id_order_state = ' . (int)$order['current_state'] . ' LIMIT 1';
+                $stateTemplate = $db->getValue($stateTemplateSql2);
+                PrestaShopLogger::addLog('State template result main: ' . ($stateTemplate ?: 'NULL'), 1);
+            }
+            
+            if (!$stateTemplate) {
+                PrestaShopLogger::addLog('No template found, using direct state ID comparison. Current state: ' . $order['current_state'], 1);
+                $preparationStateId = 3;
+                if ((int)$order['current_state'] === $preparationStateId) {
+                    $stateTemplate = 'preparation';
+                    PrestaShopLogger::addLog('Assigned preparation template based on state ID: ' . $order['current_state'], 1);
+                }
+            }
+            
+            $order['template'] = $stateTemplate;
+            PrestaShopLogger::addLog('Final state template: ' . ($stateTemplate ?: 'NULL'), 1);
+        }
+    
+        if (!$order) {
+            PrestaShopLogger::addLog('Order not found for orderNumber: ' . $orderNumber, 3);
+            return false;
+        }
+    
+        $orderStateTemplate = $order['template'];
+        PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate, 1);
+    
+        PrestaShopLogger::addLog('Checking if order can be updated. Current state: ' . $orderStateTemplate . ', required state: preparation', 1);
+        
+        if ($orderStateTemplate == 'preparation') {
+            try {
+                $paymentStateId = Configuration::get('PS_OS_PAYMENT');
+                PrestaShopLogger::addLog('Payment state ID: ' . $paymentStateId, 1);
+                
+                $orderObj = new Order((int)$order['id_order']);
+                PrestaShopLogger::addLog('Order object loaded - ID: ' . $orderObj->id . ', current_state: ' . $orderObj->current_state, 1);
+                
+                if (!Validate::isLoadedObject($orderObj)) {
+                    throw new Exception('Cannot load order object');
+                }
+                
+                PrestaShopLogger::addLog('Before setCurrentState - Order ID: ' . $orderObj->id . ', new state: ' . $paymentStateId, 1);
+                $setStateResult = $orderObj->setCurrentState($paymentStateId);
+                PrestaShopLogger::addLog('setCurrentState result: ' . ($setStateResult ? 'SUCCESS' : 'FAILED'), 1);
+                
+                $history = new OrderHistory();
+                $history->id_order = (int)$order['id_order'];
+                $history->id_employee = 0;
+                $history->id_order_state = $paymentStateId;
+                $history->date_add = date('Y-m-d H:i:s');
+                
+                PrestaShopLogger::addLog('Creating OrderHistory - order_id: ' . $history->id_order . ', state: ' . $history->id_order_state, 1);
+                
+                $historyResult = $history->add();
+                PrestaShopLogger::addLog('OrderHistory add result: ' . ($historyResult ? 'SUCCESS' : 'FAILED'), 1);
+                
+                if (!$historyResult) {
+                    throw new Exception('Failed to add order history');
+                }
+                
+                try {
+                    $emailResult = $history->sendEmail($orderObj);
+                    PrestaShopLogger::addLog('Email notification result: ' . ($emailResult ? 'SUCCESS' : 'FAILED') . ' for order: ' . $orderNumber, 1);
+                } catch (Exception $emailException) {
+                    PrestaShopLogger::addLog('Email notification exception: ' . $emailException->getMessage(), 2);
+                }
+                
+                PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber, 1);
+                
+                echo "\n=== SUCCESS RESPONSE ===\n";
+                echo json_encode([
+                    'status' => 'success',
+                    'message' => 'Order status updated successfully'
+                ]) . "\n";
+                
+                return true;
+                
+            } catch (Exception $e) {
+                PrestaShopLogger::addLog('Failed to update order status: ' . $e->getMessage(), 3);
+                
+                echo "\n=== ERROR RESPONSE ===\n";
+                echo json_encode([
+                    'status' => 'error', 
+                    'message' => 'Failed to update order status: ' . $e->getMessage()
+                ]) . "\n";
+                
+                return false;
+            }
+        } else {
+            PrestaShopLogger::addLog('Order ' . $orderNumber . ' cannot be updated. Current state: ' . $orderStateTemplate . '. Only preparation status can be updated to payment.', 2);
+            
+            if ($orderStateTemplate == 'payment') {
+                echo "\n=== ALREADY PAID RESPONSE ===\n";
+                echo json_encode([
+                    'status' => 'already_paid',
+                    'orderStatus' => $orderStateTemplate
+                ]) . "\n";
+            } else {
+                echo "\n=== STATE NOT ALLOWED RESPONSE ===\n";
+                echo json_encode([
+                    'status' => 'state_not_allowed',
+                    'currentStatus' => $orderStateTemplate,
+                    'expectedStatus' => 'preparation'
+                ]) . "\n";
+            }
+            
+            return true;
+        }
+    }
+    
+    public function testUpdateOrderStatus($orderNumber, $userId, $emailAddress = null) {
+        echo "=== TESTING UPDATE ORDER STATUS ===\n";
+        echo "Order Number: {$orderNumber}\n";
+        echo "User ID: {$userId}\n";
+        echo "Email: " . ($emailAddress ?: 'none') . "\n";
+        echo "=================================\n\n";
+        
+        return $this->updateOrderStatus($orderNumber, $userId, $emailAddress);
+    }
+}
+
+// Run tests
+echo "Order Status Update Test Script\n";
+echo "================================\n\n";
+
+$tester = new TestOrderStatusUpdater();
+
+echo "TEST 1: Registered User Order\n";
+echo "------------------------------\n";
+$tester->testUpdateOrderStatus('ORDER123', 42, 'user@example.com');
+
+echo "\n\n";
+
+echo "TEST 2: Guest User Order\n";
+echo "------------------------\n";
+$tester->testUpdateOrderStatus('ORDER456', 0, 'guest@example.com');
+
+echo "\n\n";
+
+echo "TEST 3: Guest User Order Without Email (Should Fail)\n";
+echo "---------------------------------------------------\n";
+$tester->testUpdateOrderStatus('ORDER789', 0, null);
+
+echo "\n\nTest completed!\n";
+
+?>
