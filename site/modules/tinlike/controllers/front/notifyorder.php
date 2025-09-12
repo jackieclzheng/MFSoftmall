@@ -367,8 +367,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
         }
         
         PrestaShopLogger::addLog('Query result: ' . print_r($order, true), 1);
-        PrestaShopLogger::addLog('Query result type: ' . gettype($order), 1);
-        PrestaShopLogger::addLog('Is order empty: ' . (empty($order) ? 'YES' : 'NO'), 1);
+        // PrestaShopLogger::addLog('Query result type: ' . gettype($order), 1);
+        // PrestaShopLogger::addLog('Is order empty: ' . (empty($order) ? 'YES' : 'NO'), 1);
         
         if (!$order && $userId == 0) {
             $orderExistsSQL = "SELECT id_order, reference, id_customer FROM " . _DB_PREFIX_ . "orders WHERE reference = '" . pSQL($orderNumber) . "'";

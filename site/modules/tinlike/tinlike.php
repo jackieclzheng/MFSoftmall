@@ -40,7 +40,7 @@ class Tinlike extends PaymentModule
 		$this->return_url = Tools::getShopDomainSsl(true, true).__PS_BASE_URI__.'module/'.$this->name.'/validation';
 		
 
-		$this->controllers = array('payment', 'validation');
+		$this->controllers = array('payment', 'validation', 'guestordertracking');
 		$this->bootstrap = true;
 		parent::__construct();
 

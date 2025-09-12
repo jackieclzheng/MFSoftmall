@@ -92,25 +92,25 @@
                             // 跳转前清除定时器
                             clearInterval(timerId);
                             // 异步通知
-                            $.ajax({
-                                // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
-                                // url: baseUrl + 'modules/tinlike/paymentnotify',
-                                url: paymentNotifyUrl, 
-                                // url: baseUrl,
-                                method: 'POST',
-                                data: { orderNumber: orderNumber },
-                                success: function(notifyResponse) {
-                                    // if (notifyResponse.status === 'success' && notifyResponse.order_status === '支付成功') {
+                            // $.ajax({
+                            //     // url: baseUrl + 'modules/tinlike/controllers/front/paymentnotify.php',
+                            //     // url: baseUrl + 'modules/tinlike/paymentnotify',
+                            //     url: paymentNotifyUrl, 
+                            //     // url: baseUrl,
+                            //     method: 'POST',
+                            //     data: { orderNumber: orderNumber },
+                            //     success: function(notifyResponse) {
+                            //         // if (notifyResponse.status === 'success' && notifyResponse.order_status === '支付成功') {
 
-                                        // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
-                                        console.log("Asynchronous notification successful.");
+                            //             // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
+                            //             console.log("Asynchronous notification successful.");
 
-                                    // }
-                                },
-                                error: function(xhr, status, error) {
-                                    console.error("Asynchronous notification failed: " + error);
-                                }
-                            });
+                            //         // }
+                            //     },
+                            //     error: function(xhr, status, error) {
+                            //         console.error("Asynchronous notification failed: " + error);
+                            //     }
+                            // });
                             // 跳转到指定页面
                             // window.location.href = baseUrl + 'path/to/success_page';
                             // window.location.href = baseUrl + 'controllers/front/HistoryController.php';
