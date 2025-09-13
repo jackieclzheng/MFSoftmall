@@ -332,9 +332,9 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
         PrestaShopLogger::addLog('updateOrderStatus sql: ' . $sql, 1);
         
         PrestaShopLogger::addLog('SQL Debug - orderNumber: [' . $orderNumber . ']', 1);
-        PrestaShopLogger::addLog('SQL Debug - emailAddress: [' . $emailAddress . ']', 1);
-        PrestaShopLogger::addLog('SQL Debug - context language id: [' . $this->context->language->id . ']', 1);
-        PrestaShopLogger::addLog('SQL Debug - _DB_PREFIX_: [' . _DB_PREFIX_ . ']', 1);
+        // PrestaShopLogger::addLog('SQL Debug - emailAddress: [' . $emailAddress . ']', 1);
+        // PrestaShopLogger::addLog('SQL Debug - context language id: [' . $this->context->language->id . ']', 1);
+        // PrestaShopLogger::addLog('SQL Debug - _DB_PREFIX_: [' . _DB_PREFIX_ . ']', 1);
         
         $testSimpleSQL = "SELECT 1 as test_value";
         $testResult = $db->getRow($testSimpleSQL);
@@ -342,9 +342,9 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 
         PrestaShopLogger::addLog('About to execute SQL: ' . $sql, 1);
         PrestaShopLogger::addLog('SQL hex dump: ' . bin2hex($sql), 1);
-        PrestaShopLogger::addLog('SQL length: ' . strlen($sql), 1);
+        // PrestaShopLogger::addLog('SQL length: ' . strlen($sql), 1);
         PrestaShopLogger::addLog('pSQL orderNumber result: [' . pSQL($orderNumber) . ']', 1);
-        PrestaShopLogger::addLog('pSQL emailAddress result: [' . pSQL($emailAddress) . ']', 1);
+        // PrestaShopLogger::addLog('pSQL emailAddress result: [' . pSQL($emailAddress) . ']', 1);
         
         if ($userId != 0) {
             $order = $db->getRow($sql);
@@ -450,9 +450,9 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
         }
 
         $orderStateTemplate = $order['template'];
-        PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate, 1);
+        // PrestaShopLogger::addLog('Current order state template: ' . $orderStateTemplate, 1);
 
-        PrestaShopLogger::addLog('Checking if order can be updated. Current state: ' . $orderStateTemplate . ', required state: preparation', 1);
+        // PrestaShopLogger::addLog('Checking if order can be updated. Current state: ' . $orderStateTemplate . ', required state: preparation', 1);
         
         if ($orderStateTemplate == 'preparation') {
             try {
@@ -461,27 +461,32 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
                 
                 $history = new OrderHistory();
                 $history->id_order = (int)$order['id_order'];
-                $history->changeIdOrderState(Configuration::get('PS_OS_PAYMENT'), (int)$order['id_order']);
+                PrestaShopLogger::addLog('SUCCESS: Updated order status with changeIdOrderState (includes email notification before)', 1);
+                $historyResult = $history->changeIdOrderState(Configuration::get('PS_OS_PAYMENT'), (int)$order['id_order']);
                 
-                try {
-                    $historyResult = $history->addWithemail(true);
-                    $emailSent = true;
-                    PrestaShopLogger::addLog('SUCCESS: Updated order status with changeIdOrderState + addWithemail', 1);
-                } catch (Exception $e) {
-                    PrestaShopLogger::addLog(
-                        'Failed to send payment success email: ' . $e->getMessage(),
-                        3,
-                        null,
-                        'Order',
-                        (int)$order['id_order']
-                    );
-                    $emailSent = false;
-                    $historyResult = true;
-                }
+                PrestaShopLogger::addLog('SUCCESS: Updated order status with changeIdOrderState (includes email notification)', 1);
                 
-                if ($historyResult) {
-                    PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method)', 1);
+                
+
+                if ($historyResult !== false) {
+                    PrestaShopLogger::addLog('Order status2 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method before email sent)', 1);
                     
+                    try {
+                        $history->addWithemail(true);
+                        $emailSent = true;
+                    } catch (Exception $e) {
+                        PrestaShopLogger::addLog(
+                            'Failed to send payment success email: ' . $e->getMessage(),
+                            3,
+                            null,
+                            'Order',
+                            (int)$order['id_order']
+                        );
+                        $emailSent = false;
+                    }
+
+                    PrestaShopLogger::addLog('Order status3 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method after email sent)', 1);
+
                     echo json_encode([
                         'status' => 'success',
                         'message' => 'Order status updated successfully',
