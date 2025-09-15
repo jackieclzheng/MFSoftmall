@@ -472,8 +472,10 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
                     PrestaShopLogger::addLog('Order status2 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method before email sent)', 1);
                     
                     try {
+                        PrestaShopLogger::addLog('Order status21 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method before email sent)', 1);
                         $history->addWithemail(true);
                         $emailSent = true;
+                        PrestaShopLogger::addLog('Order status22 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method before email sent)', 1);
                     } catch (Exception $e) {
                         PrestaShopLogger::addLog(
                             'Failed to send payment success email: ' . $e->getMessage(),

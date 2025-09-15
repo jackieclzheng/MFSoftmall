@@ -373,12 +373,19 @@ class OrderHistoryCore extends ObjectModel
 	 */
 	public function addWithemail($autodate = true, $template_vars = false, Context $context = null)
 	{
+		PrestaShopLogger::addLog('addWithemail START - id_order: ' . $this->id_order . ', id_order_state: ' . $this->id_order_state, 1);
+		
 		if (!$context)
 			$context = Context::getContext();
 		$order = new Order($this->id_order);
 
 		if (!$this->add($autodate))
+		{
+			PrestaShopLogger::addLog('addWithemail ERROR - add() failed for order: ' . $this->id_order, 3);
 			return false;
+		}
+		
+		PrestaShopLogger::addLog('addWithemail - add() succeeded, proceeding to email for order: ' . $this->id_order, 1);
 
 		// $result = Db::getInstance()->getRow('
 		// 	SELECT osl.`template`, c.`lastname`, c.`firstname`, 
@@ -395,23 +402,32 @@ class OrderHistoryCore extends ObjectModel
 		// 		LEFT JOIN `'._DB_PREFIX_.'order_state` os ON oh.`id_order_state` = os.`id_order_state`
 		// 		LEFT JOIN `'._DB_PREFIX_.'order_state_lang` osl ON (os.`id_order_state` = osl.`id_order_state` AND osl.`id_lang` = o.`id_lang`)
 		// 	WHERE oh.`id_order_history` = '.(int)$this->id.' AND os.`send_email` = 1');
-		$result = Db::getInstance()->getRow('
-			SELECT osl.`template`, c.`lastname`, c.`firstname`, 
+		$sql = 'SELECT osl.`template`, 
+			COALESCE(c.`lastname`, od.`customer_lname`) AS lastname,
+			COALESCE(c.`firstname`, od.`customer_fname`) AS firstname,
 			COALESCE(
 				(SELECT name FROM `'._DB_PREFIX_.'order_state_lang` 
 				WHERE id_order_state = os.`id_order_state` 
 				AND id_lang = '.(int)$order->id_lang.'),
 				osl.`name`
 			) AS osname,
-			c.`email`, os.`module_name`, os.`id_order_state`, os.`pdf_invoice`, os.`pdf_delivery`
+			COALESCE(c.`email`, od.`customer_email`) AS email, 
+			os.`module_name`, os.`id_order_state`, os.`pdf_invoice`, os.`pdf_delivery`, os.`send_email`
 			FROM `'._DB_PREFIX_.'order_history` oh
 			LEFT JOIN `'._DB_PREFIX_.'orders` o ON oh.`id_order` = o.`id_order`
 			LEFT JOIN `'._DB_PREFIX_.'customer` c ON o.`id_customer` = c.`id_customer`
+			LEFT JOIN `'._DB_PREFIX_.'order_detail` od ON o.`id_order` = od.`id_order`
 			LEFT JOIN `'._DB_PREFIX_.'order_state` os ON oh.`id_order_state` = os.`id_order_state`
 			LEFT JOIN `'._DB_PREFIX_.'order_state_lang` osl ON (os.`id_order_state` = osl.`id_order_state` AND osl.`id_lang` = o.`id_lang`)
-			WHERE oh.`id_order_history` = '.(int)$this->id.' AND os.`send_email` = 1');
+			WHERE oh.`id_order_history` = '.(int)$this->id;
+		
+		PrestaShopLogger::addLog('addWithemail SQL: ' . $sql, 1);
+		
+		$result = Db::getInstance()->getRow($sql);
+		PrestaShopLogger::addLog('addWithemail SQL result: ' . print_r($result, true), 1);
 		if (isset($result['template']) && Validate::isEmail($result['email']))
 		{
+			PrestaShopLogger::addLog('addWithemail - Email conditions met. Template: ' . $result['template'] . ', Email: ' . $result['email'] . ', send_email: ' . ($result['send_email'] ?? 'N/A'), 1);
 			ShopUrl::cacheMainDomainForShop($order->id_shop);
 
 			$topic = $result['osname'];
@@ -465,8 +481,12 @@ class OrderHistoryCore extends ObjectModel
 				// Mail::Send((int)$order->id_lang, $result['template'], $topic, $data, $result['email'], $result['firstname'].' '.$result['lastname'],
 				// null, null, $file_attachement, null, _PS_MAIL_DIR_, false, (int)$order->id_shop);
 				$id_lang_chinese = Language::getIdByIso('zh');
+				PrestaShopLogger::addLog('addWithemail - Chinese language ID: ' . ($id_lang_chinese ?: 'NOT_FOUND'), 1);
+				
 				if ($id_lang_chinese) {
-					Mail::Send(
+					PrestaShopLogger::addLog('addWithemail - Calling Mail::Send with: lang=' . $id_lang_chinese . ', template=' . $result['template'] . ', topic=' . $topic . ', email=' . $result['email'], 1);
+					
+					$mailResult = Mail::Send(
 						$id_lang_chinese,  // 使用中文语言ID
 						$result['template'],
 						$topic,
@@ -481,12 +501,19 @@ class OrderHistoryCore extends ObjectModel
 						false,
 						(int)$order->id_shop
 					);
+					
+					PrestaShopLogger::addLog('addWithemail - Mail::Send result: ' . ($mailResult ? 'SUCCESS' : 'FAILED'), $mailResult ? 1 : 3);
+				} else {
+					PrestaShopLogger::addLog('addWithemail ERROR - Chinese language not found, email not sent', 3);
 				}
 			}
 
 			ShopUrl::resetMainDomainCache();
+		} else {
+			PrestaShopLogger::addLog('addWithemail - Email NOT sent. Conditions: template=' . (isset($result['template']) ? $result['template'] : 'NOT_SET') . ', email_valid=' . (isset($result['email']) && Validate::isEmail($result['email']) ? 'YES' : 'NO') . ', send_email=' . ($result['send_email'] ?? 'N/A'), 2);
 		}
 
+		PrestaShopLogger::addLog('addWithemail END - returning true for order: ' . $this->id_order, 1);
 		return true;
 	}
 
