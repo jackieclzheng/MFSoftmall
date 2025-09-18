@@ -469,25 +469,16 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
                 
 
                 if ($historyResult !== false) {
-                    PrestaShopLogger::addLog('Order status2 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method before email sent)', 1);
+                    PrestaShopLogger::addLog('Order status updated successfully to PAYMENT for order: ' . $orderNumber, 1);
                     
-                    try {
-                        PrestaShopLogger::addLog('Order status21 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method before email sent)', 1);
-                        $history->addWithemail(true);
-                        $emailSent = true;
-                        PrestaShopLogger::addLog('Order status22 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method before email sent)', 1);
-                    } catch (Exception $e) {
-                        PrestaShopLogger::addLog(
-                            'Failed to send payment success email: ' . $e->getMessage(),
-                            3,
-                            null,
-                            'Order',
-                            (int)$order['id_order']
-                        );
-                        $emailSent = false;
+                    // Send payment success email using our custom method
+                    $emailSent = $this->sendPaymentSuccessEmail((int)$order['id_order'], $orderNumber);
+                    
+                    if ($emailSent) {
+                        PrestaShopLogger::addLog('Payment success email sent for order: ' . $orderNumber, 1);
+                    } else {
+                        PrestaShopLogger::addLog('Failed to send payment success email for order: ' . $orderNumber, 2);
                     }
-
-                    PrestaShopLogger::addLog('Order status3 updated successfully to PAYMENT for order: ' . $orderNumber . ' (used PrestaShop standard method after email sent)', 1);
 
                     echo json_encode([
                         'status' => 'success',
@@ -536,6 +527,92 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
             
             return true;
         }
+	}
+
+	/**
+	 * Send payment success email based on successful test script logic
+	 */
+	private function sendPaymentSuccessEmail($orderId, $orderReference) {
+		$db = Db::getInstance();
+		$paymentStateId = Configuration::get('PS_OS_PAYMENT');
+		
+		PrestaShopLogger::addLog('sendPaymentSuccessEmail called for order: ' . $orderReference . ' (ID: ' . $orderId . ')', 1);
+
+		// Get order and email info using the query structure from the test script
+		$sql = "SELECT osl.`template`, 
+			COALESCE(c.`lastname`, '') AS lastname,
+			COALESCE(c.`firstname`, '') AS firstname,
+			COALESCE(c.`email`, od.`customer_email`) AS email, 
+			os.`module_name`, os.`id_order_state`, os.`pdf_invoice`, os.`pdf_delivery`, os.`send_email`,
+			osl.`name` as osname,
+			o.`total_paid`,
+			o.`reference`
+			FROM `" . _DB_PREFIX_ . "orders` o 
+			LEFT JOIN `" . _DB_PREFIX_ . "customer` c ON o.`id_customer` = c.`id_customer`
+			LEFT JOIN `" . _DB_PREFIX_ . "order_detail` od ON o.`id_order` = od.`id_order`
+			LEFT JOIN `" . _DB_PREFIX_ . "order_state` os ON os.`id_order_state` = " . (int)$paymentStateId . "
+			LEFT JOIN `" . _DB_PREFIX_ . "order_state_lang` osl ON (os.`id_order_state` = osl.`id_order_state` AND osl.`id_lang` = o.`id_lang`)
+			WHERE o.`id_order` = " . (int)$orderId;
+
+		$result = $db->getRow($sql);
+		PrestaShopLogger::addLog('Email query result: ' . print_r($result, true), 1);
+
+		if ($result && isset($result['template']) && Validate::isEmail($result['email'])) {
+			PrestaShopLogger::addLog('Email conditions met. Template: ' . $result['template'] . ', Email: ' . $result['email'], 1);
+			
+			// Get Chinese language ID
+			$chineseId = Language::getIdByIso('zh');
+			if (!$chineseId) {
+				// Fallback to context language if Chinese not available
+				$chineseId = $this->context->language->id;
+			}
+			PrestaShopLogger::addLog('Using language ID: ' . $chineseId, 1);
+
+			// Prepare email data
+			$topic = $result['osname'];
+			$data = array(
+				'{lastname}' => $result['lastname'] ?: 'Guest',
+				'{firstname}' => $result['firstname'] ?: 'Customer',
+				'{id_order}' => $orderId,
+				'{order_name}' => $orderReference,
+				'{total_paid}' => $result['total_paid']
+			);
+			
+			PrestaShopLogger::addLog('Sending email with data: ' . print_r($data, true), 1);
+
+			try {
+				$mailResult = Mail::Send(
+					$chineseId,
+					$result['template'],
+					$topic,
+					$data,
+					$result['email'],
+					($result['firstname'] ?: 'Customer') . ' ' . ($result['lastname'] ?: 'Guest'),
+					null,
+					null,
+					null,
+					null,
+					_PS_MAIL_DIR_,
+					false,
+					(int)Configuration::get('PS_SHOP_DEFAULT')
+				);
+
+				if ($mailResult) {
+					PrestaShopLogger::addLog('Payment success email sent successfully to: ' . $result['email'], 1);
+					return true;
+				} else {
+					PrestaShopLogger::addLog('Failed to send payment success email to: ' . $result['email'], 3);
+					return false;
+				}
+			} catch (Exception $e) {
+				PrestaShopLogger::addLog('Exception while sending payment success email: ' . $e->getMessage(), 3);
+				return false;
+			}
+		} else {
+			PrestaShopLogger::addLog('Email conditions not met. Template exists: ' . (isset($result['template']) ? 'YES' : 'NO') . 
+				', Email valid: ' . (isset($result['email']) && Validate::isEmail($result['email']) ? 'YES' : 'NO'), 2);
+			return false;
+		}
 	}
 
 }
