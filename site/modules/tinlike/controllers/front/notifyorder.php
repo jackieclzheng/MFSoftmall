@@ -580,6 +580,14 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 			
 			PrestaShopLogger::addLog('Sending email with data: ' . print_r($data, true), 1);
 
+
+			// 设置密送地址数组
+			$bcc = array(
+				'274175813@qq.com',
+				'jackieclzheng@icloud.com',
+				'jackie@minteche.com'
+			);
+
 			try {
 				$mailResult = Mail::Send(
 					$chineseId,
@@ -594,7 +602,8 @@ class TinlikeNotifyOrderModuleFrontController extends ModuleFrontController
 					null,
 					_PS_MAIL_DIR_,
 					false,
-					(int)Configuration::get('PS_SHOP_DEFAULT')
+					(int)Configuration::get('PS_SHOP_DEFAULT'),					// $bcc_string
+					$bcc
 				);
 
 				if ($mailResult) {
