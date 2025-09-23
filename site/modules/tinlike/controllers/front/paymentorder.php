@@ -691,32 +691,32 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 		// $order->total_products_wt = 100.00;
 		$order->total_products_wt = $amount_paid;
 
-		// $order->total_discounts_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
-		// $order->total_discounts_tax_excl = 100.00;
-		$order->total_discounts_tax_excl = $amount_paid;
-		// $order->total_discounts_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
-		// $order->total_discounts_tax_incl = 100.00;
-		$order->total_discounts_tax_incl = $amount_paid;;
-		$order->total_discounts = $order->total_discounts_tax_incl;
+        // $order->total_discounts_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
+        // $order->total_discounts_tax_excl = 100.00;
+        $order->total_discounts_tax_excl = 0;
+        // $order->total_discounts_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_DISCOUNTS, $order->product_list, $id_carrier));
+        // $order->total_discounts_tax_incl = 100.00;
+        $order->total_discounts_tax_incl = 0;
+        $order->total_discounts = 0;
 
-		// $order->total_shipping_tax_excl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, false, null, $order->product_list);
-		// $order->total_shipping_tax_excl = 100.00;
-		$order->total_shipping_tax_excl = $amount_paid;;
-		// $order->total_shipping_tax_incl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, true, null, $order->product_list);
-		// $order->total_shipping_tax_incl = 100.00;
-		$order->total_shipping_tax_incl = $amount_paid;;
-		$order->total_shipping = $order->total_shipping_tax_incl;
+        // $order->total_shipping_tax_excl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, false, null, $order->product_list);
+        // $order->total_shipping_tax_excl = 100.00;
+        $order->total_shipping_tax_excl = 0;
+        // $order->total_shipping_tax_incl = (float)$this->context->cart->getPackageShippingCost((int)$id_carrier, true, null, $order->product_list);
+        // $order->total_shipping_tax_incl = 100.00;
+        $order->total_shipping_tax_incl = 0;
+        $order->total_shipping = 0;
 
 		// if (!is_null($carrier) && Validate::isLoadedObject($carrier))
 		// 	$order->carrier_tax_rate = $carrier->getTaxesRate(new Address($this->context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}));
 		$order->carrier_tax_rate = 0.01;
-		// $order->total_wrapping_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
-		// $order->total_wrapping_tax_excl = 100.00;
-		$order->total_wrapping_tax_excl = $amount_paid;
-		// $order->total_wrapping_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
-		// $order->total_wrapping_tax_incl = 100.00;
-		$order->total_wrapping_tax_incl = $amount_paid;
-		$order->total_wrapping = $order->total_wrapping_tax_incl;
+        // $order->total_wrapping_tax_excl = (float)abs($this->context->cart->getOrderTotal(false, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
+        // $order->total_wrapping_tax_excl = 100.00;
+        $order->total_wrapping_tax_excl = 0;
+        // $order->total_wrapping_tax_incl = (float)abs($this->context->cart->getOrderTotal(true, Cart::ONLY_WRAPPING, $order->product_list, $id_carrier));
+        // $order->total_wrapping_tax_incl = 100.00;
+        $order->total_wrapping_tax_incl = 0;
+        $order->total_wrapping = 0;
 
 		// $order->total_paid_tax_excl = (float)Tools::ps_round((float)$this->context->cart->getOrderTotal(false, Cart::BOTH, $order->product_list, $id_carrier), _PS_PRICE_COMPUTE_PRECISION_);
 		// $order->total_paid_tax_excl = 100.00;
@@ -994,29 +994,120 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 			$bcc_string = trim(implode(',', $bcc));
 
 			try {
-				// 在发送邮件之前添加以下代码来设置模板变量
-				$cart = $this->context->cart;
-				$summary = $cart->getSummaryDetails();
+				// 1. 准备产品数据 - 手动构建标准格式数组
+				$product_var_tpl_list = array();
+				
+				// 获取产品信息
+				$product_info = $this->getProductById($id_product);
+				if (!empty($product_info)) {
+					$product = $product_info[0];
+					
+					// 计算价格
+					$unit_price = $product['price'];
+					$total_price = $unit_price * $cart_quantity;
+					
+					// 构建标准产品数据数组（兼容PrestaShop原生邮件模板格式）
+					$product_var_tpl = array(
+						'reference' => isset($product['supplier_reference']) ? $product['supplier_reference'] : (isset($product['product_reference']) ? $product['product_reference'] : ''),
+						'name' => $product['name'],
+						'unit_price' => Tools::displayPrice($unit_price, $this->context->currency, false),
+						'price' => Tools::displayPrice($total_price, $this->context->currency, false),
+						'quantity' => $cart_quantity,
+						'customization' => array()
+					);
+					
+					$product_var_tpl_list[] = $product_var_tpl;
+				}
+				
+				// 2. 生成产品列表HTML（使用原生模板系统）
+				$product_list_html = '';
+				$product_list_txt = '';
+				if (count($product_var_tpl_list) > 0) {
+					// 为Smarty模板分配变量
+					$this->context->smarty->assign('list', $product_var_tpl_list);
+					
+					// 获取邮件模板路径
+					$default_mail_template_path = _PS_MAIL_DIR_ . $this->context->language->iso_code . '/order_conf_product_list.tpl';
+					if (!file_exists($default_mail_template_path)) {
+						$default_mail_template_path = _PS_MAIL_DIR_ . 'en/order_conf_product_list.tpl';
+					}
+					
+					// 渲染HTML产品列表
+					$product_list_html = $this->context->smarty->fetch($default_mail_template_path);
+					
+					// 渲染文本产品列表
+					$default_mail_template_path_txt = _PS_MAIL_DIR_ . $this->context->language->iso_code . '/order_conf_product_list.txt';
+					if (!file_exists($default_mail_template_path_txt)) {
+						$default_mail_template_path_txt = _PS_MAIL_DIR_ . 'en/order_conf_product_list.txt';
+					}
+					
+					$product_list_txt = $this->context->smarty->fetch($default_mail_template_path_txt);
+				}
+				
+				// 3. 准备折扣数据
+				$cart_rules_list = array();
+				$cart_rules = $order->getCartRules();
+                foreach ($cart_rules as $cart_rule) {
+                    $cart_rules_list[] = array(
+                        'voucher_name' => $cart_rule['name'],
+                        'voucher_reduction' => Tools::displayPrice($cart_rule['value'], $this->context->currency, false)
+                    );
+                }
+				
+				// 4. 生成折扣列表HTML
+				$cart_rules_list_html = '';
+				$cart_rules_list_txt = '';
+				if (count($cart_rules_list) > 0) {
+					$this->context->smarty->assign('list', $cart_rules_list);
+					
+					// 渲染HTML折扣列表
+					$discount_template_path = _PS_MAIL_DIR_ . $this->context->language->iso_code . '/order_conf_cart_rules.tpl';
+					if (!file_exists($discount_template_path)) {
+						$discount_template_path = _PS_MAIL_DIR_ . 'en/order_conf_cart_rules.tpl';
+					}
+					$cart_rules_list_html = $this->context->smarty->fetch($discount_template_path);
+					
+					// 渲染文本折扣列表
+					$discount_template_path_txt = _PS_MAIL_DIR_ . $this->context->language->iso_code . '/order_conf_cart_rules.txt';
+					if (!file_exists($discount_template_path_txt)) {
+						$discount_template_path_txt = _PS_MAIL_DIR_ . 'en/order_conf_cart_rules.txt';
+					}
+					$cart_rules_list_txt = $this->context->smarty->fetch($discount_template_path_txt);
+				}
+				
+				// 5. 构建完整的模板变量（使用原生PrestaShop格式）
 				$templateVars = array(
-					// '{firstname}' => $this->context->customer->firstname,
-					// '{lastname}' => $this->context->customer->lastname,
-
-					// Guest用户姓名处理
-					'{firstname}' => ($id_customer == 0 ? 'Guest' :
-					$this->context->customer->firstname),
-					'{lastname}' => ($id_customer == 0 ? 'Customer' :
-					$this->context->customer->lastname),
-
-					'{order_name}' => $order->reference, // 订单编号
-					'{order_status}' => $order_status->name, // 订单状态
-					'{payment}' => $order->payment, // 支付方式
-					'{total_paid}' => Tools::displayPrice($order->total_paid, $this->context->currency), // 订单金额
-					'{shop_name}' => Configuration::get('PS_SHOP_NAME'),
-					'{date}' => Tools::displayDate(date('Y-m-d H:i:s')), // 当前日期
-					'{id_order}' => $order->id,
+					// 用户信息
+					'{firstname}' => ($id_customer == 0 ? 'Guest' : $this->context->customer->firstname),
+					'{lastname}' => ($id_customer == 0 ? 'Customer' : $this->context->customer->lastname),
 					'{email}' => $emailAddress,
-					'{product}' => json_encode($summary['products'], JSON_UNESCAPED_UNICODE), // 商品信息
-					'{discount}' => json_encode($summary['discounts'], JSON_UNESCAPED_UNICODE) // 折扣信息
+					
+					// 订单信息
+					'{order_name}' => $order->reference,
+					'{order_status}' => $order_status->name,
+					'{payment}' => $order->payment,
+					'{total_paid}' => Tools::displayPrice($order->total_paid, $this->context->currency),
+					'{id_order}' => $order->id,
+					'{date}' => Tools::displayDate(date('Y-m-d H:i:s')),
+					
+					// 产品信息（使用原生模板生成的HTML）
+					'{products}' => $product_list_html,
+					'{products_txt}' => $product_list_txt,
+					
+					// 总计信息
+					'{total_products}' => Tools::displayPrice(
+						$order->total_paid - $order->total_shipping - $order->total_wrapping + $order->total_discounts,
+						$this->context->currency,
+						false
+					),
+					'{total_discounts}' => Tools::displayPrice($order->total_discounts, $this->context->currency, false),
+					
+					// 折扣信息（使用原生模板生成的HTML）
+					'{discounts}' => $cart_rules_list_html,
+					'{discounts_txt}' => $cart_rules_list_txt,
+					
+					// 商店信息
+					'{shop_name}' => Configuration::get('PS_SHOP_NAME')
 				);
 				
 				$mailResult = Mail::Send(
