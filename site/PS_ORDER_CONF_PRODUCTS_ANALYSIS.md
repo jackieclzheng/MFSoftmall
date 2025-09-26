@@ -435,3 +435,110 @@ PrestaShop native implementation uses layered architecture:
 - **Replacement Layer**: `Mail::Send()` performs string replacement
 
 The core of the fix is following native patterns: using correct variable names and data formats, and fully utilizing the existing template system. This not only solves the problem but also maintains consistency with PrestaShop native behavior.
+
+
+## 🛠 实操修改建议（中文）
+
+以下为最小且可落地的修改建议，仅说明改哪里与如何改，不直接改代码。
+
+### 1) 邮件模板表头去除“订单号”列
+
+- 文件：`mails/zh/order_conf.html`
+- 位置：产品汇总表头（约 L109-L114）
+- 原因：`{products}` 是预渲染HTML块，不包含“订单号”列；订单号已在“订单详细”中由 `{order_name}` 显示。
+- 建议：删除“订单号”这列的 `<th>`，保留“产品 / 单价 / 数量 / 总价”。
+
+示例（说明性片段，按你文件实际行号定位）：
+
+```html
+<!-- 删除这一行 -->
+<th ...>订单号</th>
+
+<!-- 保留这四列 -->
+<th ...>产品</th>
+<th ...>单价</th>
+<th ...>数量</th>
+<th ...>总价</th>
+```
+
+### 2) 控制器里折扣/运费/包装金额不要赋值为 `$amount_paid`
+
+- 文件：`modules/tinlike/controllers/front/paymentorder.php`
+- 位置A（折扣）：约 L694-L701 一带
+  - 问题：`total_discounts_tax_excl`、`total_discounts_tax_incl`、`total_discounts` 被设成 `$amount_paid`。
+  - 建议：若无优惠券，改为 `0`；若有，按真实计算（可使用注释里原生API示例）。
+
+- 位置A（运费/包装）：约 L702-L709、L713-L719 一带
+  - 问题：`total_shipping_*`、`total_wrapping_*` 被设成 `$amount_paid`。
+  - 建议：若无运费/包装，改为 `0`；若有，按真实计算。并确保：
+    - `total_shipping = total_shipping_tax_incl`
+    - `total_wrapping = total_wrapping_tax_incl`
+    - `total_discounts = total_discounts_tax_incl`
+
+说明性对照（请据此替换为你的真实计算或置零）：
+
+```php
+// 原（问题）：
+$order->total_discounts_tax_excl = $amount_paid;
+$order->total_discounts_tax_incl = $amount_paid;
+$order->total_discounts = $order->total_discounts_tax_incl;
+
+$order->total_shipping_tax_excl = $amount_paid;
+$order->total_shipping_tax_incl = $amount_paid;
+$order->total_shipping = $order->total_shipping_tax_incl;
+
+$order->total_wrapping_tax_excl = $amount_paid;
+$order->total_wrapping_tax_incl = $amount_paid;
+$order->total_wrapping = $order->total_wrapping_tax_incl;
+
+// 建议（无则置0，有则按真实计算）：
+$order->total_discounts_tax_excl = 0; // 或真实折扣(不含税)
+$order->total_discounts_tax_incl = 0; // 或真实折扣(含税)
+$order->total_discounts = $order->total_discounts_tax_incl;
+
+$order->total_shipping_tax_excl = 0; // 或真实运费(不含税)
+$order->total_shipping_tax_incl = 0; // 或真实运费(含税)
+$order->total_shipping = $order->total_shipping_tax_incl;
+
+$order->total_wrapping_tax_excl = 0; // 或真实包装费(不含税)
+$order->total_wrapping_tax_incl = 0; // 或真实包装费(含税)
+$order->total_wrapping = $order->total_wrapping_tax_incl;
+```
+
+### 3) 折扣列表字段名与模板对齐
+
+- 文件：`modules/tinlike/controllers/front/paymentorder.php`
+- 位置B：约 L1051-L1054
+- 问题：使用了 `voucher_discount`，而模板 `order_conf_cart_rules.tpl` 期望 `voucher_reduction`。
+- 建议：把键名改为 `voucher_reduction`。
+
+说明性对照：
+
+```php
+// 原（问题）：
+$cart_rules_list[] = array(
+  'voucher_name' => $cart_rule['name'],
+  'voucher_discount' => Tools::displayPrice($cart_rule['value'], $this->context->currency, false)
+);
+
+// 建议（修正）：
+$cart_rules_list[] = array(
+  'voucher_name' => $cart_rule['name'],
+  'voucher_reduction' => Tools::displayPrice($cart_rule['value'], $this->context->currency, false)
+);
+```
+
+### 4) 总计区域变量来源核对
+
+- 文件：`mails/zh/order_conf.html`（总计区域，约 L145 与 L173）
+- `{total_products}`、`{total_discounts}` 为控制器传入的已格式化价格字符串。
+- 只要第2步金额来源修正，这里会自动显示正确小计与折扣。
+
+### 5) 订单号的正确展示位置
+
+- 文件：`mails/zh/order_conf.html`（“订单详细”区，约 L93）
+- `{order_name}` 已正确显示订单号；无需在产品表格中重复增加一列。
+
+---
+
+以上改动为“最小必要集”，先确保金额语义与模板字段对齐，再考虑是否自定义 `{products}` 子模板结构。这样能解决“订单号列无值”和“折扣显示为产品价”的两大问题。 

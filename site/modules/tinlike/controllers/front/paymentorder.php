@@ -1008,6 +1008,7 @@ class TinlikePaymentOrderModuleFrontController extends ModuleFrontController
 					
 					// 构建标准产品数据数组（兼容PrestaShop原生邮件模板格式）
 					$product_var_tpl = array(
+						'order_reference' => $order->reference,
 						'reference' => isset($product['supplier_reference']) ? $product['supplier_reference'] : (isset($product['product_reference']) ? $product['product_reference'] : ''),
 						'name' => $product['name'],
 						'unit_price' => Tools::displayPrice($unit_price, $this->context->currency, false),
