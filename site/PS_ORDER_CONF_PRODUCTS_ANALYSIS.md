@@ -542,3 +542,63 @@ $cart_rules_list[] = array(
 ---
 
 以上改动为“最小必要集”，先确保金额语义与模板字段对齐，再考虑是否自定义 `{products}` 子模板结构。这样能解决“订单号列无值”和“折扣显示为产品价”的两大问题。 
+
+
+## 📐 表头与数据不对齐的原因与修复建议
+
+### 现象
+邮件里“订单号 / 产品 / 单价 / 数量 / 总价”的表头与下方产品行对不齐，出现空白或错位。
+
+### 根因
+- `mails/zh/order_conf_product_list.tpl` 原本第一列输出的是 `{$product['reference']}`（产品参考号）。
+- 我们为了显示订单号，新增了首列 `{$product['order_reference']}`，但没有移除原“参考”列，因此子模板现在有 5+1 列：
+  1) 订单号（新增）
+  2) 参考（原来第一列）
+  3) 产品名称
+  4) 单价
+  5) 数量
+  6) 总价
+- 而 `mails/zh/order_conf.html` 的表头只有 5 列：
+  1) 订单号
+  2) 产品
+  3) 单价
+  4) 数量
+  5) 总价
+  与子模板的列数不一致，导致显示错位。
+
+### 修复思路（两选一）
+- 方案A（推荐）：在 `mails/zh/order_conf_product_list.tpl` 移除"参考"这一整列，仅保留 5 列：订单号 / 产品 / 单价 / 数量 / 总价。这样无需改邮件表头。
+- 方案B：在 `mails/zh/order_conf.html` 的表头恢复"参考"列，使表头变为 6 列，与子模板保持一致。但这会改变整体布局，不推荐。
+
+### 已修复
+- 已按方案A执行：删除了 `mails/zh/order_conf_product_list.tpl` 中的"参考"列（`{$product['reference']}`），现在子模板只有 5 列，与表头完全对齐。
+
+### 结构关系补充
+- `mails/zh/order_conf.html` 在表头后有一行：`<td colspan="5">{products}</td>`。`{products}` 内部会渲染为一个或多个 `<tr>`，每个 `<tr>` 的 `<td>` 数量必须与表头一致才能视觉对齐。因此，子模板列数必须严格匹配表头的列数。
+
+
+## 🔗 “游客追踪”链接跳转到模块页面的方案
+
+### 目标
+邮件底部“游客追踪”链接目前使用 `{guest_tracking_url}?id_order={order_name}`，默认指向 PrestaShop 原生的访客跟踪控制器。希望改为跳转到模块页面 `modules/tinlike/views/templates/front/guestordertracking.tpl`。
+
+### 需要具备的模块控制器
+- 新增（或确认存在）前台控制器：`modules/tinlike/controllers/front/guestordertracking.php`
+  - 在控制器里设置模板：`$this->setTemplate('guestordertracking.tpl');`
+  - 模板文件放在：`modules/tinlike/views/templates/front/guestordertracking.tpl`
+
+### 生成跳转链接的方法
+- 使用 PrestaShop 的链接生成器：`Link::getModuleLink('tinlike', 'guestordertracking', $params)`
+  - 例如：
+    - `$link = Context::getContext()->link;`
+    - `$url = $link->getModuleLink('tinlike', 'guestordertracking', array('orderNumber' => $order->reference));`
+  - 这会生成类似：`/module/tinlike/guestordertracking?orderNumber=XXXX` 的URL，并自动经过路由。
+
+### 在邮件模板中的替换方式
+- 在发送邮件前，把生成的 `$url` 放入模板变量，给一个占位符（例如 `{module_guest_tracking_url}`）。
+- 修改 `mails/zh/order_conf.html` 的链接为：
+  - `<a href="{module_guest_tracking_url}" ...>游客追踪</a>`
+- 这样邮件中的“游客追踪”即可跳转到模块页面 `guestordertracking.tpl`。
+
+### 注意
+- 邮件中的URL必须是绝对地址（含域名），`Link::getModuleLink` 会基于当前店铺域生成；若存在多店铺或HTTPS强制，请在生成链接的上下文中确认店铺与协议配置正确。
