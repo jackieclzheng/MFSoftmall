@@ -30,7 +30,7 @@
 		<table class="table">
 			<tr>
 				<td width="10">&nbsp;</td>
-				<td align="center">
+				<td style="text-align: center;">
 					<font size="2" face="Open-sans, sans-serif" color="#555454">
 						{$product['unit_price']}
 					</font>
@@ -43,7 +43,7 @@
 		<table class="table">
 			<tr>
 				<td width="10">&nbsp;</td>
-				<td align="center">
+				<td style="text-align: center;">
 					<font size="2" face="Open-sans, sans-serif" color="#555454">
 						{$product['quantity']}
 					</font>
@@ -56,7 +56,7 @@
 		<table class="table">
 			<tr>
 				<td width="10">&nbsp;</td>
-				<td align="center">
+				<td style="text-align: center;">
 					<font size="2" face="Open-sans, sans-serif" color="#555454">
 						{$product['price']}
 					</font>
@@ -68,7 +68,7 @@
 </tr>
 	{foreach $product['customization'] as $customization}
 		<tr>
-		<td colspan="2" style="border:1px solid #D6D4D4;">
+		<td colspan="2" style="border:1px solid #D6D4D4; text-align: center;">
 			<table class="table">
 				<tr>
 					<td width="10">&nbsp;</td>
@@ -82,11 +82,11 @@
 				</tr>
 			</table>
 		</td>
-		<td style="border:1px solid #D6D4D4;">
+		<td style="border:1px solid #D6D4D4; text-align: center;">
 			<table class="table">
 				<tr>
 					<td width="10">&nbsp;</td>
-					<td align="center">
+					<td style="text-align: center;">
 						<font size="2" face="Open-sans, sans-serif" color="#555454">
 							{$product['unit_price']}
 						</font>
@@ -95,11 +95,11 @@
 				</tr>
 			</table>
 		</td>
-		<td style="border:1px solid #D6D4D4;">
+		<td style="border:1px solid #D6D4D4; text-align: center;">
 			<table class="table">
 				<tr>
 					<td width="10">&nbsp;</td>
-					<td align="center">
+					<td style="text-align: center;">
 						<font size="2" face="Open-sans, sans-serif" color="#555454">
 							{$customization['customization_quantity']}
 						</font>
@@ -108,11 +108,11 @@
 				</tr>
 			</table>
 		</td>
-		<td style="border:1px solid #D6D4D4;">
+		<td style="border:1px solid #D6D4D4; text-align: center;">
 			<table class="table">
 				<tr>
 					<td width="10">&nbsp;</td>
-					<td align="center">
+					<td style="text-align: center;">
 						<font size="2" face="Open-sans, sans-serif" color="#555454">
 							{$customization['quantity']}
 						</font>
