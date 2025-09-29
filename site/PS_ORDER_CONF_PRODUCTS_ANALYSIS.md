@@ -577,6 +577,35 @@ $cart_rules_list[] = array(
 - `mails/zh/order_conf.html` 在表头后有一行：`<td colspan="5">{products}</td>`。`{products}` 内部会渲染为一个或多个 `<tr>`，每个 `<tr>` 的 `<td>` 数量必须与表头一致才能视觉对齐。因此，子模板列数必须严格匹配表头的列数。
 
 
+## 🎯 产品行“居中显示”问题与建议
+
+### 现象
+邮件中的产品列表行（订单号、产品名称、单价、数量、总价）默认不是居中显示。
+
+### 根因
+- `mails/zh/order_conf_product_list.tpl` 的外层数据单元格 `<td>` 仅有边框样式：`style="border:1px solid #D6D4D4;"`，未设置居中。
+- 单价、数量、总价列的内层 `<td>` 使用了 `align="right"`，而订单号、产品名称列未设置对齐（默认左对齐），导致整行对齐不一致。
+- 邮件客户端对 CSS 支持有限，需优先使用内联样式保证一致显示。
+
+### 建议（保持结构不变，仅统一居中）
+- 在子模板 `mails/zh/order_conf_product_list.tpl` 中，为每个外层 `<td>` 增加 `text-align: center;`：
+  - 订单号列：约 L3 外层 `<td>`
+  - 产品列：约 L16 外层 `<td>`
+  - 单价列：约 L29 外层 `<td>`
+  - 数量列：约 L42 外层 `<td>`
+  - 总价列：约 L55 外层 `<td>`
+  示例：`<td style="border:1px solid #D6D4D4; text-align: center;">`
+
+- 同时将内层对齐统一为居中（避免右对齐影响视觉）：
+  - 将这些位置的 `align="right"` 改为 `align="center"` 或添加 `style="text-align: center;"`：
+    - 单价列内层 `<td>`：约 L33
+    - 数量列内层 `<td>`：约 L46
+    - 总价列内层 `<td>`：约 L60
+
+### 邮件兼容性提示
+- 使用内联 CSS（`style="text-align: center;"`）比依赖全局样式更稳妥。
+- 避免复杂的 CSS 选择器；尽量就地设置在每个 `<td>` 上。
+
 ## 🔗 “游客追踪”链接跳转到模块页面的方案
 
 ### 目标
