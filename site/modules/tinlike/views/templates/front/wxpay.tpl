@@ -117,7 +117,10 @@
                             // window.location.href = baseUrl + 'history?orderNumber=' + orderNumber + '&userId=' + userId + '&static_token=' + staticToken;
                             console.log("go to order history");
                             // window.location.href = baseUrl + 'order-history';
-                            window.location.href = returnUrl;
+						var langMatch = window.location.pathname.match(/^\/(\w{2})\//);
+						var langPrefix = langMatch ? '/' + langMatch[1] + '/' : '/';
+						var redirectUrl = window.location.origin + langPrefix + 'guest-tracking?id_order=' + orderNumber;
+						window.location.href = redirectUrl;
                         }
                         isRequestPending = false;
                     },
