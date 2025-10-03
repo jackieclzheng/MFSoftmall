@@ -3,30 +3,150 @@
 * 用于guest用户查询订单信息
 *}
 
-{capture name=path}{l s='查询订单' mod='tinlike'}{/capture}
+{literal}
+	<style>
+		.table-bordered {
+            margin-right: 20px; /* 增加右侧空隙 */
+        }
+        .table-bordered th, .table-bordered td {
+            text-align: center; /* 内容居中 */
+        }
+        .status-column {
+            width: 150px; /* 状态列宽度调整为80px，您可以根据需求调整这个值 */
+        }
 
-<h1 class="page-heading">{l s='订单查询' mod='tinlike'}</h1>
+		#order-list td, #order-list th {
+  			vertical-align: middle !important;
+		}
 
-{if isset($order)}
-    {* 显示订单信息 *}
-    <div class="box order-info-box">
-        <h3 class="page-subheading">{l s='订单信息' mod='tinlike'}</h3>
-        
-        <div class="row">
-            <div class="col-xs-12 col-md-8">
-                <ul class="order-details-list">
-                    <li><strong>{l s='订单号:' mod='tinlike'}</strong> {$order->reference}</li>
-                    <li><strong>{l s='下单时间:' mod='tinlike'}</strong> {dateFormat date=$order->date_add full=1}</li>
-                    <li><strong>{l s='订单状态:' mod='tinlike'}</strong> 
-                        <span class="order-status" style="color: {if isset($order_state->color)}#{$order_state->color}{/if}">
-                            {$order_state->name}
+		#order-list {
+    		table-layout: fixed; /* 添加这个属性 */
+    		width: 90%; /* 表格宽度 */
+    		margin-left: 75px;
+    		margin-right: auto;
+  		}
+
+	</style>
+{/literal}
+
+{capture name=path}
+	<a href="{$link->getPageLink('my-account', true)|escape:'html':'UTF-8'}">
+		{l s='My account'}
+	</a>
+	<span class="navigation-pipe">{$navigationPipe}</span>
+	<span class="navigation_page">{l s='订单查询' mod='tinlike'}</span>
+{/capture}
+{include file="$tpl_dir./errors.tpl"}
+<br />
+<h1 class="page-heading bottom-indent" style="margin-left: 75px; font-size: 32px">{l s='订单查询' mod='tinlike'}</h1>
+<br />
+
+{if isset($orders) && count($orders)}
+    <p class="info-title" style="margin-left: 75px; margin-bottom: 10px;">{l s='请参考您当前邮箱下的所有订单历史记录。' mod='tinlike'}</p>
+    <div class="block-center" id="block-history">
+        <table id="order-list" class="table table-bordered footab" style="width: 90%; margin-left: 75px; margin-right: auto;">
+            <thead>
+                <tr>
+                    <th class="first_item" data-sort-ignore="true">{l s='订单号' mod='tinlike'}</th>
+                    <th class="item">{l s='日期' mod='tinlike'}</th>
+                    <th data-hide="phone" class="item">{l s='总价' mod='tinlike'}</th>
+                    <th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='付款方式' mod='tinlike'}</th>
+                    <th class="item">{l s='订单状态' mod='tinlike'}</th>
+                    <th data-sort-ignore="true" data-hide="phone,tablet" class="last_item status-column">{l s='订单详情' mod='tinlike'}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {foreach from=$orders item=order name=myLoop}
+                    <tr class="{if $smarty.foreach.myLoop.first}first_item{elseif $smarty.foreach.myLoop.last}last_item{else}item{/if} {if $smarty.foreach.myLoop.index % 2}alternate_item{/if}">
+                        <td class="history_link bold">
+                            {if isset($order.invoice) && $order.invoice && isset($order.virtual) && $order.virtual}
+                                <i class="fa fa-download"></i>
+                            {/if}
+                            <a class="color-myaccount" href="javascript:showOrder(1, {$order.id_order|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');">
+                                {Order::getUniqReferenceOf($order.id_order)}
+                            </a>
+                        </td>
+                        <td data-value="{$order.date_add|regex_replace:"/[\-\:\ ]/":""}" class="history_date bold">
+                            {dateFormat date=$order.date_add full=0}
+                        </td>
+                        <td class="history_price" data-value="{$order.total_paid}">
+                            <span class="price">
+                                {displayPrice price=$order.total_paid currency=$order.id_currency no_utf8=false convert=false}
+                            </span>
+                        </td>
+                        <td class="history_method">{$order.payment|escape:'html':'UTF-8'}</td>
+                        <td data-value="{$order.id_order_state}" class="history_state">
+                            {if isset($order.order_state)}
+                                <span class="label{if $order.id_order_state == 1 || $order.id_order_state == 10 || $order.id_order_state == 11} label-info{elseif $order.id_order_state == 5 || $order.id_order_state == 2 || $order.id_order_state == 12} label-success{elseif $order.id_order_state == 6 || $order.id_order_state == 7 || $order.id_order_state == 8} label-danger{elseif $order.id_order_state == 3 || $order.id_order_state == 9 || $order.id_order_state == 4} label-warning{/if}" {if $order.id_order_state > 12}style="background-color:{$order.order_state_color};"{/if}>
+                                    {$order.order_state|escape:'html':'UTF-8'}
+                                </span>
+                            {/if}
+                        </td>
+                        <td class="history_detail">
+                            <a href="javascript:showOrder(1, {$order.id_order|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');">
+                                <span style="font-size: 14px;">
+                                    {l s='详情' mod='tinlike'}
+                                </span>
+                            </a>
+                        </td>
+                    </tr>
+                {/foreach}
+            </tbody>
+        </table>
+        <div id="block-order-detail" class="unvisible">&nbsp;</div>
+    </div>
+{elseif isset($order)}
+    {* 显示单个订单信息 - 保持原有逻辑 *}
+    <p class="info-title" style="margin-left: 75px; margin-bottom: 10px;">{l s='订单详情信息' mod='tinlike'}</p>
+    <div class="block-center" id="block-history">
+        <table id="order-list" class="table table-bordered footab" style="width: 90%; margin-left: 75px; margin-right: auto;">
+            <thead>
+                <tr>
+                    <th class="first_item" data-sort-ignore="true">{l s='订单号' mod='tinlike'}</th>
+                    <th class="item">{l s='日期' mod='tinlike'}</th>
+                    <th data-hide="phone" class="item">{l s='总价' mod='tinlike'}</th>
+                    <th data-sort-ignore="true" data-hide="phone,tablet" class="item">{l s='付款方式' mod='tinlike'}</th>
+                    <th class="item">{l s='订单状态' mod='tinlike'}</th>
+                    <th data-sort-ignore="true" data-hide="phone,tablet" class="last_item status-column">{l s='订单详情' mod='tinlike'}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="first_item">
+                    <td class="history_link bold">
+                        {if isset($order.invoice) && $order.invoice && isset($order.virtual) && $order.virtual}
+                            <i class="fa fa-download"></i>
+                        {/if}
+                        <a class="color-myaccount" href="javascript:showOrder(1, {$order.id_order|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');">
+                            {$order->reference}
+                        </a>
+                    </td>
+                    <td data-value="{$order->date_add|regex_replace:"/[\-\:\ ]/":""}" class="history_date bold">
+                        {dateFormat date=$order->date_add full=0}
+                    </td>
+                    <td class="history_price" data-value="{$order->total_paid}">
+                        <span class="price">
+                            {displayPrice price=$order->total_paid currency=$order->id_currency no_utf8=false convert=false}
                         </span>
-                    </li>
-                    <li><strong>{l s='订单金额:' mod='tinlike'}</strong> {displayPrice price=$order->total_paid currency=$currency->id}</li>
-                    <li><strong>{l s='支付方式:' mod='tinlike'}</strong> {$order->payment}</li>
-                </ul>
-            </div>
-        </div>
+                    </td>
+                    <td class="history_method">{$order->payment|escape:'html':'UTF-8'}</td>
+                    <td data-value="{$order->current_state}" class="history_state">
+                        {if isset($order_state)}
+                            <span class="label{if $order->current_state == 1 || $order->current_state == 10 || $order->current_state == 11} label-info{elseif $order->current_state == 5 || $order->current_state == 2 || $order->current_state == 12} label-success{elseif $order->current_state == 6 || $order->current_state == 7 || $order->current_state == 8} label-danger{elseif $order->current_state == 3 || $order->current_state == 9 || $order->current_state == 4} label-warning{/if}" {if $order->current_state > 12}style="background-color:{$order_state->color};"{/if}>
+                                {$order_state->name|escape:'html':'UTF-8'}
+                            </span>
+                        {/if}
+                    </td>
+                    <td class="history_detail">
+                        <a href="javascript:showOrder(1, {$order->id|intval}, '{$link->getPageLink('order-detail', true)|escape:'html':'UTF-8'}');">
+                            <span style="font-size: 14px;">
+                                {l s='详情' mod='tinlike'}
+                            </span>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div id="block-order-detail" class="unvisible">&nbsp;</div>
     </div>
 
     {* 订单历史 *}
@@ -161,54 +281,55 @@
 
 {else}
     {* 显示查询表单 *}
-    {include file="$tpl_dir./errors.tpl"}
+    <p class="info-title" style="margin-left: 75px; margin-bottom: 10px;">{l s='请输入下单时填写的邮箱地址来查询您的订单信息:' mod='tinlike'}</p>
     
-    <div class="box search-form-box">
-        <h3 class="page-subheading">{l s='请输入查询信息' mod='tinlike'}</h3>
-        <p class="info-text">{l s='请输入您的订单号和下单时填写的邮箱地址来查询订单信息:' mod='tinlike'}</p>
-        
-        <form method="post" action="{$action|escape:'htmlall':'UTF-8'}" class="std">
-            <div class="form-group">
-                <label for="order_reference" class="required">
-                    <i class="icon icon-bookmark"></i> {l s='订单号:' mod='tinlike'}
-                </label>
-                <input type="text" 
-                       name="order_reference" 
-                       id="order_reference"
-                       value="{if isset($smarty.post.order_reference)}{$smarty.post.order_reference|escape:'htmlall':'UTF-8'}{/if}" 
-                       class="form-control"
-                       placeholder="{l s='例如: QIIXJXNUI' mod='tinlike'}"
-                       required />
-                <small class="help-text">{l s='订单号可在确认邮件中找到' mod='tinlike'}</small>
-            </div>
+    <div class="block-center" id="block-history">
+        <div class="box search-form-box" style="width: 90%; margin-left: 75px; margin-right: auto; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <form method="post" action="{$action|escape:'htmlall':'UTF-8'}" class="std">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="email" class="required" style="display: block; margin-bottom: 8px; font-weight: bold;">
+                        <i class="icon icon-envelope"></i> {l s='邮箱地址:' mod='tinlike'}
+                    </label>
+                    <input type="email" 
+                           name="email" 
+                           id="email"
+                           value="{if isset($smarty.post.email)}{$smarty.post.email|escape:'htmlall':'UTF-8'}{/if}" 
+                           class="form-control"
+                           placeholder="{l s='请输入下单时使用的邮箱地址' mod='tinlike'}"
+                           required 
+                           style="width: 100%; padding: 10px 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;" />
+                    <small class="help-text" style="color: #666; font-size: 12px; margin-top: 5px; display: block;">{l s='请输入下单时填写的邮箱地址，系统将显示该邮箱下的所有订单' mod='tinlike'}</small>
+                </div>
 
-            <div class="form-group">
-                <label for="email" class="required">
-                    <i class="icon icon-envelope"></i> {l s='邮箱地址:' mod='tinlike'}
-                </label>
-                <input type="email" 
-                       name="email" 
-                       id="email"
-                       value="{if isset($smarty.post.email)}{$smarty.post.email|escape:'htmlall':'UTF-8'}{/if}" 
-                       class="form-control"
-                       placeholder="{l s='请输入下单时使用的邮箱地址' mod='tinlike'}"
-                       required />
-                <small class="help-text">{l s='请输入下单时填写的邮箱地址' mod='tinlike'}</small>
+                <div class="form-group text-center" style="text-align: center;">
+                    <button type="submit" name="submitGuestOrderTracking" class="btn btn-primary btn-lg" style="display: inline-block; padding: 12px 25px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; text-align: center; font-size: 16px; margin: 5px; background-color: #337ab7; color: white;">
+                        <i class="icon icon-search"></i> {l s='查询订单' mod='tinlike'}
+                    </button>
+                </div>
+            </form>
+            
+            <div class="help-section" style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; color: #666;">
+                <h4 style="margin-bottom: 10px; color: #333;">{l s='需要帮助?' mod='tinlike'}</h4>
+                <p>{l s='如果您遇到任何问题，请联系我们的客服团队。' mod='tinlike'}</p>
             </div>
-
-            <div class="form-group text-center">
-                <button type="submit" name="submitGuestOrderTracking" class="btn btn-primary btn-lg">
-                    <i class="icon icon-search"></i> {l s='查询订单' mod='tinlike'}
-                </button>
-            </div>
-        </form>
-        
-        <div class="help-section">
-            <h4>{l s='需要帮助?' mod='tinlike'}</h4>
-            <p>{l s='如果您找不到订单号或遇到其他问题，请联系我们的客服团队。' mod='tinlike'}</p>
         </div>
     </div>
 {/if}
+
+<ul class="footer_links clearfix">
+	<li>
+		<a class="btn btn-default" href="{$link->getPageLink('my-account', true)|escape:'html':'UTF-8'}">
+			<span style="font-size: 12px; padding: 2px 2px !important; margin: 0px">
+				{l s='我的账户' mod='tinlike'}
+			</span>
+		</a>
+	</li>
+	<li>
+		<a class="btn btn-default" href="{$base_dir}">
+			<span style="font-size: 12px; padding: 2px 2px !important; margin: 0px">{l s='首页' mod='tinlike'}</span>
+		</a>
+	</li>
+</ul>
 
 {* 复制功能的JavaScript *}
 <script>
@@ -240,39 +361,8 @@ function showMessage(message) {
 }
 </script>
 
-{* 自定义样式 *}
+{* 保留账号信息显示的自定义样式 *}
 <style>
-.box {
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 25px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.page-subheading {
-    border-bottom: 2px solid #337ab7;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-    color: #337ab7;
-    font-weight: bold;
-}
-
-.order-details-list {
-    list-style: none;
-    padding: 0;
-}
-
-.order-details-list li {
-    padding: 8px 0;
-    border-bottom: 1px solid #f0f0f0;
-}
-
-.order-details-list li:last-child {
-    border-bottom: none;
-}
-
 .alert-success {
     background-color: #d4edda;
     border: 1px solid #c3e6cb;
@@ -340,132 +430,12 @@ function showMessage(message) {
     margin: 5px 0;
 }
 
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-control {
-    width: 100%;
-    padding: 10px 15px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.form-control:focus {
-    border-color: #337ab7;
-    outline: none;
-    box-shadow: 0 0 5px rgba(51,122,183,0.3);
-}
-
-.btn {
-    display: inline-block;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    text-decoration: none;
-    text-align: center;
-    font-size: 14px;
-    margin: 5px;
-}
-
-.btn-primary {
-    background-color: #337ab7;
-    color: white;
-}
-
-.btn-primary:hover {
-    background-color: #286090;
-    color: white;
-}
-
-.btn-default {
-    background-color: #f8f9fa;
-    color: #333;
-    border: 1px solid #ddd;
-}
-
-.btn-default:hover {
-    background-color: #e9ecef;
-    color: #333;
-}
-
-.btn-lg {
-    padding: 12px 25px;
-    font-size: 16px;
-}
-
-.help-text {
-    color: #666;
-    font-size: 12px;
-    margin-top: 5px;
-    display: block;
-}
-
-.info-text {
-    color: #666;
-    margin-bottom: 20px;
-    line-height: 1.5;
-}
-
-.help-section {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #eee;
-    text-align: center;
-    color: #666;
-}
-
-.help-section h4 {
-    margin-bottom: 10px;
-    color: #333;
-}
-
 .required:after {
     content: " *";
     color: #e74c3c;
 }
 
-.text-center {
-    text-align: center;
-}
-
-.order-status {
-    font-weight: bold;
-    padding: 3px 8px;
-    border-radius: 3px;
-    background: rgba(0,0,0,0.05);
-}
-
-.table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 0;
-}
-
-.table th,
-.table td {
-    padding: 12px;
-    border: 1px solid #ddd;
-    text-align: left;
-}
-
-.table th {
-    background-color: #f8f9fa;
-    font-weight: bold;
-}
-
-.table-striped tbody tr:nth-child(odd) {
-    background-color: #f9f9f9;
-}
-
 @media (max-width: 768px) {
-    .box {
-        padding: 15px;
-        margin-bottom: 15px;
-    }
-    
     .account-field {
         flex-direction: column;
         align-items: flex-start;
@@ -474,20 +444,6 @@ function showMessage(message) {
     .account-value {
         margin: 5px 0;
         word-break: break-all;
-    }
-    
-    .btn {
-        width: 100%;
-        margin: 5px 0;
-    }
-    
-    .table {
-        font-size: 12px;
-    }
-    
-    .table th,
-    .table td {
-        padding: 8px 4px;
     }
 }
 </style>

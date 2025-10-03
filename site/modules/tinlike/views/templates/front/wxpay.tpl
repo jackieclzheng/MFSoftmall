@@ -58,8 +58,11 @@
         isRequestPending = false;
         // orderNumber = 1;
         orderNumber = '{$orderNumber}';
+        var customerEmail = '{$emailAddress}';
         console.log("orderNumber");
         console.log(orderNumber);
+        console.log("customerEmail");
+        console.log(customerEmail);
 
         var timerId = setInterval(function() {
             if(!isRequestPending) {
@@ -119,7 +122,7 @@
                             // window.location.href = baseUrl + 'order-history';
 						var langMatch = window.location.pathname.match(/^\/(\w{2})\//);
 						var langPrefix = langMatch ? '/' + langMatch[1] + '/' : '/';
-						var redirectUrl = window.location.origin + langPrefix + 'guest-tracking?id_order=' + orderNumber;
+						var redirectUrl = window.location.origin + langPrefix + 'guest-tracking?email=' + encodeURIComponent(customerEmail);
 						window.location.href = redirectUrl;
                         }
                         isRequestPending = false;
