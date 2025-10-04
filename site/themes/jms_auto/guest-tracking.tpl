@@ -96,16 +96,11 @@
 	{/if}
 	<form method="post" action="{$action|escape:'htmlall':'UTF-8'}" class="std">
 		<fieldset class="description_box">
-			<p>{l s='To track your order, please enter the following information:'}</p>
-			<p class="text">
-				<label>{l s='Order Reference:'} </label>
-				<input type="text" name="order_reference" value="{if isset($smarty.get.id_order)}{$smarty.get.id_order|escape:'htmlall':'UTF-8'}{else}{if isset($smarty.post.id_order)}{$smarty.post.id_order|escape:'htmlall':'UTF-8'}{/if}{/if}" size="8" />
-				<i>{l s='For example: QIIXJXNUI or QIIXJXNUI#1'}</i>
-			</p>
+			<p>{l s='To track your order, please enter your email address:'}</p>
 
 			<p class="text">
 				<label>{l s='Email'}</label>
-				<input type="text" name="email" value="{if isset($smarty.get.email)}{$smarty.get.email|escape:'htmlall':'UTF-8'}{else}{if isset($smarty.post.email)}{$smarty.post.email|escape:'htmlall':'UTF-8'}{/if}{/if}" />
+				<input type="email" name="email" value="{if isset($smarty.get.email)}{$smarty.get.email|escape:'htmlall':'UTF-8'}{else}{if isset($smarty.post.email)}{$smarty.post.email|escape:'htmlall':'UTF-8'}{/if}{/if}" required />
 			</p>
 
 			<p class="center"><input type="submit" class="button" name="submitGuestTracking" value="{l s='Send'}" /></p>

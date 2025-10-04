@@ -1,0 +1,33 @@
+# 项目规则 - 文件操作规范
+
+## 核心要求
+- 所有文件修改操作必须使用 sudo 命令
+- 密码: Kmust_173996
+- 格式: echo "Kmust_173996" | sudo -S [command]
+
+## 工具使用规范
+
+### run_terminal_cmd 工具
+- 所有文件操作命令前必须加 sudo
+- 使用格式: echo "Kmust_173996" | sudo -S [command]
+
+### write 工具
+- 如果遇到权限问题，使用 sudo 命令创建文件
+- 先创建文件: echo "Kmust_173996" | sudo -S touch filename
+- 再设置权限: echo "Kmust_173996" | sudo -S chmod 644 filename
+
+### search_replace 工具
+- 如果遇到权限问题，使用 sudo 命令
+- 确保文件有可写权限
+
+## 常用命令模板
+- 文件创建: echo "Kmust_173996" | sudo -S tee filename.txt > /dev/null
+- 文件编辑: echo "Kmust_173996" | sudo -S sed -i "s/old/new/g" filename.txt
+- 文件删除: echo "Kmust_173996" | sudo -S rm filename.txt
+- 权限设置: echo "Kmust_173996" | sudo -S chmod 644 filename.txt
+
+## 安全注意事项
+- 密码仅在项目内部使用
+- 不要将密码硬编码到文件中
+- 确保文件权限设置合理
+- 重要文件修改前先备份

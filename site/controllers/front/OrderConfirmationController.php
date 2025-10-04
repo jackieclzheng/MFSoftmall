@@ -51,7 +51,7 @@ class OrderConfirmationControllerCore extends FrontController
 		if (Cart::isGuestCartByCartId($this->id_cart))
 		{
 			$is_guest = true;
-			$redirectLink = 'index.php?controller=guest-tracking';
+			$redirectLink = 'index.php?fc=module&module=tinlike&controller=guestordertracking';
 		}
 		else
 			$redirectLink = 'index.php?controller=history';

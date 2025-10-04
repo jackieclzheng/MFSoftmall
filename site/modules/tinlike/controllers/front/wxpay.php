@@ -352,9 +352,8 @@ class TinlikeWxpayModuleFrontController extends ModuleFrontController{
                     
                     $shopUrl = $link->getModuleLink($this->module->name, 'queryorderstatus');
 
-                    // 构建guest订单查询页面的URL，包含订单号和邮箱参数
+                    // 构建guest订单查询页面的URL，只包含邮箱参数
                     $guestOrderTrackingUrl = $link->getModuleLink($this->module->name, 'guestordertracking', [
-                        'order_reference' => $orderNumber,
                         'email' => $emailAddress
                     ]);
                     
